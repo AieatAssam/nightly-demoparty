@@ -1,0 +1,61 @@
+{
+  "week_ending": "2026-11-29",
+  "nights_reviewed": 6,
+  "summary": "Six nights reviewed: 0 published, 5 B-sides and 1 shelved. The best night was 2026-11-27 (coral accretion, 70) and the worst was 2026-11-29 (anchor escapement, 56, shelved). The main habit: each piece is drawn as one flat fill layer, and the jury asked for a second rendering idea on 2026-11-23, 11-25, 11-27 and 11-28. Other repeats were subjects clipped at the frame edge, captions and HUD bars laid over the subject, and warm umber, ochre and rust palettes on four nights. Four attempts also failed the motion, strobe and reduced-motion gates. The new techniques add relief lighting for flat 2D fields, tonal cross-hatching as a second rendering layer, and automatic framing that keeps the whole subject inside 1280x720 as it grows.",
+  "slop_additions": [
+    {
+      "id": "single-flat-fill-layer",
+      "pattern_type": "visual",
+      "pattern": "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+      "rationale": "The critique asked for a second rendering idea or shading on 2026-11-23 (flat tile field), 2026-11-25 (flat oxblood arms), 2026-11-27 (line colour only) and 2026-11-28 (flat indigo slab). This costs craft and ambition points on most nights."
+    },
+    {
+      "id": "subject-clipped-at-frame-edge",
+      "pattern_type": "visual",
+      "pattern": "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+      "rationale": "Clipping or off-frame framing was flagged on 2026-11-23 (patch clipped right), 2026-11-25 (tip cut at left edge), 2026-11-26 (caption clipped) and 2026-11-29 (30-block wheel not inside the frame). This costs craft and polish."
+    },
+    {
+      "id": "hud-overlapping-subject",
+      "pattern_type": "visual",
+      "pattern": "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+      "rationale": "Overlays covered or crowded the subject on 2026-11-23 (count bars on the tiling), 2026-11-25 (V/R readout doing the mechanism's work), 2026-11-26 (caption over the grid) and 2026-11-29 (HUD counter and IMPULSE caption)."
+    },
+    {
+      "id": "warm-earth-umber-palette",
+      "pattern_type": "visual",
+      "pattern": "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+      "rationale": "Warm earth palettes appeared on 2026-11-23, 2026-11-25, 2026-11-26 and 2026-11-29, and the jury cut distinctness on 2026-11-29 for repeating the 2026-11-26 umber and apricot family."
+    }
+  ],
+  "curriculum_additions": [
+    {
+      "id": "heightfield-relief-lighting",
+      "name": "Relief lighting of a 2D field from its gradient",
+      "family": "lighting-2d",
+      "how_to": "Treat any scalar field you already draw (SDF, grain count, band phase, age) as a height h(p). Take central differences with eps about 1.5 pixels to get a normal, then apply Lambert from a low key light (elevation 30 to 45 degrees), a soft rim from the opposite side and a specular term with exponent 16 to 32. Multiply the base palette colour by the light, and mix 15 to 25 percent ambient so shadows never go black. It costs four extra field taps per pixel, so on SwiftShader render at half resolution or reuse a field you have already stored in a texture.",
+      "snippet": "// Relief shading of a 2D height field. Define float heightAt(vec2 p) elsewhere.\nfloat heightAt(vec2 p);\nvec3 reliefShade(vec2 p, vec3 base, float eps, float bump) {\n  float hx = heightAt(p + vec2(eps, 0.0)) - heightAt(p - vec2(eps, 0.0));\n  float hy = heightAt(p + vec2(0.0, eps)) - heightAt(p - vec2(0.0, eps));\n  vec3 n = normalize(vec3(-hx * bump, -hy * bump, 2.0 * eps));\n  vec3 L = normalize(vec3(-0.6, 0.5, 0.62));\n  float diff = max(dot(n, L), 0.0);\n  float rim = pow(1.0 - n.z, 2.0) * max(dot(n.xy, -L.xy), 0.0);\n  vec3 hv = normalize(L + vec3(0.0, 0.0, 1.0));\n  float spec = pow(max(dot(n, hv), 0.0), 24.0);\n  return base * (0.2 + 0.8 * diff) + base * rim * 0.35 + vec3(spec * 0.25);\n}"
+    },
+    {
+      "id": "tonal-cross-hatching",
+      "name": "Tonal cross-hatching as a second rendering layer",
+      "family": "non-photoreal-shading",
+      "how_to": "Compute a luminance or shade value for each pixel (for example from relief lighting or distance to an edge). Overlay up to four families of parallel ink lines at 45, 135, 0 and 90 degrees, adding each family only when the tone falls below its level (0.8, 0.6, 0.4, 0.2). Use a spacing of 5 to 8 pixels and a one-pixel smoothstep for antialiasing, and draw the ink in the darkest palette colour at 60 to 80 percent opacity. Keep the hatch in screen space so it does not shimmer when you animate the tone. The cost is four fract calls per pixel, which is cheap on SwiftShader.",
+      "snippet": "// Screen-space cross-hatching. frag = gl_FragCoord.xy, tone in [0, 1] (1 = light).\nfloat hatch(vec2 frag, float tone, float spacing) {\n  float ink = 0.0;\n  for (int i = 0; i < 4; i++) {\n    float fi = float(i);\n    float level = 0.8 - 0.2 * fi;\n    float ang = 0.785398 + 1.570796 * fi + (fi > 1.5 ? 0.785398 : 0.0);\n    vec2 dir = vec2(cos(ang), sin(ang));\n    float d = abs(fract(dot(frag, dir) / spacing) - 0.5) * spacing;\n    float line = 1.0 - smoothstep(0.5, 1.5, d);\n    float on = smoothstep(level, level - 0.08, tone);\n    ink = max(ink, line * on);\n  }\n  return ink; // mix(paper, inkColour, ink * 0.7)\n}"
+    },
+    {
+      "id": "auto-fit-damped-framing",
+      "name": "Auto-fit framing with damped camera",
+      "family": "camera-composition",
+      "how_to": "Each frame, compute the bounding box of everything the subject has grown (tile vertices, crystal tips, wheel rim). Fit it to the frame with an 8 to 12 percent margin, then reserve a margin band (for example the bottom 12 percent) for captions so they never overlap the subject. Ease the scale and centre toward the target with an exponential factor of 0.05 to 0.1 per frame so the camera pulls back smoothly as the subject grows. Freeze the target under reduced motion. Apply the result as ctx.setTransform or as a uniform. It is O(n) over the points, so sample every 4th point when n is over 20000.",
+      "snippet": "// Fit points [{x, y}] into a w*h frame, leaving a caption band of capFrac at the bottom.\n// cam is mutated in place: {s, cx, cy}. k is the easing factor per frame.\nfunction fitCamera(cam, pts, w, h, margin = 0.1, capFrac = 0.12, k = 0.08) {\n  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;\n  const step = pts.length > 20000 ? 4 : 1;\n  for (let i = 0; i < pts.length; i += step) {\n    const p = pts[i];\n    if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x;\n    if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y;\n  }\n  if (!isFinite(x0)) return cam;\n  const availW = w * (1 - 2 * margin);\n  const availH = h * (1 - capFrac) * (1 - 2 * margin);\n  const bw = Math.max(x1 - x0, 1e-6), bh = Math.max(y1 - y0, 1e-6);\n  const s = Math.min(availW / bw, availH / bh);\n  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;\n  if (cam.s === undefined) { cam.s = s; cam.cx = cx; cam.cy = cy; return cam; }\n  cam.s += (s - cam.s) * k;\n  cam.cx += (cx - cam.cx) * k;\n  cam.cy += (cy - cam.cy) * k;\n  return cam;\n}\n// ctx.setTransform(cam.s, 0, 0, cam.s, w / 2 - cam.cx * cam.s, h * (1 - capFrac) / 2 - cam.cy * cam.s);"
+    }
+  ],
+  "threshold_recommendation": {
+    "previous": 72,
+    "median_30d": 65,
+    "computed": 72,
+    "applied": 72
+  },
+  "usage_alerts": []
+}

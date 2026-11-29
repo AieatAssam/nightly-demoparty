@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "errors": [],
+  "week_ending": "2026-11-29",
+  "applied": {
+    "slop_static": [],
+    "slop_visual": [
+      "single-flat-fill-layer",
+      "subject-clipped-at-frame-edge",
+      "hud-overlapping-subject",
+      "warm-earth-umber-palette"
+    ],
+    "curriculum": [
+      "heightfield-relief-lighting",
+      "tonal-cross-hatching",
+      "auto-fit-damped-framing"
+    ],
+    "publish_min": null
+  },
+  "rejected": [],
+  "threshold": {
+    "previous": 72,
+    "median_30d": 65,
+    "computed": 72,
+    "model_applied": 72
+  },
+  "usage_alerts": []
+}

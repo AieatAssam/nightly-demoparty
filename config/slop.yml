@@ -3,11 +3,13 @@ static_rules:
   - id: math-random-render
     pattern: 'Math\.random\s*\('
     flags: "i"
-    message: "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js."
+    message: "Unseeded Math.random() drives the render. Use the seeded PRNG from
+      lib/noise.js."
   - id: shadertoy-boilerplate
     pattern: '\bmainImage\s*\(\s*out\s+vec4|shadertoy\.com'
     flags: "i"
-    message: "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template."
+    message: "Shadertoy boilerplate or link found. Write the piece from the brief,
+      not from a copied template."
   - id: matrix-rain-cliche
     pattern: 'matrixRain|katakana.*drop'
     flags: "i"
@@ -21,7 +23,8 @@ visual_slop:
   - id: plain-plasma
     description: "Plain plasma: sine sums as the whole picture."
   - id: plain-starfield
-    description: "Plain starfield: points drifting toward the camera with no structure behind them."
+    description: "Plain starfield: points drifting toward the camera with no
+      structure behind them."
   - id: plain-tunnel
     description: "Plain tunnel: concentric rings flying past with nothing else happening."
   - id: matrix-rain
@@ -33,7 +36,8 @@ visual_slop:
   - id: untouched-fractal-zoom
     description: "Untouched Mandelbrot or Julia zoom."
   - id: default-gradient-palette
-    description: "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default."
+    description: "Purple-to-blue or teal-to-orange gradient as the whole palette.
+      Neon on black by default."
   - id: bloom-hiding-empty-scene
     description: "Bloom or chromatic aberration used to hide an empty scene."
   - id: math-random-as-idea
@@ -43,4 +47,20 @@ visual_slop:
   - id: captions-doing-visuals-work
     description: "Title cards or captions doing the work the visuals should do."
   - id: shadertoy-copy
-    description: "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work."
+    description: "A copy of a well-known Shadertoy piece. The builder must not
+      reproduce a known work."
+  - id: single-flat-fill-layer
+    description: The subject is rendered as one flat-coloured fill or line layer
+      with no shading, highlight, depth falloff or second rendering pass visible
+      at shot-08s or shot-20s.
+  - id: subject-clipped-at-frame-edge
+    description: The main structure (patch, wheel, crystal or grid) is cut off by
+      the 1280x720 frame edge or sits off-centre with an empty dead zone at any
+      of shot-02s, shot-08s or shot-20s.
+  - id: hud-overlapping-subject
+    description: Count bars, numeric readouts or caption text are drawn on top of
+      the subject instead of in a clear margin band.
+  - id: warm-earth-umber-palette
+    description: The palette is again built from umber, ochre, apricot and rust
+      browns with a single vermilion or oxblood accent on a cream or brown
+      ground.

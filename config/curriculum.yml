@@ -2,7 +2,9 @@ techniques:
   - id: domain-warping
     name: Domain warping
     family: noise-field
-    how_to: "Feed fBm noise back into its own coordinates two or three times. Keep octaves low and warp amplitude near 4 for slow folds. Use the seeded noise from lib/noise, never Math.random."
+    how_to: "Feed fBm noise back into its own coordinates two or three times. Keep
+      octaves low and warp amplitude near 4 for slow folds. Use the seeded noise
+      from lib/noise, never Math.random."
     snippet: |
       // Iterated domain warp. fbm(vec2) -> float in [-1, 1], from lib/noise.
       vec2 warp(vec2 p, float t) {
@@ -15,7 +17,9 @@ techniques:
   - id: reaction-diffusion
     name: Gray-Scott reaction-diffusion
     family: simulation
-    how_to: "Run Gray-Scott on a ping-pong pair of Float32Arrays with periodic boundaries. Feed rate F and kill rate k pick spots, stripes or splitting cells. Seed a few squares, not full-frame noise."
+    how_to: "Run Gray-Scott on a ping-pong pair of Float32Arrays with periodic
+      boundaries. Feed rate F and kill rate k pick spots, stripes or splitting
+      cells. Seed a few squares, not full-frame noise."
     snippet: |
       // One Gray-Scott step on n*n grids u, v into un, vn (periodic boundary).
       function step(u, v, un, vn, n, F = 0.037, k = 0.06, Du = 1.0, Dv = 0.5) {
@@ -32,7 +36,10 @@ techniques:
   - id: voronoi-sdf
     name: Voronoi F2-F1 cell edges
     family: distance-field
-    how_to: "Find the two nearest jittered feature points in the 3x3 neighbourhood and return F2 minus F1. That difference is zero on cell borders, so thresholding it gives crisp edges. Use a smooth-min to blend cells organically."
+    how_to: "Find the two nearest jittered feature points in the 3x3 neighbourhood
+      and return F2 minus F1. That difference is zero on cell borders, so
+      thresholding it gives crisp edges. Use a smooth-min to blend cells
+      organically."
     snippet: |
       // F2 - F1 Worley distance: small values sit on cell borders.
       // hash22(vec2) -> vec2 in [0,1)^2, seeded.
@@ -53,7 +60,10 @@ techniques:
   - id: poincare-hyperbolic
     name: Poincare disk tiling
     family: hyperbolic-geometry
-    how_to: "Tile the Poincare disk by reflecting a fundamental triangle across geodesic circles. Each geodesic is a circle orthogonal to the unit circle, so inversion in it maps the disk to itself. Recurse to a fixed depth and cull tiles that are too small on screen."
+    how_to: "Tile the Poincare disk by reflecting a fundamental triangle across
+      geodesic circles. Each geodesic is a circle orthogonal to the unit circle,
+      so inversion in it maps the disk to itself. Recurse to a fixed depth and
+      cull tiles that are too small on screen."
     snippet: |
       // Inversion in the circle with centre c and radius r. A geodesic circle is
       // orthogonal to the unit disk, so this reflection keeps the disk invariant.
@@ -67,7 +77,10 @@ techniques:
   - id: verlet-cloth
     name: Verlet cloth with constraints
     family: physics
-    how_to: "Use position Verlet with 3 to 6 constraint passes per step. Pin the top row, add wind as a per-frame acceleration, and damp velocity by scaling the displacement by 0.99. Keep the mesh small enough to stay under the frame budget."
+    how_to: "Use position Verlet with 3 to 6 constraint passes per step. Pin the top
+      row, add wind as a per-frame acceleration, and damp velocity by scaling
+      the displacement by 0.99. Keep the mesh small enough to stay under the
+      frame budget."
     snippet: |
       // Position Verlet: p = current positions, old = previous positions.
       function integrate(p, old, dt, g = -9.8) {
@@ -93,7 +106,10 @@ techniques:
   - id: l-system-stochastic
     name: Stochastic L-system
     family: grammar
-    how_to: "Expand an axiom with weighted productions, drawing each choice from the seeded RNG. Jitter the turn angle by about 8 degrees per iteration for organic variety. Cap the string length so the output fits the size budget."
+    how_to: "Expand an axiom with weighted productions, drawing each choice from the
+      seeded RNG. Jitter the turn angle by about 8 degrees per iteration for
+      organic variety. Cap the string length so the output fits the size
+      budget."
     snippet: |
       // Stochastic L-system expansion. rng() returns a value in [0, 1).
       // rules: { F: [{ p: 0.5, to: "F[+F]F" }, { p: 0.5, to: "F[-F]F" }] }
@@ -121,7 +137,11 @@ techniques:
   - id: fm-karplus-strong
     name: FM voice and Karplus-Strong pluck
     family: audio-synthesis
-    how_to: "For bells and metal, use a two-operator FM voice at a 1:2 carrier-to-modulator ratio, with the modulation index decaying on the envelope. For plucked strings, use a Karplus-Strong delay line of length sampleRate / f with an averaging low-pass in the feedback. Keep the output under 0.9 peak to avoid clipping."
+    how_to: "For bells and metal, use a two-operator FM voice at a 1:2
+      carrier-to-modulator ratio, with the modulation index decaying on the
+      envelope. For plucked strings, use a Karplus-Strong delay line of length
+      sampleRate / f with an averaging low-pass in the feedback. Keep the output
+      under 0.9 peak to avoid clipping."
     snippet: |
       // Karplus-Strong pluck. rng() returns a value in [0, 1).
       function pluck(freq, sr, seconds, rng) {
@@ -142,7 +162,10 @@ techniques:
   - id: chladni-eigenmodes
     name: Chladni plate eigenmodes
     family: wave-modal
-    how_to: "Sum the square-plate modes cos(n pi x) cos(m pi y) minus the swapped term. Draw the zero set as a thin bright line. Step n and m through integer pairs only so each frame stays a physical mode, and crossfade between pairs."
+    how_to: "Sum the square-plate modes cos(n pi x) cos(m pi y) minus the swapped
+      term. Draw the zero set as a thin bright line. Step n and m through
+      integer pairs only so each frame stays a physical mode, and crossfade
+      between pairs."
     snippet: |
       // Chladni plate: nodal lines of the square-plate mode (n, m), uv in [0, 1].
       float chladni(vec2 uv, float n, float m) {
@@ -155,7 +178,10 @@ techniques:
   - id: boids-topological
     name: Topological boids
     family: agent-flocking
-    how_to: "Steer each boid toward the average of its K nearest neighbours, not everything inside a radius. K = 7 gives murmuration-like waves. Weight cohesion at 0.8 and alignment at 1.2. An O(n^2) neighbour sort is fine up to about 500 boids."
+    how_to: "Steer each boid toward the average of its K nearest neighbours, not
+      everything inside a radius. K = 7 gives murmuration-like waves. Weight
+      cohesion at 0.8 and alignment at 1.2. An O(n^2) neighbour sort is fine up
+      to about 500 boids."
     snippet: |
       // Topological neighbours: the K nearest boids, not a metric radius.
       function steer(i, boids, K = 7) {
@@ -179,7 +205,9 @@ techniques:
   - id: raymarch-gyroid
     name: Raymarched gyroid lattice
     family: raymarching
-    how_to: "March the implicit gyroid sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x). The field is not a true distance, so step by half its magnitude. Cap the iterations. A thin band around zero gives a lattice look."
+    how_to: "March the implicit gyroid sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x).
+      The field is not a true distance, so step by half its magnitude. Cap the
+      iterations. A thin band around zero gives a lattice look."
     snippet: |
       // Gyroid implicit field. Not a true SDF, so the march step is conservative.
       float gyroid(vec3 p, float scale) {
@@ -200,7 +228,9 @@ techniques:
   - id: svg-displacement-kinetic
     name: SVG turbulence displacement on type
     family: svg-motion
-    how_to: "Apply feTurbulence and feDisplacementMap to live text, and animate baseFrequency with SMIL. Keep the displacement scale under 12 so the text stays legible. Use this for kinetic type that needs no JavaScript."
+    how_to: "Apply feTurbulence and feDisplacementMap to live text, and animate
+      baseFrequency with SMIL. Keep the displacement scale under 12 so the text
+      stays legible. Use this for kinetic type that needs no JavaScript."
     snippet: |
       <svg width="800" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -217,7 +247,10 @@ techniques:
   - id: signed-distance-typography
     name: Signed-distance glyph edges
     family: typography-sdf
-    how_to: "Store glyphs as a signed distance field, or compute one from a polyline outline. Use fwidth for a one-pixel antialiased edge, and move the stroke threshold over time so letters swell and breathe. Take the words from the research dossier, not from a caption."
+    how_to: "Store glyphs as a signed distance field, or compute one from a polyline
+      outline. Use fwidth for a one-pixel antialiased edge, and move the stroke
+      threshold over time so letters swell and breathe. Take the words from the
+      research dossier, not from a caption."
     snippet: |
       // Animated SDF glyph edge. d is the signed distance to the outline.
       float sdfText(float d, float t) {
@@ -225,3 +258,102 @@ techniques:
         float aa = fwidth(d);                          // one-pixel antialias
         return 1.0 - smoothstep(weight - aa, weight + aa, d);  // 1 inside, 0 outside
       }
+  - id: heightfield-relief-lighting
+    name: Relief lighting of a 2D field from its gradient
+    family: lighting-2d
+    how_to: Treat any scalar field you already draw (SDF, grain count, band phase,
+      age) as a height h(p). Take central differences with eps about 1.5 pixels
+      to get a normal, then apply Lambert from a low key light (elevation 30 to
+      45 degrees), a soft rim from the opposite side and a specular term with
+      exponent 16 to 32. Multiply the base palette colour by the light, and mix
+      15 to 25 percent ambient so shadows never go black. It costs four extra
+      field taps per pixel, so on SwiftShader render at half resolution or reuse
+      a field you have already stored in a texture.
+    snippet: >-
+      // Relief shading of a 2D height field. Define float heightAt(vec2 p)
+      elsewhere.
+
+      float heightAt(vec2 p);
+
+      vec3 reliefShade(vec2 p, vec3 base, float eps, float bump) {
+        float hx = heightAt(p + vec2(eps, 0.0)) - heightAt(p - vec2(eps, 0.0));
+        float hy = heightAt(p + vec2(0.0, eps)) - heightAt(p - vec2(0.0, eps));
+        vec3 n = normalize(vec3(-hx * bump, -hy * bump, 2.0 * eps));
+        vec3 L = normalize(vec3(-0.6, 0.5, 0.62));
+        float diff = max(dot(n, L), 0.0);
+        float rim = pow(1.0 - n.z, 2.0) * max(dot(n.xy, -L.xy), 0.0);
+        vec3 hv = normalize(L + vec3(0.0, 0.0, 1.0));
+        float spec = pow(max(dot(n, hv), 0.0), 24.0);
+        return base * (0.2 + 0.8 * diff) + base * rim * 0.35 + vec3(spec * 0.25);
+      }
+  - id: tonal-cross-hatching
+    name: Tonal cross-hatching as a second rendering layer
+    family: non-photoreal-shading
+    how_to: Compute a luminance or shade value for each pixel (for example from
+      relief lighting or distance to an edge). Overlay up to four families of
+      parallel ink lines at 45, 135, 0 and 90 degrees, adding each family only
+      when the tone falls below its level (0.8, 0.6, 0.4, 0.2). Use a spacing of
+      5 to 8 pixels and a one-pixel smoothstep for antialiasing, and draw the
+      ink in the darkest palette colour at 60 to 80 percent opacity. Keep the
+      hatch in screen space so it does not shimmer when you animate the tone.
+      The cost is four fract calls per pixel, which is cheap on SwiftShader.
+    snippet: >-
+      // Screen-space cross-hatching. frag = gl_FragCoord.xy, tone in [0, 1] (1
+      = light).
+
+      float hatch(vec2 frag, float tone, float spacing) {
+        float ink = 0.0;
+        for (int i = 0; i < 4; i++) {
+          float fi = float(i);
+          float level = 0.8 - 0.2 * fi;
+          float ang = 0.785398 + 1.570796 * fi + (fi > 1.5 ? 0.785398 : 0.0);
+          vec2 dir = vec2(cos(ang), sin(ang));
+          float d = abs(fract(dot(frag, dir) / spacing) - 0.5) * spacing;
+          float line = 1.0 - smoothstep(0.5, 1.5, d);
+          float on = smoothstep(level, level - 0.08, tone);
+          ink = max(ink, line * on);
+        }
+        return ink; // mix(paper, inkColour, ink * 0.7)
+      }
+  - id: auto-fit-damped-framing
+    name: Auto-fit framing with damped camera
+    family: camera-composition
+    how_to: Each frame, compute the bounding box of everything the subject has grown
+      (tile vertices, crystal tips, wheel rim). Fit it to the frame with an 8 to
+      12 percent margin, then reserve a margin band (for example the bottom 12
+      percent) for captions so they never overlap the subject. Ease the scale
+      and centre toward the target with an exponential factor of 0.05 to 0.1 per
+      frame so the camera pulls back smoothly as the subject grows. Freeze the
+      target under reduced motion. Apply the result as ctx.setTransform or as a
+      uniform. It is O(n) over the points, so sample every 4th point when n is
+      over 20000.
+    snippet: >-
+      // Fit points [{x, y}] into a w*h frame, leaving a caption band of capFrac
+      at the bottom.
+
+      // cam is mutated in place: {s, cx, cy}. k is the easing factor per frame.
+
+      function fitCamera(cam, pts, w, h, margin = 0.1, capFrac = 0.12, k = 0.08)
+      {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        const step = pts.length > 20000 ? 4 : 1;
+        for (let i = 0; i < pts.length; i += step) {
+          const p = pts[i];
+          if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x;
+          if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y;
+        }
+        if (!isFinite(x0)) return cam;
+        const availW = w * (1 - 2 * margin);
+        const availH = h * (1 - capFrac) * (1 - 2 * margin);
+        const bw = Math.max(x1 - x0, 1e-6), bh = Math.max(y1 - y0, 1e-6);
+        const s = Math.min(availW / bw, availH / bh);
+        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        if (cam.s === undefined) { cam.s = s; cam.cx = cx; cam.cy = cy; return cam; }
+        cam.s += (s - cam.s) * k;
+        cam.cx += (cx - cam.cx) * k;
+        cam.cy += (cy - cam.cy) * k;
+        return cam;
+      }
+
+      // ctx.setTransform(cam.s, 0, 0, cam.s, w / 2 - cam.cx * cam.s, h * (1 -
+      capFrac) / 2 - cam.cy * cam.s);
