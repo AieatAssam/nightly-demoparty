@@ -1,0 +1,80 @@
+{
+  "topic": "Deadbeat pallet impulse: the tooth rests on a concentric locking face (no push) and gives one impulse only when it slides onto the slanted impulse face near the bottom of the swing",
+  "domain": "anchor-escapement-impulse",
+  "wildcard_chosen": false,
+  "summary": "In a deadbeat escapement the anchor's pallets have two faces. While the escape wheel tooth rests on the curved locking face, its force runs through the anchor pivot, so the pendulum gets no push. Near the bottom of the swing the tooth slides onto the slanted impulse face, which gives one push, then the tooth drops away and the next tooth locks. Each swing advances the wheel one tooth, and the design has no recoil.",
+  "facts": [
+    {
+      "claim": "In the deadbeat form, the pallet's locking face is a curved surface concentric with the axis on which the anchor rotates, and the impulse face is sloping.",
+      "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+      "source_title": "Anchor escapement"
+    },
+    {
+      "claim": "When an escape wheel tooth rests against the locking face, its force is directed through the pivot axis, so it gives no impulse to the pendulum.",
+      "source_url": "https://etc.usf.edu/clipart/58700/58715/58715_dead-escape.htm",
+      "source_title": "Deadbeat Escapement"
+    },
+    {
+      "claim": "Near the bottom of the pendulum's swing the tooth slides off the locking face onto the slanted impulse face, which delivers the push.",
+      "source_url": "https://etc.usf.edu/clipart/58700/58715/58715_dead-escape.htm",
+      "source_title": "Deadbeat Escapement"
+    },
+    {
+      "claim": "Recoil is the backward motion of the escape wheel during part of the cycle; it can briefly reverse the whole wheel train and causes wear and inaccuracy.",
+      "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+      "source_title": "Anchor escapement"
+    },
+    {
+      "claim": "In a 30-tooth grandfather-clock escape wheel, the wheel turns once per minute; the pallets span about 7.5 teeth.",
+      "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+      "source_title": "Anchor escapement"
+    },
+    {
+      "claim": "In a watch, one vibration of the balance lets one escape tooth advance; a full oscillation (forward and back) lets two teeth advance.",
+      "source_url": "https://wornandwound.com/watchmakers-bench-what-makes-it-tick-part-2-the-escapement/",
+      "source_title": "Watchmaker's Bench: What Makes It Tick? (Part 2) - The Escapement"
+    },
+    {
+      "claim": "Impulse angles in lever escapements are small: a 15-tooth Swiss lever has 11 deg impulse angles at the escape wheel; a 20-tooth one has 8 deg entry and exit impulses.",
+      "source_url": "https://watchesbysjx.com/2024/08/geometric-efficiency-escapements.html",
+      "source_title": "Insight: The Geometric Efficiency of Escapements"
+    },
+    {
+      "claim": "George Graham introduced the deadbeat around 1715 by modifying the anchor to remove recoil; Towneley's deadbeat dates to about 1675 and Airy's analysis came in 1826.",
+      "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+      "source_title": "Anchor escapement"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "concentric locking dwell",
+      "description": "While a tooth rests on the concentric locking face, the contact force passes through the anchor pivot, so torque on the anchor is zero and the pendulum runs free. The wheel stays held until the swing carries the pallet to the release point.",
+      "render_or_sonify_hint": "Draw the anchor pivot as a dot and the locking face as an arc centred on it; show a tooth pressed on the arc with a force line running straight into the dot, and keep the pendulum thin and unforced during this phase."
+    },
+    {
+      "name": "slide-off impulse push",
+      "description": "Near the bottom of the swing the tooth leaves the concentric arc and slides onto the slanted impulse face. That slope converts the tooth's force into a push on the pendulum, and the tooth then drops past the pallet tip.",
+      "render_or_sonify_hint": "Animate one short tooth-slide across a slanted face at the swing bottom, with a brief bright flash on the contact and a burst of short thick strokes on the pendulum rod; a tick sound on the slide would fit a sonification."
+    },
+    {
+      "name": "one-tooth-per-swing ratchet",
+      "description": "Each release advances the escape wheel by one tooth, and the opposite pallet catches the next tooth. Counting teeth across many swings gives a steady stepwise rotation of the train.",
+      "render_or_sonify_hint": "Show a 30-tooth wheel with each tooth as a small block; each swing lights one block and steps the wheel a notch, so after a minute the full circle has advanced exactly once."
+    },
+    {
+      "name": "forward-slant recoil cancel",
+      "description": "Deadbeat teeth are shaped so they keep contact with the locking face and never move backward. Cancelling recoil removes the reversal seen in plain anchor escapements, so the wheel only ever advances.",
+      "render_or_sonify_hint": "Plot the wheel angle over time as a pure staircase that never dips, and compare with a faint dashed trace of the recoil dip a classic anchor would show."
+    }
+  ],
+  "open_questions": [
+    "What exact impulse angle does a typical deadbeat anchor use on the impulse face?",
+    "What is the tooth count of a typical deadbeat escape wheel in a regulator clock?",
+    "How much of the pendulum swing is spent in locking versus impulse in a deadbeat design?"
+  ],
+  "surprise": {
+    "score": 55,
+    "justification": "A generalist expects a clock escapement to push the pendulum continuously or at every swing. In a deadbeat, the pendulum is pushed only briefly at the bottom of its swing while the tooth slides onto the slope; the rest of the swing is held by the concentric locking face with no push at all."
+  },
+  "dataset": null
+}

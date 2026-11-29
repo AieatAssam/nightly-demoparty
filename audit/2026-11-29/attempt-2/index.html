@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deadbeat pallet</title>
+<style>*{margin:0}html,body{height:100%;background:#2f3e4c;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const cv=document.getElementById('c'),x=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SL='#2f3e4c',MD='#4f6b63',SG='#8fa592',CR='#efe3c8',VM='#e8452c';
+const N=12,L=380,G=2600,DT=1/240,PY=90,R0=70,D=Math.PI/2,TAU=Math.PI*2;
+const cl=v=>v<0?0:v>1?1:v,sm=v=>{v=cl(v);return v*v*(3-2*v)};
+const pol=(px,r,a)=>[px+r*Math.cos(a),PY+r*Math.sin(a)];
+const hits=[],steps=[];
+let S=0,AL=1;
+function mk(px,a,lk,isA){
+  const X=[],Y=[];
+  for(let i=0;i<=N;i++){const d=i*L/N;X.push(px+d*Math.sin(a));Y.push(PY+d*Math.cos(a))}
+  return{px,lk,isA,x:X,y:Y,ox:X.slice(),oy:Y.slice(),side:Math.sign(Math.sin(a)),fl:-9,v0:Math.sqrt(2*G*L*(1-Math.cos(a)))};
+}
+const K=[mk(640,-.55,D-.75,true),mk(220,.55,D+.75,false)];
+function step(k,dt,t){
+  const X=k.x,Y=k.y,OX=k.ox,OY=k.oy;
+  for(let i=1;i<=N;i++){
+    const vx=(X[i]-OX[i])*.9995,vy=(Y[i]-OY[i])*.9995;
+    OX[i]=X[i];OY[i]=Y[i];X[i]+=vx;Y[i]+=vy+G*dt*dt;
+  }
+  for(let it=0;it<6;it++){
+    for(let i=0;i<N;i++){
+      const dx=X[i+1]-X[i],dy=Y[i+1]-Y[i],d=Math.hypot(dx,dy)||1e-6,f=(d-L/N)/d;
+      if(i===0){X[1]-=dx*f;Y[1]-=dy*f}
+      else{const h=f/2;X[i]+=dx*h;Y[i]+=dy*h;X[i+1]-=dx*h;Y[i+1]-=dy*h}
+    }
+    X[0]=k.px;Y[0]=PY;
+  }
+  const s=Math.sign(X[N]-k.px);
+  if(s&&s!==k.side){
+    k.side=s;
+    const vx=(X[N]-OX[N])/dt,vy=(Y[N]-OY[N])/dt,need=k.v0-Math.hypot(vx,vy);
+    if(need>0){const dir=Math.sign(vx)||s;for(let i=1;i<=N;i++)OX[i]-=dir*need*dt*i/N}
+    k.fl=t;hits.push(t);if(k.isA)steps.push(t);
+  }
+}
+function adv(T){while(S+DT<=T){S+=DT;for(const k of K)step(k,DT,S)}}
+function pend(k,T){
+  const u=(T-k.fl)/.3,b=u>0&&u<1?Math.sin(Math.PI*u):0,X=k.x,Y=k.y;
+  const lo=pol(k.px,R0,k.lk),hi=pol(k.px,R0+8,D-.25),tx=lo[0]+(hi[0]-lo[0])*b,ty=lo[1]+(hi[1]-lo[1])*b;
+  x.globalAlpha=AL;
+  x.beginPath();x.arc(k.px,PY,R0,k.lk-.5,k.lk+.5);x.strokeStyle=SG;x.lineWidth=7;x.stroke();
+  const f0=pol(k.px,R0,D-.3),f1=pol(k.px,R0-16,D+.2);
+  x.beginPath();x.moveTo(f0[0],f0[1]);x.lineTo(f1[0],f1[1]);x.strokeStyle=CR;x.lineWidth=4;x.stroke();
+  x.beginPath();x.moveTo(k.px,PY);x.lineTo(tx,ty);x.strokeStyle=VM;x.lineWidth=3;x.stroke();
+  x.fillStyle=b>.05?VM:CR;x.fillRect(tx-7,ty-7,14,14);
+  if(u>0&&u<1){x.beginPath();x.arc(tx,ty,8+46*u,0,TAU);x.strokeStyle=VM;x.lineWidth=3;x.globalAlpha=AL*(1-u);x.stroke();x.globalAlpha=AL}
+  x.beginPath();x.moveTo(X[0],Y[0]);for(let i=1;i<=N;i++)x.lineTo(X[i],Y[i]);
+  x.strokeStyle=CR;x.lineWidth=2.5+6.5*b;x.lineCap='round';x.stroke();
+  if(b>0){
+    x.beginPath();
+    for(let j=0;j<8;j++){const a=j*TAU/8,r=10,q=r+8+22*b;x.moveTo(X[N]+r*Math.cos(a),Y[N]+r*Math.sin(a));x.lineTo(X[N]+q*Math.cos(a),Y[N]+q*Math.sin(a))}
+    x.strokeStyle=VM;x.lineWidth=2.5;x.stroke();
+  }
+  x.fillStyle=CR;x.beginPath();x.arc(X[N],Y[N],6,0,TAU);x.fill();
+  x.beginPath();x.arc(k.px,PY,7,0,TAU);x.fill();
+}
+function wheel(T){
+  const cx=1060,cy=360,R=180,d=TAU/30;
+  let r=0;for(const t of steps)r+=sm((T-t)/.4);
+  r*=d;
+  const lit=[];let last=-1;
+  steps.forEach((t,n)=>{if(t<=T){const j=(300-n)%30;lit[j]=1;last=j}});
+  x.globalAlpha=1;x.strokeStyle=MD;x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,TAU);x.stroke();
+  for(let j=0;j<30;j++){
+    const a=j*d+r+Math.PI,bx=cx+R*Math.cos(a),by=cy+R*Math.sin(a);
+    x.save();x.translate(bx,by);x.rotate(a+Math.PI/2);
+    x.fillStyle=j===last?VM:lit[j]?CR:MD;x.fillRect(-8,-11,16,22);x.restore();
+  }
+  x.fillStyle=VM;x.beginPath();x.moveTo(cx-R-12,cy);x.lineTo(cx-R-30,cy-10);x.lineTo(cx-R-30,cy+10);x.fill();
+  x.fillStyle=CR;x.beginPath();x.arc(cx,cy,10,0,TAU);x.fill();
+}
+function word(T){
+  const a=sm((T-10)/1.5);if(a<=0)return;
+  let p=0;for(const t of hits)if(t<=T)p+=Math.exp(-(T-t)*2.5);
+  p=Math.min(1,p)*(1-.5*sm((T-15)/5));
+  x.globalAlpha=a;x.font='bold 120px ui-monospace,Menlo,monospace';x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle=CR;x.fillText('IMPULSE',640,690);
+  x.lineJoin='round';x.strokeStyle=SG;x.lineWidth=1+10*p;x.strokeText('IMPULSE',640,690);
+  x.globalAlpha=1;
+}
+function draw(T){
+  const W=cv.width,H=cv.height,k=Math.min(W/1280,H/720),ox=(W-1280*k)/2,oy=(H-720*k)/2;
+  const z=1+.5*sm((T-5)/1.5)-.5*sm((T-10)/2)-.15*sm((T-15)/5);
+  x.setTransform(1,0,0,1,0,0);x.fillStyle=SL;x.fillRect(0,0,W,H);
+  x.setTransform(k*z,0,0,k*z,ox+k*640*(1-z),oy+k*PY*(1-z));
+  AL=1;pend(K[0],T);
+  AL=sm((T-9.5)/1.5);if(AL>0)pend(K[1],T);
+  AL=1;
+  x.setTransform(k,0,0,k,ox,oy);
+  wheel(T);word(T);
+}
+function rs(){cv.width=innerWidth;cv.height=innerHeight}
+addEventListener('resize',rs);rs();
+let last=-1,Tt=0;
+function fr(m){
+  if(last<0)last=m;
+  Tt+=Math.min((m-last)/1000,.5)*(RM?.2:1);last=m;
+  adv(Tt);draw(Tt);requestAnimationFrame(fr);
+}
+requestAnimationFrame(fr);
+</script>
+</body>
+</html>

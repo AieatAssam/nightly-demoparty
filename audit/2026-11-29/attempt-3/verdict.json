@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 9,
+    "craft": 14,
+    "distinctness": 13,
+    "polish": 6
+  },
+  "total": 56,
+  "evidence": {
+    "mechanism": "shot-08s: a rod hangs from the red pivot dot with a dashed vermilion force line into the square tooth on the ochre arc; by shot-20s the mirrored pair swings with the same locking geometry, but no flash or thickened burst is visible at the contact point.",
+    "ambition": "shot-02s: one flat 2D vector layer of arc, rod, pallets and a 30-block wheel on tenmoku brown; no lighting, depth or simulation shading is visible, and the wheel is cropped at the right edge.",
+    "craft": "shot-02s: clean flat ochre and vermilion shapes with even edges, but the wheel is cut off at the right edge and the HUD counter reads 08 at 2s, 14 at 8s and 05 at 20s, so the count is not monotonic.",
+    "distinctness": "shot-20s: two mirrored pendulums on a brown ground with a serif outline IMPULSE; no recent night is a pendulum or escapement, though the vermilion-on-brown palette sits near the 2026-11-26 sand piece.",
+    "polish": "shot-20s: the frame is composed with a mirrored pair and a serif word along the bottom, but shot-02s and shot-08s both cut the wheel off at the right edge, so the start frame is not fully composed and the end state does not resolve the wheel."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Median sand grid at shot-08s: an organic apricot diamond of spreading fronts with umber scars fills the frame, while tonight's shot-08s is a sparse brown ground with a rod and a cropped wheel that reads as a diagram; the median wins the head-to-head.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-04",
+    "anchor-07",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Make the impulse visible: at the swing bottom in shot-08s, add the vermilion flash on the slanted face and the rod thickening into a short burst of strokes, so the slide-off is seen rather than only implied by the force line.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Fit the 30-block wheel fully inside the 1280x720 frame in shot-02s and shot-08s, and make the HUD swing counter increment monotonically (08, 14, 05 currently reverses).",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Develop the shot-20s end state beyond the outlined IMPULSE caption: show the advanced block arc on the wheel and let the two rods' stroke weights visibly change, so the last frame differs from the first on the mechanism.",
+      "expected_gain": 4
+    }
+  ]
+}

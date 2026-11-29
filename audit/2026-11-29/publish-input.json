@@ -1,0 +1,1002 @@
+{
+  "status": "shelved",
+  "reason": "Best attempt 3 scored 56, below the B-side floor of 60. Top critique: Make the impulse visible: at the swing bottom in shot-08s, add the vermilion flash on the slanted face and the rod thickening into a short burst of strokes, so the slide-off is seen rather than only implied by the force line.",
+  "publishThreshold": 72,
+  "plan": {
+    "date": "2026-11-29",
+    "compo": "kinetic-type",
+    "size_budget_bytes": 12288,
+    "constraint": null,
+    "domain": "anchor-escapement-impulse",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length",
+        "recursive substitution tiling",
+        "generation shell reveal",
+        "kite-dart count bars"
+      ],
+      "domains": [
+        "shibori-resist-folds",
+        "coral-accretion-morphology",
+        "self-organised criticality sandpiles",
+        "dendritic-solidification",
+        "penrose-inflation"
+      ],
+      "palette_hexes": [
+        "#1f3a5f",
+        "#5e7fa8",
+        "#a8b06a",
+        "#c98a5a",
+        "#f6eedc",
+        "#c9bf98",
+        "#8fa592",
+        "#4f6b63",
+        "#2f3e4c",
+        "#b5476a",
+        "#f2c9a0",
+        "#d9703f",
+        "#6e5a3c",
+        "#d8a193",
+        "#b8665a",
+        "#7a2636",
+        "#efe3c8",
+        "#c8912e",
+        "#9c4a24",
+        "#e6b45c",
+        "#3a332c"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-11-29",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Deadbeat pallet impulse: the tooth rests on a concentric locking face (no push) and gives one impulse only when it slides onto the slanted impulse face near the bottom of the swing",
+    "domain": "anchor-escapement-impulse",
+    "wildcard_chosen": false,
+    "summary": "In a deadbeat escapement the anchor's pallets have two faces. While the escape wheel tooth rests on the curved locking face, its force runs through the anchor pivot, so the pendulum gets no push. Near the bottom of the swing the tooth slides onto the slanted impulse face, which gives one push, then the tooth drops away and the next tooth locks. Each swing advances the wheel one tooth, and the design has no recoil.",
+    "facts": [
+      {
+        "claim": "In the deadbeat form, the pallet's locking face is a curved surface concentric with the axis on which the anchor rotates, and the impulse face is sloping.",
+        "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+        "source_title": "Anchor escapement"
+      },
+      {
+        "claim": "When an escape wheel tooth rests against the locking face, its force is directed through the pivot axis, so it gives no impulse to the pendulum.",
+        "source_url": "https://etc.usf.edu/clipart/58700/58715/58715_dead-escape.htm",
+        "source_title": "Deadbeat Escapement"
+      },
+      {
+        "claim": "Near the bottom of the pendulum's swing the tooth slides off the locking face onto the slanted impulse face, which delivers the push.",
+        "source_url": "https://etc.usf.edu/clipart/58700/58715/58715_dead-escape.htm",
+        "source_title": "Deadbeat Escapement"
+      },
+      {
+        "claim": "Recoil is the backward motion of the escape wheel during part of the cycle; it can briefly reverse the whole wheel train and causes wear and inaccuracy.",
+        "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+        "source_title": "Anchor escapement"
+      },
+      {
+        "claim": "In a 30-tooth grandfather-clock escape wheel, the wheel turns once per minute; the pallets span about 7.5 teeth.",
+        "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+        "source_title": "Anchor escapement"
+      },
+      {
+        "claim": "In a watch, one vibration of the balance lets one escape tooth advance; a full oscillation (forward and back) lets two teeth advance.",
+        "source_url": "https://wornandwound.com/watchmakers-bench-what-makes-it-tick-part-2-the-escapement/",
+        "source_title": "Watchmaker's Bench: What Makes It Tick? (Part 2) - The Escapement"
+      },
+      {
+        "claim": "Impulse angles in lever escapements are small: a 15-tooth Swiss lever has 11 deg impulse angles at the escape wheel; a 20-tooth one has 8 deg entry and exit impulses.",
+        "source_url": "https://watchesbysjx.com/2024/08/geometric-efficiency-escapements.html",
+        "source_title": "Insight: The Geometric Efficiency of Escapements"
+      },
+      {
+        "claim": "George Graham introduced the deadbeat around 1715 by modifying the anchor to remove recoil; Towneley's deadbeat dates to about 1675 and Airy's analysis came in 1826.",
+        "source_url": "https://en.wikipedia.org/wiki/Anchor_escapement",
+        "source_title": "Anchor escapement"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "concentric locking dwell",
+        "description": "While a tooth rests on the concentric locking face, the contact force passes through the anchor pivot, so torque on the anchor is zero and the pendulum runs free. The wheel stays held until the swing carries the pallet to the release point.",
+        "render_or_sonify_hint": "Draw the anchor pivot as a dot and the locking face as an arc centred on it; show a tooth pressed on the arc with a force line running straight into the dot, and keep the pendulum thin and unforced during this phase."
+      },
+      {
+        "name": "slide-off impulse push",
+        "description": "Near the bottom of the swing the tooth leaves the concentric arc and slides onto the slanted impulse face. That slope converts the tooth's force into a push on the pendulum, and the tooth then drops past the pallet tip.",
+        "render_or_sonify_hint": "Animate one short tooth-slide across a slanted face at the swing bottom, with a brief bright flash on the contact and a burst of short thick strokes on the pendulum rod; a tick sound on the slide would fit a sonification."
+      },
+      {
+        "name": "one-tooth-per-swing ratchet",
+        "description": "Each release advances the escape wheel by one tooth, and the opposite pallet catches the next tooth. Counting teeth across many swings gives a steady stepwise rotation of the train.",
+        "render_or_sonify_hint": "Show a 30-tooth wheel with each tooth as a small block; each swing lights one block and steps the wheel a notch, so after a minute the full circle has advanced exactly once."
+      },
+      {
+        "name": "forward-slant recoil cancel",
+        "description": "Deadbeat teeth are shaped so they keep contact with the locking face and never move backward. Cancelling recoil removes the reversal seen in plain anchor escapements, so the wheel only ever advances.",
+        "render_or_sonify_hint": "Plot the wheel angle over time as a pure staircase that never dips, and compare with a faint dashed trace of the recoil dip a classic anchor would show."
+      }
+    ],
+    "open_questions": [
+      "What exact impulse angle does a typical deadbeat anchor use on the impulse face?",
+      "What is the tooth count of a typical deadbeat escape wheel in a regulator clock?",
+      "How much of the pendulum swing is spent in locking versus impulse in a deadbeat design?"
+    ],
+    "surprise": {
+      "score": 55,
+      "justification": "A generalist expects a clock escapement to push the pendulum continuously or at every swing. In a deadbeat, the pendulum is pushed only briefly at the bottom of its swing while the tooth slides onto the slope; the rest of the swing is held by the concentric locking face with no push at all."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-11-29T10:30:38.776Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "joy",
+        "intensity": 0.751
+      },
+      {
+        "label": "interest",
+        "intensity": 0.749
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.433
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.074
+      }
+    ],
+    "pad": {
+      "pleasure": 0.445,
+      "arousal": 0.529,
+      "dominance": 0.426
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.952,
+      "cortisol": 0.29,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 0.999,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.749,
+      "boredom": 0.074,
+      "frustration": 0.073
+    },
+    "likes": [
+      {
+        "topic": "simulation",
+        "score": 0.539
+      },
+      {
+        "topic": "physics",
+        "score": 0.495
+      },
+      {
+        "topic": "tiling-geometry",
+        "score": 0.456
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.299
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.297
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.278
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.274
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.268
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.268
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.268
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.265
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.264
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.261
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.258
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.258
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.256
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.253
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.249
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.249
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.244
+      },
+      {
+        "topic": "grammar",
+        "score": 0.24
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.239
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.238
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.238
+      },
+      {
+        "topic": "branch-thinning",
+        "score": 0.236
+      },
+      {
+        "topic": "edge-exposure",
+        "score": 0.226
+      },
+      {
+        "topic": "pleat-compression",
+        "score": 0.225
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.222
+      },
+      {
+        "topic": "self-organised-criticality-sandpiles",
+        "score": 0.216
+      },
+      {
+        "topic": "anchor-escapement-impulse",
+        "score": 0.21
+      },
+      {
+        "topic": "aperiodicity",
+        "score": 0.207
+      },
+      {
+        "topic": "six-fold-symmetry",
+        "score": 0.207
+      },
+      {
+        "topic": "stable-threshold",
+        "score": 0.195
+      },
+      {
+        "topic": "pole-wrap-setup",
+        "score": 0.194
+      },
+      {
+        "topic": "recursive-branching",
+        "score": 0.193
+      },
+      {
+        "topic": "boundary-layer",
+        "score": 0.189
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.189
+      },
+      {
+        "topic": "convection-regimes",
+        "score": 0.176
+      },
+      {
+        "topic": "dye-resist",
+        "score": 0.169
+      },
+      {
+        "topic": "penrose-inflation",
+        "score": 0.166
+      },
+      {
+        "topic": "boundary-layer-halo",
+        "score": 0.161
+      },
+      {
+        "topic": "coral-accretion-morphology",
+        "score": 0.161
+      },
+      {
+        "topic": "shibori-resist-folds",
+        "score": 0.159
+      },
+      {
+        "topic": "flow-distribution",
+        "score": 0.154
+      },
+      {
+        "topic": "dendritic-solidification",
+        "score": 0.147
+      },
+      {
+        "topic": "ratchet-stepping",
+        "score": 0.142
+      },
+      {
+        "topic": "branch-geometry",
+        "score": 0.141
+      },
+      {
+        "topic": "clamp-resist",
+        "score": 0.136
+      },
+      {
+        "topic": "fold-measurement",
+        "score": 0.107
+      },
+      {
+        "topic": "4k-shader",
+        "score": 0.102
+      }
+    ],
+    "dislikes": [],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.765,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.445,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "assertive",
+        "value": 0.426,
+        "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.749,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.073,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "Deadbeat pallet: the impulse at the bottom of the swing",
+    "concept": "A thin pendulum rod hangs from a pivot dot and stays unforced against a concentric locking arc until its escape tooth slides onto the slanted impulse face, stepping a 30-block wheel forward once per swing.",
+    "mechanism_embodied": {
+      "mechanism_name": "slide-off impulse push",
+      "how_visualised": "A pivot dot sits top centre with a concentric arc drawn around it. A Verlet rod hangs from the pivot; while a tooth rests on the arc, a vermilion force line runs straight into the dot and the rod swings unforced. At the swing bottom the tooth slides along a slanted face, a bright flash marks the contact, and the rod briefly thickens into a burst of short strokes. A 30-block wheel on the right edge lights one block and steps forward on each push."
+    },
+    "discarded_obvious_idea": "Obvious: a gear turning beside a pendulum drawn as a metronome arm, with the arm swinging back and forth. Rejected: it is a static diagram that shows no locking and no slide, so the impulse at the bottom of the swing is never seen.",
+    "compo": "kinetic-type",
+    "constraint_honoured": null,
+    "techniques": [
+      "concentric locking arc with force-line rendering",
+      "slide-off impulse flash on slanted face",
+      "Verlet cloth with constraints",
+      "block-tooth escape wheel stepping",
+      "mirrored pivot pair symmetry"
+    ],
+    "novel_technique": "Verlet cloth with constraints",
+    "technique_family": "physics",
+    "palette": [
+      "#4a2418",
+      "#8a5a2b",
+      "#d4b27a",
+      "#e8452c"
+    ],
+    "motion_sound_plan": "Mood applied: high tempo with dense blocks and rod points, about 120 BPM pulse, at most one cut per 0.34 s; warm-consonant palette with mirrored pivot symmetry; assertive framing with a push-in on each impulse; moderate risk with the Verlet rod as the one unfamiliar technique over a 2D canvas base. The rod swings at a fixed period, and each bottom passage fires the flash and the wheel step. No sound, since requires_audio is false. No constraint.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Tenmoku brown ground. Pivot dot top centre with a concentric ochre arc around it. A tooth rests on the arc, a vermilion line runs into the dot, and a thin rod hangs free. A 30-block wheel fills the right edge. Frame is full."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "The rod swings to the bottom; the tooth slides onto the slanted face with a vermilion flash at contact. The rod thickens into a burst of short strokes and one wheel block lights and steps. Camera pushes in close on the pivot in two cuts."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "A mirrored second pivot appears on the left edge; both rods swing in opposite phase and each impulse flashes its own arc. The word IMPULSE in ochre runs across the bottom, its strokes swelling on each push. Dense, with four cuts."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Pull back to a wide shot. Both rods settle into thin, free swings, and the wheel shows a visible arc of advanced blocks. IMPULSE stays across the bottom while its stroke weight eases back to rest."
+      }
+    ],
+    "memorable_moment": "The rod thickening into a burst of strokes at the swing bottom, the instant the tooth slides onto the impulse face.",
+    "self_declared_risk": "The Verlet rod may stretch or jitter without enough constraint passes, hiding the locking phase, and the flash may not line up with the swing bottom.",
+    "liner_note": "George Graham introduced the deadbeat escapement around 1715 by modifying the anchor to remove recoil. The anchor's pallets have a concentric locking face and a slanted impulse face. While a tooth rests on the locking face, its force runs through the pivot, so the pendulum receives no push. Near the bottom of the swing the tooth slides onto the impulse face, which delivers the push. On screen a pivot dot holds a concentric arc, a thin rod swings free, and a vermilion flash marks each slide. At the bottom of each swing the rod thickens into a burst of strokes while the 30-tooth wheel steps one block."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-11-29/attempt-1/index.html",
+        "compo": "kinetic-type",
+        "byte_size": 5911,
+        "size_budget_bytes": 12288,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 113.3611,
+          "t8": 148.8609,
+          "t20": 429.277,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.5793,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 5.1009,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0c0c0d0909050410",
+            "t8": "140c0c0808101810",
+            "t20": "6c6c6d6d69291e16"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.973692,
+            0,
+            0,
+            0,
+            0.001939,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.002259,
+            0,
+            0,
+            0,
+            0.00518,
+            0.000405,
+            0,
+            0,
+            0,
+            0.000365,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000613,
+            0,
+            0,
+            0,
+            0.004899,
+            0.000587,
+            0,
+            0,
+            0,
+            0.010059,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 13,
+          "min_histogram_distance": 0.936588,
+          "closest_date": "2026-11-23",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 1.9704,
+          "reduced_motion": 0.2738,
+          "ratio": 0.1389
+        },
+        "screenshots": {
+          "t2": "audit/2026-11-29/attempt-1/shot-02s.png",
+          "t8": "audit/2026-11-29/attempt-1/shot-08s.png",
+          "t20": "audit/2026-11-29/attempt-1/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 13,
+          "ambition": 10,
+          "craft": 14,
+          "distinctness": 9,
+          "polish": 6
+        },
+        "total": 52,
+        "evidence": {
+          "mechanism": "shot-08s: thin tan rod hangs from a pivot dot with a red glow and short red tick strokes along its lower half; by shot-20s two rods swing in opposite phase, but the locking arc and tooth contact are barely readable.",
+          "ambition": "shot-08s: one Verlet rod, two concentric ring pairs and a dashed 30-block wheel on flat umber; by shot-20s a mirrored second rod and an outlined word add layers, but everything stays a flat single-plane vector image.",
+          "craft": "shot-02s: flat umber ground with ochre and vermilion accents and clean thin strokes; the dashed wheel is cropped at the right edge and the rod ticks look placed rather than integrated into the frame.",
+          "distinctness": "shot-08s: umber ground with vermilion accents sits close to the apricot and umber sand grid of 2026-11-26; the pendulum-and-escape-wheel idea is new against recent nights, but the palette repeats a recent family.",
+          "polish": "shot-02s: rod already off-centre with the wheel cut at the frame edge; by shot-20s a wide symmetric composition with two pendulums and a centred word resolves the piece, though the 2s frame is not fully composed."
+        },
+        "pairwise_beats_median": false,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "The median sand grid fills the frame with a live cellular spread and vermilion flashes; tonight's shots show sparse umber space with two small pendulums, so the median wins a head-to-head vote.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-04",
+          "anchor-07",
+          "anchor-11"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Enlarge the escapement at shot-08s: make the locking arc and tooth contact visibly thicker and bring the 30-block wheel fully inside the frame so the lock and release read at thumbnail size.",
+            "expected_gain": 6
+          },
+          {
+            "rank": 2,
+            "change": "Add development between 8 s and 20 s: let the 30-block wheel visibly advance one block per flash instead of staying static, so the 20 s frame differs from the 2 s frame in more than the word.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 3,
+            "change": "Shift the palette away from the umber and apricot family used on 2026-11-26, for example a cooler slate ground with a single vermilion accent, to separate tonight from recent nights.",
+            "expected_gain": 4
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-11-29/attempt-2/index.html",
+        "compo": "kinetic-type",
+        "byte_size": 4980,
+        "size_budget_bytes": 12288,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 84.2721,
+          "t8": 278.6526,
+          "t20": 825.6654,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.4179,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 5.3566,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 1,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "888d8a92928a8d88",
+            "t8": "888d8b8a929b9998",
+            "t20": "68694a4a4a8a9f9e"
+          },
+          "color_histogram": [
+            0,
+            0.969501,
+            0,
+            0,
+            0,
+            0.001805,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000001,
+            0.000717,
+            0,
+            0,
+            0.000026,
+            0.010285,
+            0,
+            0,
+            0,
+            0.000126,
+            0.000161,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000149,
+            0.000005,
+            0,
+            0,
+            0,
+            0.000014,
+            0.003013,
+            0,
+            0,
+            0,
+            0.000067,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001243,
+            0.000003,
+            0,
+            0,
+            0,
+            0.000002,
+            0.000068,
+            0,
+            0,
+            0,
+            0.000615,
+            0.012201
+          ],
+          "min_hamming_distance": 23,
+          "min_histogram_distance": 0.956094,
+          "closest_date": "2026-11-27",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": false,
+          "normal_motion": 2.239,
+          "reduced_motion": 1.6347,
+          "ratio": 0.7301
+        },
+        "screenshots": {
+          "t2": "audit/2026-11-29/attempt-2/shot-02s.png",
+          "t8": "audit/2026-11-29/attempt-2/shot-08s.png",
+          "t20": "audit/2026-11-29/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "reduced_motion",
+            "message": "prefers-reduced-motion is not honoured: motion 1.635 vs normal 2.239 (ratio 0.73, max 0.65, or absolute <= 1.5)",
+            "measured": 0.7301,
+            "threshold": 0.65
+          }
+        ]
+      },
+      "verdict": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-11-29/attempt-3/index.html",
+        "compo": "kinetic-type",
+        "byte_size": 5201,
+        "size_budget_bytes": 12288,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 346.4871,
+          "t8": 319.6332,
+          "t20": 427.8369,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.6561,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 6.5345,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 1,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "a40d0dcbc9e9a4e7",
+            "t8": "e52a0e96cce8aeee",
+            "t20": "e51415d5d5d46e4f"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.962317,
+            0,
+            0,
+            0,
+            0.001851,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.00225,
+            0,
+            0,
+            0,
+            0.013457,
+            0.001753,
+            0,
+            0,
+            0,
+            0.00142,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000033,
+            0,
+            0,
+            0,
+            0.000689,
+            0.000001,
+            0,
+            0,
+            0,
+            0.016228,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 27,
+          "min_histogram_distance": 0.929667,
+          "closest_date": "2026-11-25",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 2.5883,
+          "reduced_motion": 1.4324,
+          "ratio": 0.5534
+        },
+        "screenshots": {
+          "t2": "audit/2026-11-29/attempt-3/shot-02s.png",
+          "t8": "audit/2026-11-29/attempt-3/shot-08s.png",
+          "t20": "audit/2026-11-29/attempt-3/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 14,
+          "ambition": 9,
+          "craft": 14,
+          "distinctness": 13,
+          "polish": 6
+        },
+        "total": 56,
+        "evidence": {
+          "mechanism": "shot-08s: a rod hangs from the red pivot dot with a dashed vermilion force line into the square tooth on the ochre arc; by shot-20s the mirrored pair swings with the same locking geometry, but no flash or thickened burst is visible at the contact point.",
+          "ambition": "shot-02s: one flat 2D vector layer of arc, rod, pallets and a 30-block wheel on tenmoku brown; no lighting, depth or simulation shading is visible, and the wheel is cropped at the right edge.",
+          "craft": "shot-02s: clean flat ochre and vermilion shapes with even edges, but the wheel is cut off at the right edge and the HUD counter reads 08 at 2s, 14 at 8s and 05 at 20s, so the count is not monotonic.",
+          "distinctness": "shot-20s: two mirrored pendulums on a brown ground with a serif outline IMPULSE; no recent night is a pendulum or escapement, though the vermilion-on-brown palette sits near the 2026-11-26 sand piece.",
+          "polish": "shot-20s: the frame is composed with a mirrored pair and a serif word along the bottom, but shot-02s and shot-08s both cut the wheel off at the right edge, so the start frame is not fully composed and the end state does not resolve the wheel."
+        },
+        "pairwise_beats_median": false,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "Median sand grid at shot-08s: an organic apricot diamond of spreading fronts with umber scars fills the frame, while tonight's shot-08s is a sparse brown ground with a rod and a cropped wheel that reads as a diagram; the median wins the head-to-head.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-04",
+          "anchor-07",
+          "anchor-11"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Make the impulse visible: at the swing bottom in shot-08s, add the vermilion flash on the slanted face and the rod thickening into a short burst of strokes, so the slide-off is seen rather than only implied by the force line.",
+            "expected_gain": 6
+          },
+          {
+            "rank": 2,
+            "change": "Fit the 30-block wheel fully inside the 1280x720 frame in shot-02s and shot-08s, and make the HUD swing counter increment monotonically (08, 14, 05 currently reverses).",
+            "expected_gain": 4
+          },
+          {
+            "rank": 3,
+            "change": "Develop the shot-20s end state beyond the outlined IMPULSE caption: show the advanced block arc on the wheel and let the two rods' stroke weights visibly change, so the last frame differs from the first on the mechanism.",
+            "expected_gain": 4
+          }
+        ]
+      }
+    }
+  ],
+  "bestAttempt": 3,
+  "dryRun": false
+}

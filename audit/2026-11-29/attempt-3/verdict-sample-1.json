@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 13,
+    "craft": 17,
+    "distinctness": 14,
+    "polish": 7
+  },
+  "total": 67,
+  "evidence": {
+    "mechanism": "shot-08s: pivot dot centred with a concentric arc, two bent pallet arms and a red dashed force line into the pivot, rod hanging free; by shot-20s two rods swing and one wheel block is lit.",
+    "ambition": "shot-02s: flat 2D line art on one brown field: one pivot, one arc, one rod and a 30-block wheel at the right edge; by shot-20s a second mirrored pendulum and outlined IMPULSE text, with no shading or depth layer.",
+    "craft": "shot-08s: clean vermilion dot and ochre strokes on a tenmoku ground with even line weight; the rod has a slight wobble near the bottom, and at shot-02s the 30-block wheel is clipped at the right edge.",
+    "distinctness": "shot-02s: a deadbeat escapement with pallet arms and a 30-tooth wheel, a subject absent from the last seven nights; the brown and ochre palette sits close to the apricot sand grid of 2026-11-26.",
+    "polish": "shot-02s: wheel cropped at the right edge and the left half is empty brown; by shot-20s two pendulums and the IMPULSE caption resolve the frame, but the shot-08s close-up loses the wheel entirely."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "The median sand grid at 8s has an apricot field with an orange cascade and umber scars that reads as a live sim; tonight's 8s is mostly empty brown with one thin rod, so the sand piece wins the head-to-head on texture.",
+  "calibration_anchors_used": ["anchor-02", "anchor-04", "anchor-07", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "At shot-08s the slanted pallet contact shows no flash and no thickened burst of strokes. Add the vermilion flash at contact and the short-stroke burst on the rod at the swing bottom, as the brief promises.", "expected_gain": 6 },
+    { "rank": 2, "change": "Fill the empty left half of shot-02s by placing the mirrored second pivot and its arc on the left edge from the start, so the frame is composed rather than one pendulum at centre-right.", "expected_gain": 4 },
+    { "rank": 3, "change": "Keep the 30-block wheel whole inside the frame at shot-02s and shot-08s, and drop the HUD line DEADBEAT / 30 TEETH that states the concept in text.", "expected_gain": 3 }
+  ]
+}

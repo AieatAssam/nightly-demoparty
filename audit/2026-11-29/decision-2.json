@@ -1,0 +1,29 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 52,
+  "reason": "Attempt 2: hard gates failed: reduced_motion. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "reduced_motion",
+        "message": "prefers-reduced-motion is not honoured: motion 1.635 vs normal 2.239 (ratio 0.73, max 0.65, or absolute <= 1.5)",
+        "measured": 0.7301,
+        "threshold": 0.65
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}

@@ -1,0 +1,495 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-11-29/attempt-1/index.html",
+      "compo": "kinetic-type",
+      "byte_size": 5911,
+      "size_budget_bytes": 12288,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 113.3611,
+        "t8": 148.8609,
+        "t20": 429.277,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.5793,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 5.1009,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0c0c0d0909050410",
+          "t8": "140c0c0808101810",
+          "t20": "6c6c6d6d69291e16"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.973692,
+          0,
+          0,
+          0,
+          0.001939,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.002259,
+          0,
+          0,
+          0,
+          0.00518,
+          0.000405,
+          0,
+          0,
+          0,
+          0.000365,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000613,
+          0,
+          0,
+          0,
+          0.004899,
+          0.000587,
+          0,
+          0,
+          0,
+          0.010059,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 13,
+        "min_histogram_distance": 0.936588,
+        "closest_date": "2026-11-23",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 1.9704,
+        "reduced_motion": 0.2738,
+        "ratio": 0.1389
+      },
+      "screenshots": {
+        "t2": "audit/2026-11-29/attempt-1/shot-02s.png",
+        "t8": "audit/2026-11-29/attempt-1/shot-08s.png",
+        "t20": "audit/2026-11-29/attempt-1/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 13,
+        "ambition": 10,
+        "craft": 14,
+        "distinctness": 9,
+        "polish": 6
+      },
+      "total": 52,
+      "evidence": {
+        "mechanism": "shot-08s: thin tan rod hangs from a pivot dot with a red glow and short red tick strokes along its lower half; by shot-20s two rods swing in opposite phase, but the locking arc and tooth contact are barely readable.",
+        "ambition": "shot-08s: one Verlet rod, two concentric ring pairs and a dashed 30-block wheel on flat umber; by shot-20s a mirrored second rod and an outlined word add layers, but everything stays a flat single-plane vector image.",
+        "craft": "shot-02s: flat umber ground with ochre and vermilion accents and clean thin strokes; the dashed wheel is cropped at the right edge and the rod ticks look placed rather than integrated into the frame.",
+        "distinctness": "shot-08s: umber ground with vermilion accents sits close to the apricot and umber sand grid of 2026-11-26; the pendulum-and-escape-wheel idea is new against recent nights, but the palette repeats a recent family.",
+        "polish": "shot-02s: rod already off-centre with the wheel cut at the frame edge; by shot-20s a wide symmetric composition with two pendulums and a centred word resolves the piece, though the 2s frame is not fully composed."
+      },
+      "pairwise_beats_median": false,
+      "pairwise_median_ref": "2026-11-26",
+      "pairwise_justification": "The median sand grid fills the frame with a live cellular spread and vermilion flashes; tonight's shots show sparse umber space with two small pendulums, so the median wins a head-to-head vote.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-04",
+        "anchor-07",
+        "anchor-11"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Enlarge the escapement at shot-08s: make the locking arc and tooth contact visibly thicker and bring the 30-block wheel fully inside the frame so the lock and release read at thumbnail size.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 2,
+          "change": "Add development between 8 s and 20 s: let the 30-block wheel visibly advance one block per flash instead of staying static, so the 20 s frame differs from the 2 s frame in more than the word.",
+          "expected_gain": 5
+        },
+        {
+          "rank": 3,
+          "change": "Shift the palette away from the umber and apricot family used on 2026-11-26, for example a cooler slate ground with a single vermilion accent, to separate tonight from recent nights.",
+          "expected_gain": 4
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-11-29/attempt-2/index.html",
+      "compo": "kinetic-type",
+      "byte_size": 4980,
+      "size_budget_bytes": 12288,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 84.2721,
+        "t8": 278.6526,
+        "t20": 825.6654,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.4179,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 5.3566,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "888d8a92928a8d88",
+          "t8": "888d8b8a929b9998",
+          "t20": "68694a4a4a8a9f9e"
+        },
+        "color_histogram": [
+          0,
+          0.969501,
+          0,
+          0,
+          0,
+          0.001805,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000001,
+          0.000717,
+          0,
+          0,
+          0.000026,
+          0.010285,
+          0,
+          0,
+          0,
+          0.000126,
+          0.000161,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000149,
+          0.000005,
+          0,
+          0,
+          0,
+          0.000014,
+          0.003013,
+          0,
+          0,
+          0,
+          0.000067,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.001243,
+          0.000003,
+          0,
+          0,
+          0,
+          0.000002,
+          0.000068,
+          0,
+          0,
+          0,
+          0.000615,
+          0.012201
+        ],
+        "min_hamming_distance": 23,
+        "min_histogram_distance": 0.956094,
+        "closest_date": "2026-11-27",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": false,
+        "normal_motion": 2.239,
+        "reduced_motion": 1.6347,
+        "ratio": 0.7301
+      },
+      "screenshots": {
+        "t2": "audit/2026-11-29/attempt-2/shot-02s.png",
+        "t8": "audit/2026-11-29/attempt-2/shot-08s.png",
+        "t20": "audit/2026-11-29/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "reduced_motion",
+          "message": "prefers-reduced-motion is not honoured: motion 1.635 vs normal 2.239 (ratio 0.73, max 0.65, or absolute <= 1.5)",
+          "measured": 0.7301,
+          "threshold": 0.65
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-11-29/attempt-3/index.html",
+      "compo": "kinetic-type",
+      "byte_size": 5201,
+      "size_budget_bytes": 12288,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 346.4871,
+        "t8": 319.6332,
+        "t20": 427.8369,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.6561,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 6.5345,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "a40d0dcbc9e9a4e7",
+          "t8": "e52a0e96cce8aeee",
+          "t20": "e51415d5d5d46e4f"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.962317,
+          0,
+          0,
+          0,
+          0.001851,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.00225,
+          0,
+          0,
+          0,
+          0.013457,
+          0.001753,
+          0,
+          0,
+          0,
+          0.00142,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000033,
+          0,
+          0,
+          0,
+          0.000689,
+          0.000001,
+          0,
+          0,
+          0,
+          0.016228,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 27,
+        "min_histogram_distance": 0.929667,
+        "closest_date": "2026-11-25",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 2.5883,
+        "reduced_motion": 1.4324,
+        "ratio": 0.5534
+      },
+      "screenshots": {
+        "t2": "audit/2026-11-29/attempt-3/shot-02s.png",
+        "t8": "audit/2026-11-29/attempt-3/shot-08s.png",
+        "t20": "audit/2026-11-29/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 14,
+        "ambition": 9,
+        "craft": 14,
+        "distinctness": 13,
+        "polish": 6
+      },
+      "total": 56,
+      "evidence": {
+        "mechanism": "shot-08s: a rod hangs from the red pivot dot with a dashed vermilion force line into the square tooth on the ochre arc; by shot-20s the mirrored pair swings with the same locking geometry, but no flash or thickened burst is visible at the contact point.",
+        "ambition": "shot-02s: one flat 2D vector layer of arc, rod, pallets and a 30-block wheel on tenmoku brown; no lighting, depth or simulation shading is visible, and the wheel is cropped at the right edge.",
+        "craft": "shot-02s: clean flat ochre and vermilion shapes with even edges, but the wheel is cut off at the right edge and the HUD counter reads 08 at 2s, 14 at 8s and 05 at 20s, so the count is not monotonic.",
+        "distinctness": "shot-20s: two mirrored pendulums on a brown ground with a serif outline IMPULSE; no recent night is a pendulum or escapement, though the vermilion-on-brown palette sits near the 2026-11-26 sand piece.",
+        "polish": "shot-20s: the frame is composed with a mirrored pair and a serif word along the bottom, but shot-02s and shot-08s both cut the wheel off at the right edge, so the start frame is not fully composed and the end state does not resolve the wheel."
+      },
+      "pairwise_beats_median": false,
+      "pairwise_median_ref": "2026-11-26",
+      "pairwise_justification": "Median sand grid at shot-08s: an organic apricot diamond of spreading fronts with umber scars fills the frame, while tonight's shot-08s is a sparse brown ground with a rod and a cropped wheel that reads as a diagram; the median wins the head-to-head.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-04",
+        "anchor-07",
+        "anchor-11"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Make the impulse visible: at the swing bottom in shot-08s, add the vermilion flash on the slanted face and the rod thickening into a short burst of strokes, so the slide-off is seen rather than only implied by the force line.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 2,
+          "change": "Fit the 30-block wheel fully inside the 1280x720 frame in shot-02s and shot-08s, and make the HUD swing counter increment monotonically (08, 14, 05 currently reverses).",
+          "expected_gain": 4
+        },
+        {
+          "rank": 3,
+          "change": "Develop the shot-20s end state beyond the outlined IMPULSE caption: show the advanced block arc on the wheel and let the two rods' stroke weights visibly change, so the last frame differs from the first on the mechanism.",
+          "expected_gain": 4
+        }
+      ]
+    }
+  }
+]

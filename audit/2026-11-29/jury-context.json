@@ -1,0 +1,10 @@
+{
+  "expected_anchors": [
+    "anchor-02",
+    "anchor-04",
+    "anchor-07",
+    "anchor-11"
+  ],
+  "archive_empty": false,
+  "median_ref": "2026-11-26"
+}

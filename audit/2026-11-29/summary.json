@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "dry_run": false,
+  "compo": "kinetic-type",
+  "domain": "anchor-escapement-impulse",
+  "status": "shelved",
+  "reason": "Best attempt 3 scored 56, below the B-side floor of 60. Top critique: Make the impulse visible: at the swing bottom in shot-08s, add the vermilion flash on the slanted face and the rod thickening into a short burst of strokes, so the slide-off is seen rather than only implied by the force line.",
+  "best_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 52
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "reduced_motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 56
+    }
+  ],
+  "llm_calls": 12,
+  "cost_usd": 0.6333,
+  "tokens": 1473993,
+  "duration_s": 726
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deadbeat pallet</title>
+<style>*{margin:0}html,body{background:#4a2418;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const cv = document.getElementById('c');
+const g = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const GROUND = '#4a2418', MID = '#8a5a2b', LIGHT = '#d4b27a', ACC = '#e8452c';
+const W0 = 1280, H0 = 720, TP = 2.4, HF = TP / 2, A = 0.42, LR = 430, R0 = 46;
+
+// seeded integer hash -> [0, 1)
+const hs = n => { n = Math.imul(n ^ n >>> 16, 0x45d9f3b); n = Math.imul(n ^ n >>> 16, 0x45d9f3b); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
+const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const S = (a, b, t) => sm((t - a) / (b - a));
+// point at radius r and angle p from straight down, mirrored by m
+const pt = (px, py, m, r, p) => [px + m * r * Math.sin(p), py + r * Math.cos(p)];
+
+// bottom passages happen at (k + 0.5) * HF; n = passages so far, dt = time since last one
+function tm(t) {
+  const n = t < HF * 0.5 ? 0 : Math.floor(t / HF + 0.5);
+  const dt = n ? t - (n - 0.5) * HF : 0;
+  return {
+    n, dt,
+    fe: n ? S(0, 0.12, dt) * (1 - S(0.2, 0.8, dt)) : 0,
+    sl: n ? S(0, 0.2, dt) * (1 - S(0.5, 0.8, dt)) : 0
+  };
+}
+
+function pend(px, py, m, sg, al, t, tt, sd) {
+  if (al <= 0) return;
+  const th = sg * A * Math.cos(2 * Math.PI * t / TP);
+  const fe = tt.fe, sl = tt.sl;
+  g.globalAlpha = al;
+  g.strokeStyle = MID; g.lineWidth = 1.5;
+  for (const r of [92, 138]) { g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.stroke(); }
+  // locking arc, concentric with the pivot
+  g.strokeStyle = LIGHT; g.lineWidth = 3; g.beginPath();
+  for (let k = 0; k <= 20; k++) { const p = pt(px, py, m, R0, 0.9 + k * 0.05); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+  g.stroke();
+  // slanted impulse face
+  const a = pt(px, py, m, R0, 0.9), b = pt(px, py, m, 84, -0.05);
+  g.lineWidth = 4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  // tooth: rests on the arc, slides onto the face at the bottom
+  const tx = a[0] + sl * (b[0] - a[0]), ty = a[1] + sl * (b[1] - a[1]);
+  g.globalAlpha = al * (1 - sl); g.strokeStyle = ACC; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(tx, ty); g.lineTo(px, py); g.stroke();
+  g.globalAlpha = al; g.fillStyle = ACC; g.fillRect(tx - 5, ty - 5, 10, 10);
+  // contact flash on the face
+  if (fe > 0.01) {
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    g.globalAlpha = al * fe;
+    const gr = g.createRadialGradient(mx, my, 0, mx, my, 34);
+    gr.addColorStop(0, LIGHT); gr.addColorStop(0.4, ACC); gr.addColorStop(1, GROUND);
+    g.fillStyle = gr; g.beginPath(); g.arc(mx, my, 34, 0, Math.PI * 2); g.fill();
+  }
+  // rod, thickening on impulse
+  const [ex, ey] = pt(px, py, m, LR, th);
+  g.globalAlpha = al; g.strokeStyle = LIGHT; g.lineWidth = 2.2 + 3 * fe;
+  g.beginPath(); g.moveTo(px, py); g.lineTo(ex, ey); g.stroke();
+  // burst of short strokes off the rod at the bottom passage
+  if (fe > 0.01 && tt.n) {
+    const ux = m * Math.sin(th), uy = Math.cos(th), nx = Math.cos(th), ny = -m * Math.sin(th);
+    g.globalAlpha = al * fe; g.strokeStyle = ACC; g.lineWidth = 4;
+    for (let i = 0; i < 16; i++) {
+      const q = (tt.n * 2 + sd) * 48 + i * 3;
+      const r = 90 + 330 * hs(q + 1), L2 = 8 + 18 * hs(q + 2), dir = hs(q + 3) < 0.5 ? -1 : 1;
+      const bx = px + ux * r, by = py + uy * r;
+      g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + nx * dir * L2, by + ny * dir * L2); g.stroke();
+    }
+  }
+  // pivot dot
+  g.globalAlpha = al; g.fillStyle = LIGHT;
+  g.beginPath(); g.arc(px, py, 8, 0, Math.PI * 2); g.fill();
+}
+
+let sc = 1, ox = 0, oy = 0;
+function fit() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  sc = Math.min(innerWidth / W0, innerHeight / H0);
+  ox = (innerWidth - W0 * sc) / 2; oy = (innerHeight - H0 * sc) / 2;
+}
+addEventListener('resize', fit);
+fit();
+
+let T = 0, last = -1;
+function frame(ms) {
+  if (last < 0) last = ms;
+  T += Math.min((ms - last) / 1000, 0.5) * (RM.matches ? 0.2 : 1);
+  last = ms;
+  const t = T, tt = tm(t);
+  // camera: push in on the pivot for beat 2, hold, then pull back for beat 4
+  const z = 1 + 0.25 * S(5, 8, t) - 0.25 * S(10, 11, t) - 0.12 * S(15, 20, t);
+
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1; g.fillStyle = GROUND; g.fillRect(0, 0, cv.width, cv.height);
+  g.setTransform(sc * z, 0, 0, sc * z, ox + sc * 640 * (1 - z), oy + sc * 360 * (1 - z));
+
+  // pivot pair: mirrored second pivot arrives in beat 3, opposite phase
+  pend(640, 150, 1, 1, 1, t, tt, 0);
+  pend(170, 150, 1, -1, S(9.5, 10.5, t), t, tt, 7);
+
+  // escape wheel: 30 blocks on the right edge, one step per bottom passage
+  const nd = tt.n ? tt.n - 1 + S(0, 0.5, tt.dt) : 0;
+  const cx = 1270, cy = 360;
+  g.globalAlpha = 1; g.strokeStyle = MID; g.lineWidth = 1.5;
+  g.beginPath(); g.arc(cx, cy, 150, 0, Math.PI * 2); g.stroke();
+  for (let i = 0; i < 30; i++) {
+    let d = ((nd - i) % 30 + 30) % 30; if (d > 15) d -= 30;
+    const a = Math.PI + (i - nd) * 2 * Math.PI / 30;
+    g.fillStyle = Math.abs(d) < 0.5 ? ACC : (d >= 0.5 && d < 6.5) ? LIGHT : MID;
+    g.save(); g.translate(cx + 210 * Math.cos(a), cy + 210 * Math.sin(a)); g.rotate(a);
+    g.fillRect(-11, -8, 22, 16); g.restore();
+  }
+
+  // kinetic word across the bottom, from beat 3; its strokes swell on each push
+  const ta = S(9.5, 11, t);
+  if (ta > 0) {
+    g.globalAlpha = ta;
+    g.font = 'bold 120px Georgia,serif';
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.letterSpacing = '10px';
+    g.lineWidth = 0.5 + 6 * tt.fe; g.strokeStyle = ACC; g.fillStyle = LIGHT;
+    g.strokeText('IMPULSE', 640, 695);
+    g.fillText('IMPULSE', 640, 695);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

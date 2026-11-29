@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 11,
+    "ambition": 12,
+    "craft": 14,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 57,
+  "evidence": {
+    "mechanism": "shot-08s: the rod hangs from a pivot dot with red tick marks along its length and a red glow at the pivot; by shot-20s the rod pair is mirrored, but the arc force line is faint and the slide-off flash reads as a soft blur, not a legible slide.",
+    "ambition": "shot-02s: flat 2D vector scene with one rod, a radial glow, two concentric arcs and a ticked wheel at the right edge; by shot-20s there are two rods and a serif word, still one flat layer with no simulation depth.",
+    "craft": "shot-02s: clean brown ground with ochre and vermilion accents and crisp tick marks, but the 30-block wheel is cropped by the right edge and most of the lower frame is empty brown.",
+    "distinctness": "shot-08s: brown and ochre pendulum escapement with no sand grid, cloth or dendrite, so it differs from the recent apricot grid and coral palettes; by shot-20s the serif IMPULSE caption becomes a text card.",
+    "polish": "shot-02s: pivot top centre and wheel on the right give a composed start, but the frame is mostly empty; by shot-20s the wide shot with two rods and a centred IMPULSE word is a visible change that resolves the loop."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "The median sand grid at shot-08s has dense apricot grain and branching vermilion fronts across the whole frame; tonight's shot-08s is mostly empty brown with one rod, so the median wins the head-to-head.",
+  "calibration_anchors_used": ["anchor-02", "anchor-04", "anchor-07", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Make the impulse legible: at shot-08s replace the soft glow with a crisp vermilion flash exactly where the tooth crosses the slanted face at the swing bottom, and draw the concentric arc force line so the lock and the push read on screen.", "expected_gain": 6 },
+    { "rank": 2, "change": "Fill the empty frame: at shot-02s scale the 30-block wheel inward so it is fully visible on the right edge and add a second ticked layer or a recoil dial so the lower two thirds carry mechanism.", "expected_gain": 4 },
+    { "rank": 3, "change": "Replace the serif IMPULSE caption at shot-20s with a visual, such as the rod thickening into a burst of strokes that persists, so the word stops carrying the concept.", "expected_gain": 4 }
+  ]
+}

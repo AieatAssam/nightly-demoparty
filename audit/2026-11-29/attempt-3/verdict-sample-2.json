@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 12,
+    "ambition": 9,
+    "craft": 13,
+    "distinctness": 11,
+    "polish": 6
+  },
+  "total": 51,
+  "evidence": {
+    "mechanism": "shot-08s: pivot dot at top centre with a dashed red force line running to a square tooth on the ochre arc, and the rod hangs free; by shot-20s two rods swing in mirrored phase, but the impulse flash itself is not visible in the stills.",
+    "ambition": "shot-08s: flat 2D vector canvas with one arc, one rod, one tooth and a dashed force line; by shot-20s a second mirrored pivot and a 30-block wheel add layers, but no lighting, material or live simulation shows.",
+    "craft": "shot-02s: warm brown ground with a tight ochre, vermilion and cream palette and clean line weights; the pallets are crude V-shaped strokes that do not read as escapement teeth, and the rod is thin and wobbly.",
+    "distinctness": "shot-08s: a pendulum escapement shares no subject with the apricot sand grid, Penrose tiling or dendrite of the last seven nights, but its brown and vermilion palette overlaps the 11-26 umber and vermilion.",
+    "polish": "shot-02s: the wheel is cropped at the right edge and the rig sits right of centre; by shot-20s the word IMPULSE and the two pendulums and wheel resolve the frame, though the start frame is sparse."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Median 11-26 is a dense apricot sand grid with vermilion flashes and umber scars; tonight is a sparse brown field with one pendulum and a wheel, so the median wins the head-to-head vote.",
+  "calibration_anchors_used": ["anchor-02", "anchor-04", "anchor-07", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Replace the crude V-shaped pallets with readable deadbeat tooth geometry, and make the flash and short-stroke burst at the swing bottom visible in shot-08s so the impulse can be seen in a still.", "expected_gain": 4 },
+    { "rank": 2, "change": "Recompose shot-02s: centre the pivot and rig in the 1280x720 frame and pull the 30-block wheel fully inside the edge instead of cropping it.", "expected_gain": 3 },
+    { "rank": 3, "change": "Add one more rendering idea, such as a soft glow or grain on the vermilion force line and flash, so the piece gains material depth beyond flat vector strokes.", "expected_gain": 3 }
+  ]
+}

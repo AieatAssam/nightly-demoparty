@@ -1,0 +1,314 @@
+{
+  "event": {
+    "event": "Tonight's kinetic-type piece on anchor-escapement-impulse was shelved at 56.",
+    "event_id": "2026-11-29:verdict:shelved",
+    "topics": [
+      "anchor-escapement-impulse",
+      "kinetic-type",
+      "physics"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "thread": "night-2026-11-29",
+    "relevance": 0.9,
+    "congruence": -0.7,
+    "novelty": 0.2,
+    "praiseworthiness": -0.45,
+    "control": 0.5
+  },
+  "elicited": {
+    "distress": 0.3077813848871703,
+    "shame": 0.3137840610692309,
+    "interest": 0.15019786902732363,
+    "boredom": 0.04878428239865821
+  },
+  "consolidated": {
+    "topic:simulation": 0.054,
+    "topic:physics": -0.053,
+    "topic:kinetic-type": -0.11,
+    "topic:anchor-escapement-impulse": 0.053,
+    "topic:escapement-timing": 0.258,
+    "thread:night-2026-11-29": 0.053,
+    "topic:ratchet-stepping": 0.175
+  },
+  "mood": {
+    "timestamp": "2026-11-29T10:46:32.983Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.683
+      },
+      {
+        "label": "joy",
+        "intensity": 0.65
+      },
+      {
+        "label": "shame",
+        "intensity": 0.314
+      },
+      {
+        "label": "distress",
+        "intensity": 0.308
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.235
+      }
+    ],
+    "pad": {
+      "pleasure": 0.371,
+      "arousal": 0.529,
+      "dominance": 0.344
+    },
+    "neurochemistry": {
+      "dopamine": 0.69,
+      "noradrenaline": 1,
+      "serotonin": 0.911,
+      "cortisol": 0.279,
+      "oxytocin": 0.425,
+      "opioids": 0.916
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 0.999,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.683,
+      "boredom": 0.065,
+      "frustration": 0.147
+    },
+    "likes": [
+      {
+        "topic": "simulation",
+        "score": 0.556
+      },
+      {
+        "topic": "tiling-geometry",
+        "score": 0.456
+      },
+      {
+        "topic": "physics",
+        "score": 0.415
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.299
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.297
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.278
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.274
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.268
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.268
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.268
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.264
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.261
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.258
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.258
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.258
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.256
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.253
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.249
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.249
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.244
+      },
+      {
+        "topic": "grammar",
+        "score": 0.24
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.239
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.238
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.238
+      },
+      {
+        "topic": "branch-thinning",
+        "score": 0.236
+      },
+      {
+        "topic": "edge-exposure",
+        "score": 0.226
+      },
+      {
+        "topic": "pleat-compression",
+        "score": 0.225
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.222
+      },
+      {
+        "topic": "self-organised-criticality-sandpiles",
+        "score": 0.216
+      },
+      {
+        "topic": "aperiodicity",
+        "score": 0.207
+      },
+      {
+        "topic": "six-fold-symmetry",
+        "score": 0.207
+      },
+      {
+        "topic": "stable-threshold",
+        "score": 0.195
+      },
+      {
+        "topic": "pole-wrap-setup",
+        "score": 0.194
+      },
+      {
+        "topic": "recursive-branching",
+        "score": 0.193
+      },
+      {
+        "topic": "boundary-layer",
+        "score": 0.189
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.189
+      },
+      {
+        "topic": "convection-regimes",
+        "score": 0.176
+      },
+      {
+        "topic": "ratchet-stepping",
+        "score": 0.175
+      },
+      {
+        "topic": "dye-resist",
+        "score": 0.169
+      },
+      {
+        "topic": "penrose-inflation",
+        "score": 0.166
+      },
+      {
+        "topic": "boundary-layer-halo",
+        "score": 0.161
+      },
+      {
+        "topic": "coral-accretion-morphology",
+        "score": 0.161
+      },
+      {
+        "topic": "shibori-resist-folds",
+        "score": 0.159
+      },
+      {
+        "topic": "flow-distribution",
+        "score": 0.154
+      },
+      {
+        "topic": "dendritic-solidification",
+        "score": 0.147
+      },
+      {
+        "topic": "branch-geometry",
+        "score": 0.141
+      },
+      {
+        "topic": "clamp-resist",
+        "score": 0.136
+      },
+      {
+        "topic": "fold-measurement",
+        "score": 0.107
+      },
+      {
+        "topic": "4k-shader",
+        "score": 0.102
+      },
+      {
+        "topic": "noise-field",
+        "score": 0.102
+      }
+    ],
+    "dislikes": [],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.765,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.371,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "assertive",
+        "value": 0.344,
+        "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.683,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.147,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  }
+}

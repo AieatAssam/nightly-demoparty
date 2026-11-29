@@ -1,0 +1,22 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "shelve",
+  "best_attempt": 3,
+  "best_total": 56,
+  "reason": "Best attempt 3 scored 56, below the B-side floor of 60. Top critique: Make the impulse visible: at the swing bottom in shot-08s, add the vermilion flash on the slanted face and the rod thickening into a short burst of strokes, so the slide-off is seen rather than only implied by the force line.",
+  "feedback": null
+}

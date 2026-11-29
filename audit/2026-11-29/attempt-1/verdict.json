@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 13,
+    "ambition": 10,
+    "craft": 14,
+    "distinctness": 9,
+    "polish": 6
+  },
+  "total": 52,
+  "evidence": {
+    "mechanism": "shot-08s: thin tan rod hangs from a pivot dot with a red glow and short red tick strokes along its lower half; by shot-20s two rods swing in opposite phase, but the locking arc and tooth contact are barely readable.",
+    "ambition": "shot-08s: one Verlet rod, two concentric ring pairs and a dashed 30-block wheel on flat umber; by shot-20s a mirrored second rod and an outlined word add layers, but everything stays a flat single-plane vector image.",
+    "craft": "shot-02s: flat umber ground with ochre and vermilion accents and clean thin strokes; the dashed wheel is cropped at the right edge and the rod ticks look placed rather than integrated into the frame.",
+    "distinctness": "shot-08s: umber ground with vermilion accents sits close to the apricot and umber sand grid of 2026-11-26; the pendulum-and-escape-wheel idea is new against recent nights, but the palette repeats a recent family.",
+    "polish": "shot-02s: rod already off-centre with the wheel cut at the frame edge; by shot-20s a wide symmetric composition with two pendulums and a centred word resolves the piece, though the 2s frame is not fully composed."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "The median sand grid fills the frame with a live cellular spread and vermilion flashes; tonight's shots show sparse umber space with two small pendulums, so the median wins a head-to-head vote.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-04",
+    "anchor-07",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Enlarge the escapement at shot-08s: make the locking arc and tooth contact visibly thicker and bring the 30-block wheel fully inside the frame so the lock and release read at thumbnail size.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Add development between 8 s and 20 s: let the 30-block wheel visibly advance one block per flash instead of staying static, so the 20 s frame differs from the 2 s frame in more than the word.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Shift the palette away from the umber and apricot family used on 2026-11-26, for example a cooler slate ground with a single vermilion accent, to separate tonight from recent nights.",
+      "expected_gain": 4
+    }
+  ]
+}

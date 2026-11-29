@@ -1,0 +1,51 @@
+{
+  "title": "Deadbeat pallet: the impulse at the bottom of the swing",
+  "concept": "A thin pendulum rod hangs from a pivot dot and stays unforced against a concentric locking arc until its escape tooth slides onto the slanted impulse face, stepping a 30-block wheel forward once per swing.",
+  "mechanism_embodied": {
+    "mechanism_name": "slide-off impulse push",
+    "how_visualised": "A pivot dot sits top centre with a concentric arc drawn around it. A Verlet rod hangs from the pivot; while a tooth rests on the arc, a vermilion force line runs straight into the dot and the rod swings unforced. At the swing bottom the tooth slides along a slanted face, a bright flash marks the contact, and the rod briefly thickens into a burst of short strokes. A 30-block wheel on the right edge lights one block and steps forward on each push."
+  },
+  "discarded_obvious_idea": "Obvious: a gear turning beside a pendulum drawn as a metronome arm, with the arm swinging back and forth. Rejected: it is a static diagram that shows no locking and no slide, so the impulse at the bottom of the swing is never seen.",
+  "compo": "kinetic-type",
+  "constraint_honoured": null,
+  "techniques": [
+    "concentric locking arc with force-line rendering",
+    "slide-off impulse flash on slanted face",
+    "Verlet cloth with constraints",
+    "block-tooth escape wheel stepping",
+    "mirrored pivot pair symmetry"
+  ],
+  "novel_technique": "Verlet cloth with constraints",
+  "technique_family": "physics",
+  "palette": ["#4a2418", "#8a5a2b", "#d4b27a", "#e8452c"],
+  "motion_sound_plan": "Mood applied: high tempo with dense blocks and rod points, about 120 BPM pulse, at most one cut per 0.34 s; warm-consonant palette with mirrored pivot symmetry; assertive framing with a push-in on each impulse; moderate risk with the Verlet rod as the one unfamiliar technique over a 2D canvas base. The rod swings at a fixed period, and each bottom passage fires the flash and the wheel step. No sound, since requires_audio is false. No constraint.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Tenmoku brown ground. Pivot dot top centre with a concentric ochre arc around it. A tooth rests on the arc, a vermilion line runs into the dot, and a thin rod hangs free. A 30-block wheel fills the right edge. Frame is full."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "The rod swings to the bottom; the tooth slides onto the slanted face with a vermilion flash at contact. The rod thickens into a burst of short strokes and one wheel block lights and steps. Camera pushes in close on the pivot in two cuts."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "A mirrored second pivot appears on the left edge; both rods swing in opposite phase and each impulse flashes its own arc. The word IMPULSE in ochre runs across the bottom, its strokes swelling on each push. Dense, with four cuts."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Pull back to a wide shot. Both rods settle into thin, free swings, and the wheel shows a visible arc of advanced blocks. IMPULSE stays across the bottom while its stroke weight eases back to rest."
+    }
+  ],
+  "memorable_moment": "The rod thickening into a burst of strokes at the swing bottom, the instant the tooth slides onto the impulse face.",
+  "self_declared_risk": "The Verlet rod may stretch or jitter without enough constraint passes, hiding the locking phase, and the flash may not line up with the swing bottom.",
+  "liner_note": "George Graham introduced the deadbeat escapement around 1715 by modifying the anchor to remove recoil. The anchor's pallets have a concentric locking face and a slanted impulse face. While a tooth rests on the locking face, its force runs through the pivot, so the pendulum receives no push. Near the bottom of the swing the tooth slides onto the impulse face, which delivers the push. On screen a pivot dot holds a concentric arc, a thin rod swings free, and a vermilion flash marks each slide. At the bottom of each swing the rod thickens into a burst of strokes while the 30-tooth wheel steps one block."
+}
