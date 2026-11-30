@@ -1,0 +1,1023 @@
+{
+  "meta": {
+    "date": "2026-11-30",
+    "status": "shelved",
+    "reason": "No attempt passed the hard gates (attempt 1: strobe; attempt 2: strobe, reduced_motion; attempt 3: strobe, novelty_histogram).",
+    "publish_threshold": 72,
+    "best_attempt": 1,
+    "plan": {
+      "date": "2026-11-30",
+      "compo": "interactive-toy",
+      "size_budget_bytes": 24576,
+      "constraint": null,
+      "domain": "ebru-marbling-combs",
+      "wildcard": false,
+      "banned": {
+        "techniques": [
+          "concentric locking arc with force-line rendering",
+          "slide-off impulse flash on slanted face",
+          "Verlet cloth with constraints",
+          "block-tooth escape wheel stepping",
+          "mirrored pivot pair symmetry",
+          "diagonal wrap-and-scrunch band field",
+          "two-pitch band spacing",
+          "domain warping of band coordinates",
+          "Stochastic L-system",
+          "shelter-count node occlusion",
+          "flow-threshold stagnant-core dimming",
+          "boundary-layer halo around branches",
+          "abelian toppling cascade on integer height grid",
+          "four-neighbour threshold relaxation per frame",
+          "ping-pong integer height buffers",
+          "flash-decay topple front rendering with umber scars",
+          "signed-distance glyph edges",
+          "fixed-lag defect birth behind the tip",
+          "six-fold mirrored lattice arms",
+          "latency-controlled arm length",
+          "recursive substitution tiling",
+          "generation shell reveal",
+          "kite-dart count bars"
+        ],
+        "domains": [
+          "anchor-escapement-impulse",
+          "shibori-resist-folds",
+          "coral-accretion-morphology",
+          "self-organised criticality sandpiles",
+          "dendritic-solidification",
+          "penrose-inflation"
+        ],
+        "palette_hexes": [
+          "#4a2418",
+          "#8a5a2b",
+          "#d4b27a",
+          "#e8452c",
+          "#1f3a5f",
+          "#5e7fa8",
+          "#a8b06a",
+          "#c98a5a",
+          "#f6eedc",
+          "#c9bf98",
+          "#8fa592",
+          "#4f6b63",
+          "#2f3e4c",
+          "#b5476a",
+          "#f2c9a0",
+          "#d9703f",
+          "#6e5a3c",
+          "#d8a193",
+          "#b8665a",
+          "#7a2636",
+          "#efe3c8",
+          "#c8912e",
+          "#9c4a24",
+          "#e6b45c",
+          "#3a332c"
+        ],
+        "slop_patterns": [
+          "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+          "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+          "Matrix rain is on the permanent slop list.",
+          "Four-sine plasma boilerplate. Build a field with development instead.",
+          "Plain plasma: sine sums as the whole picture.",
+          "Plain starfield: points drifting toward the camera with no structure behind them.",
+          "Plain tunnel: concentric rings flying past with nothing else happening.",
+          "Matrix rain: falling glyph columns.",
+          "Mouse-following particles with no system behind them.",
+          "A single raymarched sphere or torus on a gradient.",
+          "Untouched Mandelbrot or Julia zoom.",
+          "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+          "Bloom or chromatic aberration used to hide an empty scene.",
+          "Math.random() noise as the main visual idea.",
+          "A loop with no development: the 20 s frame looks like the 2 s frame.",
+          "Title cards or captions doing the work the visuals should do.",
+          "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+          "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+          "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+          "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+          "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground."
+        ]
+      },
+      "boredom_override": false,
+      "requires_audio": false,
+      "seed": "2026-11-30",
+      "dry_run": false,
+      "overrides": {
+        "domain": null,
+        "compo": null,
+        "mood_preset": null
+      }
+    },
+    "dossier": {
+      "topic": "Low-Reynolds comb drag in a viscous size bath: a tine wake with no vortices below Re 90, so each tooth leaves a stretched, continuous streak",
+      "domain": "ebru-marbling-combs",
+      "wildcard_chosen": false,
+      "summary": "In ebru marbling, a comb or thin tool is dragged through paint floating on a thick size bath. Because the bath is viscous, inertia is negligible and the paint moves only where the tool pushes it. Vortices, the rolling loops many people expect, need Reynolds numbers above 90, which require a much thinner bath than traditional practice uses. So each tooth leaves a smooth, stretched streak, and colour boundaries deform without tearing. Repeated passes build the combed figure.",
+      "facts": [
+        {
+          "claim": "True vortexes are rarely seen in paint marbling because reaching Reynolds numbers larger than 90 requires a fluid bath viscosity much lower than is customarily used.",
+          "source_url": "https://www.arxiv.org/abs/1810.04646",
+          "source_title": "The Lamb-Oseen Vortex and Paint Marbling"
+        },
+        {
+          "claim": "The deformation from an arbitrarily thin tine that is inserted, moved a short distance and then extracted turns out to require fluid mechanics theory to solve.",
+          "source_url": "https://people.csail.mit.edu/jaffer/Marbling/Mathematics",
+          "source_title": "The Mathematics of Marbling"
+        },
+        {
+          "claim": "The mapping that models marbling deformation is a homeomorphism, so a blue region stays surrounded by the red region and paint boundaries remain continuous under deformation.",
+          "source_url": "https://people.csail.mit.edu/jaffer/Marbling/Mathematics",
+          "source_title": "The Mathematics of Marbling"
+        },
+        {
+          "claim": "Paint spreading that sets the initial colour is driven by interfacial forces, resisted first by inertia and then by viscosity; low-Reynolds mixing allows controlled drawing on the water surface.",
+          "source_url": "https://gfm.aps.org/meetings/dfd-2023/649b3ad8199e4c137897831b",
+          "source_title": "76th Annual Meeting of the APS Division of Fluid Dynamics (Nov 19 — 21, 2023)"
+        },
+        {
+          "claim": "Pigment is sprinkled onto the size in layers, and each successive layer spreads slightly less than the last before a tool is drawn through the colours.",
+          "source_url": "https://www.cs.umb.edu/~abakbal/ebru.htm",
+          "source_title": "Bahar Akbal - Ebru (Paper Marbling)"
+        },
+        {
+          "claim": "After colours are laid down, a stick or tools including rakes or combs may be drawn through the base pattern to make a new, more detailed pattern.",
+          "source_url": "https://www.cs.umb.edu/~abakbal/ebru.htm",
+          "source_title": "Bahar Akbal - Ebru (Paper Marbling)"
+        },
+        {
+          "claim": "Combed ebru (Tarakli-Ebru) is created using a comb, and the comb is drawn through the paint on the traditional size bath.",
+          "source_url": "https://crees.ku.edu/ebru",
+          "source_title": "Ebru | Center for Russian, East European, & Eurasian Studies"
+        }
+      ],
+      "visualisable_mechanisms": [
+        {
+          "name": "sub-90 comb wake",
+          "description": "Behind each tooth the paint is stretched and displaced but does not roll up, because the Reynolds number stays below 90 in a viscous bath. Vortices only appear when the bath is thinned far below customary viscosity.",
+          "render_or_sonify_hint": "Thin parallel streaks trail each tine as it moves; no curled loops or spirals form behind any tooth. Draw the streak as a smooth offset curve that thins with distance from the tooth."
+        },
+        {
+          "name": "tine insert-drag-extract cycle",
+          "description": "A thin tine is pushed into the paint, dragged a short distance and withdrawn. The displaced paint partly returns, leaving a cusp-shaped trace where the tine entered and exited.",
+          "render_or_sonify_hint": "Animate a row of tines that dip into a field of coloured lines, drag sideways, lift out, and leave a scalloped track that partly relaxes back over about a second."
+        },
+        {
+          "name": "continuous colour boundary deformation",
+          "description": "Each colour region is carried by a smooth, invertible deformation of the bath, so an enclosed colour island stays enclosed and no boundary tears or crosses another.",
+          "render_or_sonify_hint": "Fill several enclosed colour blobs; under each comb pass they stretch and fold while their outlines stay closed, and an inner blob never escapes its outer ring."
+        },
+        {
+          "name": "shrinking pigment layer stack",
+          "description": "Pigment is laid down in successive drops, and each new layer spreads slightly less than the previous one, so the stack forms a series of nested rings of decreasing radius.",
+          "render_or_sonify_hint": "Drop concentric colour rings one after another from the centre outward, each ring a little smaller in radius than the one before, then comb through them so the rings bend into the combed figure."
+        },
+        {
+          "name": "two-pass comb crosshatch",
+          "description": "A second pass of the comb is drawn through the streaks left by the first, so the figure gains a second, more detailed layer.",
+          "render_or_sonify_hint": "Show the first comb pass as a set of parallel streaks, then a second pass at a different angle bending those streaks into a diamond lattice over about 20 seconds."
+        }
+      ],
+      "open_questions": [
+        "What comb tooth spacing and drag speed would produce a repeat that reads clearly at 1280x720, and do the sources give any such numbers?",
+        "Does the sub-90 limit hold for a bath of the kind used in an interactive browser toy, or would a simulated bath need to be thinner to show any vortex?",
+        "Do the layer spreading ratios in traditional practice follow a measured law, or is slight reduction only a qualitative observation?"
+      ],
+      "surprise": {
+        "score": 62,
+        "justification": "A generalist expects comb marbling to be a whirling, swirling fluid pattern. In a traditional viscous bath the inertia is negligible, so the comb produces smooth, stretched, non-vortex deformation. Vortices need a much thinner bath."
+      },
+      "dataset": null
+    },
+    "mood": {
+      "timestamp": "2026-11-30T11:43:51.805Z",
+      "preset_override": null,
+      "dominant_emotions": [
+        {
+          "label": "interest",
+          "intensity": 0.728
+        },
+        {
+          "label": "joy",
+          "intensity": 0.637
+        },
+        {
+          "label": "surprise",
+          "intensity": 0.486
+        },
+        {
+          "label": "boredom",
+          "intensity": 0.106
+        },
+        {
+          "label": "distress",
+          "intensity": 0.042
+        }
+      ],
+      "pad": {
+        "pleasure": 0.368,
+        "arousal": 0.448,
+        "dominance": 0.285
+      },
+      "neurochemistry": {
+        "dopamine": 1,
+        "noradrenaline": 1,
+        "serotonin": 0.95,
+        "cortisol": 0.293,
+        "oxytocin": 0.425,
+        "opioids": 1
+      },
+      "drives": {
+        "novelty": 0,
+        "social": 1,
+        "fatigue": 0
+      },
+      "derived_signals": {
+        "interest": 0.728,
+        "boredom": 0.106,
+        "frustration": 0.25
+      },
+      "likes": [
+        {
+          "topic": "simulation",
+          "score": 0.552
+        },
+        {
+          "topic": "tiling-geometry",
+          "score": 0.521
+        },
+        {
+          "topic": "physics",
+          "score": 0.44
+        },
+        {
+          "topic": "optics-light",
+          "score": 0.337
+        },
+        {
+          "topic": "flow-threshold",
+          "score": 0.295
+        },
+        {
+          "topic": "diagonal-bands",
+          "score": 0.294
+        },
+        {
+          "topic": "side-branch-defect",
+          "score": 0.275
+        },
+        {
+          "topic": "golden-ratio",
+          "score": 0.271
+        },
+        {
+          "topic": "stagnant-interior",
+          "score": 0.265
+        },
+        {
+          "topic": "tip-speed-radius-lock",
+          "score": 0.265
+        },
+        {
+          "topic": "toppling-cascade",
+          "score": 0.265
+        },
+        {
+          "topic": "abelian-property",
+          "score": 0.262
+        },
+        {
+          "topic": "tip-instability",
+          "score": 0.258
+        },
+        {
+          "topic": "escapement-timing",
+          "score": 0.255
+        },
+        {
+          "topic": "flow-set-form",
+          "score": 0.255
+        },
+        {
+          "topic": "substitution-rules",
+          "score": 0.255
+        },
+        {
+          "topic": "pile-growth",
+          "score": 0.253
+        },
+        {
+          "topic": "band-pitch",
+          "score": 0.25
+        },
+        {
+          "topic": "shade-light-split",
+          "score": 0.246
+        },
+        {
+          "topic": "growth-latency",
+          "score": 0.241
+        },
+        {
+          "topic": "fluid-wake",
+          "score": 0.239
+        },
+        {
+          "topic": "grammar",
+          "score": 0.237
+        },
+        {
+          "topic": "growth-shells",
+          "score": 0.236
+        },
+        {
+          "topic": "avalanche-cascade",
+          "score": 0.235
+        },
+        {
+          "topic": "iterated-map",
+          "score": 0.235
+        },
+        {
+          "topic": "branch-thinning",
+          "score": 0.233
+        },
+        {
+          "topic": "edge-exposure",
+          "score": 0.224
+        },
+        {
+          "topic": "topological-neighbours",
+          "score": 0.224
+        },
+        {
+          "topic": "pleat-compression",
+          "score": 0.223
+        },
+        {
+          "topic": "fractal-pattern",
+          "score": 0.219
+        },
+        {
+          "topic": "ebru-marbling-combs",
+          "score": 0.214
+        },
+        {
+          "topic": "self-organised-criticality-sandpiles",
+          "score": 0.214
+        },
+        {
+          "topic": "six-fold-symmetry",
+          "score": 0.205
+        },
+        {
+          "topic": "aperiodicity",
+          "score": 0.204
+        },
+        {
+          "topic": "svg-motion",
+          "score": 0.203
+        },
+        {
+          "topic": "stable-threshold",
+          "score": 0.193
+        },
+        {
+          "topic": "pole-wrap-setup",
+          "score": 0.192
+        },
+        {
+          "topic": "recursive-branching",
+          "score": 0.191
+        },
+        {
+          "topic": "tine-deformation",
+          "score": 0.191
+        },
+        {
+          "topic": "boundary-layer",
+          "score": 0.187
+        },
+        {
+          "topic": "cellular-automaton",
+          "score": 0.187
+        },
+        {
+          "topic": "particle-system",
+          "score": 0.181
+        },
+        {
+          "topic": "convection-regimes",
+          "score": 0.174
+        },
+        {
+          "topic": "ratchet-stepping",
+          "score": 0.173
+        },
+        {
+          "topic": "dye-resist",
+          "score": 0.167
+        },
+        {
+          "topic": "penrose-inflation",
+          "score": 0.164
+        },
+        {
+          "topic": "comb-pass",
+          "score": 0.163
+        },
+        {
+          "topic": "layered-rings",
+          "score": 0.163
+        },
+        {
+          "topic": "boundary-layer-halo",
+          "score": 0.159
+        },
+        {
+          "topic": "coral-accretion-morphology",
+          "score": 0.159
+        }
+      ],
+      "dislikes": [],
+      "creative_parameters": {
+        "tempo_density_cut_rate": {
+          "level": "high",
+          "value": 0.724,
+          "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+        },
+        "palette_warmth_consonance_symmetry": {
+          "level": "warm-consonant",
+          "value": 0.368,
+          "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+        },
+        "scale_contrast_camera": {
+          "level": "measured",
+          "value": 0.285,
+          "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+        },
+        "technical_risk_budget": {
+          "level": "moderate",
+          "value": 0.728,
+          "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+        },
+        "boredom_force_unused_30d": false,
+        "frustration_scope_polish_weight": {
+          "shrink_scope": false,
+          "polish_weight_boost": 0.25,
+          "guidance": "Normal scope: polish weight follows the usual rubric."
+        }
+      }
+    },
+    "brief": {
+      "title": "Sub-90 Comb Wake: Tines Drawn Through Nested Size Rings",
+      "concept": "Seven tines dragged through nested mulberry and salmon rings in a viscous size bath leave smooth streaks that bend closed colour islands without tearing.",
+      "mechanism_embodied": {
+        "mechanism_name": "sub-90 comb wake",
+        "how_visualised": "Each of seven tines draws one streak: a smooth offset curve that thins with distance behind the tooth. One displacement field moves every colour ring, so no loop or spiral forms behind any tooth, and enclosed rings stretch while staying closed."
+      },
+      "discarded_obvious_idea": "Obvious: swirling vortex curls spun up behind a stirring tool. Rejected: vortices need a Reynolds number above 90, a bath this piece never reaches, and curling loops are the stock fluid-sim look.",
+      "compo": "interactive-toy",
+      "constraint_honoured": null,
+      "techniques": [
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient"
+      ],
+      "novel_technique": "Relief lighting of a 2D field from its gradient",
+      "technique_family": "optics-light",
+      "palette": [
+        "#f1e4ea",
+        "#d7788a",
+        "#7d3c5a",
+        "#f0c24a"
+      ],
+      "motion_sound_plan": "High tempo: a dense field of several hundred streak samples, four scene changes, no audio since requires_audio is false. Warm-consonant: rose and mulberry palette with a mirrored tine row about the vertical axis. Measured framing: one slow camera pull-back from 15 s. Moderate risk: relief lighting added on a 2D canvas base. Interactive-toy: a scripted attract mode drags the tines; real pointer drag moves one tine and changes the displacement field itself, not only the camera. No constraint.",
+      "storyboard": [
+        {
+          "beat": 1,
+          "t_start_s": 0,
+          "t_end_s": 5,
+          "description": "Pale rose ground. Five nested mulberry and salmon rings drop from the centre outward, each slightly smaller than the last, filling the middle 60 percent of the frame. A row of seven tines hangs above the rings, centred, with margin to every edge."
+        },
+        {
+          "beat": 2,
+          "t_start_s": 5,
+          "t_end_s": 10,
+          "description": "Seven tines dip into the rings and drag sideways. Each leaves a smooth saffron-edged streak that thins with distance; no loops form. Colour islands stretch while their outlines stay closed. Streaks span the centre band, framing unchanged."
+        },
+        {
+          "beat": 3,
+          "t_start_s": 10,
+          "t_end_s": 15,
+          "description": "A second pass at 45 degrees crosses the streaks into a diamond lattice. Relief lighting puts soft highlights on the streak ridges. The figure grows to fill about 80 percent of the width, keeping a clear 12 percent bottom margin."
+        },
+        {
+          "beat": 4,
+          "t_start_s": 15,
+          "t_end_s": 20,
+          "description": "Camera pulls back slightly, tines lift out and the scalloped track partly relaxes. The lattice settles centred at smaller scale, with the bottom 12 percent empty and no text in frame."
+        }
+      ],
+      "memorable_moment": "Seven smooth streaks behind seven tines bending nested rings into a diamond lattice, with no curl anywhere.",
+      "self_declared_risk": "The displacement field may read as a smeared blur rather than crisp streaks. Relief lighting adds four field taps per pixel, which is slow on SwiftShader.",
+      "liner_note": "On arXiv, The Lamb-Oseen Vortex and Paint Marbling reports that true vortices are rarely seen in paint marbling, because a Reynolds number above 90 needs a bath with much lower viscosity than is customary. Jaffer's MIT notes, The Mathematics of Marbling, show that the deformation is a homeomorphism, so a blue region stays surrounded by red. On screen, seven tines drag through nested mulberry and salmon rings. Each tooth leaves a smooth streak that thins with distance and never curls into a loop. Colour islands stretch while their outlines stay closed. Drag a tine to cut a new streak."
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-11-30/attempt-1/index.html",
+          "compo": "interactive-toy",
+          "byte_size": 9695,
+          "size_budget_bytes": 24576,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 1975.4345,
+            "t8": 1387.493,
+            "t20": 3086.8364,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 9.5305,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 24.7614,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 0,
+            "limit": 3,
+            "passed": false
+          },
+          "frame_time_ms": {
+            "median": 83.3,
+            "p90": 140,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "713031696931303b",
+              "t8": "3038607868303010",
+              "t20": "3858183868687030"
+            },
+            "color_histogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.006526,
+              0,
+              0,
+              0,
+              0.000054,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.004649,
+              0,
+              0,
+              0,
+              0.066882,
+              0.001088,
+              0,
+              0,
+              0.000013,
+              0.000794,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000739,
+              0.101387,
+              0,
+              0,
+              0.000098,
+              0.007892,
+              0.000818,
+              0,
+              0.007633,
+              0.001801,
+              0.799628
+            ],
+            "min_hamming_distance": 13,
+            "min_histogram_distance": 0.197975,
+            "closest_date": "2026-11-23",
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 17.4526,
+            "reduced_motion": 3.2759,
+            "ratio": 0.1877
+          },
+          "screenshots": {
+            "t2": "audit/2026-11-30/attempt-1/shot-02s.png",
+            "t8": "audit/2026-11-30/attempt-1/shot-08s.png",
+            "t20": "audit/2026-11-30/attempt-1/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "strobe",
+              "message": "strobe check could not sample the piece densely enough (5 fps while the page ran at 11 fps, need 14 fps)",
+              "measured": 5,
+              "threshold": 14
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 2,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-11-30/attempt-2/index.html",
+          "compo": "interactive-toy",
+          "byte_size": 8228,
+          "size_budget_bytes": 24576,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 3164.4916,
+            "t8": 2941.341,
+            "t20": 3487.3548,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 14.9284,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 38.425,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 2,
+            "limit": 3,
+            "passed": false
+          },
+          "frame_time_ms": {
+            "median": 50,
+            "p90": 100,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "683278f0f0703272",
+              "t8": "8b93717070796271",
+              "t20": "2ab030f9f169f1b1"
+            },
+            "color_histogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.082338,
+              0,
+              0,
+              0,
+              0.000688,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.013838,
+              0,
+              0,
+              0.000065,
+              0.064131,
+              0.000652,
+              0,
+              0.000067,
+              0.0015,
+              0.060714,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.006958,
+              0.037293,
+              0,
+              0,
+              0.022397,
+              0.057283,
+              0.027474,
+              0,
+              0.000077,
+              0,
+              0.624525
+            ],
+            "min_hamming_distance": 19,
+            "min_histogram_distance": 0.325827,
+            "closest_date": "2026-11-28",
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": false,
+            "normal_motion": 24.4371,
+            "reduced_motion": 16.1108,
+            "ratio": 0.6593
+          },
+          "screenshots": {
+            "t2": "audit/2026-11-30/attempt-2/shot-02s.png",
+            "t8": "audit/2026-11-30/attempt-2/shot-08s.png",
+            "t20": "audit/2026-11-30/attempt-2/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "strobe",
+              "message": "strobe check could not sample the piece densely enough (8.1 fps while the page ran at 17.6 fps, need 14 fps)",
+              "measured": 8.1,
+              "threshold": 14
+            },
+            {
+              "gate": "reduced_motion",
+              "message": "prefers-reduced-motion is not honoured: motion 16.111 vs normal 24.437 (ratio 0.659, max 0.65, or absolute <= 1.5)",
+              "measured": 0.6593,
+              "threshold": 0.65
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 3,
+        "model": "opus",
+        "effort": "low",
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-11-30/attempt-3/index.html",
+          "compo": "interactive-toy",
+          "byte_size": 7556,
+          "size_budget_bytes": 24576,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 1341.1792,
+            "t8": 1966.9588,
+            "t20": 1711.2745,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 9.2574,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 12.1566,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 0,
+            "limit": 3,
+            "passed": false
+          },
+          "frame_time_ms": {
+            "median": 33.3,
+            "p90": 50,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "2f1733333333170f",
+              "t8": "0f33336971713317",
+              "t20": "0f3773737333330f"
+            },
+            "color_histogram": [
+              0.000107,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000675,
+              0.033897,
+              0,
+              0,
+              0.000303,
+              0.005188,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.001978,
+              0,
+              0,
+              0.0004,
+              0.052463,
+              0.000138,
+              0,
+              0.000418,
+              0.005733,
+              0.001038,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.009259,
+              0.014638,
+              0,
+              0,
+              0.03746,
+              0.010037,
+              0.000093,
+              0,
+              0.001909,
+              0.001934,
+              0.822332
+            ],
+            "min_hamming_distance": 11,
+            "min_histogram_distance": 0.134574,
+            "closest_date": "2026-11-23",
+            "passed": false
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 15.4811,
+            "reduced_motion": 1.3767,
+            "ratio": 0.0889
+          },
+          "screenshots": {
+            "t2": "audit/2026-11-30/attempt-3/shot-02s.png",
+            "t8": "audit/2026-11-30/attempt-3/shot-08s.png",
+            "t20": "audit/2026-11-30/attempt-3/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "strobe",
+              "message": "strobe check could not sample the piece densely enough (13.6 fps while the page ran at 30 fps, need 14 fps)",
+              "measured": 13.6,
+              "threshold": 14
+            },
+            {
+              "gate": "novelty_histogram",
+              "message": "colour histogram matches a recent piece (closest: 2026-11-23): distance 0.1346",
+              "measured": 0.1346,
+              "threshold": 0.18
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      }
+    ],
+    "liner_note": "On arXiv, The Lamb-Oseen Vortex and Paint Marbling reports that true vortices are rarely seen in paint marbling, because a Reynolds number above 90 needs a bath with much lower viscosity than is customary. Jaffer's MIT notes, The Mathematics of Marbling, show that the deformation is a homeomorphism, so a blue region stays surrounded by red. On screen, seven tines drag through nested mulberry and salmon rings. Each tooth leaves a smooth streak that thins with distance and never curls into a loop. Colour islands stretch while their outlines stay closed. Drag a tine to cut a new streak.",
+    "screenshots": null,
+    "piece_rel_path": null
+  },
+  "ledgerEntry": {
+    "date": "2026-11-30",
+    "status": "shelved",
+    "compo": "interactive-toy",
+    "domain": "ebru-marbling-combs",
+    "topic": "Low-Reynolds comb drag in a viscous size bath: a tine wake with no vortices below Re 90, so each tooth leaves a stretched, continuous streak",
+    "concept": "Seven tines dragged through nested mulberry and salmon rings in a viscous size bath leave smooth streaks that bend closed colour islands without tearing.",
+    "techniques": [
+      "tine point-force displacement field with no curl",
+      "advected nested colour rings",
+      "Relief lighting of a 2D field from its gradient"
+    ],
+    "technique_family": "optics-light",
+    "palette": [
+      "#f1e4ea",
+      "#d7788a",
+      "#7d3c5a",
+      "#f0c24a"
+    ],
+    "phashes": {
+      "t2": null,
+      "t8": null,
+      "t20": null
+    },
+    "color_histogram": null,
+    "score": null,
+    "attempts": 3,
+    "mood_pad": {
+      "pleasure": 0.368,
+      "arousal": 0.448,
+      "dominance": 0.285
+    },
+    "dominant_emotion": "interest"
+  },
+  "emotionEvent": {
+    "event": "Nothing was released tonight: No attempt passed the hard gates (attempt 1: strobe; attempt 2: strobe, reduced_motion; attempt 3: strobe, novelty_histogram).",
+    "relevance": 0.9,
+    "congruence": -0.7,
+    "novelty": 0.2,
+    "praiseworthiness": -0.4,
+    "control": 0.5,
+    "event_id": "verdict-2026-11-30",
+    "topics": [
+      "optics-light",
+      "interactive-toy"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "source": "verdict",
+    "thread": "2026-11-30"
+  },
+  "written": [
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-11-30/meta.json",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/ledger/ledger.jsonl"
+  ]
+}

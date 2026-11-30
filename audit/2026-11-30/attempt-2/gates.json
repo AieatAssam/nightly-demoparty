@@ -1,0 +1,141 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-11-30/attempt-2/index.html",
+  "compo": "interactive-toy",
+  "byte_size": 8228,
+  "size_budget_bytes": 24576,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 3164.4916,
+    "t8": 2941.341,
+    "t20": 3487.3548,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 14.9284,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 38.425,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 2,
+    "limit": 3,
+    "passed": false
+  },
+  "frame_time_ms": {
+    "median": 50,
+    "p90": 100,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "683278f0f0703272",
+      "t8": "8b93717070796271",
+      "t20": "2ab030f9f169f1b1"
+    },
+    "color_histogram": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.082338,
+      0,
+      0,
+      0,
+      0.000688,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.013838,
+      0,
+      0,
+      0.000065,
+      0.064131,
+      0.000652,
+      0,
+      0.000067,
+      0.0015,
+      0.060714,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.006958,
+      0.037293,
+      0,
+      0,
+      0.022397,
+      0.057283,
+      0.027474,
+      0,
+      0.000077,
+      0,
+      0.624525
+    ],
+    "min_hamming_distance": 19,
+    "min_histogram_distance": 0.325827,
+    "closest_date": "2026-11-28",
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": false,
+    "normal_motion": 24.4371,
+    "reduced_motion": 16.1108,
+    "ratio": 0.6593
+  },
+  "screenshots": {
+    "t2": "audit/2026-11-30/attempt-2/shot-02s.png",
+    "t8": "audit/2026-11-30/attempt-2/shot-08s.png",
+    "t20": "audit/2026-11-30/attempt-2/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "strobe",
+      "message": "strobe check could not sample the piece densely enough (8.1 fps while the page ran at 17.6 fps, need 14 fps)",
+      "measured": 8.1,
+      "threshold": 14
+    },
+    {
+      "gate": "reduced_motion",
+      "message": "prefers-reduced-motion is not honoured: motion 16.111 vs normal 24.437 (ratio 0.659, max 0.65, or absolute <= 1.5)",
+      "measured": 0.6593,
+      "threshold": 0.65
+    }
+  ]
+}

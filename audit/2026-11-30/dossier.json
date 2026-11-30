@@ -1,0 +1,80 @@
+{
+  "topic": "Low-Reynolds comb drag in a viscous size bath: a tine wake with no vortices below Re 90, so each tooth leaves a stretched, continuous streak",
+  "domain": "ebru-marbling-combs",
+  "wildcard_chosen": false,
+  "summary": "In ebru marbling, a comb or thin tool is dragged through paint floating on a thick size bath. Because the bath is viscous, inertia is negligible and the paint moves only where the tool pushes it. Vortices, the rolling loops many people expect, need Reynolds numbers above 90, which require a much thinner bath than traditional practice uses. So each tooth leaves a smooth, stretched streak, and colour boundaries deform without tearing. Repeated passes build the combed figure.",
+  "facts": [
+    {
+      "claim": "True vortexes are rarely seen in paint marbling because reaching Reynolds numbers larger than 90 requires a fluid bath viscosity much lower than is customarily used.",
+      "source_url": "https://www.arxiv.org/abs/1810.04646",
+      "source_title": "The Lamb-Oseen Vortex and Paint Marbling"
+    },
+    {
+      "claim": "The deformation from an arbitrarily thin tine that is inserted, moved a short distance and then extracted turns out to require fluid mechanics theory to solve.",
+      "source_url": "https://people.csail.mit.edu/jaffer/Marbling/Mathematics",
+      "source_title": "The Mathematics of Marbling"
+    },
+    {
+      "claim": "The mapping that models marbling deformation is a homeomorphism, so a blue region stays surrounded by the red region and paint boundaries remain continuous under deformation.",
+      "source_url": "https://people.csail.mit.edu/jaffer/Marbling/Mathematics",
+      "source_title": "The Mathematics of Marbling"
+    },
+    {
+      "claim": "Paint spreading that sets the initial colour is driven by interfacial forces, resisted first by inertia and then by viscosity; low-Reynolds mixing allows controlled drawing on the water surface.",
+      "source_url": "https://gfm.aps.org/meetings/dfd-2023/649b3ad8199e4c137897831b",
+      "source_title": "76th Annual Meeting of the APS Division of Fluid Dynamics (Nov 19 — 21, 2023)"
+    },
+    {
+      "claim": "Pigment is sprinkled onto the size in layers, and each successive layer spreads slightly less than the last before a tool is drawn through the colours.",
+      "source_url": "https://www.cs.umb.edu/~abakbal/ebru.htm",
+      "source_title": "Bahar Akbal - Ebru (Paper Marbling)"
+    },
+    {
+      "claim": "After colours are laid down, a stick or tools including rakes or combs may be drawn through the base pattern to make a new, more detailed pattern.",
+      "source_url": "https://www.cs.umb.edu/~abakbal/ebru.htm",
+      "source_title": "Bahar Akbal - Ebru (Paper Marbling)"
+    },
+    {
+      "claim": "Combed ebru (Tarakli-Ebru) is created using a comb, and the comb is drawn through the paint on the traditional size bath.",
+      "source_url": "https://crees.ku.edu/ebru",
+      "source_title": "Ebru | Center for Russian, East European, & Eurasian Studies"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "sub-90 comb wake",
+      "description": "Behind each tooth the paint is stretched and displaced but does not roll up, because the Reynolds number stays below 90 in a viscous bath. Vortices only appear when the bath is thinned far below customary viscosity.",
+      "render_or_sonify_hint": "Thin parallel streaks trail each tine as it moves; no curled loops or spirals form behind any tooth. Draw the streak as a smooth offset curve that thins with distance from the tooth."
+    },
+    {
+      "name": "tine insert-drag-extract cycle",
+      "description": "A thin tine is pushed into the paint, dragged a short distance and withdrawn. The displaced paint partly returns, leaving a cusp-shaped trace where the tine entered and exited.",
+      "render_or_sonify_hint": "Animate a row of tines that dip into a field of coloured lines, drag sideways, lift out, and leave a scalloped track that partly relaxes back over about a second."
+    },
+    {
+      "name": "continuous colour boundary deformation",
+      "description": "Each colour region is carried by a smooth, invertible deformation of the bath, so an enclosed colour island stays enclosed and no boundary tears or crosses another.",
+      "render_or_sonify_hint": "Fill several enclosed colour blobs; under each comb pass they stretch and fold while their outlines stay closed, and an inner blob never escapes its outer ring."
+    },
+    {
+      "name": "shrinking pigment layer stack",
+      "description": "Pigment is laid down in successive drops, and each new layer spreads slightly less than the previous one, so the stack forms a series of nested rings of decreasing radius.",
+      "render_or_sonify_hint": "Drop concentric colour rings one after another from the centre outward, each ring a little smaller in radius than the one before, then comb through them so the rings bend into the combed figure."
+    },
+    {
+      "name": "two-pass comb crosshatch",
+      "description": "A second pass of the comb is drawn through the streaks left by the first, so the figure gains a second, more detailed layer.",
+      "render_or_sonify_hint": "Show the first comb pass as a set of parallel streaks, then a second pass at a different angle bending those streaks into a diamond lattice over about 20 seconds."
+    }
+  ],
+  "open_questions": [
+    "What comb tooth spacing and drag speed would produce a repeat that reads clearly at 1280x720, and do the sources give any such numbers?",
+    "Does the sub-90 limit hold for a bath of the kind used in an interactive browser toy, or would a simulated bath need to be thinner to show any vortex?",
+    "Do the layer spreading ratios in traditional practice follow a measured law, or is slight reduction only a qualitative observation?"
+  ],
+  "surprise": {
+    "score": 62,
+    "justification": "A generalist expects comb marbling to be a whirling, swirling fluid pattern. In a traditional viscous bath the inertia is negligible, so the comb produces smooth, stretched, non-vortex deformation. Vortices need a much thinner bath."
+  },
+  "dataset": null
+}

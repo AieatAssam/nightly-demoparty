@@ -1,0 +1,141 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-11-30/attempt-3/index.html",
+  "compo": "interactive-toy",
+  "byte_size": 7556,
+  "size_budget_bytes": 24576,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 1341.1792,
+    "t8": 1966.9588,
+    "t20": 1711.2745,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 9.2574,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 12.1566,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 0,
+    "limit": 3,
+    "passed": false
+  },
+  "frame_time_ms": {
+    "median": 33.3,
+    "p90": 50,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "2f1733333333170f",
+      "t8": "0f33336971713317",
+      "t20": "0f3773737333330f"
+    },
+    "color_histogram": [
+      0.000107,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000675,
+      0.033897,
+      0,
+      0,
+      0.000303,
+      0.005188,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.001978,
+      0,
+      0,
+      0.0004,
+      0.052463,
+      0.000138,
+      0,
+      0.000418,
+      0.005733,
+      0.001038,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.009259,
+      0.014638,
+      0,
+      0,
+      0.03746,
+      0.010037,
+      0.000093,
+      0,
+      0.001909,
+      0.001934,
+      0.822332
+    ],
+    "min_hamming_distance": 11,
+    "min_histogram_distance": 0.134574,
+    "closest_date": "2026-11-23",
+    "passed": false
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 15.4811,
+    "reduced_motion": 1.3767,
+    "ratio": 0.0889
+  },
+  "screenshots": {
+    "t2": "audit/2026-11-30/attempt-3/shot-02s.png",
+    "t8": "audit/2026-11-30/attempt-3/shot-08s.png",
+    "t20": "audit/2026-11-30/attempt-3/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "strobe",
+      "message": "strobe check could not sample the piece densely enough (13.6 fps while the page ran at 30 fps, need 14 fps)",
+      "measured": 13.6,
+      "threshold": 14
+    },
+    {
+      "gate": "novelty_histogram",
+      "message": "colour histogram matches a recent piece (closest: 2026-11-23): distance 0.1346",
+      "measured": 0.1346,
+      "threshold": 0.18
+    }
+  ]
+}

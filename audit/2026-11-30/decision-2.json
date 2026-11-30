@@ -1,0 +1,35 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "Attempt 2: hard gates failed: strobe, reduced_motion. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "strobe",
+        "message": "strobe check could not sample the piece densely enough (8.1 fps while the page ran at 17.6 fps, need 14 fps)",
+        "measured": 8.1,
+        "threshold": 14
+      },
+      {
+        "gate": "reduced_motion",
+        "message": "prefers-reduced-motion is not honoured: motion 16.111 vs normal 24.437 (ratio 0.659, max 0.65, or absolute <= 1.5)",
+        "measured": 0.6593,
+        "threshold": 0.65
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}

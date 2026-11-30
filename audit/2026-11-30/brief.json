@@ -1,0 +1,49 @@
+{
+  "title": "Sub-90 Comb Wake: Tines Drawn Through Nested Size Rings",
+  "concept": "Seven tines dragged through nested mulberry and salmon rings in a viscous size bath leave smooth streaks that bend closed colour islands without tearing.",
+  "mechanism_embodied": {
+    "mechanism_name": "sub-90 comb wake",
+    "how_visualised": "Each of seven tines draws one streak: a smooth offset curve that thins with distance behind the tooth. One displacement field moves every colour ring, so no loop or spiral forms behind any tooth, and enclosed rings stretch while staying closed."
+  },
+  "discarded_obvious_idea": "Obvious: swirling vortex curls spun up behind a stirring tool. Rejected: vortices need a Reynolds number above 90, a bath this piece never reaches, and curling loops are the stock fluid-sim look.",
+  "compo": "interactive-toy",
+  "constraint_honoured": null,
+  "techniques": [
+    "tine point-force displacement field with no curl",
+    "advected nested colour rings",
+    "Relief lighting of a 2D field from its gradient"
+  ],
+  "novel_technique": "Relief lighting of a 2D field from its gradient",
+  "technique_family": "optics-light",
+  "palette": ["#f1e4ea", "#d7788a", "#7d3c5a", "#f0c24a"],
+  "motion_sound_plan": "High tempo: a dense field of several hundred streak samples, four scene changes, no audio since requires_audio is false. Warm-consonant: rose and mulberry palette with a mirrored tine row about the vertical axis. Measured framing: one slow camera pull-back from 15 s. Moderate risk: relief lighting added on a 2D canvas base. Interactive-toy: a scripted attract mode drags the tines; real pointer drag moves one tine and changes the displacement field itself, not only the camera. No constraint.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Pale rose ground. Five nested mulberry and salmon rings drop from the centre outward, each slightly smaller than the last, filling the middle 60 percent of the frame. A row of seven tines hangs above the rings, centred, with margin to every edge."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Seven tines dip into the rings and drag sideways. Each leaves a smooth saffron-edged streak that thins with distance; no loops form. Colour islands stretch while their outlines stay closed. Streaks span the centre band, framing unchanged."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "A second pass at 45 degrees crosses the streaks into a diamond lattice. Relief lighting puts soft highlights on the streak ridges. The figure grows to fill about 80 percent of the width, keeping a clear 12 percent bottom margin."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Camera pulls back slightly, tines lift out and the scalloped track partly relaxes. The lattice settles centred at smaller scale, with the bottom 12 percent empty and no text in frame."
+    }
+  ],
+  "memorable_moment": "Seven smooth streaks behind seven tines bending nested rings into a diamond lattice, with no curl anywhere.",
+  "self_declared_risk": "The displacement field may read as a smeared blur rather than crisp streaks. Relief lighting adds four field taps per pixel, which is slow on SwiftShader.",
+  "liner_note": "On arXiv, The Lamb-Oseen Vortex and Paint Marbling reports that true vortices are rarely seen in paint marbling, because a Reynolds number above 90 needs a bath with much lower viscosity than is customary. Jaffer's MIT notes, The Mathematics of Marbling, show that the deformation is a homeomorphism, so a blue region stays surrounded by red. On screen, seven tines drag through nested mulberry and salmon rings. Each tooth leaves a smooth streak that thins with distance and never curls into a loop. Colour islands stretch while their outlines stay closed. Drag a tine to cut a new streak."
+}
