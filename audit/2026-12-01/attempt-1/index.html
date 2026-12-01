@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Euclidean Rhythm</title>
+<style>
+*{margin:0}
+html,body{height:100%;overflow:hidden;background:#e4dccd}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<script type="module">
+// Euclidean rhythm E(k,16): Bjorklund column transfer assigns k onsets to a 16-slot ring.
+// Onsets glide to their assigned slots; chords join neighbours into a k-gon.
+const CREAM = '#e4dccd', INK = '#33403a', LILAC = '#8d6fb8', EMER = '#2f9c7a';
+const N = 16, MAXK = 7, PI2 = Math.PI * 2;
+
+const cv = document.createElement('canvas');
+document.body.appendChild(cv);
+const ctx = cv.getContext('2d');
+let W = 1, H = 1, D = 1;
+function fit() {
+  D = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+  ctx.setTransform(D, 0, 0, D, 0, 0);
+}
+fit();
+window.addEventListener('resize', fit);
+
+// Bjorklund column transfer: move the tail of the longer block list onto the shorter one.
+function euclid(k, n) {
+  let a = [], b = [];
+  for (let i = 0; i < k; i++) a.push([1]);
+  for (let i = 0; i < n - k; i++) b.push([0]);
+  while (a.length > 1 && b.length > 1) {
+    if (a.length > b.length) {
+      const r = a.splice(b.length);
+      for (let i = 0; i < b.length; i++) a[i] = a[i].concat(b[i]);
+      b = r;
+    } else {
+      const r = b.splice(a.length);
+      for (let i = 0; i < a.length; i++) a[i] = a[i].concat(b[i]);
+      b = r;
+    }
+  }
+  return [].concat(...a, ...b);
+}
+// Target angle (ring-local, slot 0 at the top) for each onset of E(k,16).
+function targets(k) {
+  const bits = euclid(k, N), out = [];
+  for (let i = 0; i < N; i++) if (bits[i]) out.push(i / N * PI2 - Math.PI / 2);
+  return out;
+}
+const TG = { 3: targets(3), 5: targets(5), 7: targets(7) };
+
+// Keyframes as flat [t0, v0, t1, v1, ...], smoothstep between keys.
+const CY = [0, .45, 4.6, .45, 6.2, .6, 9.6, .6, 11.4, .5, 14.6, .5, 16.4, .46, 99, .46];
+const RR = [0, .22, 4.6, .22, 6.2, .24, 9.6, .24, 11.4, .36, 14.6, .36, 16.4, .28, 99, .28];
+function sm(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+function kf(t, keys) {
+  if (t <= keys[0]) return keys[1];
+  for (let i = 2; i < keys.length; i += 2) {
+    if (t <= keys[i]) {
+      const u = (t - keys[i - 2]) / (keys[i] - keys[i - 2]);
+      return keys[i - 1] + (keys[i + 1] - keys[i - 1]) * sm(u);
+    }
+  }
+  return keys[keys.length - 1];
+}
+// Onset count by story time: 3, then 5 at the first cut, 7 at the climax, back to 5.
+function kOf(t) { return t < 4.8 ? 3 : t < 10.6 ? 5 : t < 15.4 ? 7 : 5; }
+// Ring spin slows to a stop during beat 4.
+function rateOf(t) { return 0.12 * (1 - sm((t - 15) / 3)); }
+
+// Onset state: bunched start in one arc, then glide to the Bjorklund slots.
+const cur = [], al = [];
+for (let j = 0; j < MAXK; j++) { cur.push(-Math.PI / 2 + j * 0.35); al.push(j < 3 ? 1 : 0); }
+let rot = 0;
+
+// Simulation stepped by story time, never by frame count.
+function step(h, t) {
+  const k = kOf(t), tg = TG[k];
+  rot += rateOf(t) * h;
+  const g = 1 - Math.exp(-0.7 * h), f = 1 - Math.exp(-3 * h), q = 1 - Math.exp(-2.5 * h);
+  for (let j = 0; j < MAXK; j++) {
+    if (j < k) {
+      if (al[j] < 0.02 && j > 0) cur[j] = cur[j - 1] + 0.2;
+      let d = tg[j] - cur[j];
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      cur[j] += d * g;
+      al[j] += (1 - al[j]) * f;
+    } else {
+      al[j] -= al[j] * q;
+    }
+  }
+}
+
+function draw(t) {
+  const k = kOf(t);
+  const S = Math.min(W, H);
+  const ox = W / 2, oy = H * kf(t, CY), R = S * kf(t, RR);
+  const gr = sm((t - 15) / 1.5);
+  const lw = 1.1 + 1.1 * sm((t - 9.6) / 2) - 0.5 * gr;
+  const hat = 0.12 + 0.5 * sm((t - 9.6) / 2.6) - 0.15 * sm((t - 15) / 3);
+  const sec = sm((t - 10.4) / 2) * (1 - 0.5 * sm((t - 15) / 3));
+
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = CREAM;
+  ctx.fillRect(0, 0, W, H);
+
+  // Second rendering layer: tonal cross-hatch on the shaded arc just outside the ring.
+  const a0 = rot + Math.PI * 0.55, a1 = rot + Math.PI * 0.95;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(ox, oy, R + 32, a0, a1);
+  ctx.arc(ox, oy, R + 10, a1, a0, true);
+  ctx.closePath();
+  ctx.clip();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = hat;
+  ctx.beginPath();
+  for (let c = -2 * R; c <= 2 * R; c += 5) {
+    ctx.moveTo(ox + c - 2 * R, oy - 2 * R);
+    ctx.lineTo(ox + c + 2 * R, oy + 2 * R);
+  }
+  ctx.stroke();
+  if (sec > 0.01) {
+    ctx.globalAlpha = hat * sec;
+    ctx.beginPath();
+    for (let c = -2 * R; c <= 2 * R; c += 5) {
+      ctx.moveTo(ox + c - 2 * R, oy + 2 * R);
+      ctx.lineTo(ox + c + 2 * R, oy - 2 * R);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Onset positions.
+  const px = [], py = [];
+  for (let j = 0; j < k; j++) {
+    const th = cur[j] + rot;
+    px.push(ox + R * Math.cos(th));
+    py.push(oy + R * Math.sin(th));
+  }
+
+  // Polygon wash.
+  ctx.globalAlpha = 0.1;
+  ctx.fillStyle = LILAC;
+  ctx.beginPath();
+  for (let j = 0; j < k; j++) { if (j) ctx.lineTo(px[j], py[j]); else ctx.moveTo(px[j], py[j]); }
+  ctx.closePath();
+  ctx.fill();
+
+  // Chords between neighbouring onsets: ink, turning emerald in beat 4.
+  ctx.lineCap = 'round';
+  ctx.lineWidth = lw;
+  for (let j = 0; j < k; j++) {
+    const m = (j + 1) % k;
+    const a = Math.min(al[j], al[m]);
+    ctx.beginPath();
+    ctx.moveTo(px[j], py[j]);
+    ctx.lineTo(px[m], py[m]);
+    ctx.strokeStyle = INK;
+    ctx.globalAlpha = a * (1 - gr) * 0.85;
+    ctx.stroke();
+    ctx.strokeStyle = EMER;
+    ctx.globalAlpha = a * gr * 0.95;
+    ctx.stroke();
+  }
+
+  // The 16 slot ticks.
+  ctx.globalAlpha = 0.5;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  for (let s = 0; s < N; s++) {
+    const th = s / N * PI2 - Math.PI / 2 + rot, c = Math.cos(th), sn = Math.sin(th);
+    ctx.moveTo(ox + (R - 8) * c, oy + (R - 8) * sn);
+    ctx.lineTo(ox + (R + 8) * c, oy + (R + 8) * sn);
+  }
+  ctx.stroke();
+
+  // Onsets: lilac body, ink rim, cream highlight.
+  for (let j = 0; j < MAXK; j++) {
+    if (al[j] < 0.01) continue;
+    const th = cur[j] + rot, x = ox + R * Math.cos(th), y = oy + R * Math.sin(th), a = al[j];
+    ctx.globalAlpha = a;
+    ctx.fillStyle = LILAC;
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, PI2); ctx.fill();
+    ctx.globalAlpha = a * 0.7;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, PI2); ctx.stroke();
+    ctx.globalAlpha = a * 0.6;
+    ctx.fillStyle = CREAM;
+    ctx.beginPath(); ctx.arc(x - 3, y - 3, 2.6, 0, PI2); ctx.fill();
+  }
+
+  // Small readout in the bottom margin, clear of the ring.
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = INK;
+  ctx.font = '16px ui-monospace,Menlo,monospace';
+  ctx.fillText('E(' + k + ',16)', 24, H - 24);
+}
+
+const RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPEED = RED ? 0.2 : 1;
+let T = 0, sT = 0, last = -1;
+function frame(ms) {
+  requestAnimationFrame(frame);
+  const d = last < 0 ? 0 : Math.min((ms - last) / 1000, 0.5);
+  last = ms;
+  T += d * SPEED;
+  while (sT < T - 1e-9) {
+    const h = Math.min(1 / 30, T - sT);
+    step(h, sT);
+    sT += h;
+  }
+  draw(sT);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

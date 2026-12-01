@@ -1,0 +1,70 @@
+{
+  "topic": "Euclidean rhythm: k onsets over n steps, where every gap between onsets is floor(n/k) or ceil(n/k), with n mod k long gaps",
+  "domain": "euclidean-rhythm-distribution",
+  "wildcard_chosen": false,
+  "summary": "A Euclidean rhythm E(k,n) places k onsets on a cycle of n pulses as evenly as possible. Bjorklund's procedure gets there by repeatedly pairing groups of onsets with groups of rests and carrying the leftovers forward, the same repeated-subtraction structure as Euclid's GCD algorithm. The result has a strict gap rule: only two gap sizes occur, floor(n/k) and ceil(n/k), and exactly n mod k of the gaps are the longer size. Demaine and colleagues showed these are the unique arrangements that maximise the total pairwise distance between onsets on a circle. Many traditional world timelines are Euclidean rhythms, such as the Cuban tresillo E(3,8).",
+  "facts": [
+    {
+      "claim": "The beats in Euclidean rhythms are as equidistant as possible, and Euclid's algorithm can be used to find a solution for any k and n.",
+      "source_url": "https://en.wikipedia.org/wiki/Euclidean_rhythm",
+      "source_title": "Euclidean rhythm"
+    },
+    {
+      "claim": "Euclidean rhythms maximise the sum of the Euclidean distances between all pairs of onsets, with onsets viewed as points on a circle; they are the unique rhythms that maximise this evenness.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/0705.4085",
+      "source_title": "The Distance Geometry of Music"
+    },
+    {
+      "claim": "E(k,n) denotes the Euclidean rhythm of k onsets distributed over n pulses. E(3,8) = [1,0,0,1,0,0,1,0] is the Cuban tresillo, with onsets at positions 0, 3 and 6.",
+      "source_url": "https://sebastianspicker.github.io/posts/euclidean-rhythms",
+      "source_title": "euclidean rhythms"
+    },
+    {
+      "claim": "For E(k,n) the gap between consecutive onsets can only take two values, floor(n/k) or ceil(n/k). With alpha = n mod k, there are alpha gaps of the larger size and k - alpha of the smaller.",
+      "source_url": "https://sebastianspicker.github.io/posts/euclidean-rhythms",
+      "source_title": "euclidean rhythms"
+    },
+    {
+      "claim": "Bjorklund groups the onsets and rests into pairs, distributing one group into another until one shorter list is exhausted, then repeats on the leftovers. The article notes this has the same structure as Euclid's algorithm, doing repeated subtraction.",
+      "source_url": "https://sebastianspicker.github.io/posts/euclidean-rhythms",
+      "source_title": "euclidean rhythms"
+    },
+    {
+      "claim": "All rotations of E(3,8) belong to the same necklace: rotations are equivalence classes of binary sequences under rotation, so changing the downbeat gives the same necklace.",
+      "source_url": "https://sebastianspicker.github.io/posts/euclidean-rhythms",
+      "source_title": "euclidean rhythms"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "two-gap split on a ring",
+      "description": "Each gap between onsets is floor(n/k) or ceil(n/k). Exactly n mod k gaps take the longer value and k - (n mod k) take the shorter, distributed so the two gap types do not clump together.",
+      "render_or_sonify_hint": "Draw n cells on a circle with k onset dots. Colour the arcs between consecutive dots in two tones, one per gap size, so the long arcs are visibly few and spaced apart. Animate the count of long arcs changing as k changes."
+    },
+    {
+      "name": "bjorklund pairing collapse",
+      "description": "Onset groups and rest groups are paired one-to-one each round. The unpaired remainder is carried into the next round, and the process repeats like Euclid's subtraction until one group type is left. Each round shrinks the number of distinct groups.",
+      "render_or_sonify_hint": "Two stacks of small tiles, one for onsets and one for rests. Each round zips tiles pairwise into merged stacks while the leftover tiles slide out to one side, repeating in steps until a final ring of tiles fixes the pattern. This is the mechanism that develops over time."
+    },
+    {
+      "name": "necklace rotation orbit",
+      "description": "The pattern is a necklace, so all rotations are the same rhythm with a different starting pulse. Moving the reading start point changes which onset is the downbeat but not the shape of the ring.",
+      "render_or_sonify_hint": "A fixed ring of n beads with k lit onsets. A marker sweeps around the ring; the lit beads never move relative to each other, only the marker's position relative to them."
+    },
+    {
+      "name": "maximal pairwise distance",
+      "description": "Among all ways to place k onsets on n pulses, the Euclidean arrangement maximises the sum of pairwise chord lengths between onsets on the circle, and is the unique maximiser.",
+      "render_or_sonify_hint": "Onsets as points on a circle with thin chords drawn between every pair. Chord thickness reflects length, so the evenly spaced arrangement shows the strongest, most uniform web of chords. Start from a random placement and let points relax toward it."
+    }
+  ],
+  "open_questions": [
+    "Does the Bjorklund pairing procedure give the same pattern as the Bresenham-style construction for every k and n, or only for some ranges?",
+    "Which of the n mod k long gaps are placed where, and does the rule that the two gap types are distributed as evenly as possible fix their positions uniquely?",
+    "Can the pairing collapse be shown step by step for non-trivial cases such as E(5,12), where the gaps are [3,2,3,2,2]?"
+  ],
+  "surprise": {
+    "score": 55,
+    "justification": "A generalist expects rhythm patterns to be hand-made or culturally specific. In fact one repeated-subtraction rule, Euclid's, yields the Cuban tresillo and many world timelines, and every output has only two gap sizes."
+  },
+  "dataset": null
+}

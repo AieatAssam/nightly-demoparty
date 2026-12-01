@@ -1,0 +1,285 @@
+{
+  "timestamp": "2026-12-01T19:28:11.341Z",
+  "preset_override": null,
+  "dominant_emotions": [
+    {
+      "label": "interest",
+      "intensity": 0.735
+    },
+    {
+      "label": "joy",
+      "intensity": 0.731
+    },
+    {
+      "label": "surprise",
+      "intensity": 0.405
+    },
+    {
+      "label": "boredom",
+      "intensity": 0.074
+    },
+    {
+      "label": "distress",
+      "intensity": 0.026
+    }
+  ],
+  "pad": {
+    "pleasure": 0.388,
+    "arousal": 0.473,
+    "dominance": 0.297
+  },
+  "neurochemistry": {
+    "dopamine": 1,
+    "noradrenaline": 1,
+    "serotonin": 0.967,
+    "cortisol": 0.297,
+    "oxytocin": 0.425,
+    "opioids": 1
+  },
+  "drives": {
+    "novelty": 0,
+    "social": 1,
+    "fatigue": 0
+  },
+  "derived_signals": {
+    "interest": 0.735,
+    "boredom": 0.074,
+    "frustration": 0.414
+  },
+  "likes": [
+    {
+      "topic": "tiling-geometry",
+      "score": 0.599
+    },
+    {
+      "topic": "simulation",
+      "score": 0.546
+    },
+    {
+      "topic": "physics",
+      "score": 0.453
+    },
+    {
+      "topic": "grammar",
+      "score": 0.369
+    },
+    {
+      "topic": "flow-threshold",
+      "score": 0.291
+    },
+    {
+      "topic": "diagonal-bands",
+      "score": 0.29
+    },
+    {
+      "topic": "side-branch-defect",
+      "score": 0.271
+    },
+    {
+      "topic": "fluid-wake",
+      "score": 0.269
+    },
+    {
+      "topic": "golden-ratio",
+      "score": 0.268
+    },
+    {
+      "topic": "stagnant-interior",
+      "score": 0.262
+    },
+    {
+      "topic": "toppling-cascade",
+      "score": 0.262
+    },
+    {
+      "topic": "tip-speed-radius-lock",
+      "score": 0.261
+    },
+    {
+      "topic": "abelian-property",
+      "score": 0.258
+    },
+    {
+      "topic": "tip-instability",
+      "score": 0.254
+    },
+    {
+      "topic": "topological-neighbours",
+      "score": 0.254
+    },
+    {
+      "topic": "escapement-timing",
+      "score": 0.252
+    },
+    {
+      "topic": "flow-set-form",
+      "score": 0.252
+    },
+    {
+      "topic": "substitution-rules",
+      "score": 0.251
+    },
+    {
+      "topic": "pile-growth",
+      "score": 0.25
+    },
+    {
+      "topic": "periodicity",
+      "score": 0.248
+    },
+    {
+      "topic": "band-pitch",
+      "score": 0.246
+    },
+    {
+      "topic": "euclidean-rhythm-distribution",
+      "score": 0.244
+    },
+    {
+      "topic": "even-spacing",
+      "score": 0.243
+    },
+    {
+      "topic": "shade-light-split",
+      "score": 0.243
+    },
+    {
+      "topic": "growth-latency",
+      "score": 0.238
+    },
+    {
+      "topic": "svg-motion",
+      "score": 0.234
+    },
+    {
+      "topic": "growth-shells",
+      "score": 0.233
+    },
+    {
+      "topic": "avalanche-cascade",
+      "score": 0.232
+    },
+    {
+      "topic": "iterated-map",
+      "score": 0.232
+    },
+    {
+      "topic": "branch-thinning",
+      "score": 0.23
+    },
+    {
+      "topic": "optics-light",
+      "score": 0.23
+    },
+    {
+      "topic": "bjorklund-algorithm",
+      "score": 0.224
+    },
+    {
+      "topic": "tine-deformation",
+      "score": 0.222
+    },
+    {
+      "topic": "edge-exposure",
+      "score": 0.22
+    },
+    {
+      "topic": "pleat-compression",
+      "score": 0.22
+    },
+    {
+      "topic": "fractal-pattern",
+      "score": 0.216
+    },
+    {
+      "topic": "particle-system",
+      "score": 0.212
+    },
+    {
+      "topic": "self-organised-criticality-sandpiles",
+      "score": 0.211
+    },
+    {
+      "topic": "aperiodicity",
+      "score": 0.202
+    },
+    {
+      "topic": "six-fold-symmetry",
+      "score": 0.202
+    },
+    {
+      "topic": "comb-pass",
+      "score": 0.194
+    },
+    {
+      "topic": "layered-rings",
+      "score": 0.194
+    },
+    {
+      "topic": "interleaving",
+      "score": 0.192
+    },
+    {
+      "topic": "pole-wrap-setup",
+      "score": 0.19
+    },
+    {
+      "topic": "stable-threshold",
+      "score": 0.19
+    },
+    {
+      "topic": "recursive-branching",
+      "score": 0.188
+    },
+    {
+      "topic": "boundary-layer",
+      "score": 0.184
+    },
+    {
+      "topic": "cellular-automaton",
+      "score": 0.184
+    },
+    {
+      "topic": "convection-regimes",
+      "score": 0.171
+    },
+    {
+      "topic": "ratchet-stepping",
+      "score": 0.171
+    }
+  ],
+  "dislikes": [
+    {
+      "topic": "interactive-toy",
+      "score": -0.135
+    }
+  ],
+  "creative_parameters": {
+    "tempo_density_cut_rate": {
+      "level": "high",
+      "value": 0.736,
+      "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+    },
+    "palette_warmth_consonance_symmetry": {
+      "level": "warm-consonant",
+      "value": 0.388,
+      "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+    },
+    "scale_contrast_camera": {
+      "level": "measured",
+      "value": 0.297,
+      "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+    },
+    "technical_risk_budget": {
+      "level": "moderate",
+      "value": 0.735,
+      "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+    },
+    "boredom_force_unused_30d": false,
+    "frustration_scope_polish_weight": {
+      "shrink_scope": false,
+      "polish_weight_boost": 0.414,
+      "guidance": "Normal scope: polish weight follows the usual rubric."
+    }
+  }
+}

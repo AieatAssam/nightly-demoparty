@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Euclidean Rhythm: Even Polygon Settle</title>
+<style>html,body{margin:0;height:100%;background:#e4dccd;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+#c{position:fixed;left:24px;bottom:18px;font:13px Georgia,serif;color:#33403a;letter-spacing:.04em}</style></head>
+<body><canvas id="v"></canvas><div id="c">E(k,16) &middot; Bjorklund column transfer</div>
+<script type="module">
+const cv=document.getElementById('v'),g=cv.getContext('2d');
+const W=1280,H=720;cv.width=W;cv.height=H;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,SP=RM?0.2:1;
+const N=16,INK='#33403a',CR='#e4dccd',LI='#8d6fb8',EM='#2f9c7a';
+function bj(k,n){let a=[],b=[];for(let i=0;i<k;i++)a.push([1]);for(let i=0;i<n-k;i++)b.push([0]);
+while(b.length>1){const m=Math.min(a.length,b.length),na=[];for(let i=0;i<m;i++)na.push(a[i].concat(b[i]));const r=a.length>m?a.slice(m):b.slice(m);a=na;b=r;}
+const s=a.concat(b).flat(),o=[];s.forEach((v,i)=>{if(v)o.push(i)});return o;}
+// acts: [start, k, slots]
+const acts=[[0,3,[0,1,2]],[2.6,3,bj(3,N)],[5,5,bj(5,N)],[10,7,bj(7,N)],[15,5,bj(5,N)]];
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function slotsAt(t){let i=0;while(i+1<acts.length&&t>=acts[i+1][0])i++;
+const cur=acts[i];if(i===0)return cur[2].slice();const prev=acts[i-1],e=ease((t-cur[0])/1.6);
+const ko=prev[1],kn=cur[1];const out=[];for(let j=0;j<kn;j++){const a=prev[2][Math.min(ko-1,Math.floor(j*ko/kn))];let b=cur[2][j];let d=b-a;if(d>8)d-=16;if(d<-8)d+=16;out.push(a+d*e);}return out;}
+const lerp=(a,b,x)=>a+(b-a)*x;
+function scaleAt(t){if(t<5)return .45;if(t<10)return lerp(.45,.6,ease((t-5)/2));if(t<15)return lerp(.6,.8,ease((t-10)/2));return lerp(.8,.7,ease((t-15)/4));}
+function hatch(cx,cy,R,ang,sp,off,col,lw){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();const c=Math.cos(ang),s=Math.sin(ang);
+for(let d=-R+((off%sp)+sp)%sp;d<R;d+=sp){const h=Math.sqrt(Math.max(0,R*R-d*d));g.moveTo(cx+c*d-s*h,cy+s*d+c*h);g.lineTo(cx+c*d+s*h,cy+s*d-c*h);}g.stroke();}
+function frame(now){const t=(now-t0)/1000*SP;
+const cy=H*(t<15?0.45:lerp(.45,.44,ease((t-15)/4))),cx=W/2;const R=H*scaleAt(t)/2;
+const rot=t<17?t*0.35:17*0.35+(1-Math.exp(-(t-17)*1.5))*0.25+Math.sin(t*0.7)*0.02;
+g.fillStyle=CR;g.fillRect(0,0,W,H);
+// tonal ground hatch: shaded half, deepening at climax
+const dark=t<10?0.25:t<15?lerp(.25,.75,ease((t-10)/3)):lerp(.75,.45,ease((t-15)/3));
+g.save();g.beginPath();g.rect(0,0,W,H*0.88);g.clip();
+hatch(cx,cy,900,0.8+rot*0.1,7,t*14,'rgba(51,64,58,'+(dark*0.55)+')',1.4);
+if(t>9)hatch(cx,cy,900,-0.8-rot*0.1,9,-t*11,'rgba(141,111,184,'+(dark*0.5)+')',1.2);
+g.restore();
+// cream disc inside ring with shaded arc hatch
+g.fillStyle=CR;g.beginPath();g.arc(cx,cy,R*1.08,0,7);g.fill();
+g.save();g.beginPath();g.arc(cx,cy,R*1.08,0,7);g.arc(cx+R*0.25*Math.cos(rot),cy+R*0.25*Math.sin(rot),R*0.98,0,7,true);g.clip();
+hatch(cx,cy,R*1.1,rot+1.2,4,t*20,'rgba(51,64,58,'+(0.3+dark*0.5)+')',1);g.restore();
+const sl=slotsAt(t),k=sl.length;
+const pt=s=>{const a=s/N*Math.PI*2-Math.PI/2+rot;return[cx+Math.cos(a)*R,cy+Math.sin(a)*R];};
+const P=sl.map(pt);const greenMix=ease((t-15.5)/2);const chordCol=greenMix>0.5?EM:INK;
+// polygon interior hatch
+g.save();g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.clip();
+g.fillStyle=greenMix>0?'rgba(47,156,122,'+(0.12+0.25*greenMix)+')':'rgba(141,111,184,0.18)';g.fillRect(0,0,W,H);
+hatch(cx,cy,R,-rot*2+0.4,5,t*30,t>15?EM:LI,1.3);if(t>10)hatch(cx,cy,R,rot*2+2,6,-t*24,INK,0.8);g.restore();
+// all pairwise chords (thin) and neighbour chords (thick)
+g.strokeStyle='rgba(51,64,58,0.35)';g.lineWidth=1;g.beginPath();
+for(let i=0;i<k;i++)for(let j=i+2;j<k;j++){if(i===0&&j===k-1)continue;g.moveTo(P[i][0],P[i][1]);g.lineTo(P[j][0],P[j][1]);}g.stroke();
+const lw=t<10?2:t<15?lerp(2,5,ease((t-10)/2)):lerp(5,3.5,ease(t-15));
+g.strokeStyle=chordCol;g.lineWidth=lw;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke();
+// ring + slot ticks
+g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+const step=Math.floor(t/0.34)%N;
+for(let s=0;s<N;s++){const a=s/N*Math.PI*2-Math.PI/2+rot,c=Math.cos(a),sn=Math.sin(a);g.lineWidth=s===step?4:2;g.strokeStyle=s===step?LI:INK;
+g.beginPath();g.moveTo(cx+c*R*0.93,cy+sn*R*0.93);g.lineTo(cx+c*R*1.07,cy+sn*R*1.07);g.stroke();}
+// playhead arm
+const pa=(t/0.34)/N*Math.PI*2-Math.PI/2+rot;g.strokeStyle='rgba(51,64,58,0.5)';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(pa)*R*1.12,cy+Math.sin(pa)*R*1.12);g.stroke();
+// onsets
+const rd=Math.max(7,R*0.045);
+P.forEach((p,i)=>{const near=Math.abs(((sl[i]-(t/0.34)%N)+N+8)%N-8);const glow=Math.max(0,1-near/1.5);
+g.fillStyle='rgba(141,111,184,0.3)';g.beginPath();g.arc(p[0],p[1],rd*(1.6+glow*0.8),0,7);g.fill();
+g.fillStyle=t>15.5?EM:LI;g.beginPath();g.arc(p[0],p[1],rd,0,7);g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();
+g.fillStyle=CR;g.beginPath();g.arc(p[0]-rd*0.3,p[1]-rd*0.3,rd*0.3,0,7);g.fill();});
+// margin label
+g.fillStyle=CR;g.fillRect(0,H*0.88,W,H*0.12);g.fillStyle=INK;g.font='22px Georgia,serif';g.textAlign='right';
+g.fillText('E('+acts.reduce((a,x)=>t>=x[0]?x[1]:a,3)+',16)',W-32,H-30);
+requestAnimationFrame(frame);}
+const t0=performance.now();requestAnimationFrame(frame);
+</script></body></html>

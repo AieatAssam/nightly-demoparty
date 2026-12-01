@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Euclidean Rhythm: Onsets Settling into an Even Polygon</title>
+<style>*{margin:0}html,body{height:100%;overflow:hidden;background:#e4dccd}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const SP = RM.matches ? 0.2 : 1;
+const CREAM = '#e4dccd', INK = [51, 64, 58], LILAC = [141, 111, 184], EMER = [47, 156, 122];
+const N = 16, TAU = Math.PI * 2, CUTS = [5, 10, 15], KS = [3, 5, 7, 5];
+const CY_K = [[0, .45], [5, .45], [6.5, .6], [9.5, .6], [11, .46], [20, .46]];
+const R_K = [[0, .2], [5, .2], [6.5, .24], [9.5, .24], [11, .38], [15, .38], [20, .34]];
+const HA_K = [[0, .5], [5, .6], [10, 1], [15, .8], [20, .7]];
+const EM_K = [[0, 0], [14, 0], [19, 1], [30, 1]];
+const mod = v => ((v % N) + N) % N;
+const wrap = d => mod(d + N / 2) - N / 2;
+const clamp = v => Math.min(1, Math.max(0, v));
+const sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const rgb = (c, a = 1) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
+const mix = (a, b, t) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
+function kf(ks, t) {
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) {
+    if (t <= ks[i][0]) { const a = ks[i - 1], b = ks[i]; return a[1] + (b[1] - a[1]) * sm((t - a[0]) / (b[0] - a[0])); }
+  }
+  return ks[ks.length - 1][1];
+}
+
+// Bjorklund column-transfer: returns ascending onset slot indices of E(k, n).
+function bjork(k, n) {
+  let a = [], b = [];
+  for (let i = 0; i < k; i++) a.push([1]);
+  for (let i = 0; i < n - k; i++) b.push([0]);
+  while (Math.min(a.length, b.length) > 1) {
+    if (a.length > b.length) {
+      const m = b.length, t = a.slice(a.length - m);
+      for (let i = 0; i < m; i++) b[i] = b[i].concat(t[i]);
+      a = a.slice(0, a.length - m);
+    } else {
+      const m = a.length, t = b.slice(b.length - m);
+      for (let i = 0; i < m; i++) a[i] = a[i].concat(t[i]);
+      b = b.slice(0, b.length - m);
+    }
+  }
+  const seq = [].concat(...a, ...b), P = [];
+  seq.forEach((v, i) => { if (v) P.push(i); });
+  return P;
+}
+
+// Onsets: x = current slot position (float), tg = assigned slot, s = size, d = dying.
+let on = [{ x: 0, tg: 0, s: 1, d: false, hit: -9 }, { x: 1, tg: 1, s: 1, d: false, hit: -9 }, { x: 2, tg: 2, s: 1, d: false, hit: -9 }];
+let T = 0, last = -1, th = 0, curK = 3, lastStep = -1, W = 0, H = 0;
+
+// Assign the Bjorklund slots for k onsets, choosing the rotation and matching that move onsets least.
+function setK(kk) {
+  const al = on.filter(o => !o.d);
+  while (al.length < kk) { const o = { x: al[0].x, tg: al[0].x, s: 0, d: false, hit: -9 }; on.push(o); al.push(o); }
+  while (al.length > kk) { al.sort((p, q) => mod(p.x) - mod(q.x)); al.pop().d = true; }
+  al.sort((p, q) => mod(p.x) - mod(q.x));
+  const P = bjork(kk, N);
+  let best = 1e9, br = 0, bs = 0;
+  for (let r = 0; r < N; r++) for (let s = 0; s < kk; s++) {
+    let c = 0;
+    for (let j = 0; j < kk; j++) {
+      const d = Math.abs(mod(al[(j + s) % kk].x) - ((P[j] + r) % N));
+      c += Math.min(d, N - d);
+    }
+    if (c < best) { best = c; br = r; bs = s; }
+  }
+  for (let j = 0; j < kk; j++) {
+    const o = al[(j + bs) % kk];
+    o.tg = o.x + wrap((P[j] + br) - mod(o.x));
+  }
+}
+
+function step(dt) {
+  for (const o of on) {
+    o.x += (o.tg - o.x) * (1 - Math.exp(-dt * 2.6));
+    o.s += ((o.d ? 0 : 1) - o.s) * (1 - Math.exp(-dt * (o.d ? 4 : 3)));
+  }
+  on = on.filter(o => !(o.d && o.s < 0.02));
+}
+
+// Point on the ring at slot position x and radius rad.
+function P2(x, rad, cx, cy) {
+  const a = th - Math.PI / 2 + x * TAU / N;
+  return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad];
+}
+
+function clipCres(cx, cy, Rh, ox, oy, rb) {
+  ctx.beginPath();
+  ctx.arc(cx, cy, Rh, 0, TAU);
+  ctx.moveTo(cx + ox + rb, cy + oy);
+  ctx.arc(cx + ox, cy + oy, rb, 0, TAU, true);
+  ctx.clip('nonzero');
+}
+
+// Parallel hatch lines: sg=1 gives '/' lines (x+y=k), sg=-1 gives '\' lines (x-y=k).
+function hatchFam(sg, cx, cy, Rh) {
+  ctx.beginPath();
+  for (let k = -2 * Rh; k <= 2 * Rh; k += 8.5) {
+    ctx.moveTo(cx + k + sg * 2 * Rh, cy - 2 * Rh);
+    ctx.lineTo(cx + k - sg * 2 * Rh, cy + 2 * Rh);
+  }
+  ctx.stroke();
+}
+
+function draw(R, cx, cy, hA, k) {
+  const Rh = R * 0.95, Lx = -0.6, Ly = -0.8;
+  ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+  ctx.lineCap = 'round';
+
+  // Layer 1: tonal hatch on the far side of the disc (cross-hatch layer)
+  ctx.save();
+  clipCres(cx, cy, Rh, 0.2 * Rh * Lx, 0.2 * Rh * Ly, 0.8 * Rh);
+  ctx.strokeStyle = rgb(LILAC, 0.5 * hA); ctx.lineWidth = 1.1;
+  hatchFam(1, cx, cy, Rh);
+  ctx.restore();
+
+  // Layer 2: deeper tone, both hatch directions
+  ctx.save();
+  clipCres(cx, cy, Rh, 0.05 * Rh * Lx, 0.05 * Rh * Ly, 0.95 * Rh);
+  ctx.strokeStyle = rgb(INK, 0.3 * hA); ctx.lineWidth = 1.1;
+  hatchFam(1, cx, cy, Rh);
+  hatchFam(-1, cx, cy, Rh);
+  ctx.restore();
+
+  // Slot ring and 16 slot ticks
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU);
+  ctx.strokeStyle = rgb(INK, 0.25); ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath();
+  for (let s = 0; s < N; s++) {
+    const a = th - Math.PI / 2 + s * TAU / N, c = Math.cos(a), sn = Math.sin(a);
+    ctx.moveTo(cx + c * (R + 10), cy + sn * (R + 10));
+    ctx.lineTo(cx + c * (R + 18), cy + sn * (R + 18));
+  }
+  ctx.strokeStyle = rgb(INK, 0.55); ctx.lineWidth = 1.5; ctx.stroke();
+
+  // Chords between neighbouring onsets form the k-gon
+  const al = on.filter(o => !o.d).sort((p, q) => mod(p.x) - mod(q.x));
+  const col = mix(INK, EMER, kf(EM_K, T));
+  ctx.beginPath();
+  for (let j = 0; j < al.length; j++) {
+    const a = P2(mod(al[j].x), R, cx, cy), b = P2(mod(al[(j + 1) % al.length].x), R, cx, cy);
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  }
+  ctx.strokeStyle = rgb(col, 0.9); ctx.lineWidth = 1.6; ctx.stroke();
+
+  // Onsets, with a short bump when the playhead passes their slot
+  for (const o of on) {
+    const p = P2(o.x, R, cx, cy);
+    const bump = Math.max(0, 1 - (T - o.hit) / 0.3);
+    const r = Math.max(0.01, 9 * o.s * (1 + 0.35 * bump));
+    ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU);
+    ctx.fillStyle = rgb(LILAC); ctx.fill();
+    ctx.strokeStyle = rgb(INK); ctx.lineWidth = 1.2; ctx.stroke();
+  }
+
+  // Playhead: 0.34 s grid step
+  const ph = Math.floor(T / 0.34) % N, q = P2(ph, R + 30, cx, cy);
+  ctx.beginPath(); ctx.arc(q[0], q[1], 3.5, 0, TAU);
+  ctx.fillStyle = rgb(EMER); ctx.fill();
+
+  // Small readout in the top-left margin
+  ctx.fillStyle = rgb(INK); ctx.font = '14px ui-monospace,Menlo,monospace';
+  ctx.fillText(`E(${k},${N})`, 24, 34);
+}
+
+function frame(ms) {
+  if (last < 0) last = ms;
+  const dt = Math.min((ms - last) / 1000, 0.5) * SP;
+  last = ms; T += dt;
+  const c = CUTS.filter(x => T >= x).length, kk = KS[c];
+  if (kk !== curK) { curK = kk; setK(kk); }
+  const w = sm(clamp((T - 15) / 5));
+  th += dt * (0.2 - 0.14 * w);
+  step(dt);
+  const st = Math.floor(T / 0.34);
+  if (st !== lastStep) {
+    lastStep = st;
+    const sl = st % N;
+    for (const o of on) if (!o.d && Math.round(mod(o.x)) % N === sl) o.hit = T;
+  }
+  const R = kf(R_K, T) * H, cy = kf(CY_K, T) * H, cx = W / 2;
+  draw(R, cx, cy, kf(HA_K, T), curK);
+  requestAnimationFrame(frame);
+}
+
+function size() { cv.width = W = innerWidth; cv.height = H = innerHeight; }
+addEventListener('resize', size);
+size();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

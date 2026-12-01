@@ -1,0 +1,85 @@
+{
+  "topic": "Euclidean rhythm E(k,n): k onsets spread as evenly as possible over n steps, built by Euclid-style repeated subtraction (Bjorklund's algorithm)",
+  "domain": "euclidean-rhythm-distribution",
+  "wildcard_chosen": false,
+  "summary": "Euclidean rhythms place k onsets among n steps as evenly as possible. Bjorklund's algorithm builds them by repeatedly moving trailing columns, mirroring Euclid's GCD subtraction. Later studies list over forty traditional world timelines that match them. The set is unique up to rotation for maximal evenness, is closed under swapping notes and rests, and repeats with period n/gcd(k,n). A designer can watch a sparse ring of n slots settle into a near-regular polygon, split into interleaved sub-rings, and lock into a loop.",
+  "facts": [
+    {
+      "claim": "Euclidean rhythm distributes k beats within n time steps so that the beats in the resulting rhythm are as equidistant as possible.",
+      "source_url": "https://en.wikipedia.org/wiki/Euclidean_rhythm",
+      "source_title": "Euclidean rhythm"
+    },
+    {
+      "claim": "Euclidean rhythms are the unique rhythms that maximize the summed pairwise Euclidean distances between points on the circle; up to rotation there is a unique such rhythm.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/0705.4085",
+      "source_title": "The Distance Geometry of Music"
+    },
+    {
+      "claim": "The paper's abstract says Euclidean rhythms encompass over forty timelines of traditional world music, and section 2.4 lists more than 40 such rhythms.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/0705.4085",
+      "source_title": "The Distance Geometry of Music"
+    },
+    {
+      "claim": "Bjorklund's algorithm produces a rhythm of length N containing k onsets spaced as evenly as possible among the N-k offs.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/2206.12421",
+      "source_title": "On The Euclidean Algorithm: Rhythm Without Recursion"
+    },
+    {
+      "claim": "Lemma 3 states that the set of Euclidean rhythms is invariant under swapping note and rest symbols, and that Euclidean rhythms distribute their rests in the same manner as their notes.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/2206.12421",
+      "source_title": "On The Euclidean Algorithm: Rhythm Without Recursion"
+    },
+    {
+      "claim": "A Euclidean rhythm E(k,N) has a minimal period of N/gcd(k,N).",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/2206.12421",
+      "source_title": "On The Euclidean Algorithm: Rhythm Without Recursion"
+    },
+    {
+      "claim": "Toussaint's 2005 paper says the structure of the Euclidean algorithm generates very efficiently a large family of rhythms used as timelines (ostinatos), in sub-Saharan African music in particular and world music in general.",
+      "source_url": "https://archive.bridgesmathart.org/2005/bridges2005-47.html",
+      "source_title": "Renaissance Banff: Mathematics, Music, Art, Culture"
+    },
+    {
+      "claim": "The Euclidean rhythm method is said to generate almost all of the most important world music rhythms, except some Indian talas.",
+      "source_url": "https://en.wikipedia.org/wiki/Euclidean_rhythm",
+      "source_title": "Euclidean rhythm"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "gcd-period ring fold",
+      "description": "E(k,n) repeats with minimal period n/gcd(k,n), so the full ring of n steps is gcd(k,n) identical copies of one shorter cell. Cause: the onsets split evenly across the copies.",
+      "render_or_sonify_hint": "Draw n tick marks on a circle; show gcd(k,n) identical arcs of length n/gcd(k,n) repeating around the ring, with the k onset dots placed the same way in each arc."
+    },
+    {
+      "name": "evenness polygon settle",
+      "description": "Maximal evenness chooses onset positions that maximise the summed pairwise chord distance between onsets, so the k onsets form the most regular polygon the n-slot grid allows.",
+      "render_or_sonify_hint": "Sparse dots on a ring of n slots join with thin lines into a near-regular k-gon; as k rises the polygon fills out, with no jitter and no random placement."
+    },
+    {
+      "name": "column-transfer stack",
+      "description": "Bjorklund's algorithm starts from k one-blocks and n-k zero-blocks, then repeatedly moves the trailing columns to the bottom, the same repeated subtraction Euclid uses for the GCD. Each pass shortens the remainder.",
+      "render_or_sonify_hint": "Stacked rows of ones and zeros; each step peels the right-hand columns off and drops them beneath the stack, so the stack shrinks row by row like the GCD subtraction."
+    },
+    {
+      "name": "note-rest swap mirror",
+      "description": "Swapping onsets with rests maps the set of Euclidean rhythms onto itself, so the rests of E(k,n) are spaced as evenly as its onsets.",
+      "render_or_sonify_hint": "Two rings side by side: left ring shows onsets, right ring shows rests; a toggle swaps the colours, and the even spacing stays identical on both."
+    },
+    {
+      "name": "back-substitution cascade",
+      "description": "The construction recursively concatenates shorter Euclidean rhythms, so each stage splits one pattern into sub-patterns that interleave, and the final stage locks them into one even ring. This is the piece's time axis.",
+      "render_or_sonify_hint": "Over 20 seconds a ring starts as one long sparse pattern, splits into two or three interleaved sub-rings, then merges and locks into the final evenly spaced ring."
+    }
+  ],
+  "open_questions": [
+    "Which of the forty-plus listed world timelines are exact E(k,n) matches, and which are close variants?",
+    "What rule governs the Indian talas that the Wikipedia summary says the method does not generate?",
+    "Should the loop length be a multiple of n/gcd(k,n) so the period is visible to a viewer?"
+  ],
+  "surprise": {
+    "score": 58,
+    "justification": "A generalist expects a rhythm generator to be arbitrary or random. Instead a simple GCD-style subtraction gives provably most-even onset sets that match dozens of traditional timelines."
+  },
+  "dataset": null
+}

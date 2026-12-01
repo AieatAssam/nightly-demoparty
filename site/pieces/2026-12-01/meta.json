@@ -1,0 +1,991 @@
+{
+  "date": "2026-12-01",
+  "status": "shelved",
+  "reason": "No attempt passed the hard gates (attempt 1: motion, development, novelty_histogram; attempt 2: motion, development, novelty_histogram; attempt 3: novelty_histogram).",
+  "publish_threshold": 72,
+  "best_attempt": 1,
+  "plan": {
+    "date": "2026-12-01",
+    "compo": "simulation",
+    "size_budget_bytes": 24576,
+    "constraint": null,
+    "domain": "euclidean-rhythm-distribution",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length",
+        "recursive substitution tiling",
+        "generation shell reveal",
+        "kite-dart count bars"
+      ],
+      "domains": [
+        "ebru-marbling-combs",
+        "anchor-escapement-impulse",
+        "shibori-resist-folds",
+        "coral-accretion-morphology",
+        "self-organised criticality sandpiles",
+        "dendritic-solidification",
+        "penrose-inflation"
+      ],
+      "palette_hexes": [
+        "#f1e4ea",
+        "#d7788a",
+        "#7d3c5a",
+        "#f0c24a",
+        "#4a2418",
+        "#8a5a2b",
+        "#d4b27a",
+        "#e8452c",
+        "#1f3a5f",
+        "#5e7fa8",
+        "#a8b06a",
+        "#c98a5a",
+        "#f6eedc",
+        "#c9bf98",
+        "#8fa592",
+        "#4f6b63",
+        "#2f3e4c",
+        "#b5476a",
+        "#f2c9a0",
+        "#d9703f",
+        "#6e5a3c",
+        "#d8a193",
+        "#b8665a",
+        "#7a2636"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-12-01",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Euclidean rhythm E(k,n): k onsets spread as evenly as possible over n steps, built by Euclid-style repeated subtraction (Bjorklund's algorithm)",
+    "domain": "euclidean-rhythm-distribution",
+    "wildcard_chosen": false,
+    "summary": "Euclidean rhythms place k onsets among n steps as evenly as possible. Bjorklund's algorithm builds them by repeatedly moving trailing columns, mirroring Euclid's GCD subtraction. Later studies list over forty traditional world timelines that match them. The set is unique up to rotation for maximal evenness, is closed under swapping notes and rests, and repeats with period n/gcd(k,n). A designer can watch a sparse ring of n slots settle into a near-regular polygon, split into interleaved sub-rings, and lock into a loop.",
+    "facts": [
+      {
+        "claim": "Euclidean rhythm distributes k beats within n time steps so that the beats in the resulting rhythm are as equidistant as possible.",
+        "source_url": "https://en.wikipedia.org/wiki/Euclidean_rhythm",
+        "source_title": "Euclidean rhythm"
+      },
+      {
+        "claim": "Euclidean rhythms are the unique rhythms that maximize the summed pairwise Euclidean distances between points on the circle; up to rotation there is a unique such rhythm.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/0705.4085",
+        "source_title": "The Distance Geometry of Music"
+      },
+      {
+        "claim": "The paper's abstract says Euclidean rhythms encompass over forty timelines of traditional world music, and section 2.4 lists more than 40 such rhythms.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/0705.4085",
+        "source_title": "The Distance Geometry of Music"
+      },
+      {
+        "claim": "Bjorklund's algorithm produces a rhythm of length N containing k onsets spaced as evenly as possible among the N-k offs.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/2206.12421",
+        "source_title": "On The Euclidean Algorithm: Rhythm Without Recursion"
+      },
+      {
+        "claim": "Lemma 3 states that the set of Euclidean rhythms is invariant under swapping note and rest symbols, and that Euclidean rhythms distribute their rests in the same manner as their notes.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/2206.12421",
+        "source_title": "On The Euclidean Algorithm: Rhythm Without Recursion"
+      },
+      {
+        "claim": "A Euclidean rhythm E(k,N) has a minimal period of N/gcd(k,N).",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/2206.12421",
+        "source_title": "On The Euclidean Algorithm: Rhythm Without Recursion"
+      },
+      {
+        "claim": "Toussaint's 2005 paper says the structure of the Euclidean algorithm generates very efficiently a large family of rhythms used as timelines (ostinatos), in sub-Saharan African music in particular and world music in general.",
+        "source_url": "https://archive.bridgesmathart.org/2005/bridges2005-47.html",
+        "source_title": "Renaissance Banff: Mathematics, Music, Art, Culture"
+      },
+      {
+        "claim": "The Euclidean rhythm method is said to generate almost all of the most important world music rhythms, except some Indian talas.",
+        "source_url": "https://en.wikipedia.org/wiki/Euclidean_rhythm",
+        "source_title": "Euclidean rhythm"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "gcd-period ring fold",
+        "description": "E(k,n) repeats with minimal period n/gcd(k,n), so the full ring of n steps is gcd(k,n) identical copies of one shorter cell. Cause: the onsets split evenly across the copies.",
+        "render_or_sonify_hint": "Draw n tick marks on a circle; show gcd(k,n) identical arcs of length n/gcd(k,n) repeating around the ring, with the k onset dots placed the same way in each arc."
+      },
+      {
+        "name": "evenness polygon settle",
+        "description": "Maximal evenness chooses onset positions that maximise the summed pairwise chord distance between onsets, so the k onsets form the most regular polygon the n-slot grid allows.",
+        "render_or_sonify_hint": "Sparse dots on a ring of n slots join with thin lines into a near-regular k-gon; as k rises the polygon fills out, with no jitter and no random placement."
+      },
+      {
+        "name": "column-transfer stack",
+        "description": "Bjorklund's algorithm starts from k one-blocks and n-k zero-blocks, then repeatedly moves the trailing columns to the bottom, the same repeated subtraction Euclid uses for the GCD. Each pass shortens the remainder.",
+        "render_or_sonify_hint": "Stacked rows of ones and zeros; each step peels the right-hand columns off and drops them beneath the stack, so the stack shrinks row by row like the GCD subtraction."
+      },
+      {
+        "name": "note-rest swap mirror",
+        "description": "Swapping onsets with rests maps the set of Euclidean rhythms onto itself, so the rests of E(k,n) are spaced as evenly as its onsets.",
+        "render_or_sonify_hint": "Two rings side by side: left ring shows onsets, right ring shows rests; a toggle swaps the colours, and the even spacing stays identical on both."
+      },
+      {
+        "name": "back-substitution cascade",
+        "description": "The construction recursively concatenates shorter Euclidean rhythms, so each stage splits one pattern into sub-patterns that interleave, and the final stage locks them into one even ring. This is the piece's time axis.",
+        "render_or_sonify_hint": "Over 20 seconds a ring starts as one long sparse pattern, splits into two or three interleaved sub-rings, then merges and locks into the final evenly spaced ring."
+      }
+    ],
+    "open_questions": [
+      "Which of the forty-plus listed world timelines are exact E(k,n) matches, and which are close variants?",
+      "What rule governs the Indian talas that the Wikipedia summary says the method does not generate?",
+      "Should the loop length be a multiple of n/gcd(k,n) so the period is visible to a viewer?"
+    ],
+    "surprise": {
+      "score": 58,
+      "justification": "A generalist expects a rhythm generator to be arbitrary or random. Instead a simple GCD-style subtraction gives provably most-even onset sets that match dozens of traditional timelines."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-01T19:28:11.341Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.735
+      },
+      {
+        "label": "joy",
+        "intensity": 0.731
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.405
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.074
+      },
+      {
+        "label": "distress",
+        "intensity": 0.026
+      }
+    ],
+    "pad": {
+      "pleasure": 0.388,
+      "arousal": 0.473,
+      "dominance": 0.297
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.967,
+      "cortisol": 0.297,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.735,
+      "boredom": 0.074,
+      "frustration": 0.414
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.599
+      },
+      {
+        "topic": "simulation",
+        "score": 0.546
+      },
+      {
+        "topic": "physics",
+        "score": 0.453
+      },
+      {
+        "topic": "grammar",
+        "score": 0.369
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.291
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.29
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.271
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.269
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.268
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.262
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.262
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.261
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.258
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.254
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.254
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.252
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.252
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.251
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.25
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.248
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.246
+      },
+      {
+        "topic": "euclidean-rhythm-distribution",
+        "score": 0.244
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.243
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.243
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.238
+      },
+      {
+        "topic": "svg-motion",
+        "score": 0.234
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.233
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.232
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.232
+      },
+      {
+        "topic": "branch-thinning",
+        "score": 0.23
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.23
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.224
+      },
+      {
+        "topic": "tine-deformation",
+        "score": 0.222
+      },
+      {
+        "topic": "edge-exposure",
+        "score": 0.22
+      },
+      {
+        "topic": "pleat-compression",
+        "score": 0.22
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.216
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.212
+      },
+      {
+        "topic": "self-organised-criticality-sandpiles",
+        "score": 0.211
+      },
+      {
+        "topic": "aperiodicity",
+        "score": 0.202
+      },
+      {
+        "topic": "six-fold-symmetry",
+        "score": 0.202
+      },
+      {
+        "topic": "comb-pass",
+        "score": 0.194
+      },
+      {
+        "topic": "layered-rings",
+        "score": 0.194
+      },
+      {
+        "topic": "interleaving",
+        "score": 0.192
+      },
+      {
+        "topic": "pole-wrap-setup",
+        "score": 0.19
+      },
+      {
+        "topic": "stable-threshold",
+        "score": 0.19
+      },
+      {
+        "topic": "recursive-branching",
+        "score": 0.188
+      },
+      {
+        "topic": "boundary-layer",
+        "score": 0.184
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.184
+      },
+      {
+        "topic": "convection-regimes",
+        "score": 0.171
+      },
+      {
+        "topic": "ratchet-stepping",
+        "score": 0.171
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.135
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.736,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.388,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.297,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.735,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.414,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "Euclidean Rhythm: Onsets Settling into an Even Polygon",
+    "concept": "A ring of 16 slots, with k onsets placed by Bjorklund's column-transfer rule, settles each Euclidean rhythm into the most even polygon the slots allow.",
+    "mechanism_embodied": {
+      "mechanism_name": "evenness polygon settle",
+      "how_visualised": "Onsets are dots on a ring of 16 slot ticks. Each onset draws thin dark chords to its neighbouring onsets, so the chords form a k-gon. Onsets glide to the slots that the Bjorklund rule assigns, so the polygon sharpens as k changes from three to seven and back to five. No onset position is random or jittered."
+    },
+    "discarded_obvious_idea": "Obvious: a step sequencer grid with lit squares flashing in a 4/4 pattern. Rejected: it shows boxes switching on, not the evenness rule, and a fixed grid hides the polygon.",
+    "compo": "simulation",
+    "constraint_honoured": null,
+    "techniques": [
+      "evenness polygon chord graph",
+      "Bjorklund column-transfer onset placement",
+      "Tonal cross-hatching as a second rendering layer"
+    ],
+    "novel_technique": "Tonal cross-hatching as a second rendering layer",
+    "technique_family": "network-graph",
+    "palette": [
+      "#e4dccd",
+      "#33403a",
+      "#8d6fb8",
+      "#2f9c7a"
+    ],
+    "motion_sound_plan": "High tempo: onsets step on a 0.34 s grid, with cuts at 5, 10 and 15 s plus accent flashes no faster than one per 0.34 s. Warm-consonant palette: cream ground, radial symmetry of the ring, consonant intervals. Measured framing: one damped pull-back from 15 s to 20 s. Tonal cross-hatching is the one unfamiliar layer on a 2D canvas base. No audio; constraint null.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Cream ground, a ring of 16 slot ticks centred at about 45 percent of frame height. At 2 s three lilac onsets sit bunched in one arc, joined by thin dark chords into an uneven triangle."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Onsets glide along the ring to their assigned slots. At 8 s five onsets form a near-regular pentagon of lilac dots and dark chords, ring at about 60 percent of frame height, centred, slot ticks visible."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "Climax: k rises from five to seven. Seven lilac onsets draw a heptagon filling about 80 percent of frame height, chords thicken, and a tonal hatch deepens on the shaded arc of the ring."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Resolution: the camera eases back to about 70 percent ring height. At 20 s five onsets settle into an emerald-chorded pentagon, rotation stops, and the bottom 12 percent of the frame stays empty for captions."
+      }
+    ],
+    "memorable_moment": "Seven lilac onsets settle into an even heptagon around a 16-slot ring, then the chords relax back to a pentagon.",
+    "self_declared_risk": "Chord lines and onset easing may overlap or jitter at small sizes, the hatch layer may cost frames on SwiftShader, and onset targets may drift from the exact Bjorklund positions.",
+    "liner_note": "Toussaint's 2005 paper argues that the Euclidean algorithm generates a large family of timelines used in sub-Saharan African music. A Euclidean rhythm E(k,n) places k onsets among n steps so that they are as equidistant as possible, and The Distance Geometry of Music shows that it maximises summed pairwise distances up to rotation. Here each onset joins its neighbours with thin ink chords, so the chords settle into a near-regular polygon. Onsets glide to their even slots as k rises from three to seven, and the ring returns to a five-onset polygon at the end. Each chord is drawn from the same rule, so nothing on screen is random."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-01/attempt-1/index.html",
+        "compo": "simulation",
+        "byte_size": 7252,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 29.9235,
+          "t8": 43.6625,
+          "t20": 48.5366,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.473,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 1.486,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 33.4,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "8890b0b0a8a08808",
+            "t8": "888890b0b0b0b008",
+            "t20": "88b0a0b0b0b09008"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0.000077,
+            0.000023,
+            0,
+            0,
+            0,
+            0.000246,
+            0.000049,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000722,
+            0.00009,
+            0,
+            0,
+            0.000034,
+            0.000317,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000871,
+            0,
+            0,
+            0.000047,
+            0.001961,
+            0.000027,
+            0,
+            0,
+            0.000152,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000432,
+            0.000066,
+            0,
+            0,
+            0.000647,
+            0.99424
+          ],
+          "min_hamming_distance": 12,
+          "min_histogram_distance": 0.138252,
+          "closest_date": "2026-11-23",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 0.6142,
+          "reduced_motion": 0.3653,
+          "ratio": 0.5949
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-01/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-01/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-01/attempt-1/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.473 is below 0.8: the piece looks static",
+            "measured": 0.473,
+            "threshold": 0.8
+          },
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 1.486 is below 2.5: the piece does not develop",
+            "measured": 1.486,
+            "threshold": 2.5
+          },
+          {
+            "gate": "novelty_histogram",
+            "message": "colour histogram matches a recent piece (closest: 2026-11-23): distance 0.1383",
+            "measured": 0.1383,
+            "threshold": 0.18
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-01/attempt-2/index.html",
+        "compo": "simulation",
+        "byte_size": 7505,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 26.688,
+          "t8": 66.3568,
+          "t20": 57.2816,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.4973,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 1.4289,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 33.4,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0890b8a8b0908888",
+            "t8": "088890b8a8a8b088",
+            "t20": "30a8e8ccc8e8b088"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0.000122,
+            0.000056,
+            0,
+            0,
+            0,
+            0.000045,
+            0.000031,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000816,
+            0.000073,
+            0,
+            0,
+            0.000032,
+            0.00068,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000937,
+            0,
+            0,
+            0.000133,
+            0.003444,
+            0.000006,
+            0,
+            0,
+            0.000201,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000843,
+            0.002672,
+            0,
+            0,
+            0.002298,
+            0.987612
+          ],
+          "min_hamming_distance": 17,
+          "min_histogram_distance": 0.138166,
+          "closest_date": "2026-11-23",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 0.8341,
+          "reduced_motion": 0.1234,
+          "ratio": 0.1479
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-01/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-01/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-01/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.497 is below 0.8: the piece looks static",
+            "measured": 0.4973,
+            "threshold": 0.8
+          },
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 1.429 is below 2.5: the piece does not develop",
+            "measured": 1.4289,
+            "threshold": 2.5
+          },
+          {
+            "gate": "novelty_histogram",
+            "message": "colour histogram matches a recent piece (closest: 2026-11-23): distance 0.1382",
+            "measured": 0.1382,
+            "threshold": 0.18
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-01/attempt-3/index.html",
+        "compo": "simulation",
+        "byte_size": 5330,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 152.2656,
+          "t8": 442.9026,
+          "t20": 852.6579,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 10.2651,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 19.3336,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 50,
+          "p90": 66.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "95336ae8e9b3660d",
+            "t8": "46b37170f071b325",
+            "t20": "f071f062f1737017"
+          },
+          "color_histogram": [
+            0.000021,
+            0,
+            0,
+            0,
+            0.002717,
+            0.002464,
+            0,
+            0,
+            0,
+            0.006966,
+            0.000726,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.007335,
+            0.000223,
+            0,
+            0,
+            0.00303,
+            0.010035,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.006456,
+            0,
+            0,
+            0.000251,
+            0.046661,
+            0.003286,
+            0,
+            0,
+            0.020702,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.008454,
+            0.004577,
+            0,
+            0,
+            0.102269,
+            0.773827
+          ],
+          "min_hamming_distance": 22,
+          "min_histogram_distance": 0.098906,
+          "closest_date": "2026-11-28",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 10.4533,
+          "reduced_motion": 6.1856,
+          "ratio": 0.5917
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-01/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-01/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-01/attempt-3/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "novelty_histogram",
+            "message": "colour histogram matches a recent piece (closest: 2026-11-28): distance 0.0989",
+            "measured": 0.0989,
+            "threshold": 0.18
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    }
+  ],
+  "liner_note": "Toussaint's 2005 paper argues that the Euclidean algorithm generates a large family of timelines used in sub-Saharan African music. A Euclidean rhythm E(k,n) places k onsets among n steps so that they are as equidistant as possible, and The Distance Geometry of Music shows that it maximises summed pairwise distances up to rotation. Here each onset joins its neighbours with thin ink chords, so the chords settle into a near-regular polygon. Onsets glide to their even slots as k rises from three to seven, and the ring returns to a five-onset polygon at the end. Each chord is drawn from the same rule, so nothing on screen is random.",
+  "screenshots": null,
+  "piece_rel_path": null
+}
