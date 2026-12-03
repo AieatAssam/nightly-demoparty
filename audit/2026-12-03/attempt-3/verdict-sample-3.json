@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 13,
+    "craft": 17,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 66,
+  "evidence": {
+    "mechanism": "shot-08s: about half the 84-slot ring is drawn as orange zigzag threads with a white highlighted path, and the counter reads row 50; by shot-20s the ring closes and the counter reads row 84, so the loop runs on screen.",
+    "ambition": "shot-08s: one 2D stroke layer with a glow pass and a faint copper outer ring; no shading, depth or material. shot-20s adds only a second concentric ring, so the rendering ideas stay few.",
+    "craft": "shot-20s: warm amber and white threads on an aubergine ground with clean antialiased strokes and a fixed footer; the ring is dense but legible, and the copper rim is a clean edge without artefacts.",
+    "distinctness": "shot-02s: amber zigzag arc on aubergine with a rose ring; the median sandpile is an apricot square and recent nights include coral and sand grids, so the closed Stedman ring is its own idea.",
+    "polish": "shot-02s: a partial arc sits upper-right with an empty lower-left dead zone; by shot-20s the piece centres and resolves into a closed ring, but the 2s frame is not composed."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-20s shows a centred closed ring of threads, while the median 2026-11-26 is a flat apricot square with scars; tonight wins the head-to-head on image clarity.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-06", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Frame shot-02s as a centred full-ring composition from the start instead of an upper-right arc with an empty lower-left dead zone, so the opening reads as composed.", "expected_gain": 3 },
+    { "rank": 2, "change": "Add a second rendering pass to the threads and copper rim: depth falloff or soft shading on the ring so it reads as lit material rather than one flat glow layer.", "expected_gain": 4 },
+    { "rank": 3, "change": "Thin the overplotted crossings at shot-20s by reducing stroke count or opacity in the inner lattice, so the closed mandala reads as structure rather than a dense tangle.", "expected_gain": 2 }
+  ]
+}

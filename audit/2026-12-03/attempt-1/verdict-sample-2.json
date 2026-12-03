@@ -1,0 +1,38 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 10,
+    "craft": 14,
+    "distinctness": 14,
+    "polish": 7
+  },
+  "total": 60,
+  "evidence": {
+    "mechanism": "shot-02s: amber zigzag threads step one lane per row across a top-right sector of a faint 84-slot ring; by shot-20s the ring is fully drawn and the cursor sits at its top.",
+    "ambition": "shot-08s: one flat amber line layer with ring ticks and faint concentric rings on a radial aubergine gradient; no shading, glow or second render pass is visible, so ambition stays modest.",
+    "craft": "shot-20s: clean thin amber strokes and a coherent aubergine, amber and rose palette with no artefacts, but the fully drawn lattice tangles into dense crossings that blur single threads.",
+    "distinctness": "shot-08s: a half ring of zigzag threads with a rose cursor line on a circular frame; unlike the recent sand grid, dendrite, Penrose or coral pieces, it is a line lattice with no fill.",
+    "polish": "shot-02s: the composition starts off-centre with a partial sector at top-right; by shot-20s the closed ring is centred with even margins, so the loop resolves."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-20s vs median strip: tonight's closed amber ring of zigzag threads on aubergine is one legible, centred image, while the median's apricot square of grain noise with one vermilion diamond reads as a flatter texture field.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-06", "anchor-12"],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Give the threads depth at shot-08s and shot-20s: add a soft glow or a darker shaded underside to each zigzag so they read as lit material rather than one flat line layer.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 2,
+      "change": "Reduce crossing density in the fully drawn lattice at shot-20s by widening lane spacing or fading alternate threads, so the place-notation swaps read as structure instead of tangle.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Compose shot-02s around the centred ring: show the full 12-row lead faintly across the ring from the start rather than a partial sector sitting at the top-right.",
+      "expected_gain": 3
+    }
+  ]
+}

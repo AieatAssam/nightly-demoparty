@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 14,
+    "craft": 15,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 65,
+  "evidence": {
+    "mechanism": "shot-02s: a partial arc of orange zigzag threads in the upper right with a white highlight thread and a row 21 counter; by shot-20s the same threads close into a full ring at row 84, so the mechanism visibly runs.",
+    "ambition": "shot-08s: half ring of glowing zigzag threads, a rose cursor line and a faint outer ring on a radial gradient; by shot-20s a copper outer ring and a centre counter are added, but the layers remain line-based with no real shading.",
+    "craft": "shot-02s: thin glowing amber lines on an aubergine radial gradient are clean; at shot-08s the crossing threads pile into dense knots in the lower left, so the lattice reads partly as noise.",
+    "distinctness": "shot-08s: aubergine ground with amber zigzag threads in a ring, unlike the coral, sand and khaki frames of the last 7 nights; the centred mandala at shot-20s echoes the anchor-12 finale.",
+    "polish": "shot-02s: the arc sits in the upper right quadrant with the lower left empty; by shot-20s the ring is centred, closed and resolved at row 84, so the start and end states clearly differ."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Tonight's centred ring builds from an arc to a closed loop across the three shots, while the 11-26 median's apricot sand squares barely change their grid pattern between frames; tonight wins the head-to-head.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-06", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Replace the single ring of zigzags with the seven fixed lanes the brief describes, one lane per bell, with a bright strike dot per bell at the cursor row so the one-place hunt reads at a glance.", "expected_gain": 4 },
+    { "rank": 2, "change": "Give the threads a second rendering pass: a soft shadow or depth falloff under each thread and a brighter cursor glow, so shot-08s and shot-20s stop reading as flat glowing lines.", "expected_gain": 4 },
+    { "rank": 3, "change": "Thin the crossing alpha in the lower-left knots at shot-08s so the swap lattice separates into readable crossings instead of noise, and centre the shot-02s arc in the frame.", "expected_gain": 3 }
+  ]
+}

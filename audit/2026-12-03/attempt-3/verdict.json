@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 14,
+    "craft": 16,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 66,
+  "evidence": {
+    "mechanism": "shot-08s: a half ring of about 50 rows made of zigzag threads that step one lane per row, with a row counter and rounds readout; by shot-20s the ring is fully closed at row 84 and the rounds 1234567 are shown.",
+    "ambition": "shot-08s: one glowing polyline layer over a plum ground, with a thin ring guide and small dot cursors; no shading, depth or second rendering pass is visible, so the bytes buy mainly one 2D layer.",
+    "craft": "shot-08s: crisp amber-to-white glow lines with even stroke width on a plum ground; by shot-20s the overlapping zigzags pile up in the centre into a busy rosette with some muddy crossings.",
+    "distinctness": "shot-08s: plum ground with amber zigzag threads in a ring, unlike the sand grid, pole cloth or coral of recent nights; the warm brown-amber tone overlaps anchor-12's orrery palette.",
+    "polish": "shot-02s: the first lead arc sits up and to the right with an empty lower-left, so the opening frame is off-centre; by shot-20s the ring closes centred and the counter resolves to rounds."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s has a legible ring of amber threads with a counter, while the 2026-11-26 sand grid is a flat apricot square with one orange blob, so tonight wins a head-to-head vote.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-06",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Compose shot-02s: centre the first 12-row lead arc inside the faint 84-slot ring at about 60 percent of frame height, so the opening frame is not pushed to the upper right with an empty lower-left.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 2,
+      "change": "Give the threads a second rendering pass at shot-08s and shot-20s: a darker under-stroke and depth falloff by row age, so the glow lines read as shaded material rather than flat strokes.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Thin the place-notation dots and crossing threads inside the centre at shot-20s, so the rounds counter and the closed ring stay legible instead of piling into a busy rosette.",
+      "expected_gain": 4
+    }
+  ]
+}

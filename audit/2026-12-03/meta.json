@@ -1,0 +1,1060 @@
+{
+  "date": "2026-12-03",
+  "status": "b-side",
+  "reason": "B-side: best attempt 3 scored 66, below the publish threshold 72.",
+  "publish_threshold": 72,
+  "best_attempt": 3,
+  "plan": {
+    "date": "2026-12-03",
+    "compo": "audiovisual",
+    "size_budget_bytes": 24576,
+    "constraint": null,
+    "domain": "wildcard",
+    "wildcard": true,
+    "banned": {
+      "techniques": [
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer",
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length",
+        "recursive substitution tiling",
+        "generation shell reveal",
+        "kite-dart count bars"
+      ],
+      "domains": [
+        "euclidean-rhythm-distribution",
+        "ebru-marbling-combs",
+        "anchor-escapement-impulse",
+        "shibori-resist-folds",
+        "coral-accretion-morphology",
+        "self-organised criticality sandpiles",
+        "dendritic-solidification",
+        "penrose-inflation"
+      ],
+      "palette_hexes": [
+        "#e4dccd",
+        "#33403a",
+        "#8d6fb8",
+        "#2f9c7a",
+        "#f1e4ea",
+        "#d7788a",
+        "#7d3c5a",
+        "#f0c24a",
+        "#4a2418",
+        "#8a5a2b",
+        "#d4b27a",
+        "#e8452c",
+        "#1f3a5f",
+        "#5e7fa8",
+        "#a8b06a",
+        "#c98a5a",
+        "#f6eedc",
+        "#c9bf98",
+        "#8fa592",
+        "#4f6b63",
+        "#2f3e4c",
+        "#b5476a",
+        "#f2c9a0",
+        "#d9703f",
+        "#6e5a3c"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": true,
+    "seed": "2026-12-03",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Stedman Triples: a seven-bell change-ringing method whose 84-row plain course uses only 84 of the 5040 possible row orders",
+    "domain": "change-ringing-permutations",
+    "wildcard_chosen": true,
+    "summary": "Change ringing rings bells in a fixed sequence of rows, each row a permutation. Each bell moves at most one place between rows. A full extent on seven bells would need all 5040 rows. Stedman Triples instead follows a method: 12-row leads, 7 leads per course, and it returns to rounds after 84 rows. The piece can draw the bells as seven threads moving one lane at a time, closing a loop of 84 out of 5040 possible orders.",
+    "facts": [
+      {
+        "claim": "Stedman Triples is a method for seven working bells, with a lead length of 12 rows and a plain course of 84 rows made of 7 leads.",
+        "source_url": "https://complib.org/method/27985",
+        "source_title": "Stedman Triples"
+      },
+      {
+        "claim": "An extent for triples (seven bells) consists of 7!=5040 rows, all possible permutations of the seven bells.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/1702.02623",
+        "source_title": "Change Ringing and Hamiltonian Cycles : The Search for Erin and Stedman Triples"
+      },
+      {
+        "claim": "Stedman Triples returns to rounds after 84 changes, far fewer than the 5040 rows of a full extent on seven bells.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/1702.02623",
+        "source_title": "Change Ringing and Hamiltonian Cycles : The Search for Erin and Stedman Triples"
+      },
+      {
+        "claim": "Between consecutive rows, each entry in the new row can only have moved at most one place from the previous row.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/1702.02623",
+        "source_title": "Change Ringing and Hamiltonian Cycles : The Search for Erin and Stedman Triples"
+      },
+      {
+        "claim": "In place notation, the place numbers listed are the places where bells do not change; the Stedman Triples plain course is written 3.1.7.3.1.3,1 in that notation.",
+        "source_url": "https://complib.org/method/27985",
+        "source_title": "Stedman Triples"
+      },
+      {
+        "claim": "In method ringing, ringers are guided from permutation to permutation by the rules of a method, and learn a method through its blue line, a diagram showing its structure.",
+        "source_url": "https://en.wikipedia.org/wiki/Method_ringing",
+        "source_title": "Method ringing"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "seven-lead rounds return",
+        "description": "The 84-row plain course is 7 leads of 12 rows. The course closes back at rounds, so the path is a closed loop of 84 rows drawn from the 5040 possible orders of seven bells.",
+        "render_or_sonify_hint": "Draw the 84 row states as a ring of 7 lead segments. A cursor advances one row per beat, and the ring visibly closes at row 84 back to rounds."
+      },
+      {
+        "name": "one-place bell hunt",
+        "description": "Each bell moves at most one position between consecutive rows, so every bell traces a continuous zigzag through the sequence of rows instead of jumping.",
+        "render_or_sonify_hint": "Seven vertical lanes, one per bell. Each bell is a thread that steps at most one lane per row, leaving zigzag blue-line paths that cross neighbours as they pass."
+      },
+      {
+        "name": "place notation swap pattern",
+        "description": "Place notation 3.1.7.3.1.3,1 lists the places that stay put at each change. The bells in the other places swap in pairs, so a six-change block repeats through the lead.",
+        "render_or_sonify_hint": "At each change, show the listed places as fixed dots and the rest as crossing pairs. Across one 12-row lead the crossings build a repeating lattice that shifts from lead to lead."
+      },
+      {
+        "name": "blue-line trace growth",
+        "description": "A blue line is a diagram of one bell's path through the method. Building it row by row shows the method's structure appearing over time, bell by bell.",
+        "render_or_sonify_hint": "Over 84 steps, start with one bell's path, then add the other six threads one at a time. Each addition is a pitch in a chord, so the grid fills and resolves by the end of the course."
+      }
+    ],
+    "open_questions": [
+      "Which of the 84 plain-course rows come from plain hunting and which from the place-notation swaps in 3.1.7.3.1.3,1?",
+      "Does the 84-row course use the same 84 rows on every cycle, or does its path through the 5040 orders change between repeats?"
+    ],
+    "surprise": {
+      "score": 68,
+      "justification": "A generalist expects seven bells to ring every ordering, or bells to wander at random. In fact a method rings only 84 of 5040 orders, a closed loop built from one-place moves and place-notation swaps."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-03T00:36:39.226Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.736
+      },
+      {
+        "label": "joy",
+        "intensity": 0.709
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.402
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.125
+      },
+      {
+        "label": "distress",
+        "intensity": 0.031
+      }
+    ],
+    "pad": {
+      "pleasure": 0.339,
+      "arousal": 0.419,
+      "dominance": 0.263
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.891,
+      "cortisol": 0.295,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.736,
+      "boredom": 0.125,
+      "frustration": 0.582
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.615
+      },
+      {
+        "topic": "grammar",
+        "score": 0.469
+      },
+      {
+        "topic": "physics",
+        "score": 0.448
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.403
+      },
+      {
+        "topic": "simulation",
+        "score": 0.372
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.311
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.288
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.286
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.278
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.273
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.269
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.268
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.265
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.264
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.259
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.258
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.258
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.255
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.255
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.251
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.251
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.249
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.249
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.248
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.247
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.243
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.24
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.235
+      },
+      {
+        "topic": "svg-motion",
+        "score": 0.231
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.23
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.229
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.228
+      },
+      {
+        "topic": "branch-thinning",
+        "score": 0.227
+      },
+      {
+        "topic": "interleaving",
+        "score": 0.223
+      },
+      {
+        "topic": "tine-deformation",
+        "score": 0.219
+      },
+      {
+        "topic": "edge-exposure",
+        "score": 0.218
+      },
+      {
+        "topic": "pleat-compression",
+        "score": 0.217
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.214
+      },
+      {
+        "topic": "self-organised-criticality-sandpiles",
+        "score": 0.208
+      },
+      {
+        "topic": "aperiodicity",
+        "score": 0.199
+      },
+      {
+        "topic": "six-fold-symmetry",
+        "score": 0.199
+      },
+      {
+        "topic": "note-rest-symmetry",
+        "score": 0.196
+      },
+      {
+        "topic": "change-ringing-permutations",
+        "score": 0.194
+      },
+      {
+        "topic": "layered-rings",
+        "score": 0.192
+      },
+      {
+        "topic": "comb-pass",
+        "score": 0.191
+      },
+      {
+        "topic": "stable-threshold",
+        "score": 0.188
+      },
+      {
+        "topic": "pole-wrap-setup",
+        "score": 0.187
+      },
+      {
+        "topic": "recursive-branching",
+        "score": 0.186
+      },
+      {
+        "topic": "boundary-layer",
+        "score": 0.182
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.182
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.134
+      },
+      {
+        "topic": "network-graph",
+        "score": -0.134
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.71,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.339,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.263,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.736,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": true,
+        "polish_weight_boost": 0.582,
+        "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+      }
+    }
+  },
+  "brief": {
+    "title": "Seven Threads Closing Stedman Triples",
+    "concept": "Seven threads step one lane per row through the 84 Stedman Triples changes until the ring closes back on rounds.",
+    "mechanism_embodied": {
+      "mechanism_name": "one-place bell hunt",
+      "how_visualised": "Seven vertical lanes, one per bell. Each row is one step in time; every thread moves at most one lane per row, so each bell is a zigzag with no jumps. The 84 rows wrap into a ring of seven 12-row lead arcs, and a cursor advances one row per beat until it lands back on rounds at row 84. At each change the place-notation fixed places show as dots and the swapped pairs cross, building the repeating lattice inside the ring."
+    },
+    "discarded_obvious_idea": "Obvious: seven bells swinging as pendulums along a row, with a rope. Rejected: pendulum motion hides the row order and is a plain physics toy.",
+    "compo": "audiovisual",
+    "constraint_honoured": null,
+    "techniques": [
+      "one-place bell hunt threads",
+      "seven-lead ring closure",
+      "place-notation swap lattice"
+    ],
+    "novel_technique": "place-notation swap lattice",
+    "technique_family": "iterated-map",
+    "palette": [
+      "#3b1f2b",
+      "#ff9f1c",
+      "#d9476f"
+    ],
+    "motion_sound_plan": "Mood: high tempo at 120 BPM, dense threads, a hard cut every 2.5 s; warm-consonant palette with radial symmetry around the ring; measured framing with one slow pull-back from beat 2 to beat 4; moderate risk, one unfamiliar technique (place-notation swap lattice). Sound starts only after a click: seven two-operator FM bells at a 1:2 carrier-to-modulator ratio, tuned to a consonant major scale, one strike per row at 120 BPM, locked to the cursor. Constraint: none.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Aubergine ground. Seven amber threads in seven vertical lanes at rounds, centred. The first 12-row lead is a bright arc inside a faint ring of 84 slots; the ring fills about 60 percent of frame height with no edge contact."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Threads zigzag one lane per row and cross their neighbours. By 8 s about 40 rows are drawn as a half ring, with a rose flash at each change. The camera pulls back slowly and the ring stays centred with empty margin."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "Peak: all 84 slots drawn. Place-notation fixed dots and crossing pairs build a rose and amber lattice inside the ring, threads at full brightness. Hard cut at 12.5 s to a tighter view of the crossings."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Pull back to the full ring at smaller scale. The cursor returns to the starting rounds and the ring closes at row 84. The lattice settles and threads become a steady shaded glow, so the 20 s frame differs from 8 s by scale and tone."
+      }
+    ],
+    "memorable_moment": "Seven threads zigzag one lane per row until the ring closes back on rounds at row 84.",
+    "self_declared_risk": "The 84-row lattice with shading may exceed the SwiftShader frame budget, and the crossings may read as noise if the lane spacing is too tight.",
+    "liner_note": "The paper Change Ringing and Hamiltonian Cycles: The Search for Erin and Stedman Triples reports that seven-bell Stedman Triples returns to rounds after 84 changes, out of 5040 possible row orders. Each bell moves at most one place between consecutive rows, so every bell traces a zigzag path instead of a jump. Here seven threads sit in seven lanes and step one lane at a time. The 84 rows close into a ring of seven 12-row leads, and at 84 the cursor lands back on rounds. Each change strikes all seven bells as warm FM tones, and the crossings build a lattice on screen. Click to start the ringing."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-03/attempt-1/index.html",
+        "compo": "audiovisual",
+        "byte_size": 10013,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 51.3834,
+          "t8": 113.7962,
+          "t20": 176.8238,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.4482,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 2.5637,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.8,
+          "p90": 50,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": {
+          "required": true,
+          "autoplayed": false,
+          "rms": 0.237235,
+          "peak": 0.629924,
+          "clipped_ratio": 0,
+          "passed": true
+        },
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f0f07070f0f0f0f",
+            "t8": "0f0f0707070f0f0f",
+            "t20": "0f0f0f17170f0f0f"
+          },
+          "color_histogram": [
+            0.696155,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.285663,
+            0.000536,
+            0,
+            0,
+            0.00465,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000014,
+            0.000632,
+            0,
+            0,
+            0.0048,
+            0.000112,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.002156,
+            0.005052,
+            0,
+            0,
+            0.00023,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 12,
+          "min_histogram_distance": 0.608996,
+          "closest_date": "2026-11-28",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 2.0417,
+          "reduced_motion": 0.3413,
+          "ratio": 0.1672
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-03/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-03/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-03/attempt-1/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 14,
+          "ambition": 10,
+          "craft": 15,
+          "distinctness": 13,
+          "polish": 7
+        },
+        "total": 59,
+        "evidence": {
+          "mechanism": "shot-02s: amber zigzag threads step one lane per row across a top-right sector of a faint 84-slot ring; by shot-20s the ring is fully drawn and the cursor sits at its top.",
+          "ambition": "shot-08s: one flat amber line layer with ring ticks and faint concentric rings on a radial aubergine gradient; no shading, glow or second render pass is visible, so ambition stays modest.",
+          "craft": "shot-20s: clean thin amber strokes and a coherent aubergine, amber and rose palette with no artefacts, but the fully drawn lattice tangles into dense crossings that blur single threads.",
+          "distinctness": "shot-08s: a half ring of zigzag threads with a rose cursor line on a circular frame; unlike the recent sand grid, dendrite, Penrose or coral pieces, it is a line lattice with no fill.",
+          "polish": "shot-02s: the composition starts off-centre with a partial sector at top-right; by shot-20s the closed ring is centred with even margins, so the loop resolves."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "shot-20s vs median strip: tonight's closed amber ring of zigzag threads on aubergine is one legible, centred image, while the median's apricot square of grain noise with one vermilion diamond reads as a flatter texture field.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-08",
+          "anchor-06",
+          "anchor-12"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Give the threads depth at shot-08s and shot-20s: add a soft glow or a darker shaded underside to each zigzag so they read as lit material rather than one flat line layer.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 2,
+            "change": "Reduce crossing density in the fully drawn lattice at shot-20s by widening lane spacing or fading alternate threads, so the place-notation swaps read as structure instead of tangle.",
+            "expected_gain": 4
+          },
+          {
+            "rank": 3,
+            "change": "Compose shot-02s around the centred ring: show the full 12-row lead faintly across the ring from the start rather than a partial sector sitting at the top-right.",
+            "expected_gain": 3
+          }
+        ]
+      },
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-03/attempt-2/index.html",
+        "compo": "audiovisual",
+        "byte_size": 10416,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 66.4595,
+          "t8": 159.1221,
+          "t20": 25.8582,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.5356,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 0.7296,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 33.3,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": {
+          "required": true,
+          "autoplayed": false,
+          "rms": 0.130178,
+          "peak": 0.641175,
+          "clipped_ratio": 0,
+          "passed": true
+        },
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f0f0f0f0f0f0fcf",
+            "t8": "0f0f0f07070f0fcf",
+            "t20": "0f0f0f0f0f0f0fcf"
+          },
+          "color_histogram": [
+            0.663741,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.327649,
+            0.000238,
+            0,
+            0,
+            0.000909,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.00012,
+            0.000939,
+            0,
+            0,
+            0.00219,
+            0.000123,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000794,
+            0.000264,
+            0,
+            0,
+            0.003035,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 14,
+          "min_histogram_distance": 0.613774,
+          "closest_date": "2026-11-28",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 1.7841,
+          "reduced_motion": 0,
+          "ratio": 0
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-03/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-03/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-03/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.536 is below 0.8: the piece looks static",
+            "measured": 0.5356,
+            "threshold": 0.8
+          },
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 0.73 is below 2.5: the piece does not develop",
+            "measured": 0.7296,
+            "threshold": 2.5
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-03/attempt-3/index.html",
+        "compo": "audiovisual",
+        "byte_size": 8812,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 227.7789,
+          "t8": 392.2548,
+          "t20": 555.905,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 3.0788,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 5.786,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 1,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 33.4,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": {
+          "required": true,
+          "autoplayed": false,
+          "rms": 0.102162,
+          "peak": 0.367066,
+          "clipped_ratio": 0,
+          "passed": true
+        },
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f0f0707070f0f0f",
+            "t8": "0f0f0707070f0f0f",
+            "t20": "0f0f0f17070f0f0f"
+          },
+          "color_histogram": [
+            0.199478,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.750835,
+            0.008791,
+            0,
+            0,
+            0.005225,
+            0.002665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000021,
+            0.000768,
+            0,
+            0,
+            0.009217,
+            0.003346,
+            0,
+            0,
+            0,
+            0.000211,
+            0.000125,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001488,
+            0.000162,
+            0.000005,
+            0,
+            0.013674,
+            0.000659,
+            0.000443,
+            0,
+            0,
+            0.000033,
+            0.000671,
+            0.002184
+          ],
+          "min_hamming_distance": 13,
+          "min_histogram_distance": 0.794772,
+          "closest_date": "2026-11-28",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 3.6936,
+          "reduced_motion": 0.2794,
+          "ratio": 0.0756
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-03/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-03/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-03/attempt-3/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 16,
+          "ambition": 14,
+          "craft": 16,
+          "distinctness": 14,
+          "polish": 6
+        },
+        "total": 66,
+        "evidence": {
+          "mechanism": "shot-08s: a half ring of about 50 rows made of zigzag threads that step one lane per row, with a row counter and rounds readout; by shot-20s the ring is fully closed at row 84 and the rounds 1234567 are shown.",
+          "ambition": "shot-08s: one glowing polyline layer over a plum ground, with a thin ring guide and small dot cursors; no shading, depth or second rendering pass is visible, so the bytes buy mainly one 2D layer.",
+          "craft": "shot-08s: crisp amber-to-white glow lines with even stroke width on a plum ground; by shot-20s the overlapping zigzags pile up in the centre into a busy rosette with some muddy crossings.",
+          "distinctness": "shot-08s: plum ground with amber zigzag threads in a ring, unlike the sand grid, pole cloth or coral of recent nights; the warm brown-amber tone overlaps anchor-12's orrery palette.",
+          "polish": "shot-02s: the first lead arc sits up and to the right with an empty lower-left, so the opening frame is off-centre; by shot-20s the ring closes centred and the counter resolves to rounds."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "shot-08s has a legible ring of amber threads with a counter, while the 2026-11-26 sand grid is a flat apricot square with one orange blob, so tonight wins a head-to-head vote.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-08",
+          "anchor-06",
+          "anchor-12"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Compose shot-02s: centre the first 12-row lead arc inside the faint 84-slot ring at about 60 percent of frame height, so the opening frame is not pushed to the upper right with an empty lower-left.",
+            "expected_gain": 3
+          },
+          {
+            "rank": 2,
+            "change": "Give the threads a second rendering pass at shot-08s and shot-20s: a darker under-stroke and depth falloff by row age, so the glow lines read as shaded material rather than flat strokes.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 3,
+            "change": "Thin the place-notation dots and crossing threads inside the centre at shot-20s, so the rounds counter and the closed ring stay legible instead of piling into a busy rosette.",
+            "expected_gain": 4
+          }
+        ]
+      },
+      "outcome": "below_threshold"
+    }
+  ],
+  "liner_note": "The paper Change Ringing and Hamiltonian Cycles: The Search for Erin and Stedman Triples reports that seven-bell Stedman Triples returns to rounds after 84 changes, out of 5040 possible row orders. Each bell moves at most one place between consecutive rows, so every bell traces a zigzag path instead of a jump. Here seven threads sit in seven lanes and step one lane at a time. The 84 rows close into a ring of seven 12-row leads, and at 84 the cursor lands back on rounds. Each change strikes all seven bells as warm FM tones, and the crossings build a lattice on screen. Click to start the ringing.",
+  "screenshots": {
+    "t2": "shot-02s.png",
+    "t8": "shot-08s.png",
+    "t20": "shot-20s.png"
+  },
+  "piece_rel_path": "pieces/2026-12-03/index.html"
+}

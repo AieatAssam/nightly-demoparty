@@ -1,0 +1,34 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 59,
+  "reason": "Attempt 1: scored 59, below 72. Retrying (2/3).",
+  "feedback": {
+    "gate_failures": [],
+    "critique": [
+      {
+        "rank": 1,
+        "change": "Give the threads depth at shot-08s and shot-20s: add a soft glow or a darker shaded underside to each zigzag so they read as lit material rather than one flat line layer.",
+        "expected_gain": 5
+      },
+      {
+        "rank": 2,
+        "change": "Reduce crossing density in the fully drawn lattice at shot-20s by widening lane spacing or fading alternate threads, so the place-notation swaps read as structure instead of tangle.",
+        "expected_gain": 4
+      },
+      {
+        "rank": 3,
+        "change": "Compose shot-02s around the centred ring: show the full 12-row lead faintly across the ring from the start rather than a partial sector sitting at the top-right.",
+        "expected_gain": 3
+      }
+    ],
+    "build_failed": false
+  }
+}

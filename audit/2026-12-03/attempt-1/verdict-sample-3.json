@@ -1,0 +1,38 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 10,
+    "craft": 16,
+    "distinctness": 13,
+    "polish": 7
+  },
+  "total": 60,
+  "evidence": {
+    "mechanism": "shot-08s: a half ring of zigzag threads drawn one lane per row over a faint 84-slot ring; by shot-20s the full ring is closed with a dense lattice of crossings and the pink cursor back at the start.",
+    "ambition": "shot-02s: one thin orange line layer on a flat wine gradient with faint concentric rings and a pink cursor; by shot-20s still only 2D strokes with glow, no shading, depth or second rendering pass.",
+    "craft": "shot-20s: clean thin strokes with even spacing, a centred ring with no edge clipping and a smooth dark gradient; the lines are flat with no material or highlight.",
+    "distinctness": "shot-08s: orange zigzag threads on an aubergine ground with a pink cursor, unlike the apricot sand grid of 11-26 or the cloth and dendrite of recent nights; the thread-ring idea is new against the archive.",
+    "polish": "shot-02s: a partial arc in the upper-right sector with the cursor, composed; by shot-20s the thread ring has closed and sits centred, so both the start and end states read."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s vs median: tonight's thin orange zigzags on wine look neat but small in the frame; the median's apricot grid with vermilion fronts fills its frame with bold material and wins the head-to-head vote.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-06", "anchor-12"],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Give the thread bodies a second shaded pass (darker edge, brighter core) so shot-02s and shot-08s gain depth instead of reading as flat orange strokes on one layer.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Colour each of the seven bells differently at shot-08s so the one-lane-per-row rule is visible on screen without needing the caption.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Remove the small bottom-left caption and replace it with an on-ring place-notation label, so the mechanism is shown on the ring rather than told in text.",
+      "expected_gain": 2
+    }
+  ]
+}

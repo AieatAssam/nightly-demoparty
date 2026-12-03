@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Threads Closing Stedman Triples</title>
+<style>
+*{margin:0}
+html,body{height:100%;background:#3b1f2b;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const srng=e=>()=>{e=e+1831565813|0;let t=Math.imul(e^e>>>15,1|e);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296},mtof=e=>440*2**((e-69)/12);function synthBus(e,{delay:t=.3,feedback:n=.35,wet:l=.25}={}){const a=h=>{const p=e.createGain();return p.gain.value=h,p},i=a(1),o=a(1),u=a(l),c=a(n),r=e.createDelay(2),s=e.createDelay(2),f=e.createChannelMerger(2),d=e.createDynamicsCompressor(),A=e.createWaveShaper(),g=e.createAnalyser(),q=new Float32Array(1024);for(let h=0;h<1024;h++)q[h]=.9*Math.tanh(2*(h/511.5-1));A.curve=q,d.threshold.value=-18,d.ratio.value=4,d.attack.value=.003,d.release.value=.2,r.delayTime.value=s.delayTime.value=t,i.connect(o),i.connect(u).connect(r).connect(s).connect(c).connect(r),r.connect(f,0,0),s.connect(f,0,1),f.connect(o),o.connect(d).connect(A).connect(g).connect(e.destination),g.fftSize=1024;const w=new Uint8Array(g.frequencyBinCount),v=new Float32Array(g.fftSize),y={bass:0,mid:0,high:0,rms:0};let R=0;const M=(h,p)=>{const b=e.sampleRate/g.fftSize,m=Math.round(h/b),k=Math.max(m+1,Math.round(p/b));let B=0;for(let T=m;T<k;T++)B+=w[T];return B/(k-m)/255};return{input:i,analyser:g,bands:()=>{g.getByteFrequencyData(w),g.getFloatTimeDomainData(v);let h=0;for(const m of v)h+=m*m;const p={bass:M(20,250),mid:M(250,2e3),high:M(2e3,1e4),rms:Math.min(1,Math.sqrt(h/v.length)*2)},b=Math.max(0,e.currentTime-R);R=e.currentTime;for(const m in y)y[m]=p[m]+(y[m]-p[m])*Math.exp(-b/(p[m]>y[m]?.05:.25));return{...y}}}}const env=(e,t,n,l,a)=>{const i=e.createGain();return i.gain.setValueAtTime(0,t),i.gain.linearRampToValueAtTime(a,t+n),i.gain.exponentialRampToValueAtTime(1e-4,t+n+l),i};function fm(e,t,n,l,a=.4,{ratio:i=2,index:o=3,vol:u=.3}={}){const c=e.createOscillator(),r=e.createOscillator(),s=e.createGain(),f=env(e,n,.005,a,u);c.frequency.value=l,r.frequency.value=l*i,s.gain.setValueAtTime(l*o,n),s.gain.exponentialRampToValueAtTime(l*o*.05+.001,n+a),r.connect(s).connect(c.frequency),c.connect(f).connect(t);for(const d of[c,r])d.start(n),d.stop(n+a+.05)}function sub(e,t,n,l,a=.3,{cutoff:i=1800,q:o=6,vol:u=.25,type:c="sawtooth"}={}){const r=e.createOscillator(),s=e.createBiquadFilter(),f=env(e,n,.005,a,u);r.type=c,r.frequency.value=l,s.type="lowpass",s.Q.value=o,s.frequency.setValueAtTime(i,n),s.frequency.exponentialRampToValueAtTime(Math.max(60,l),n+a),r.connect(s).connect(f).connect(t),r.start(n),r.stop(n+a+.05)}function ksBuffer(e,t,n=1,l=1,a=.996){const i=Math.max(2,Math.round(e/t)),o=new Float32Array(Math.ceil(e*n)),u=srng(l);for(let c=0;c<i&&c<o.length;c++)o[c]=u()*2-1;for(let c=i;c<o.length;c++)o[c]=a*.5*(o[c-i]+o[c-i+1]);return o}function pluck(e,t,n,l,a=1,{vol:i=.4,seed:o=1,damp:u=.996}={}){const c=e.createBuffer(1,Math.ceil(e.sampleRate*a),e.sampleRate),r=e.createBufferSource(),s=e.createGain();c.copyToChannel(ksBuffer(e.sampleRate,l,a,o,u),0),r.buffer=c,s.gain.value=i,r.connect(s).connect(t),r.start(n)}const seq=({bpm:e=120,div:t=4,seed:n=1}={},l)=>(a,i,o,u,c=0)=>{const r=60/e/t;for(let s=Math.max(0,Math.ceil(o/r-1e-9));s*r<u;s++)l(a,i,c+s*r,s,srng(n^Math.imul(s+1,2654435761)))};function startSynth(e,{target:t=document,ahead:n=.2,bus:l}={}){const a={ctx:null,bus:null,bands:()=>({bass:0,mid:0,high:0,rms:0})},i=()=>{if(a.ctx)return void a.ctx.resume();const o=a.ctx=new AudioContext,u=a.bus=synthBus(o,l),c=o.currentTime+.05;let r=0;a.bands=u.bands;const s=()=>{const f=o.currentTime-c+n;f>r&&(e(o,u.input,r,f,c),r=f)};s(),setInterval(s,50)};for(const o of["pointerdown","keydown"])t.addEventListener(o,i);return a}const registerAudioProbe=(e,t)=>{window.__demopartyAudioProbe=async n=>e(n,synthBus(n,t).input,0,n.length/n.sampleRate,0)};export{mtof,synthBus,fm,sub,ksBuffer,pluck,seq,startSynth,registerAudioProbe};
+const clamp01=t=>t<0?0:t>1?1:t,lerp=(t,n,c)=>t+(n-t)*c,smooth=t=>(t=clamp01(t),t*t*(3-2*t)),quintic=t=>(t=clamp01(t),t*t*t*(t*(t*6-15)+10)),cubicInOut=t=>(t=clamp01(t),t<.5?4*t*t*t:1-(-2*t+2)**3/2),expoOut=t=>(t=clamp01(t),t===1?1:1-2**(-10*t)),backOut=(t,n=1.70158)=>(t=clamp01(t)-1,1+t*t*((n+1)*t+n)),elasticOut=t=>(t=clamp01(t),t===0||t===1?t:2**(-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1),beat=(t,n,c,e=smooth)=>n===c?t>=c?1:0:e((t-n)/(c-n)),CUTS=[0,5,10,15,20],act=(t,n=CUTS)=>{let c=0;for(;c<n.length-2&&t>=n[c+1];)c++;return{i:c,p:clamp01((t-n[c])/(n[c+1]-n[c]))}},acts=(t,n=CUTS,c=1)=>{const e=o=>o===0?1:o===n.length-1?0:smooth((t-n[o])/c+.5);return n.slice(0,-1).map((o,s)=>e(s)-e(s+1))},storyClock=({reduce:t=.2,cuts:n=CUTS}={})=>{const c=matchMedia("(prefers-reduced-motion: reduce)");let e=0,o=-1;return s=>{const r=c.matches;return e+=o<0?0:Math.min((s-o)/1e3,.5)*(r?t:1),o=s,{t:e,reduced:r,...act(e,n)}}};export{clamp01,lerp,smooth,quintic,cubicInOut,expoOut,backOut,elasticOut,beat,CUTS,act,acts,storyClock};
+
+// ---- piece: seven threads, place-notation swap lattice, Stedman-style 84-row ring ----
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const AMB='#ff9f1c', ROS='#d9476f', GRD='#3b1f2b';
+const RATE=84*4/60;                       // 5.6 rows per second: one row per 0.1786 s note
+const PN=[[3],[1],[7],[3],[1],[3],[3],[1],[3],[7],[1],[3]]; // listed places stay put, rest swap in pairs
+const SCALE=[0,2,4,5,7,9,11];             // major scale for seven bells
+const R0=110, LN=17.5, RO=240;
+const rad=p=>R0+p*LN;
+const ang=(k,rot)=>-Math.PI/2+2*Math.PI*k/84+rot;
+
+function change(row,fixed){
+  const o=row.slice();
+  let p=1;
+  while(p<7){
+    if(fixed.includes(p)){p++;continue}
+    if(fixed.includes(p+1)){p++;continue}
+    const a=o[p-1];o[p-1]=o[p];o[p]=a;p+=2;
+  }
+  return o;
+}
+const ROWS=[];
+{let r=[0,1,2,3,4,5,6];for(let k=0;k<84;k++){ROWS.push(r);r=change(r,PN[k%12])}}
+
+function draw(t,w,h){
+  const s=Math.min(w/1280,h/720);
+  const base=1-0.2*smooth((t-5)/15);
+  const cut=t>=12.5&&t<15?1.35:t>=15?1+0.35*(1-smooth(t-15)):1;
+  const Z=base*cut*s;
+  const rot=t*0.05;
+  const n=Math.min(84,Math.max(12,Math.floor(RATE*t)));
+  const hd=Math.min(84,Math.floor(RATE*t));
+  const fr=RATE*t-Math.floor(RATE*t);
+  const glow=smooth((t-15)/3);
+
+  g.setTransform(1,0,0,1,0,0);
+  g.globalAlpha=1;
+  g.fillStyle=GRD;g.fillRect(0,0,w,h);
+  const wash=g.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*0.5);
+  wash.addColorStop(0,'rgba(217,71,111,0.14)');wash.addColorStop(1,'rgba(59,31,43,0)');
+  g.fillStyle=wash;g.fillRect(0,0,w,h);
+
+  g.setTransform(Z,0,0,Z,w/2,h/2);
+  g.lineWidth=1;
+  g.strokeStyle='rgba(255,159,28,0.12)';
+  for(let p=0;p<7;p++){g.beginPath();g.arc(0,0,rad(p),0,6.2832);g.stroke()}
+  g.strokeStyle='rgba(217,71,111,0.35)';
+  g.beginPath();g.arc(0,0,RO-6,0,6.2832);g.stroke();
+  g.strokeStyle='rgba(255,159,28,0.35)';
+  g.beginPath();
+  for(let k=0;k<84;k++){
+    const a=ang(k,rot),c=Math.cos(a),d=Math.sin(a),L=k%12===0?RO+8:RO;
+    g.moveTo(c*(RO-10),d*(RO-10));g.lineTo(c*L,d*L);
+  }
+  g.stroke();
+
+  // threads: seven bells, one lane step per row, drawn as polylines
+  const th=new Path2D();
+  for(let b=0;b<7;b++){
+    let p=ROWS[0].indexOf(b),a=ang(0,rot);
+    th.moveTo(Math.cos(a)*rad(p),Math.sin(a)*rad(p));
+    for(let k=0;k<n-1;k++){
+      p=ROWS[k+1].indexOf(b);a=ang(k+1,rot);
+      th.lineTo(Math.cos(a)*rad(p),Math.sin(a)*rad(p));
+    }
+  }
+  g.strokeStyle=AMB;
+  g.globalAlpha=0.10+0.14*glow;g.lineWidth=7;g.stroke(th);
+  g.globalAlpha=0.85;g.lineWidth=1.6;g.stroke(th);
+
+  // place-notation lattice: fixed places as dots, swapped pairs as crossings
+  const sw=new Path2D(), dots=new Path2D();
+  for(let k=0;k<n-1;k++){
+    const A=ROWS[k],B=ROWS[k+1],a0=ang(k,rot),a1=ang(k+1,rot),am=(a0+a1)/2;
+    for(let p=0;p<7;p++){
+      if(B[p]===A[p]){
+        const x=Math.cos(am)*rad(p),y=Math.sin(am)*rad(p);
+        dots.moveTo(x+1.8,y);dots.arc(x,y,1.8,0,6.2832);
+      }else if(p<6&&A[p]===B[p+1]){
+        sw.moveTo(Math.cos(a0)*rad(p),Math.sin(a0)*rad(p));
+        sw.lineTo(Math.cos(a1)*rad(p+1),Math.sin(a1)*rad(p+1));
+        sw.moveTo(Math.cos(a0)*rad(p+1),Math.sin(a0)*rad(p+1));
+        sw.lineTo(Math.cos(a1)*rad(p),Math.sin(a1)*rad(p));
+      }
+    }
+  }
+  g.strokeStyle=ROS;g.globalAlpha=0.6;g.lineWidth=1.3;g.stroke(sw);
+  g.fillStyle=ROS;g.globalAlpha=0.9;g.fill(dots);
+
+  // cursor on the current row; flash at each change
+  const ah=ang(hd,rot),ca=Math.cos(ah),sa=Math.sin(ah);
+  g.globalAlpha=0.9;g.strokeStyle=ROS;g.lineWidth=2;
+  g.beginPath();g.moveTo(ca*(R0-12),sa*(R0-12));g.lineTo(ca*(RO+4),sa*(RO+4));g.stroke();
+  if(hd<84){
+    g.globalAlpha=Math.pow(1-fr,3)*0.9;g.fillStyle=ROS;
+    g.beginPath();g.arc(ca*(RO+4),sa*(RO+4),8,0,6.2832);g.fill();
+  }
+  g.globalAlpha=1;
+
+  // margin vignette and small title in the corner
+  g.setTransform(1,0,0,1,0,0);
+  const vg=g.createRadialGradient(w/2,h/2,Math.min(w,h)*0.35,w/2,h/2,Math.max(w,h)*0.7);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.35)');
+  g.fillStyle=vg;g.fillRect(0,0,w,h);
+  g.font='12px ui-monospace,Menlo,monospace';g.fillStyle='rgba(217,71,111,0.8)';
+  g.textBaseline='bottom';g.fillText('seven threads - stedman triples',24,h-20);
+}
+
+const clock=storyClock();
+let T=0, off=null;
+function tick(ms){
+  requestAnimationFrame(tick);
+  T=clock(ms).t;
+  const w=innerWidth,h=innerHeight;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  draw(T,w,h);
+}
+requestAnimationFrame(tick);
+
+// audio: one FM strike per row, locked to the cursor (84 rows = 15 s)
+const play=seq({bpm:84,div:4,seed:7},(ctx,out,tm,i)=>{
+  const b=ROWS[i%84][0];
+  fm(ctx,out,tm,mtof(60+SCALE[b]),0.9,{ratio:2,index:2.5,vol:0.3});
+});
+registerAudioProbe(play);
+for(const e of['pointerdown','keydown'])document.addEventListener(e,()=>{if(off===null)off=T});
+startSynth((ctx,out,t0,t1,base)=>play(ctx,out,t0+off,t1+off,base-off));
+</script>
+</body>
+</html>

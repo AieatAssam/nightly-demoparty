@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 9,
+    "craft": 15,
+    "distinctness": 12,
+    "polish": 7
+  },
+  "total": 57,
+  "evidence": {
+    "mechanism": "shot-08s: half-ring of amber zigzag threads on maroon, about 40 rows drawn with crossings and rose cursor; by shot-20s the zigzags close into a full centred lattice ring.",
+    "ambition": "shot-08s: one flat amber line layer with faint concentric rings, tick marks and a rose cursor line; no shading, depth or second rendering pass visible; by shot-20s still one line layer.",
+    "craft": "shot-20s: clean thin amber strokes on an even maroon radial gradient with no artefacts, but the strokes have no highlight or falloff and the caption sits small at bottom-left.",
+    "distinctness": "shot-08s: aubergine ground with an amber thread ring and rose cursor; none of the last 7 nights' coral, sand, dendrite or Penrose forms appear, and the palette is maroon rather than apricot.",
+    "polish": "shot-02s: a partial thread cluster sits off-centre in the upper right of the ring; by shot-20s the ring is closed and centred with even margins, so the loop resolves."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Tonight's amber thread ring closes over 20 s on a clean maroon ground, while the median's apricot square stays a beige grid with an orange blob that reads more as a static fill.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-06",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Give the threads shading: draw each zigzag with a brighter core and a dimmer wider halo, and darken the crossings, so the 8s and 20s lattice reads as lit material rather than one flat line layer.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Add a second rendering pass for the place-notation fixed-place dots: draw them as lit beads at each change so the lattice gains a depth layer visible at shot-08s and shot-20s.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Compose the 2s frame around the ring: spread the first lead across the full circle with the cursor at the centre instead of an off-centre partial cluster in the upper right.",
+      "expected_gain": 3
+    }
+  ]
+}
