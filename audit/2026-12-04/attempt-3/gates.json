@@ -1,0 +1,135 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-12-04/attempt-3/index.html",
+  "compo": "data-sculpture",
+  "byte_size": 4622,
+  "size_budget_bytes": 32768,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 783.044,
+    "t8": 1080.8547,
+    "t20": 1228.1144,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 5.358,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 12.7503,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 0,
+    "limit": 3,
+    "passed": false
+  },
+  "frame_time_ms": {
+    "median": 49.9,
+    "p90": 66.65,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "1733330f170f0f17",
+      "t8": "171b1b09191b1317",
+      "t20": "171b1b0b2b333717"
+    },
+    "color_histogram": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.007365,
+      0.000137,
+      0.001038,
+      0,
+      0.000019,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.036864,
+      0.001009,
+      0.000146,
+      0,
+      0.011742,
+      0.039386,
+      0.000904,
+      0,
+      0,
+      0.005053,
+      0.030356,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.001631,
+      0.000019,
+      0.000063,
+      0,
+      0.008197,
+      0.72588,
+      0.000017,
+      0,
+      0,
+      0.130172,
+      0
+    ],
+    "min_hamming_distance": 12,
+    "min_histogram_distance": 0.675235,
+    "closest_date": "2026-11-26",
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 14.9772,
+    "reduced_motion": 0.4095,
+    "ratio": 0.0273
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-04/attempt-3/shot-02s.png",
+    "t8": "audit/2026-12-04/attempt-3/shot-08s.png",
+    "t20": "audit/2026-12-04/attempt-3/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "strobe",
+      "message": "strobe check could not sample the piece densely enough (9.8 fps while the page ran at 22.5 fps, need 14 fps)",
+      "measured": 9.8,
+      "threshold": 14
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seventeen Slots: Brood Numerals 1825 to 1835</title>
+<style>
+*{margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#f2c4b0}
+canvas{width:100vw;height:100vh;display:block}
+#cap{position:fixed;left:16px;top:12px;font:12px ui-monospace,Menlo,monospace;color:#7a2e8c;letter-spacing:.04em;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="cap">Seventeen slots / brood numerals I-XI / 1825-1835</div>
+<script type="module">
+// Dataset: brood_17yr numeral value per year 1825..1835 (I..XI = 1..11). Slots 11..16 are empty.
+const pcBrood=[1,2,3,4,5,6,7,8,9,10,11,0,0,0,0,0,0];
+// Ring of 17 slot seeds, radius 198 in 720-line units, slot 0 at 12 o'clock.
+const pcSeedGlsl='vec2[17]('+Array.from({length:17},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/17;return 'vec2('+(198*Math.cos(a)).toFixed(2)+','+(198*Math.sin(a)).toFixed(2)+')'}).join(',')+')';
+const pcBroodGlsl='float[17]('+pcBrood.map(v=>v+'.0').join(',')+')';
+
+const pcFrag=`#version 300 es
+precision highp float;precision highp int;uniform vec4 U;out vec4 o;
+const vec2 SD[17]=${pcSeedGlsl};
+const float VB[17]=${pcBroodGlsl};
+const vec3 PE=vec3(.949,.769,.690),BK=vec3(.639,.231,.184),PL=vec3(.478,.180,.549);
+vec2 cellP(float f){float a=-1.5707963+f*.3695991;return 198.*vec2(cos(a),sin(a));}
+void main(){
+float t=U.x;vec2 res=U.yz;
+float k=max(res.y,1.)/720.;
+vec2 C=vec2(res.x*.5,res.y*(1.-317./720.));
+float z=1.+.07*smoothstep(4.,9.,t)+.23*smoothstep(9.,13.,t)-.18*smoothstep(14.5,19.,t);
+vec2 q=(gl_FragCoord.xy-C)/(k*z);
+float xs=t/.9,fx=floor(xs),xc=fx+smoothstep(.55,1.,fract(xs));
+float mi=min(xc,16.),gi=max(xc-17.,0.),gA=smoothstep(16.8,17.6,xc);
+float d1=1e9,d2=1e9;int k1=0;float dotA=0.;
+for(int i=0;i<17;i++){
+  float dd=length(q-SD[i]);
+  if(dd<d1){d2=d1;d1=dd;k1=i;}else if(dd<d2){d2=dd;}
+  float cd=abs(float(i)-mi);cd=min(cd,17.-cd);
+  float w=step(.5,cd)*step(cd,4.5)*(4.6-cd)/4.1*.5;
+  dotA=max(dotA,w*(1.-smoothstep(2.6,3.4,dd)));
+}
+float ed=(d2-d1)*.5,ae=fwidth(ed)+.001;
+float ln=1.-smoothstep(1.1-ae,1.1+ae,ed);
+float inD=1.-smoothstep(218.,236.,length(q));
+float rr=length(gl_FragCoord.xy-C)/(k*198.);
+vec3 col=mix(PE,mix(PE,BK,.22),smoothstep(.6,1.9,rr));
+float v=VB[k1];
+float gs=smoothstep(float(k1)*.9-.3,float(k1)*.9+.5,t);
+float fr=(6.+26.*v/11.)*gs*step(.5,v)+.001;
+float af=fwidth(d1)+.001;
+float fA=1.-smoothstep(fr-af,fr+af,d1);
+float fq=max(fr,1.);
+vec3 fc=mix(BK,PL,.18*clamp(1.-d1/fq,0.,1.))*(1.05-.25*smoothstep(0.,fq,d1));
+col=mix(col,fc,fA*inD);
+col=mix(col,BK,ln*inD*.85);
+col=mix(col,mix(PE,BK,.55),dotA*inD);
+vec2 gP=cellP(gi);float dgh=length(q-gP),ag=fwidth(dgh)+.001;
+float gr=(1.-smoothstep(1.2-ag,1.2+ag,abs(dgh-10.)))*gA*.6;
+col=mix(col,PL,gr);
+vec2 mP=cellP(mi);float dm=length(q-mP),am=fwidth(dm)+.001;
+float glow=exp(-dm*dm/676.)*.12;
+col=mix(col,BK,glow*inD);
+float mk=1.-smoothstep(13.-am,13.+am,dm);
+float dh=length(q-mP-vec2(-4.,4.));
+float hl=exp(-dh*dh/20.);
+col=mix(col,mix(PL,PE,.45*hl),mk);
+o=vec4(clamp(col,0.,1.),1.);
+}`;
+
+const pcCv=document.getElementById('c');
+const pcGl=pcCv.getContext('webgl2');
+const pcRm=matchMedia('(prefers-reduced-motion: reduce)');
+const pcPr=pcGl.createProgram();
+const pcVs='#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}';
+[[35633,pcVs],[35632,pcFrag]].forEach(([kind,src])=>{const sh=pcGl.createShader(kind);pcGl.shaderSource(sh,src);pcGl.compileShader(sh);pcGl.attachShader(pcPr,sh)});
+pcGl.linkProgram(pcPr);
+pcGl.useProgram(pcPr);
+const pcU=pcGl.getUniformLocation(pcPr,'U');
+let pcT=0,pcLast=-1;
+const pcFrame=ms=>{
+  requestAnimationFrame(pcFrame);
+  const w=pcCv.clientWidth|0,h=pcCv.clientHeight|0;
+  if(pcCv.width!==w||pcCv.height!==h){pcCv.width=w;pcCv.height=h}
+  pcT+=pcLast<0?0:Math.min((ms-pcLast)/1000,.5)*(pcRm.matches?.1:1);
+  pcLast=ms;
+  pcGl.viewport(0,0,w,h);
+  pcGl.uniform4f(pcU,pcT,w,h,pcRm.matches?1:0);
+  pcGl.drawArrays(pcGl.TRIANGLES,0,3);
+};
+requestAnimationFrame(pcFrame);
+</script>
+</body>
+</html>

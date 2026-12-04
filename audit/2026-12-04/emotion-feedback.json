@@ -1,0 +1,337 @@
+{
+  "event": {
+    "event": "Tonight's data-sculpture piece on cicada-chorus-synchrony was shelved without a score.",
+    "event_id": "2026-12-04:verdict:shelved",
+    "topics": [
+      "cicada-chorus-synchrony",
+      "data-sculpture",
+      "distance-field"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "thread": "night-2026-12-04",
+    "relevance": 0.9,
+    "congruence": -0.7,
+    "novelty": 0.2,
+    "praiseworthiness": -0.45,
+    "control": 0.5
+  },
+  "elicited": {
+    "distress": 0.3120621651905759,
+    "shame": 0.3168461952302523,
+    "interest": 0.1636907826656616,
+    "boredom": 0.03751034734357717
+  },
+  "consolidated": {
+    "topic:tiling-geometry": 0.061,
+    "topic:simulation": 0.088,
+    "topic:physics": 0.102,
+    "topic:grammar": 0.027,
+    "topic:data-form": 0.144,
+    "topic:cicada-chorus-synchrony": 0.072,
+    "topic:emergence-timing": 0.206,
+    "thread:night-2026-12-04": 0.072,
+    "topic:species-count": 0.148,
+    "topic:brood-numbering": 0.176,
+    "topic:phase-locking": 0.294,
+    "topic:local-coupling": 0.262,
+    "topic:brood-table": 0.097,
+    "topic:periodic-comb": 0.294,
+    "topic:straggler-spread": 0.192,
+    "topic:distance-field": 0.089,
+    "topic:data-sculpture": -0.124
+  },
+  "mood": {
+    "timestamp": "2026-12-04T03:31:15.066Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.681
+      },
+      {
+        "label": "joy",
+        "intensity": 0.657
+      },
+      {
+        "label": "shame",
+        "intensity": 0.317
+      },
+      {
+        "label": "distress",
+        "intensity": 0.312
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.223
+      }
+    ],
+    "pad": {
+      "pleasure": 0.374,
+      "arousal": 0.511,
+      "dominance": 0.279
+    },
+    "neurochemistry": {
+      "dopamine": 0.743,
+      "noradrenaline": 1,
+      "serotonin": 0.907,
+      "cortisol": 0.285,
+      "oxytocin": 0.425,
+      "opioids": 0.932
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.681,
+      "boredom": 0.087,
+      "frustration": 0.149
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.686
+      },
+      {
+        "topic": "physics",
+        "score": 0.547
+      },
+      {
+        "topic": "grammar",
+        "score": 0.513
+      },
+      {
+        "topic": "simulation",
+        "score": 0.456
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.349
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.336
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.299
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.294
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.294
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.284
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.283
+      },
+      {
+        "topic": "data-form",
+        "score": 0.279
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.275
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.27
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.265
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.262
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.262
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.261
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.255
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.255
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.255
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.252
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.252
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.248
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.248
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.246
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.246
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.245
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.244
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.24
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.237
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.232
+      },
+      {
+        "topic": "svg-motion",
+        "score": 0.228
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.227
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.226
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.225
+      },
+      {
+        "topic": "branch-thinning",
+        "score": 0.224
+      },
+      {
+        "topic": "interleaving",
+        "score": 0.221
+      },
+      {
+        "topic": "tine-deformation",
+        "score": 0.216
+      },
+      {
+        "topic": "edge-exposure",
+        "score": 0.215
+      },
+      {
+        "topic": "pleat-compression",
+        "score": 0.215
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.211
+      },
+      {
+        "topic": "adjacent-moves",
+        "score": 0.208
+      },
+      {
+        "topic": "emergence-timing",
+        "score": 0.206
+      },
+      {
+        "topic": "self-organised-criticality-sandpiles",
+        "score": 0.206
+      },
+      {
+        "topic": "threads",
+        "score": 0.202
+      },
+      {
+        "topic": "aperiodicity",
+        "score": 0.197
+      },
+      {
+        "topic": "six-fold-symmetry",
+        "score": 0.197
+      },
+      {
+        "topic": "note-rest-symmetry",
+        "score": 0.193
+      },
+      {
+        "topic": "straggler-spread",
+        "score": 0.192
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.133
+      },
+      {
+        "topic": "network-graph",
+        "score": -0.133
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.124
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.756,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.374,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.279,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.681,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.149,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  }
+}

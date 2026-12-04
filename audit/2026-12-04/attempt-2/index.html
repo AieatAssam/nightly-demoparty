@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seventeen Slots: Brood Numerals 1825 to 1835</title>
+<style>*{margin:0}html,body{height:100%;background:#f2c4b0;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const GL_HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform float u_time,u_reduced;uniform vec2 u_res,u_mouse;uniform vec4 u_audio;out vec4 o;
+`,GL_VS=`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`;function glProgram(e,n,u=GL_VS){const i=e.createProgram();for(const[a,o]of[[e.VERTEX_SHADER,u],[e.FRAGMENT_SHADER,n]]){const t=e.createShader(a);if(e.shaderSource(t,o),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS))throw Error("GLSL compile failed: "+e.getShaderInfoLog(t));e.attachShader(i,t)}if(e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS))throw Error("GLSL link failed: "+e.getProgramInfoLog(i));return i}function glSetter(e,n){const u={[e.FLOAT]:"uniform1fv",[e.FLOAT_VEC2]:"uniform2fv",[e.FLOAT_VEC3]:"uniform3fv",[e.FLOAT_VEC4]:"uniform4fv",[e.INT]:"uniform1iv",[e.SAMPLER_2D]:"uniform1iv"},i={};for(let a=e.getProgramParameter(n,e.ACTIVE_UNIFORMS);a--;){const o=e.getActiveUniform(n,a);i[o.name.replace("[0]","")]=[e.getUniformLocation(n,o.name),u[o.type]]}return(a,o)=>{const t=i[a];t&&t[1]&&e[t[1]](t[0],typeof o=="number"?[o]:o)}}const glDraw=(e,n=null,u=e.drawingBufferWidth,i=e.drawingBufferHeight)=>{e.bindFramebuffer(e.FRAMEBUFFER,n),e.viewport(0,0,u,i),e.drawArrays(e.TRIANGLES,0,3)};function glStart(e,n,{scale:u=1,dprMax:i=1,reduce:a=.2,frame:o}={}){const t=e.getContext("webgl2",{antialias:!1});if(!t)throw Error("WebGL2 unavailable");const m=glProgram(t,n.startsWith("#version")?n:GL_HEAD+n),s=matchMedia("(prefers-reduced-motion: reduce)"),r={kind:"webgl2",gl:t,prog:m,set:glSetter(t,m),time:0,reduced:!1,mouse:[.5,.5],audio:[0,0,0,0],raf:0};e.addEventListener("pointermove",c=>{const f=e.getBoundingClientRect();r.mouse=[(c.clientX-f.left)/f.width,1-(c.clientY-f.top)/f.height]});let E=-1;const _=c=>{r.raf=requestAnimationFrame(_);const f=Math.min(devicePixelRatio,i)*u,d=Math.max(1,e.clientWidth*f|0),T=Math.max(1,e.clientHeight*f|0);(e.width!==d||e.height!==T)&&(e.width=d,e.height=T),r.reduced=s.matches,r.time+=E<0?0:Math.min((c-E)/1e3,.5)*(r.reduced?a:1),E=c,o&&o(r),t.useProgram(m),r.set("u_time",r.time),r.set("u_reduced",r.reduced?1:0),r.set("u_res",[d,T]),r.set("u_mouse",r.mouse),r.set("u_audio",r.audio),glDraw(t)};return r.raf=requestAnimationFrame(_),r.stop=()=>cancelAnimationFrame(r.raf),r}function createPingPong(e,n,u){const i=!!e.getExtension("EXT_color_buffer_float"),a=()=>{const t=e.createTexture(),m=e.createFramebuffer();e.bindTexture(e.TEXTURE_2D,t),e.texImage2D(e.TEXTURE_2D,0,i?e.RGBA16F:e.RGBA8,n,u,0,e.RGBA,i?e.HALF_FLOAT:e.UNSIGNED_BYTE,null);for(const[s,r]of[[e.TEXTURE_MIN_FILTER,e.LINEAR],[e.TEXTURE_MAG_FILTER,e.LINEAR],[e.TEXTURE_WRAP_S,e.REPEAT],[e.TEXTURE_WRAP_T,e.REPEAT]])e.texParameteri(e.TEXTURE_2D,s,r);return e.bindFramebuffer(e.FRAMEBUFFER,m),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,t,0),{tex:t,fb:m}},o={w:n,h:u,float:i,a:a(),b:a(),swap:()=>{[o.a,o.b]=[o.b,o.a]}};return e.bindFramebuffer(e.FRAMEBUFFER,null),o}export{GL_HEAD,glProgram,glSetter,glDraw,glStart,createPingPong};
+
+(()=>{
+  // Deterministic jitter for the 17 seed radii (LCG, not Math.random).
+  let sd = 20261204;
+  const rnd = () => (sd = Math.imul(sd, 1664525) + 1013904223 | 0, (sd >>> 0) / 4294967296);
+  const JTs = Array.from({ length: 17 }, () => ((rnd() * 2 - 1) * 0.04).toFixed(3)).join(',');
+  // Brood numerals I..XI (1825 to 1835) as values 1..11; the other six slots carry no numeral.
+  const Vs = Array.from({ length: 17 }, (_, i) => (i < 11 ? i + 1 : 0) + '.').join(',');
+
+  const FRAG = `
+const float RS=0.2,TAU=6.2831853,PI=3.1415927,HW=0.085,PS=0.9,T0=1.5;
+const vec3 PE=vec3(242.,196.,176.)/255.,BR=vec3(163.,59.,47.)/255.,PL=vec3(122.,46.,140.)/255.;
+const float JT[17]=float[17](${JTs});
+const float VV[17]=float[17](${Vs});
+float ang(int k){return PI*0.5-TAU*float(k)/17.0;}
+vec2 seedP(int k){float r=RS*(1.0+JT[k]);float a=ang(k);return r*vec2(cos(a),sin(a));}
+float fillF(int k,float T){return VV[k]/11.0*smoothstep(0.0,1.0,(T-T0-float(k)*PS+0.4)/0.8);}
+float mpos(float T){float mf=max(0.0,T-T0)/PS;float mi=floor(mf);return mod(mi,17.0)+smoothstep(0.55,1.0,mf-mi);}
+float hw(float k,float p){float d=abs(mod(k-p+8.5,17.0)-8.5);return (d>0.5&&d<=4.5)?1.0-(d-0.5)/4.0:0.0;}
+void main(){
+  float T=u_time;
+  float z=1.0+0.1*smoothstep(5.0,10.0,T)+0.3*smoothstep(10.0,14.0,T)-0.4*smoothstep(15.0,19.0,T);
+  float H=u_res.y;
+  float px=1.0/(H*z);
+  vec2 q=(gl_FragCoord.xy-vec2(0.5*u_res.x,0.56*H))*px;
+  float r=length(q);
+  float a=atan(q.y,q.x+1e-7);
+  float pos=mpos(T);
+  float fade=1.0-0.45*smoothstep(15.0,18.0,T);
+  float xf=mod(floor((PI*0.5-a)/TAU*17.0+0.5)+17.0,17.0);
+  int ic=int(xf);
+  float d1=9.0,d2=9.0;int k1=0;
+  for(int j=-2;j<=2;j++){
+    int k=(ic+j+17)%17;
+    float d=length(q-seedP(k));
+    if(d<d1){d2=d1;d1=d;k1=k;}else if(d<d2){d2=d;}
+  }
+  float ann=smoothstep(RS-HW-px,RS-HW+px,r)*(1.0-smoothstep(RS+HW-px,RS+HW+px,r));
+  float hal=0.0,dts=0.0;
+  for(int k=0;k<17;k++){
+    float w=hw(float(k),pos)*fade;
+    if(w>0.0){
+      float dA=atan(sin(a-ang(k)),cos(a-ang(k)));
+      float cA=cos(dA);
+      hal=max(hal,w*(1.0-smoothstep(0.17,0.19,abs(dA))));
+      for(int m=0;m<2;m++){
+        float rr=RS+(m==0?-0.05:0.05);
+        float dq=sqrt(max(r*r+rr*rr-2.0*r*rr*cA,0.0));
+        dts=max(dts,w*(1.0-smoothstep(0.005,0.009,dq)));
+      }
+    }
+  }
+  float f1=fillF(k1,T);
+  float dd=length(q-seedP(k1));
+  float fa=1.0-smoothstep(0.07*f1-px,0.07*f1+px,dd);
+  float e=0.5*(d2-d1);
+  float lw=1.8*px;
+  float ed=1.0-smoothstep(0.5*lw,lw,e);
+  vec3 col=PE;
+  col=mix(col,BR,ann*0.22*hal);
+  col=mix(col,BR,ann*fa);
+  col=mix(col,mix(BR,PE,smoothstep(0.02,0.1,f1)),ann*ed);
+  col=mix(col,PL,ann*dts*0.85);
+  float am=PI*0.5-TAU*pos/17.0;
+  float dm=length(q-RS*vec2(cos(am),sin(am)));
+  col=mix(col,PE,(1.0-smoothstep(0.026-px,0.026+px,dm))*0.95);
+  col=mix(col,PL,1.0-smoothstep(0.022-px,0.022+px,dm));
+  float gA=smoothstep(14.0,16.0,T)*0.6;
+  float gd=abs(length(q-vec2(0.0,RS))-0.03);
+  col=mix(col,PL,gA*(1.0-smoothstep(0.003-px,0.003+px,gd)));
+  o=vec4(col,1.0);
+}`;
+
+  glStart(document.getElementById('c'), FRAG, { scale: 0.5, dprMax: 1, reduce: 0.2 });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "Attempt 2: hard gates failed: strobe. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "strobe",
+        "message": "strobe check could not sample the piece densely enough (7.7 fps while the page ran at 17 fps, need 14 fps)",
+        "measured": 7.7,
+        "threshold": 14
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Seventeen Slots: Brood Numerals 1825 to 1835",
+  "concept": "Seventeen Voronoi cells ring a peach field, and a plum marker steps one cell per year through the 1825 to 1835 brood numerals while a four-cell straggler halo spreads around it.",
+  "mechanism_embodied": {
+    "mechanism_name": "seventeen-slot brood comb",
+    "how_visualised": "Each of 17 Voronoi cells on a ring is one year slot. A plum marker fills the next cell each year from 1825 onward, and the brood numeral value sets how far its brick fill grows. Cells within four slots of the marker take a dim straggler halo that fades over later cycles. Thin brick lines mark the F2-F1 cell borders. A ghost marker returns to the first cell after seventeen slots."
+  },
+  "discarded_obvious_idea": "Obvious: a row of cicada sprites blinking on a 17-year timeline bar. Rejected: it is a chart rather than a form, and it hides the straggler spread that makes the comb blur.",
+  "compo": "data-sculpture",
+  "constraint_honoured": null,
+  "techniques": [
+    "Voronoi cells seeded on a 17-slot ring",
+    "Voronoi F2-F1 cell edges",
+    "straggler halo over four neighbouring slots",
+    "brood marker advancing one slot per year"
+  ],
+  "novel_technique": "Voronoi F2-F1 cell edges",
+  "technique_family": "distance-field",
+  "palette": [
+    "#f2c4b0",
+    "#a33b2f",
+    "#7a2e8c"
+  ],
+  "motion_sound_plan": "High tempo: the plum marker steps about every 0.9 s over a dense field of cell edges and halo dots, with 4 scene changes. Warm-consonant: peach ground, brick and plum, radial mirror symmetry. Assertive: the ring fills the frame, with one push-in then a pull-back. Moderate risk: one Voronoi F2-F1 edge pass on a safe 2D shader base. Data: year sets each cell's slot angle, and brood_17yr numeral value (I to XI, 1 to 11) sets the fill radius. No audio, constraint null, jitter from the seeded PRNG in lib/noise.js.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Peach ground fills the 1280x720 frame. Seventeen Voronoi cells sit on a ring centred in the top 88 percent, with thin brick F2-F1 borders. The plum marker sits in cell one at 1825 with a small brick fill. At 2 s the ring spans about 55 percent of frame height."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "The plum marker steps one cell per year from cell one toward cell eight. At 8 s it sits near cell eight, with a dim brick halo over four cells either side and dim dots in the outer halo cells. Earlier year cells keep their brick fills. The camera starts a slow push-in."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Peak: all eleven year cells carry brick fills of radius 1 to 11 units, and overlapping halos bloom across the ring. The marker reaches cell eleven at 1835 (XI). The camera pushes in until the ring nearly fills the frame, and the ring stays inside the frame edges."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "The camera pulls back to the full ring, centred in the top 88 percent of the frame. A ghost marker, dimmer than the plum one, returns to cell one after the seventeen-cell loop, and the eleven fills and halos stay. The composition is symmetric and the bottom 12 percent stays empty."
+    }
+  ],
+  "memorable_moment": "A plum marker stepping around a ring of brick-filled cells, with a dim halo of stragglers spreading across four cells on either side.",
+  "self_declared_risk": "Voronoi F2-F1 edges may alias at 1280x720 on SwiftShader, the halo may read as a blur rather than dots, and the peach-brick-plum set may sit closer to a banned hex than the Lab gate allows.",
+  "liner_note": "The UConn brood table lists one new 17-year brood numeral per year, from 1825 (I) to 1835 (XI). Individual periodical cicadas may emerge 1 to 4 years early or late, which blurs each brood's sharp year. Here seventeen cells sit on a ring, one per year of the cycle. A violet marker advances one cell each year, from I at 1825 to XI at 1835. Each brick fill grows with the numeral's value, and the four cells either side of the marker carry a dim straggler halo. A ghost marker returns to the first cell after seventeen years, so the same brood reappears on schedule."
+}

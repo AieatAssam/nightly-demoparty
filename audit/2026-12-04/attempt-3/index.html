@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Seventeen Slots: Brood Numerals 1825 to 1835</title>
+<style>*{margin:0}html,body{background:#f2c4b0;overflow:hidden}canvas{width:100vw;height:100vh;display:block}
+#t{position:fixed;left:0;right:0;bottom:0;height:12vh;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;font:14px ui-monospace,Menlo,monospace;color:#7a2e8c;letter-spacing:.08em}
+#t b{font:italic 18px Georgia,serif;color:#a33b2f}</style></head>
+<body><canvas id=c></canvas><div id=t><b>Seventeen Slots</b><span id=y>1825 &middot; I</span><span>17-year brood numerals, one slot per year</span></div>
+<script type="module">
+const mulberry32=s=>()=>{s=s+1831565813|0;let t=Math.imul(s^s>>>15,1|s);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296};
+// dataset: years 1825..1835, brood_17yr numeral values I..XI
+const Y0=1825,D=[1,2,3,4,5,6,7,8,9,10,11],RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+const rnd=mulberry32(20261204),NS=35,S=new Float32Array(NS*2);
+for(let i=0;i<17;i++){const a=Math.PI/2-i*2*Math.PI/17+(rnd()-.5)*.08,r=.27+(rnd()-.5)*.03;S[i*2]=Math.cos(a)*r;S[i*2+1]=Math.sin(a)*r}
+for(let i=0;i<17;i++){const a=Math.PI/2-(i+.5)*2*Math.PI/17,r=.47+(rnd()-.5)*.04;S[34+i*2]=Math.cos(a)*r;S[35+i*2]=Math.sin(a)*r}
+S[68]=0;S[69]=0;
+const F=`#version 300 es
+precision highp float;uniform vec2 S[35];uniform float L[17],H[17];uniform vec4 U;uniform vec3 M;out vec4 o;
+float h2(vec2 p){p=fract(p*vec2(.1031,.103));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+void main(){vec2 R=U.yz;vec2 p=(gl_FragCoord.xy-vec2(.5*R.x,.56*R.y))/R.y/M.z;
+float d1=9.,d2=9.;int k=0;
+for(int i=0;i<35;i++){float d=length(p-S[i]);if(d<d1){d2=d1;d1=d;k=i;}else if(d<d2)d2=d;}
+float e=d2-d1;
+vec3 pe=vec3(.949,.769,.69),br=vec3(.639,.231,.184),pl=vec3(.478,.18,.549);
+float rr=length(p);
+vec3 c=pe*(1.03-.12*smoothstep(.2,.6,rr));
+if(k<17){
+ float fl=L[k],hl=H[k];
+ c=mix(c,pe*1.06,.5*smoothstep(.12,0.,d1));
+ c=mix(c,mix(pe,br,.35),hl*.45);
+ vec2 g=p*70.;vec2 gi=floor(g);float dd=length(fract(g)-.5);
+ float hs=h2(gi+float(k)*7.);
+ c=mix(c,br*.9,hl*step(hs,hl*.7)*smoothstep(.3,.18,dd));
+ float fr=fl*(.012+.0065*float(k+1));
+ float df=d1-fr;float w=1.2/R.y/M.z;
+ vec3 fc=mix(br*1.15,br*.75,smoothstep(0.,max(fr,.001),d1));
+ c=mix(c,fc,step(.001,fl)*smoothstep(w,-w,df));
+ c=mix(c,br*.6,step(.001,fl)*smoothstep(w*1.5,0.,abs(df))*.7);
+}
+float ew=1.4/R.y/M.z;
+c=mix(c,br*.85,smoothstep(ew*1.6,ew*.4,e)*(k<17||d2<.4?1.:.4));
+for(int j=0;j<2;j++){float a=j==0?M.x:M.y;if(a<0.)continue;
+ float fi=floor(a),fz=fract(a);int i0=int(mod(fi,17.)),i1=int(mod(fi+1.,17.));
+ vec2 mp=mix(S[i0],S[i1],smoothstep(.55,1.,fz));
+ float dm=length(p-mp);float rad=j==0?.022:.016;float ww=1.5/R.y/M.z;
+ float al=j==0?1.:.55;
+ c=mix(c,pl*(j==0?1.:1.5),al*smoothstep(ww,-ww,dm-rad));
+ c=mix(c,pl,al*smoothstep(ww,-ww,abs(dm-rad-.012)-.002));
+}
+float n=U.w>.5?0.:h2(gl_FragCoord.xy)*.02;
+c+=n-.01;c*=1.-.25*smoothstep(.5,1.,length((gl_FragCoord.xy/R-.5)*vec2(1.4,1.)));
+o=vec4(c,1);}`;
+const cv=document.getElementById('c'),g=cv.getContext('webgl2'),RM=matchMedia('(prefers-reduced-motion: reduce)'),P=g.createProgram();
+[[35633,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[35632,F]].forEach(([k,s])=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(P,h)});
+g.linkProgram(P);g.useProgram(P);
+const u=n=>g.getUniformLocation(P,n),uU=u('U'),uM=u('M'),uL=u('L'),uH=u('H');g.uniform2fv(u('S'),S);
+const Lf=new Float32Array(17),Hf=new Float32Array(17),yEl=document.getElementById('y');
+const sm=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
+let T=0,Mp=-1,last=-1;
+const f=m=>{requestAnimationFrame(f);const w=cv.clientWidth*.4|0,h=cv.clientHeight*.4|0;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+T+=Mp<0?0:Math.min((m-Mp)/1e3,.5)*(RM.matches?.1:1);Mp=m;
+const mk=Math.max(0,Math.min(10,(T-2.2)/.8));
+let gh=-1;if(T>14.5){gh=10+Math.min(7,(T-14.5)/.75);if(T>25)gh=((T-25)/.9)%17}
+for(let i=0;i<17;i++){Lf[i]=i<11?sm(mk-i+1)*(i<=mk+.5?1:0)*1:0;
+ let hv=0;for(let j=0;j<=Math.floor(mk);j++){let d=Math.abs(i-j);d=Math.min(d,17-d);if(d<=4)hv=Math.max(hv,(1-d/5)*(j==Math.floor(mk)?1:.5))}
+ Hf[i]=hv*(1-.35*sm((T-15)/4))}
+const yi=Math.round(Math.min(mk,10));if(yi!=last){last=yi;yEl.textContent=(Y0+yi)+' · '+RN[D[yi]-1]}
+const z=1+.4*sm((T-6)/7)-.45*sm((T-14)/4.5)+.03*Math.sin(T*.4);
+g.viewport(0,0,w,h);g.uniform4f(uU,T,w,h,RM.matches?1:0);g.uniform3f(uM,mk,gh,z);g.uniform1fv(uL,Lf);g.uniform1fv(uH,Hf);g.drawArrays(4,0,3)};
+requestAnimationFrame(f);
+</script></body></html>

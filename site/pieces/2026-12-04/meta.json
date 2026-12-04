@@ -1,0 +1,1018 @@
+{
+  "date": "2026-12-04",
+  "status": "shelved",
+  "reason": "No attempt passed the hard gates (attempt 1: strobe; attempt 2: strobe; attempt 3: strobe).",
+  "publish_threshold": 72,
+  "best_attempt": 1,
+  "plan": {
+    "date": "2026-12-04",
+    "compo": "data-sculpture",
+    "size_budget_bytes": 32768,
+    "constraint": null,
+    "domain": "cicada-chorus-synchrony",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "one-place bell hunt threads",
+        "seven-lead ring closure",
+        "place-notation swap lattice",
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer",
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length",
+        "recursive substitution tiling",
+        "generation shell reveal",
+        "kite-dart count bars"
+      ],
+      "domains": [
+        "change-ringing-permutations",
+        "euclidean-rhythm-distribution",
+        "ebru-marbling-combs",
+        "anchor-escapement-impulse",
+        "shibori-resist-folds",
+        "coral-accretion-morphology",
+        "self-organised criticality sandpiles",
+        "dendritic-solidification"
+      ],
+      "palette_hexes": [
+        "#3b1f2b",
+        "#ff9f1c",
+        "#d9476f",
+        "#e4dccd",
+        "#33403a",
+        "#8d6fb8",
+        "#2f9c7a",
+        "#f1e4ea",
+        "#d7788a",
+        "#7d3c5a",
+        "#f0c24a",
+        "#4a2418",
+        "#8a5a2b",
+        "#d4b27a",
+        "#e8452c",
+        "#1f3a5f",
+        "#5e7fa8",
+        "#a8b06a",
+        "#c98a5a",
+        "#f6eedc",
+        "#c9bf98",
+        "#8fa592",
+        "#4f6b63",
+        "#2f3e4c",
+        "#b5476a"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-12-04",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Periodical cicada broods as a 17-year emergence clock: each brood returns once per cycle, with stragglers spreading the lock by 1-4 years",
+    "domain": "cicada-chorus-synchrony",
+    "wildcard_chosen": false,
+    "summary": "Periodical cicadas (Magicicada) spend 13 or 17 years underground and then emerge together as a brood. Each 17-year brood is a locked cohort that returns exactly once per 17 years, so the years form a repeating comb. Individuals straggle 1-4 years early or late, which blurs the comb. Within an emergence, male calls synchronise only when each male's phase-response slope is steep enough (about 0.7 or more), and synchrony is local, within tens of metres. The result is a grove-scale rhythm that is both a multi-year clock and a short-period chorus lock.",
+    "facts": [
+      {
+        "claim": "Individuals of any given periodical cicada brood may emerge 1-4 years early or late.",
+        "source_url": "https://extension.psu.edu/periodical-cicada",
+        "source_title": "Periodical Cicada"
+      },
+      {
+        "claim": "Seven Magicicada species exist: three have 17-year life cycles and four have 13-year life cycles.",
+        "source_url": "https://extension.psu.edu/periodical-cicada",
+        "source_title": "Periodical Cicada"
+      },
+      {
+        "claim": "Roman numerals I-XVII were reserved for 17-year broods and XVIII-XXX for 13-year broods; the shorter 13-year cycles scrambled the broods' order.",
+        "source_url": "https://cicadas.uconn.edu/broods",
+        "source_title": "Broods | Periodical Cicada Information Pages | University of Connecticut"
+      },
+      {
+        "claim": "Males synchronise when the phase-response curve slope s is at least about 0.7 and alternate when s is at most about 0.7; observed PRC slopes typically fall between 0.4 and 0.95.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8387861",
+        "source_title": "Rhythm interaction in animal groups: selective attention in communication networks"
+      },
+      {
+        "claim": "Magicicada cassini chorus synchrony is largely restricted to males within an approximately 60 m radius, likely due to neural adaptation to local sound pressure level.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8387861",
+        "source_title": "Rhythm interaction in animal groups: selective attention in communication networks"
+      },
+      {
+        "claim": "In a field study, the chorus cycled at about 5 s (0.2 Hz); the most coherent recording pair was 47 m apart and the maximum distance between sites was about 436 m.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7246199",
+        "source_title": "Self-organizing cicada choruses respond to the local sound and light environment"
+      },
+      {
+        "claim": "Recorded periodical cicada 17-year brood numerals by year: 1825 I, 1826 II, 1827 III, through 1835 XI, one new brood numeral each year.",
+        "source_url": "https://cicadas.uconn.edu/brood-table/",
+        "source_title": "Brood table | University of Connecticut periodical cicada pages"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "seventeen-slot brood comb",
+        "description": "Each year maps to a slot in a 17-year repeating comb. A brood is active only in its own slot and returns after exactly 17 years, so the same brood numeral reappears on a 17-year interval.",
+        "render_or_sonify_hint": "A ring of 17 equal ticks; a bright brood marker sits on one tick and jumps to the next tick each year, with a pulse of dots accumulating over years."
+      },
+      {
+        "name": "straggler halo of 1-4 years",
+        "description": "A fraction of each brood emerges 1 to 4 years early or late. The sharp brood spike spreads into a short band of earlier and later years around its main year.",
+        "render_or_sonify_hint": "Around each main brood spike draw a fading halo spanning four ticks before and four after, with dim dots appearing in the halo and fading in the next cycles."
+      },
+      {
+        "name": "phase-response slope gate for chorus lock",
+        "description": "Within an emergence, each male shifts its call rhythm by an amount set by the slope of its phase-response curve. Slope at or above about 0.7 pulls neighbours into one rhythm; below about 0.7 they alternate instead. Local coupling reaches about 60 m.",
+        "render_or_sonify_hint": "A grid of small oscillating dots; those above a slope threshold flash in unison as a travelling wave, those below flash in alternating checkerboard phases, with a visible boundary at the threshold."
+      },
+      {
+        "name": "sixty-metre synchrony disc",
+        "description": "Synchrony forms as local clusters inside an approximately 60 m radius; outside it, neighbouring trees run on different phases. The clusters grow over the emergence as males adapt to local sound level.",
+        "render_or_sonify_hint": "Draw a field of dots with translucent discs of radius 60 units around clusters; discs merge as the piece progresses and boundaries sharpen by the final beat."
+      }
+    ],
+    "open_questions": [
+      "Which column of the UConn brood table each row belongs to: the source page's text extraction was ambiguous, so only the 17-year rows 1825-1835 were used.",
+      "Does the 0.7 slope threshold from the phase-oscillator literature apply to Magicicada tymbal clicks, or only to frogs and bushcrickets?",
+      "How much of the 60 m synchrony radius reflects the chorus at the sound-level scale versus a broader forest effect?"
+    ],
+    "surprise": {
+      "score": 62,
+      "justification": "A generalist expects 13- and 17-year cicadas to be a rigid clock. In fact individuals straggle 1-4 years early or late, and the 13-year broods scrambled the sequential brood numbering."
+    },
+    "dataset": {
+      "description": "Year and 17-year periodical cicada brood numeral (Roman), as printed on the UConn brood table, 1825-1835. No units.",
+      "source_url": "https://cicadas.uconn.edu/brood-table/",
+      "columns": [
+        "year",
+        "brood_17yr"
+      ],
+      "rows": [
+        [
+          1825,
+          "I"
+        ],
+        [
+          1826,
+          "II"
+        ],
+        [
+          1827,
+          "III"
+        ],
+        [
+          1828,
+          "IV"
+        ],
+        [
+          1829,
+          "V"
+        ],
+        [
+          1830,
+          "VI"
+        ],
+        [
+          1831,
+          "VII"
+        ],
+        [
+          1832,
+          "VIII"
+        ],
+        [
+          1833,
+          "IX"
+        ],
+        [
+          1834,
+          "X"
+        ],
+        [
+          1835,
+          "XI"
+        ]
+      ]
+    }
+  },
+  "mood": {
+    "timestamp": "2026-12-04T03:18:33.674Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "joy",
+        "intensity": 0.753
+      },
+      {
+        "label": "interest",
+        "intensity": 0.733
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.363
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.1
+      }
+    ],
+    "pad": {
+      "pleasure": 0.447,
+      "arousal": 0.511,
+      "dominance": 0.351
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.947,
+      "cortisol": 0.295,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.733,
+      "boredom": 0.1,
+      "frustration": 0.074
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.674
+      },
+      {
+        "topic": "physics",
+        "score": 0.532
+      },
+      {
+        "topic": "grammar",
+        "score": 0.495
+      },
+      {
+        "topic": "simulation",
+        "score": 0.444
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.349
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.336
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.299
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.284
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.283
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.275
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.27
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.265
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.262
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.261
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.26
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.26
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.256
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.255
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.255
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.252
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.252
+      },
+      {
+        "topic": "data-form",
+        "score": 0.251
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.248
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.248
+      },
+      {
+        "topic": "cicada-chorus-synchrony",
+        "score": 0.246
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.246
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.246
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.245
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.244
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.24
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.237
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.232
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.228
+      },
+      {
+        "topic": "svg-motion",
+        "score": 0.228
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.227
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.226
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.225
+      },
+      {
+        "topic": "branch-thinning",
+        "score": 0.224
+      },
+      {
+        "topic": "interleaving",
+        "score": 0.221
+      },
+      {
+        "topic": "tine-deformation",
+        "score": 0.216
+      },
+      {
+        "topic": "edge-exposure",
+        "score": 0.215
+      },
+      {
+        "topic": "pleat-compression",
+        "score": 0.215
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.211
+      },
+      {
+        "topic": "adjacent-moves",
+        "score": 0.208
+      },
+      {
+        "topic": "self-organised-criticality-sandpiles",
+        "score": 0.206
+      },
+      {
+        "topic": "distance-field",
+        "score": 0.203
+      },
+      {
+        "topic": "threads",
+        "score": 0.202
+      },
+      {
+        "topic": "aperiodicity",
+        "score": 0.197
+      },
+      {
+        "topic": "six-fold-symmetry",
+        "score": 0.197
+      },
+      {
+        "topic": "note-rest-symmetry",
+        "score": 0.193
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.133
+      },
+      {
+        "topic": "network-graph",
+        "score": -0.133
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.756,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.447,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "assertive",
+        "value": 0.351,
+        "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.733,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.074,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "Seventeen Slots: Brood Numerals 1825 to 1835",
+    "concept": "Seventeen Voronoi cells ring a peach field, and a plum marker steps one cell per year through the 1825 to 1835 brood numerals while a four-cell straggler halo spreads around it.",
+    "mechanism_embodied": {
+      "mechanism_name": "seventeen-slot brood comb",
+      "how_visualised": "Each of 17 Voronoi cells on a ring is one year slot. A plum marker fills the next cell each year from 1825 onward, and the brood numeral value sets how far its brick fill grows. Cells within four slots of the marker take a dim straggler halo that fades over later cycles. Thin brick lines mark the F2-F1 cell borders. A ghost marker returns to the first cell after seventeen slots."
+    },
+    "discarded_obvious_idea": "Obvious: a row of cicada sprites blinking on a 17-year timeline bar. Rejected: it is a chart rather than a form, and it hides the straggler spread that makes the comb blur.",
+    "compo": "data-sculpture",
+    "constraint_honoured": null,
+    "techniques": [
+      "Voronoi cells seeded on a 17-slot ring",
+      "Voronoi F2-F1 cell edges",
+      "straggler halo over four neighbouring slots",
+      "brood marker advancing one slot per year"
+    ],
+    "novel_technique": "Voronoi F2-F1 cell edges",
+    "technique_family": "distance-field",
+    "palette": [
+      "#f2c4b0",
+      "#a33b2f",
+      "#7a2e8c"
+    ],
+    "motion_sound_plan": "High tempo: the plum marker steps about every 0.9 s over a dense field of cell edges and halo dots, with 4 scene changes. Warm-consonant: peach ground, brick and plum, radial mirror symmetry. Assertive: the ring fills the frame, with one push-in then a pull-back. Moderate risk: one Voronoi F2-F1 edge pass on a safe 2D shader base. Data: year sets each cell's slot angle, and brood_17yr numeral value (I to XI, 1 to 11) sets the fill radius. No audio, constraint null, jitter from the seeded PRNG in lib/noise.js.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Peach ground fills the 1280x720 frame. Seventeen Voronoi cells sit on a ring centred in the top 88 percent, with thin brick F2-F1 borders. The plum marker sits in cell one at 1825 with a small brick fill. At 2 s the ring spans about 55 percent of frame height."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "The plum marker steps one cell per year from cell one toward cell eight. At 8 s it sits near cell eight, with a dim brick halo over four cells either side and dim dots in the outer halo cells. Earlier year cells keep their brick fills. The camera starts a slow push-in."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "Peak: all eleven year cells carry brick fills of radius 1 to 11 units, and overlapping halos bloom across the ring. The marker reaches cell eleven at 1835 (XI). The camera pushes in until the ring nearly fills the frame, and the ring stays inside the frame edges."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "The camera pulls back to the full ring, centred in the top 88 percent of the frame. A ghost marker, dimmer than the plum one, returns to cell one after the seventeen-cell loop, and the eleven fills and halos stay. The composition is symmetric and the bottom 12 percent stays empty."
+      }
+    ],
+    "memorable_moment": "A plum marker stepping around a ring of brick-filled cells, with a dim halo of stragglers spreading across four cells on either side.",
+    "self_declared_risk": "Voronoi F2-F1 edges may alias at 1280x720 on SwiftShader, the halo may read as a blur rather than dots, and the peach-brick-plum set may sit closer to a banned hex than the Lab gate allows.",
+    "liner_note": "The UConn brood table lists one new 17-year brood numeral per year, from 1825 (I) to 1835 (XI). Individual periodical cicadas may emerge 1 to 4 years early or late, which blurs each brood's sharp year. Here seventeen cells sit on a ring, one per year of the cycle. A violet marker advances one cell each year, from I at 1825 to XI at 1835. Each brick fill grows with the numeral's value, and the four cells either side of the marker carry a dim straggler halo. A ghost marker returns to the first cell after seventeen years, so the same brood reappears on schedule."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-04/attempt-1/index.html",
+        "compo": "data-sculpture",
+        "byte_size": 4040,
+        "size_budget_bytes": 32768,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 220.2765,
+          "t8": 534.1981,
+          "t20": 508.0463,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.7221,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 3.8082,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": false
+        },
+        "frame_time_ms": {
+          "median": 116.6,
+          "p90": 200,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "8e0e1616160e0e0c",
+            "t8": "962a5414160a1e0c",
+            "t20": "962a1c14160a0e0c"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000005,
+            0.000676,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.014233,
+            0.000304,
+            0.000251,
+            0,
+            0.000327,
+            0.02439,
+            0.000796,
+            0,
+            0,
+            0,
+            0.000004,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.00252,
+            0,
+            0,
+            0,
+            0.002509,
+            0.870111,
+            0,
+            0,
+            0,
+            0.083873,
+            0
+          ],
+          "min_hamming_distance": 13,
+          "min_histogram_distance": 0.694777,
+          "closest_date": "2026-12-03",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 4.2365,
+          "reduced_motion": 0.0682,
+          "ratio": 0.0161
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-04/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-04/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-04/attempt-1/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "strobe",
+            "message": "strobe check could not sample the piece densely enough (3.6 fps while the page ran at 7.7 fps, need 14 fps)",
+            "measured": 3.6,
+            "threshold": 14
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-04/attempt-2/index.html",
+        "compo": "data-sculpture",
+        "byte_size": 6537,
+        "size_budget_bytes": 32768,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 269.674,
+          "t8": 301.2587,
+          "t20": 467.1097,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.3011,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 5.2822,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": false
+        },
+        "frame_time_ms": {
+          "median": 66.65,
+          "p90": 100,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "1030302830301010",
+            "t8": "1030286838301010",
+            "t20": "1030382830301010"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000663,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.015502,
+            0.000003,
+            0.000055,
+            0,
+            0.002854,
+            0.004083,
+            0.000741,
+            0,
+            0,
+            0,
+            0.000034,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001908,
+            0,
+            0,
+            0,
+            0.001697,
+            0.03883,
+            0,
+            0,
+            0,
+            0.933629,
+            0
+          ],
+          "min_hamming_distance": 10,
+          "min_histogram_distance": 0.863704,
+          "closest_date": "2026-11-23",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 2.5838,
+          "reduced_motion": 0.3714,
+          "ratio": 0.1437
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-04/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-04/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-04/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "strobe",
+            "message": "strobe check could not sample the piece densely enough (7.7 fps while the page ran at 17 fps, need 14 fps)",
+            "measured": 7.7,
+            "threshold": 14
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-04/attempt-3/index.html",
+        "compo": "data-sculpture",
+        "byte_size": 4622,
+        "size_budget_bytes": 32768,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 783.044,
+          "t8": 1080.8547,
+          "t20": 1228.1144,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 5.358,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 12.7503,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": false
+        },
+        "frame_time_ms": {
+          "median": 49.9,
+          "p90": 66.65,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "1733330f170f0f17",
+            "t8": "171b1b09191b1317",
+            "t20": "171b1b0b2b333717"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.007365,
+            0.000137,
+            0.001038,
+            0,
+            0.000019,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.036864,
+            0.001009,
+            0.000146,
+            0,
+            0.011742,
+            0.039386,
+            0.000904,
+            0,
+            0,
+            0.005053,
+            0.030356,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001631,
+            0.000019,
+            0.000063,
+            0,
+            0.008197,
+            0.72588,
+            0.000017,
+            0,
+            0,
+            0.130172,
+            0
+          ],
+          "min_hamming_distance": 12,
+          "min_histogram_distance": 0.675235,
+          "closest_date": "2026-11-26",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 14.9772,
+          "reduced_motion": 0.4095,
+          "ratio": 0.0273
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-04/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-04/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-04/attempt-3/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "strobe",
+            "message": "strobe check could not sample the piece densely enough (9.8 fps while the page ran at 22.5 fps, need 14 fps)",
+            "measured": 9.8,
+            "threshold": 14
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    }
+  ],
+  "liner_note": "The UConn brood table lists one new 17-year brood numeral per year, from 1825 (I) to 1835 (XI). Individual periodical cicadas may emerge 1 to 4 years early or late, which blurs each brood's sharp year. Here seventeen cells sit on a ring, one per year of the cycle. A violet marker advances one cell each year, from I at 1825 to XI at 1835. Each brick fill grows with the numeral's value, and the four cells either side of the marker carry a dim straggler halo. A ghost marker returns to the first cell after seventeen years, so the same brood reappears on schedule.",
+  "screenshots": null,
+  "piece_rel_path": null
+}
