@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 9,
+    "craft": 11,
+    "distinctness": 8,
+    "polish": 6
+  },
+  "total": 48,
+  "evidence": {
+    "mechanism": "shot-08s: three labelled rails (sangsih, shared, polos) with mirrored tick columns; a crimson shared bar appears where the lanes overlap near the middle. By shot-20s the ticks thin to sparse dashes on the rails.",
+    "ambition": "shot-08s: flat 2D layer on cream with rails, ticks, a faded TELU watermark and a brown pokok x4 panel; no shading, depth or material visible. By shot-20s it is still one plane.",
+    "craft": "shot-02s: pale cream ground with thin rails and small ticks, large empty areas. shot-08s: ticks are clean and aligned with no artefacts, but fills are flat and the muted umber and rose palette is weak.",
+    "distinctness": "shot-08s: cream ground with rose and plum ticks and a brown panel sits in the warm-earth family of recent nights. The pokok x4 panel is the only element not seen in the recent strip.",
+    "polish": "shot-02s: sparse ticks in a wide empty cream field, composed but thin. shot-20s: rails and ticks settle into a centred band with margins, so the end state reads as the 2s frame with more ticks."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "shot-08s vs median: the median has a dark maroon ring with gold lit threads and visible depth; tonight is a pale cream field with thin rails and small ticks, lower contrast and less visual weight.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-06", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Give the shared crimson middle bar at shot-08s a soft glow and a cast shadow so the two-lane overlap reads as a lit object rather than a flat stripe.", "expected_gain": 6 },
+    { "rank": 2, "change": "Make the TELU letters ripple visibly at shot-08s with the feTurbulence displacement at scale 8 plus a second lit pass, instead of the faint flat watermark.", "expected_gain": 5 },
+    { "rank": 3, "change": "Draw the slow pokok pulses as subdivided ticks on the same three rails instead of the flat brown pokok x4 panel, so the four-fold stretch is shown on the mechanism itself.", "expected_gain": 4 }
+  ]
+}

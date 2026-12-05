@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 10,
+    "craft": 10,
+    "distinctness": 8,
+    "polish": 6
+  },
+  "total": 48,
+  "evidence": {
+    "mechanism": "shot-08s: ticks sit on three rails, with the crimson middle rail drawn as broken bars; by shot-20s the ticks thin and the middle bar stays, so the shared-pitch idea is visible but small.",
+    "ambition": "shot-08s: one rendering idea, turbulence displacement roughening the serif TELU letters; no second layer, shading or simulation is visible at shot-02s or shot-20s.",
+    "craft": "shot-02s: flat cream ground with plum and rose rails and clean serif type; shot-08s: displaced letter edges look jagged and the rails break into segments, a mild artefact.",
+    "distinctness": "shot-02s: cream ground with plum and oxblood accents, a warm palette close to the warm-earth slop list; the look reads as a textbook page rather than a distinct visual idea.",
+    "polish": "shot-02s: TELU is already centred on the rails; by shot-20s the letters return to clean edges and the ticks settle back onto the rails, a resolved but near-identical end state."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Median 2026-12-03 shows a dark plum field with gold Stedman rings filling the frame; tonight's cream ground with thin rails reads as sparse by comparison.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-06", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Drop the centred TELU title at shot-02s so the rails and ticks carry the piece; give the crimson shared-middle bar a second lit colour at shot-08s so the overlap reads without the word.", "expected_gain": 6 },
+    { "rank": 2, "change": "Add a second rendering pass to the ticks at shot-08s, such as soft glow or shading on the bars and depth between the two lanes, so the piece has more than one visual layer.", "expected_gain": 8 },
+    { "rank": 3, "change": "Move the palette off plum-on-cream toward a distinct colour pair, and let the 20 s frame develop beyond the 2 s frame, for example the displaced letters leaving a trail on the rails.", "expected_gain": 5 }
+  ]
+}

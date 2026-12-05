@@ -1,0 +1,22 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "shelve",
+  "best_attempt": 3,
+  "best_total": 55,
+  "reason": "Best attempt 3 scored 55, below the B-side floor of 60. Top critique: Make the TELU letters actually ripple: apply the feTurbulence displacement the brief describes at shot-08s so the type moves across the middle rail instead of sitting static behind it.",
+  "feedback": null
+}

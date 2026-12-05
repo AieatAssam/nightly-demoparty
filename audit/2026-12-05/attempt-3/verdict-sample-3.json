@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 12,
+    "craft": 12,
+    "distinctness": 12,
+    "polish": 6
+  },
+  "total": 58,
+  "evidence": {
+    "mechanism": "shot-08s: three rails carry pale ticks in the polos and sangsih lanes, with dark crimson bars where both lanes meet on the shared middle rail; by shot-20s the same rails hold sparser ticks, so the rule stays readable.",
+    "ambition": "shot-08s: flat cream ground, one watermark TELU layer, three rails, tick lanes and a pokok x4 bar; turbulence jags the letter edges, but no shading, depth or second render pass is visible across the frames.",
+    "craft": "shot-02s: flat rose and plum fills on cream with no shading; the watermark TELU is a faint tan wash, the rails are hairline thin, and the top and bottom thirds of the frame sit empty.",
+    "distinctness": "shot-08s: a rail-and-tick lane partition on cream is distinct from the 12-03 thread ring and the 11-25 dendrite type, but the rose and cream palette sits close to the 11-26 apricot grid.",
+    "polish": "shot-02s: rails sit in a central band with empty top and bottom thirds; by shot-20s the ticks thin back to a near-2s layout, so the piece resolves but the framing stays loose."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Median 12-03 wins: its dark plum ground with a gold radial thread lattice has more contrast and density; tonight's pale cream ground, thin rails and faint watermark TELU read quieter head-to-head.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-06", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Give the tick bars and the crimson shared bar at shot-08s a light highlight and a soft drop shadow so the overlap reads as lit material rather than flat fills.", "expected_gain": 4 },
+    { "rank": 2, "change": "Widen the rail block to span about 75 percent of the width and centre it vertically at shot-02s, moving the pokok x4 bar into the empty lower third so the dead zone is used.", "expected_gain": 3 },
+    { "rank": 3, "change": "Remove the sangsih, shared and polos text labels so the rail and tick shapes alone carry the mechanism, and push the TELU displacement harder on the shared-bar pulse at beat 2.", "expected_gain": 2 }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Kotekan Telu: Three Rails, One Shared Middle",
+  "concept": "Two lanes of gamelan ticks, orange polos and magenta sangsih, interlock on three pitch rails and only the shared middle rail glows where both lanes land.",
+  "mechanism_embodied": {
+    "mechanism_name": "telu three-pitch shared middle",
+    "how_visualised": "Three horizontal pitch rails span the frame. Orange polos ticks sit on the bottom two rails and magenta sangsih ticks on the top two, so the middle rail is the only one both lanes reach. Each tick is one note of a fast interlock, the ticks alternate between lanes, and a tick landing on the middle rail lights it with a Gray-Scott glow that spreads along the rail."
+  },
+  "discarded_obvious_idea": "Obvious: two colour-coded particle streams taking turns along a line. Rejected: it shows turn-taking in time, not the pitch-set partition, and a plain particle line hides the shared rail.",
+  "compo": "kinetic-type",
+  "constraint_honoured": null,
+  "techniques": [
+    "telu three-pitch shared middle rail",
+    "alternating polos-sangsih tick lanes",
+    "pokok four-fold stretch lock",
+    "Gray-Scott reaction-diffusion"
+  ],
+  "novel_technique": "Gray-Scott reaction-diffusion",
+  "technique_family": "simulation",
+  "palette": [
+    "#ffd6a5",
+    "#c2410c",
+    "#e0457b",
+    "#4f8a3c"
+  ],
+  "motion_sound_plan": "High tempo: a dense interlock of several hundred ticks, four cuts, visual pulse at 128 BPM with no sound. Warm-consonant palette: pale apricot ground, mirrored composition about the centre line. Measured framing: one slow pull-back from 8 s to 20 s. Moderate risk: Gray-Scott on a small float strip over a 2D canvas base. Constraint: none. No audio, so no sound starts.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Pale apricot ground. Three horizontal green pitch rails across the centre, bottom 12 percent kept clear. Orange ticks on the lower two rails, magenta ticks on the upper two, and the middle rail is shared. Ticks already interlock in a fast chain by 2 s, with a few seeded glow squares on the middle rail."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Ticks alternate orange and magenta along the interlock, drawn as slim letterforms of the word TELU. Where both lanes land on the middle rail, Gray-Scott spots grow from the seeded squares and spread along it. Camera begins a slow push toward the middle rail, framed at 8 s."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "At about 12 s the slow pokok ring morphs to a new pattern; each tick redraws its lane in an outward wave from the ring. Rails fill more of the frame, the middle-rail glow peaks, and the interlock reaches its densest state."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Camera eases back to a mirrored full view of the three rails, centred, bottom 12 percent clear. The interlock settles into an ordered chain, and the middle rail keeps a steady spot pattern as the final image at 20 s."
+    }
+  ],
+  "memorable_moment": "The middle rail glowing where the orange and magenta lanes meet, its spots spreading along the shared pitch.",
+  "self_declared_risk": "Gray-Scott may not form readable spots on a small float strip, leaving the shared rail a flat bright line and the three rails reading as a plain grid.",
+  "liner_note": "The Wikipedia entry on kotekan describes how Balinese gamelan players split a three-pitch set in kotekan telu. One part plays the low and middle pitches, and the other plays the middle and high, so the middle pitch is the only one both parts share. Gamelan.org notes that kotekan subdivisions run four or eight times faster than the pokok, and that the pokok is the same pattern played four times slower. On screen, three pitch rails carry alternating orange and magenta ticks, and the shared middle rail glows where both lanes land. When the slow ring changes at about twelve seconds, every tick redraws its lane in a wave."
+}

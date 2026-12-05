@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 10,
+    "craft": 15,
+    "distinctness": 10,
+    "polish": 7
+  },
+  "total": 58,
+  "evidence": {
+    "mechanism": "shot-08s: three rails with ticks in two colours, and the crimson middle rail lit by both lanes at several points along its length; by shot-20s ticks thin to about ten marks but the middle-rail overlap bars still read clearly.",
+    "ambition": "shot-08s: one SVG turbulence displacement on the TELU letters gives rough edges, while rails, ticks and the flat cream fill are plain vector shapes with no shading, depth or second rendering pass.",
+    "craft": "shot-08s: letter edges are roughened by displacement while rails stay crisp; cream, plum and rose palette is consistent; by shot-20s the letters are clean again but the type and ticks remain flat with no material.",
+    "distinctness": "shot-02s: cream ground with a large plum serif title and rose tick lanes; the recent 2026-11-28 shibori is also cream but has no type on rails, and the 2026-11-25 dendrite text uses a different layout and palette.",
+    "polish": "shot-02s: centred composition with sparse ticks and wide empty margins; shot-20s resolves to a similar sparse frame, a clean closing state, but the title sits high and the lower half stays mostly empty."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Median 2026-12-03 is a dense plum radial with gold interlocking rings that reads as striking at a glance; tonight's cream ground with thin rails and sparse ticks looks quieter and less arresting head to head, so tonight loses.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-04",
+    "anchor-06",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Lock the TELU letters onto the middle rail so the crimson bar runs through the word at shot-08s, and let the displacement pulse only where both lanes overlap, instead of a separate heading floating above the rails.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 2,
+      "change": "Add a second rendering pass on the crimson middle bar: a soft glow or inner shading where both lanes overlap, so the shared pitch reads as lit rather than a flat fill, visible at shot-08s and shot-20s.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 3,
+      "change": "Give the ticks a paper or ink grain and a thin drop shadow so the rails gain material depth, and keep the shot-02s frame denser so the opening is not mostly empty cream.",
+      "expected_gain": 4
+    }
+  ]
+}

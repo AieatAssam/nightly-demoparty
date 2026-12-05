@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telu: Three Rails, One Shared Middle</title>
+<style>
+*{margin:0}
+html,body{height:100%;overflow:hidden;background:#f4d6a8}
+canvas,svg{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+svg{pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs>
+<filter id="w" x="-30%" y="-40%" width="160%" height="180%">
+<feTurbulence id="tb" type="turbulence" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap id="dm" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+</defs>
+<g id="g"><text x="640" y="300" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="150" fill="#5c2b3e" filter="url(#w)">TELU</text></g>
+</svg>
+<script type="module">
+const clamp01=t=>t<0?0:t>1?1:t,lerp=(t,n,c)=>t+(n-t)*c,smooth=t=>(t=clamp01(t),t*t*(3-2*t)),quintic=t=>(t=clamp01(t),t*t*t*(t*(t*6-15)+10)),cubicInOut=t=>(t=clamp01(t),t<.5?4*t*t*t:1-(-2*t+2)**3/2),expoOut=t=>(t=clamp01(t),t===1?1:1-2**(-10*t)),backOut=(t,n=1.70158)=>(t=clamp01(t)-1,1+t*t*((n+1)*t+n)),elasticOut=t=>(t=clamp01(t),t===0||t===1?t:2**(-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1),beat=(t,n,c,e=smooth)=>n===c?t>=c?1:0:e((t-n)/(c-n)),CUTS=[0,5,10,15,20],act=(t,n=CUTS)=>{let c=0;for(;c<n.length-2&&t>=n[c+1];)c++;return{i:c,p:clamp01((t-n[c])/(n[c+1]-n[c]))}},acts=(t,n=CUTS,c=1)=>{const e=o=>o===0?1:o===n.length-1?0:smooth((t-n[o])/c+.5);return n.slice(0,-1).map((o,s)=>e(s)-e(s+1))},storyClock=({reduce:t=.2,cuts:n=CUTS}={})=>{const c=matchMedia("(prefers-reduced-motion: reduce)");let e=0,o=-1;return s=>{const r=c.matches;return e+=o<0?0:Math.min((s-o)/1e3,.5)*(r?t:1),o=s,{t:e,reduced:r,...act(e,n)}}};export{clamp01,lerp,smooth,quintic,cubicInOut,expoOut,backOut,elasticOut,beat,CUTS,act,acts,storyClock};
+
+// Telu: three pitch rails. Polos ticks sit on the bottom and middle rails,
+// sangsih ticks on the top and middle rails. The middle rail is shared and is
+// drawn as one crimson bar. Ticks come from a seeded step grid, mirrored
+// about the centre line, and their density follows the storyboard.
+const SEED=0x2026c5,KF=[[0,.1],[5,.12],[8,.55],[10,.7],[12.4,.9],[12.5,.35],[15,.3],[20,.12]],LB=10,STEP=8,SP=32,RL=[340,430,520];
+const dens=t=>{for(let i=0;i<KF.length-1;i++){const a=KF[i],b=KF[i+1];if(t<=b[0])return lerp(a[1],b[1],clamp01((t-a[0])/(b[0]-a[0])))}return KF[KF.length-1][1]};
+const hf=n=>{n=Math.imul(n^n>>>15,0x2c1b3c6d);n=Math.imul(n^n>>>12,0x297a2d39);return((n^n>>>15)>>>0)/4294967296};
+const HH=(a,b)=>hf(Math.imul(a,73856093)^Math.imul(b,19349663)^SEED);
+// 0 = top rail (sangsih), 1 = middle rail (shared), 2 = bottom rail (polos), -1 = silent
+const ev=(j,n)=>HH(j,n)>=dens(n/STEP)?-1:HH(j+99,n)<.5?1:((j+n)&1)===0?2:0;
+// push-in during beat 3, hard cut to a wider frame at 12.5 s, then a slow pull-back
+const zoomOf=t=>t<12.5?1+.33*beat(t,10,12.5):.9-.06*beat(t,12.5,20)+.01*Math.sin(t*.5);
+
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),g=document.getElementById('g'),tb=document.getElementById('tb'),dm=document.getElementById('dm');
+const clock=storyClock();
+const frame=ms=>{
+ requestAnimationFrame(frame);
+ const {t}=clock(ms);
+ const W=innerWidth,Hh=innerHeight,dp=Math.min(2,devicePixelRatio||1),k=Math.min(W/1280,Hh/720),ox=(W-1280*k)/2,oy=(Hh-720*k)/2,Z=zoomOf(t),a=dp*k*Z;
+ if(cv.width!==Math.round(W*dp)||cv.height!==Math.round(Hh*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(Hh*dp)}
+ cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#f4d6a8';cx.fillRect(0,0,cv.width,cv.height);
+ cx.setTransform(a,0,0,a,dp*(ox+640*(1-Z)*k),dp*(oy+360*(1-Z)*k));
+ // rails: top plum, middle crimson, bottom rose
+ cx.fillStyle='#5c2b3e';cx.fillRect(256,RL[0]-1.5,768,3);
+ cx.fillStyle='#9e1f5c';cx.fillRect(256,RL[1]-3,768,6);
+ cx.globalAlpha=.55;cx.fillRect(256,RL[2]-1.5,768,3);cx.globalAlpha=1;
+ // ticks: each mirrored column shows its last LB steps, fading with age
+ const s=Math.floor(t*STEP);
+ for(let j=0;j<13;j++)for(let q=j?0:1;q<2;q++){
+  const x=640+(q?1:-1)*j*SP;
+  for(let u=0;u<LB;u++){
+   const r=ev(j,s-u);if(r<0)continue;
+   const al=1-u/LB;
+   if(r===1){const w=24+8*al;cx.globalAlpha=al;cx.fillStyle='#9e1f5c';cx.fillRect(x-w/2,RL[1]-5,w,10)}
+   else{cx.globalAlpha=al*(r?.6:1);cx.fillStyle=r?'#9e1f5c':'#5c2b3e';cx.fillRect(x-3.5,RL[r?2:0]-15,7,30)}
+  }
+ }
+ cx.globalAlpha=1;
+ // type: TELU ripples with turbulence displacement in beats 2 and 3, then returns to zero
+ const q2=acts(t);
+ dm.setAttribute('scale',(8*q2[1]+6*q2[2]).toFixed(2));
+ tb.setAttribute('baseFrequency',(.03+.008*Math.sin(t*1.3)).toFixed(4));
+ g.setAttribute('transform','translate('+(640*(1-Z)).toFixed(2)+' '+(360*(1-Z)).toFixed(2)+') scale('+Z.toFixed(4)+')');
+};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

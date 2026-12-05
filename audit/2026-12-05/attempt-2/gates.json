@@ -1,0 +1,157 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-12-05/attempt-2/index.html",
+  "compo": "kinetic-type",
+  "byte_size": 3579,
+  "size_budget_bytes": 12288,
+  "console_errors": [
+    "harness: screenshot at t8 failed: page.screenshot: Timeout 15000ms exceeded.",
+    "harness: screenshot at t20 failed: page.screenshot: Timeout 15000ms exceeded.",
+    "harness: reduced-motion run failed: page.screenshot: Timeout 15000ms exceeded."
+  ],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 768.1104,
+    "t8": 1390.021,
+    "t20": 0,
+    "floor": 12,
+    "passed": false
+  },
+  "motion": {
+    "frame_diff_mean": 5.7436,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 210.4518,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 1,
+    "limit": 3,
+    "passed": false
+  },
+  "frame_time_ms": {
+    "median": 16.7,
+    "p90": 16.7,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "101111e8e8929210",
+      "t8": "109696f0f0888e10",
+      "t20": "0000000000000000"
+    },
+    "color_histogram": [
+      0.333333,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.004658,
+      0.000835,
+      0,
+      0,
+      0,
+      0.009915,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.016643,
+      0,
+      0,
+      0,
+      0.001525,
+      0,
+      0,
+      0,
+      0.000361,
+      0.000626,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.004544,
+      0,
+      0,
+      0,
+      0,
+      0.024428,
+      0,
+      0,
+      0,
+      0.603132,
+      0
+    ],
+    "min_hamming_distance": 13,
+    "min_histogram_distance": 0.545843,
+    "closest_date": "2026-11-23",
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": false,
+    "normal_motion": 5.7436,
+    "reduced_motion": 0,
+    "ratio": 0
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-05/attempt-2/shot-02s.png",
+    "t8": "audit/2026-12-05/attempt-2/shot-08s.png",
+    "t20": "audit/2026-12-05/attempt-2/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "console",
+      "message": "3 console error(s): harness: screenshot at t8 failed: page.screenshot: Timeout 15000ms exceeded. | harness: screenshot at t20 failed: page.screenshot: Timeout 15000ms exceeded. | harness: reduced-motion run failed: page.screenshot: Timeout 15000ms exceeded.",
+      "measured": 3,
+      "threshold": 0
+    },
+    {
+      "gate": "luminance",
+      "message": "luminance variance below floor at t20 (0)",
+      "measured": 0,
+      "threshold": 12
+    },
+    {
+      "gate": "strobe",
+      "message": "strobe check could not sample the piece densely enough (2 fps while the page ran at 34.3 fps, need 14 fps)",
+      "measured": 2,
+      "threshold": 14
+    },
+    {
+      "gate": "reduced_motion",
+      "message": "reduced-motion run did not complete",
+      "measured": "error",
+      "threshold": "completes"
+    }
+  ]
+}

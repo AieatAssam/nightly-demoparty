@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 9,
+    "craft": 10,
+    "distinctness": 11,
+    "polish": 6
+  },
+  "total": 50,
+  "evidence": {
+    "mechanism": "shot-02s: three horizontal rails with a crimson middle rail and sparse plum and rose ticks above and below; by shot-08s the ticks crowd both lanes and the middle rail shows overlap bars, but the rails carry the idea while the large TELU title does much of the naming.",
+    "ambition": "shot-08s: one flat cream layer with SVG turbulence visible only on the TELU letterforms; no shading, no second rendering pass and no simulation visible across shot-02s, shot-08s and shot-20s.",
+    "craft": "shot-08s: turbulence-displaced letter edges look ragged at full size while the rail ticks stay crisp; the palette of cream, plum and rose is clean and flat with no shading and no artefacts beyond the displacement roughness.",
+    "distinctness": "shot-02s: a cream ground with a centred serif TELU and three rails differs from the dark or apricot fields of the last seven nights; by shot-08s the ticks and displaced type are still one flat layer, close to the kinetic-type night on 2026-11-25 in structure.",
+    "polish": "shot-02s: a composed, centred frame with margins; by shot-20s the ticks thin and the letters return to near-zero displacement, so the loop resolves close to its opening state, though the 8s frame is visibly busier."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Median's dark maroon field with a gold ring that grows from a partial arc at 2s to a full rosette at 20s out-develops tonight's cream TELU rails, which keep nearly the same layout across all three shots.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-04",
+    "anchor-06",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "At shot-08s, draw each shared middle-rail tick as two offset bars, one plum and one rose, so the polos and sangsih overlap is seen on the crimson rail instead of read from a single bar.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Give the rails and ticks a second rendering pass, such as a soft shadow or slight glow beneath each rail at shot-08s, so the layer reads as depth rather than one flat fill.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Shrink the TELU title to a small margin label or drop it, letting the rails and ticks fill the 1280x720 frame at shot-02s so the mechanism carries the piece rather than the caption.",
+      "expected_gain": 4
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 10,
+    "craft": 11,
+    "distinctness": 12,
+    "polish": 6
+  },
+  "total": 55,
+  "evidence": {
+    "mechanism": "shot-08s: three rails with plum and rose ticks, polos below and sangsih above, and a crimson shared middle rail where overlapping bars sit; by shot-20s the ticks thin but the middle-rail bar still shows the shared pitch.",
+    "ambition": "shot-08s: one flat cream layer of rails, ticks, a faint TELU watermark and a pokok x4 band; no turbulence displacement is visible on the letters at 8 s or 20 s, so the rendering ideas stay few.",
+    "craft": "shot-08s: crisp rectangles and hairline rules on a clean cream ground with two-tone ticks for slight depth; the watermark is flat and the layout leaves the top third empty, so craft is clean but plain.",
+    "distinctness": "shot-02s: sparse rose and plum ticks on three rails over a large cream TELU watermark; none of the recent nights uses rails or lane ticks, so the idea is new against that history.",
+    "polish": "shot-02s: sparse ticks sit mid-frame with empty margins above; by shot-20s ticks thin toward the rails and the pokok band closes the piece, but the frame reads underworked."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Median's shot-08s has a glowing gold lattice ring on dark plum that is more arresting than tonight's flat cream rails; tonight is clearer, but would lose the head-to-head vote.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-06", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Make the TELU letters actually ripple: apply the feTurbulence displacement the brief describes at shot-08s so the type moves across the middle rail instead of sitting static behind it.", "expected_gain": 4 },
+    { "rank": 2, "change": "Add shading or a second rendering pass to the ticks and the crimson shared bar, such as a soft glow or depth falloff, so the subject is not one flat fill layer at shot-08s and shot-20s.", "expected_gain": 3 },
+    { "rank": 3, "change": "Remove the sangsih, shared and polos text labels and the pokok x4 caption band, and let the rail positions and tick colours carry the structure on their own.", "expected_gain": 2 }
+  ]
+}

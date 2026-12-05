@@ -1,0 +1,47 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 50,
+  "reason": "Attempt 2: hard gates failed: console, luminance, strobe, reduced_motion. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "console",
+        "message": "3 console error(s): harness: screenshot at t8 failed: page.screenshot: Timeout 15000ms exceeded. | harness: screenshot at t20 failed: page.screenshot: Timeout 15000ms exceeded. | harness: reduced-motion run failed: page.screenshot: Timeout 15000ms exceeded.",
+        "measured": 3,
+        "threshold": 0
+      },
+      {
+        "gate": "luminance",
+        "message": "luminance variance below floor at t20 (0)",
+        "measured": 0,
+        "threshold": 12
+      },
+      {
+        "gate": "strobe",
+        "message": "strobe check could not sample the piece densely enough (2 fps while the page ran at 34.3 fps, need 14 fps)",
+        "measured": 2,
+        "threshold": 14
+      },
+      {
+        "gate": "reduced_motion",
+        "message": "reduced-motion run did not complete",
+        "measured": "error",
+        "threshold": "completes"
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}
