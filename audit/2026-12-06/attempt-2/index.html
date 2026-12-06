@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ballistospore launch</title>
+<style>
+*{margin:0;padding:0}
+html,body{width:100%;height:100%;background:#d9b8c8;overflow:hidden}
+svg{width:100vw;height:100vh;display:block}
+text{font:14px system-ui,sans-serif;fill:#5b7a9a;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
+<rect width="1280" height="720" fill="#d9b8c8"/>
+<g id="cam">
+ <g id="fan"></g>
+ <g id="spore">
+  <ellipse cx="0" cy="0" rx="190" ry="58" fill="#5b7a9a" fill-opacity="0.3" stroke="#5b7a9a" stroke-width="3"/>
+  <ellipse cx="-6" cy="-24" rx="168" ry="14" fill="#d9b8c8" fill-opacity="0.45"/>
+  <ellipse cx="-10" cy="-62" rx="130" ry="11" fill="#d9b8c8" stroke="#5b7a9a" stroke-width="1.5"/>
+  <g id="strands" stroke="#b5b24a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+  <path id="jet" fill="none" stroke="#b5b24a" stroke-linecap="round" opacity="0"/>
+  <circle cx="-70" cy="-70" r="30" fill="#5b7a9a"/>
+  <circle cx="-80" cy="-80" r="9" fill="#d9b8c8" fill-opacity="0.6"/>
+  <circle id="ring" cx="-70" cy="-70" r="30" fill="none" stroke="#5b7a9a" stroke-width="4" opacity="0"/>
+ </g>
+</g>
+<text x="32" y="690">ballistospore launch</text>
+</svg>
+<script type="module">
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const camEl = $('cam'), sporeEl = $('spore'), strandEl = $('strands'), jetEl = $('jet'), ringEl = $('ring'), fanEl = $('fan');
+
+// seeded PRNG (mulberry32)
+function rng(a) {
+  return () => {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const R = rng(20261206);
+
+const N = 90, K = 7, DT = 1 / 30, A = 190, B = 58, TR = 24;
+const DROP = { x: -70, y: -70, r: 30 };
+const POOL = { x: -10, y: -50 };
+const ANG = -18 * Math.PI / 180, DX = Math.cos(ANG), DY = Math.sin(ANG);
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const beat = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+
+// strands: each one is a particle that drains from the round drop into the flat pool
+const P = [], paths = [];
+function spawn(p) {
+  const a = R() * Math.PI * 2, rr = DROP.r * (0.9 + 0.1 * R());
+  p.x = DROP.x + Math.cos(a) * rr; p.y = DROP.y + Math.sin(a) * rr;
+  p.vx = 0; p.vy = 0; p.age = 0; p.tr.length = 0;
+}
+for (let i = 0; i < N; i++) {
+  const p = { x: 0, y: 0, vx: 0, vy: 0, age: 0, life: 4 + R() * 4, tr: [] };
+  spawn(p);
+  p.age = R() * p.life;
+  P.push(p);
+  const el = document.createElementNS(NS, 'path');
+  strandEl.appendChild(el); paths.push(el);
+}
+
+// tangential launch fan (terracotta traces)
+const fanLines = [];
+for (let k = 0; k < TR; k++) {
+  const el = document.createElementNS(NS, 'line');
+  el.setAttribute('stroke', '#c8553d');
+  el.setAttribute('stroke-width', '2.4');
+  el.setAttribute('stroke-linecap', 'round');
+  el.setAttribute('stroke-opacity', '0');
+  fanEl.appendChild(el); fanLines.push(el);
+}
+
+// topological neighbours: each strand steers with its seven nearest neighbours
+const nb = new Int32Array(K), nd = new Float64Array(K);
+let simT = 0, acc = 0;
+function sim(m) {
+  const respawn = m < 0.5;
+  for (let i = 0; i < N; i++) {
+    const p = P[i];
+    nd.fill(Infinity);
+    for (let j = 0; j < N; j++) {
+      if (j === i) continue;
+      const q = P[j];
+      const dd = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+      if (dd < nd[K - 1]) {
+        let k = K - 1;
+        while (k > 0 && nd[k - 1] > dd) { nd[k] = nd[k - 1]; nb[k] = nb[k - 1]; k--; }
+        nd[k] = dd; nb[k] = j;
+      }
+    }
+    let avx = 0, avy = 0, cx = 0, cy = 0;
+    for (let k = 0; k < K; k++) { const q = P[nb[k]]; avx += q.vx; avy += q.vy; cx += q.x; cy += q.y; }
+    avx /= K; avy /= K; cx /= K; cy /= K;
+    const tx = POOL.x + 120 * m, ty = POOL.y * (1 - m) - 38 * m;
+    const w = simT * 1.7 + i * 0.7;
+    const ax = 6 * (tx - p.x) - 2.5 * p.vx + 1.5 * (avx - p.vx) + 0.8 * (cx - p.x) + 14 * Math.sin(w);
+    const ay = 6 * (ty - p.y) - 2.5 * p.vy + 1.5 * (avy - p.vy) + 0.8 * (cy - p.y) + 14 * Math.cos(w * 0.9);
+    p.vx += ax * DT; p.vy += ay * DT;
+    const sp = Math.hypot(p.vx, p.vy);
+    if (sp > 120) { p.vx *= 120 / sp; p.vy *= 120 / sp; }
+    p.x += p.vx * DT; p.y += p.vy * DT; p.age += DT;
+    // spore wall: slide along the boundary, never through it
+    const e = (p.x / A) ** 2 + (p.y / B) ** 2;
+    if (e > 0.82) {
+      const gx = p.x / (A * A), gy = p.y / (B * B), gl = Math.hypot(gx, gy) + 1e-9;
+      const nx = gx / gl, ny = gy / gl, vn = p.vx * nx + p.vy * ny;
+      if (vn > 0) { p.vx -= vn * nx * 1.6; p.vy -= vn * ny * 1.6; }
+      const f = Math.sqrt(0.82 / e); p.x *= f; p.y *= f;
+    }
+    if (respawn && (Math.hypot(p.x - POOL.x, p.y - POOL.y) < 6 || p.age > p.life)) spawn(p);
+    p.tr.push([p.x, p.y]);
+    if (p.tr.length > 7) p.tr.shift();
+  }
+}
+
+function render(t) {
+  const m = beat(t, 11.8, 13.2);
+  for (let i = 0; i < N; i++) {
+    const tr = P[i].tr;
+    if (tr.length < 2) continue;
+    let d = 'M' + Math.round(tr[0][0]) + ' ' + Math.round(tr[0][1]);
+    for (let k = 1; k < tr.length; k++) d += 'L' + Math.round(tr[k][0]) + ' ' + Math.round(tr[k][1]);
+    paths[i].setAttribute('d', d);
+  }
+  strandEl.setAttribute('opacity', (0.92 * (1 - 0.85 * beat(t, 14.5, 19))).toFixed(3));
+
+  const tx = POOL.x + 120 * m, ty = POOL.y * (1 - m) - 38 * m;
+  jetEl.setAttribute('d', 'M' + POOL.x + ' ' + POOL.y + 'L' + tx.toFixed(1) + ' ' + ty.toFixed(1));
+  jetEl.setAttribute('stroke-width', (3 + 9 * m).toFixed(2));
+  jetEl.setAttribute('opacity', (m * 0.9).toFixed(3));
+
+  // launch: the spore leaves tangentially along its own long axis
+  const off = 120 * beat(t, 12.5, 18);
+  const sx = 640 + off * DX, sy = 390 + off * DY;
+  sporeEl.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ') rotate(-18)');
+
+  // merge flash ring on the drop
+  const rf = beat(t, 12.5, 13.4);
+  ringEl.setAttribute('r', (30 + 170 * rf).toFixed(1));
+  ringEl.setAttribute('opacity', (t < 12.5 ? 0 : 0.85 * (1 - rf)).toFixed(3));
+
+  // terracotta fan of about 20 degrees, trailing behind the spore
+  const fanOp = clamp((t - 12.6) / 1.2) * (1 - 0.45 * beat(t, 16, 20));
+  const g = beat(t, 12.6, 18);
+  for (let k = 0; k < TR; k++) {
+    const a = (k / (TR - 1) - 0.5) * (20 * Math.PI / 180);
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const rx = -DX * ca + DY * sa, ry = -DX * sa - DY * ca;
+    const L = (70 + 90 * ((k * 7) % TR) / TR) * g;
+    const el = fanLines[k];
+    el.setAttribute('x1', sx.toFixed(1)); el.setAttribute('y1', sy.toFixed(1));
+    el.setAttribute('x2', (sx + rx * L).toFixed(1)); el.setAttribute('y2', (sy + ry * L).toFixed(1));
+    el.setAttribute('stroke-opacity', (0.6 * fanOp).toFixed(3));
+  }
+
+  // push-in to t = 10 s, then a pull-back
+  const c = t < 10 ? 1 + 0.35 * beat(t, 0, 10) : 1.35 - 0.5 * beat(t, 10, 20);
+  camEl.setAttribute('transform', 'translate(640 360) scale(' + c.toFixed(4) + ') translate(-640 -360)');
+}
+
+// pre-warm 2.5 s of story time so beat 1 already has strands
+for (let i = 0; i < 75; i++) { simT += DT; sim(0); }
+
+const rate = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.2 : 1;
+let t = 0, last = null;
+function frame(ms) {
+  if (last === null) last = ms;
+  const dt = Math.min((ms - last) / 1000, 0.5);
+  last = ms;
+  const dst = dt * rate;
+  t += dst; acc += dst;
+  let n = 0;
+  while (acc >= DT && n < 6) { acc -= DT; simT += DT; sim(beat(t, 11.8, 13.2)); n++; }
+  if (n === 6) acc = 0;
+  render(t);
+  requestAnimationFrame(frame);
+}
+render(0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

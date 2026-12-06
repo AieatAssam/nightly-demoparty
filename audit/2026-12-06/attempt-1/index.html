@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ballistospore launch</title>
+<style>*{margin:0}html,body{width:100%;height:100%;overflow:hidden;background:#d9b8c8}svg{width:100vw;height:100vh;display:block}</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
+<defs>
+<radialGradient id="gd" cx=".4" cy=".35" r=".7"><stop offset=".55" stop-color="#5b7a9a" stop-opacity="0"/><stop offset="1" stop-color="#5b7a9a" stop-opacity=".5"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="#d9b8c8"/>
+<g id="cam">
+<g id="tr" fill="none" stroke="#c8553d" stroke-width="1.6" stroke-linecap="round"></g>
+<g id="sp">
+<ellipse cx="6" cy="72" rx="150" ry="14" fill="#5b7a9a" opacity=".18"/>
+<path d="M10 50Q0 110 -6 170" fill="none" stroke="#c8553d" stroke-width="9" stroke-linecap="round"/>
+<ellipse rx="170" ry="50" fill="#c8553d"/>
+<ellipse rx="170" ry="50" fill="url(#gd)"/>
+<ellipse cx="-20" cy="-22" rx="110" ry="12" fill="#d9b8c8" opacity=".25"/>
+<ellipse id="lens" cx="30" cy="-44" rx="110" ry="16" fill="#d9b8c8"/>
+<g id="strands" fill="none" stroke="#b5b24a" stroke-width="2" stroke-linecap="round"></g>
+<circle id="fl" cx="30" cy="-44" r="10" fill="#d9b8c8" opacity="0"/>
+<circle id="ring" cx="30" cy="-44" r="10" fill="none" stroke="#c8553d" stroke-width="6" opacity="0"/>
+<circle id="drop" cx="-78" cy="-52" r="20" fill="#5b7a9a"/>
+<ellipse id="dhi" cx="-84" cy="-58" rx="6" ry="4" fill="#d9b8c8" opacity=".6"/>
+</g>
+</g>
+</svg>
+<script type="module">
+const clamp01=t=>t<0?0:t>1?1:t,lerp=(t,n,c)=>t+(n-t)*c,smooth=t=>(t=clamp01(t),t*t*(3-2*t)),quintic=t=>(t=clamp01(t),t*t*t*(t*(t*6-15)+10)),cubicInOut=t=>(t=clamp01(t),t<.5?4*t*t*t:1-(-2*t+2)**3/2),expoOut=t=>(t=clamp01(t),t===1?1:1-2**(-10*t)),backOut=(t,n=1.70158)=>(t=clamp01(t)-1,1+t*t*((n+1)*t+n)),elasticOut=t=>(t=clamp01(t),t===0||t===1?t:2**(-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1),beat=(t,n,c,e=smooth)=>n===c?t>=c?1:0:e((t-n)/(c-n)),CUTS=[0,5,10,15,20],act=(t,n=CUTS)=>{let c=0;for(;c<n.length-2&&t>=n[c+1];)c++;return{i:c,p:clamp01((t-n[c])/(n[c+1]-n[c]))}},acts=(t,n=CUTS,c=1)=>{const e=o=>o===0?1:o===n.length-1?0:smooth((t-n[o])/c+.5);return n.slice(0,-1).map((o,s)=>e(s)-e(s+1))},storyClock=({reduce:t=.2,cuts:n=CUTS}={})=>{const c=matchMedia("(prefers-reduced-motion: reduce)");let e=0,o=-1;return s=>{const r=c.matches;return e+=o<0?0:Math.min((s-o)/1e3,.5)*(r?t:1),o=s,{t:e,reduced:r,...act(e,n)}}};export{clamp01,lerp,smooth,quintic,cubicInOut,expoOut,backOut,elasticOut,beat,CUTS,act,acts,storyClock};
+
+// Ballistospore launch: 90 olive strands flock (7 nearest neighbours) across a spore
+// toward a flat rose pool, converge into one jet at 12.5 s, and the spore leaves on a terracotta fan.
+const $=i=>document.getElementById(i),
+N=90,NT=36,DT=1/30,RX=175,RY=60,CX=640,CY=360,
+DX=Math.cos(-.2618),DY=Math.sin(-.2618),
+TD=new Float64Array(7),TI=new Int32Array(7),
+X=new Float64Array(N),Y=new Float64Array(N),VX=new Float64Array(N),VY=new Float64Array(N),
+TX=new Float64Array(N),TY=new Float64Array(N),U=new Float64Array(N),B=new Float64Array(N),
+S=new Uint8Array(N),
+H=n=>{n=Math.imul(n^(n>>>16),73244475);n=Math.imul(n^(n>>>16),73244475);return((n^(n>>>16))>>>0)/4294967296};
+
+for(let i=0;i<N;i++){B[i]=4.2+4.3*H(i*5+1);TX[i]=50+(H(i*5+2)-.5)*80;TY[i]=-44+(H(i*5+3)-.5)*18;U[i]=H(i*5+4)}
+$('strands').innerHTML='<line/>'.repeat(N);
+$('tr').innerHTML='<line/>'.repeat(NT);
+
+function step(T){
+  for(let i=0;i<N;i++)if(!S[i]&&T>=B[i]){
+    const a=(H(i*7+9)-.5)*2.4;S[i]=1;X[i]=-78+20*Math.cos(a);Y[i]=-52+20*Math.sin(a);VX[i]=60;VY[i]=0;
+  }
+  for(let i=0;i<N;i++){
+    if(!S[i])continue;
+    if(T<11){
+      let m=0,ax=0,ay=0,vx=0,vy=0;
+      for(let j=0;j<N;j++){
+        if(j===i||!S[j])continue;
+        const dx=X[j]-X[i],dy=Y[j]-Y[i],d=dx*dx+dy*dy;
+        if(m<7||d<TD[6]){let k=m<7?m++:6;while(k>0&&TD[k-1]>d){TD[k]=TD[k-1];TI[k]=TI[k-1];k--}TD[k]=d;TI[k]=j}
+      }
+      for(let k=0;k<m;k++){const j=TI[k];ax+=X[j];ay+=Y[j];vx+=VX[j];vy+=VY[j]}
+      if(m){ax/=m;ay/=m;vx/=m;vy/=m}
+      VX[i]+=((vx-VX[i])*1.6+(ax-X[i])*.7+(TX[i]-X[i])*1.1)*DT;
+      VY[i]+=((vy-VY[i])*1.6+(ay-Y[i])*.7+(TY[i]-Y[i])*1.1+30*Math.sin(.05*X[i]+2*T))*DT;
+      const sp=Math.hypot(VX[i],VY[i]);if(sp>130){VX[i]*=130/sp;VY[i]*=130/sp}
+      X[i]+=VX[i]*DT;Y[i]+=VY[i]*DT;
+      const q=(X[i]/RX)**2+(Y[i]/RY)**2;
+      if(q>1){
+        const s=1/Math.sqrt(q);X[i]*=s;Y[i]*=s;
+        let nx=X[i]/(RX*RX),ny=Y[i]/(RY*RY);const nl=Math.hypot(nx,ny)+1e-9;nx/=nl;ny/=nl;
+        const vn=VX[i]*nx+VY[i]*ny;if(vn>0){VX[i]-=1.6*vn*nx;VY[i]-=1.6*vn*ny}
+      }
+    }else if(T<12.5){
+      const k=smooth(clamp01((T-11)/1.5)),L=10+200*U[i],lat=(H(i*13+7)-.5)*18*(1-k),
+      gx=lerp(TX[i],30+DX*L-DY*lat,k),gy=lerp(TY[i],-44+DY*L+DX*lat,k),
+      ox=X[i],oy=Y[i],r=1-Math.exp(-6*DT);
+      X[i]+=(gx-ox)*r;Y[i]+=(gy-oy)*r;VX[i]=(X[i]-ox)/DT;VY[i]=(Y[i]-oy)/DT;
+    }else{
+      const sp=130+80*U[i];X[i]+=DX*sp*DT;Y[i]+=DY*sp*DT;VX[i]=DX*sp;VY[i]=DY*sp;
+    }
+  }
+}
+
+function draw(t){
+  const fade=1-smooth(clamp01((t-13)/3)),
+  absorb=smooth(clamp01((t-12.1)/.9)),
+  lines=$('strands').children;
+  for(let i=0;i<N;i++){
+    const ln=lines[i],o=S[i]?smooth(clamp01((t-B[i])/.5))*fade*.85:0;
+    ln.setAttribute('x1',X[i].toFixed(1));ln.setAttribute('y1',Y[i].toFixed(1));
+    ln.setAttribute('x2',(X[i]-VX[i]*.2).toFixed(1));ln.setAttribute('y2',(Y[i]-VY[i]*.2).toFixed(1));
+    ln.setAttribute('stroke-opacity',o.toFixed(3));
+  }
+  const tr=$('tr').children;
+  for(let i=0;i<NT;i++){
+    const th=-.2618+(i/(NT-1)-.5)*.349,cs=Math.cos(th),sn=Math.sin(th),
+    len=(30+230*beat(t,12.6,18))*(.6+.4*H(i*17+3))+6*Math.sin(t*.4+i),l=tr[i];
+    l.setAttribute('x1',(CX+cs*12).toFixed(1));l.setAttribute('y1',(CY+sn*12).toFixed(1));
+    l.setAttribute('x2',(CX+cs*len).toFixed(1));l.setAttribute('y2',(CY+sn*len).toFixed(1));
+    l.setAttribute('stroke-opacity',(.45*beat(t,12.6,13.6)).toFixed(3));
+  }
+  const drop=$('drop');
+  drop.setAttribute('cx',(-78+108*absorb).toFixed(2));
+  drop.setAttribute('cy',(-52+8*absorb).toFixed(2));
+  drop.setAttribute('r',(20*(1+.06*Math.sin(t*1.3))*(1-absorb)).toFixed(2));
+  const hi=$('dhi');
+  hi.setAttribute('cx',(-84+108*absorb).toFixed(2));
+  hi.setAttribute('cy',(-58+8*absorb).toFixed(2));
+  hi.setAttribute('opacity',(.6*(1-absorb)).toFixed(3));
+  const lens=$('lens');
+  lens.setAttribute('rx',(110+20*smooth(clamp01((t-12.3)/.5))).toFixed(2));
+  lens.setAttribute('ry',(16-6*absorb+1.2*Math.sin(t*2)*(1-absorb)).toFixed(2));
+  lens.setAttribute('opacity',(1-smooth(clamp01((t-13.4)/1.2))).toFixed(3));
+  const e=smooth(clamp01((t-12)/.5))*(1-smooth(clamp01((t-12.5)/1.5))),
+  rr=14+130*expoOut(clamp01((t-12.5)/1.6)),
+  rg=$('ring'),fl=$('fl');
+  rg.setAttribute('r',rr.toFixed(2));rg.setAttribute('stroke-width',(6*e).toFixed(2));rg.setAttribute('opacity',e.toFixed(3));
+  fl.setAttribute('r',(rr*.8).toFixed(2));fl.setAttribute('opacity',(.6*e).toFixed(3));
+  const q=clamp01((t-12.6)/4.4),off=260*expoOut(q),fol=smooth(q),ox=DX*off,oy=DY*off,
+  s=1+.25*beat(t,0,10)-.4*beat(t,10,15)+.012*Math.sin(t*.35)*smooth(clamp01((t-15)/5));
+  $('sp').setAttribute('transform','translate('+(CX+ox).toFixed(2)+' '+(CY+oy).toFixed(2)+')');
+  const fx=ox*fol,fy=oy*fol;
+  $('cam').setAttribute('transform','matrix('+s+' 0 0 '+s+' '+(CX-s*(CX+fx)).toFixed(2)+' '+(CY-s*(CY+fy)).toFixed(2)+')');
+}
+
+let sim=0;
+const clock=storyClock();
+const f=ms=>{
+  const {t}=clock(ms);
+  for(let k=0;k<16&&sim+DT<=t+1e-9;k++){step(sim);sim+=DT}
+  draw(t);
+  requestAnimationFrame(f);
+};
+requestAnimationFrame(f);
+</script>
+</body>
+</html>

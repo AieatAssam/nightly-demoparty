@@ -1,0 +1,54 @@
+{
+  "title": "Ballistospore launch: an off-centre drop merger flings a spore",
+  "concept": "An off-centre spherical Buller's drop merges into a flat drop on a spore, and the released surface energy throws the spore tangentially within a 20 degree fan.",
+  "mechanism_embodied": {
+    "mechanism_name": "drain-into-flat-drop",
+    "how_visualised": "A steel-blue round drop sits off-centre on a rose lens on a spore. Around 90 olive strands leave the round drop and slide across the spore toward the flat pool, bending at the walls. Each strand steers toward its seven nearest neighbours, so the strands gather into waves. At the merge the strands converge into one olive jet, a ring flash fires, and the spore leaves along a terracotta trace fan of about 20 degrees."
+  },
+  "discarded_obvious_idea": "Obvious: a radial burst of particles pushing a spore straight out from its centre. Rejected: the dossier's point is the tangential asymmetry of the merge, and a radial burst hides it and is generic.",
+  "compo": "constraint-night",
+  "constraint_honoured": "no-canvas",
+  "techniques": [
+    "Topological boids",
+    "SVG stroke-dash liquid strands",
+    "merge impulse ring flash"
+  ],
+  "novel_technique": "Topological boids",
+  "technique_family": "agent-flocking",
+  "palette": [
+    "#d9b8c8",
+    "#b5b24a",
+    "#c8553d",
+    "#5b7a9a"
+  ],
+  "motion_sound_plan": "High tempo: about 90 strands and a dense fan, four or more changes with the flash snap at 12.5 s, never faster than one cut per 0.34 s. Warm-consonant palette: dusty rose ground with olive and terracotta, radial symmetry about the spore axis. Measured framing: one slow push-in from 0 to 10 s, then one pull-back. No audio. Constraint no-canvas: SVG and DOM only, animated with SMIL or CSS, no canvas element.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Centred on a 1280x720 frame, one pale rod-shaped spore stands on a short stalk. A steel-blue round drop sits off-centre on a thin bright rose lens on its upper side. Dusty rose ground. Camera pushes in slowly."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "About 90 olive strands leave the round drop, slide across the spore and bend around its walls. Each strand steers toward its seven nearest neighbours, so the strands gather into loose waves. Spore stays centred at medium scale."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "At 12.5 s the strands converge into one olive jet and a rose ring flash marks the merge impulse. The spore swings clear, trailing a terracotta fan of faint tilted traces about 20 degrees wide. Camera pulls back."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Wider frame with the spore still centred and the terracotta traces fanning out behind it. Strands fade and the flash dims to a quiet final composition with balanced margins on all sides and no motion at the end."
+    }
+  ],
+  "memorable_moment": "A single olive jet converging out of a bending swarm, then one spore leaving on a narrow terracotta fan.",
+  "self_declared_risk": "Strand steering with seven neighbours may become a visible flock rather than liquid drain, and the SVG stroke-dash animation may stutter with about 90 strands.",
+  "liner_note": "Researchers describe fungal ballistospores launched by an asymmetric drop merger: a spherical Buller's drop, 0.3 to 10 um in radius, joins a flattened drop on the spore's upper side. Joining the flat drop releases surface energy that provides the momentum, so the spore leaves tangentially, within about 20 degrees of one direction. The launch takes less than a microsecond. On screen a small round drop sits off-centre on a rose lens across a spore. Olive strands slide from the bead into the pool, steer toward their nearest neighbours, and converge into one jet at the flash. The spore leaves inside a terracotta fan."
+}

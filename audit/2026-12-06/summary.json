@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-06",
+  "dry_run": false,
+  "compo": "constraint-night",
+  "domain": "ballistospore-launch",
+  "status": "shelved",
+  "reason": "No attempt passed the hard gates (attempt 1: motion, development; attempt 2: motion, development; attempt 3: strobe, novelty_phash).",
+  "best_attempt": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion",
+        "development"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion",
+        "development"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": false,
+      "gate_failures": [
+        "strobe",
+        "novelty_phash"
+      ],
+      "total": null
+    }
+  ],
+  "llm_calls": 6,
+  "cost_usd": 0.4832,
+  "tokens": 1078519,
+  "duration_s": 565
+}

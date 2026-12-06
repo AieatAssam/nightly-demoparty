@@ -1,0 +1,75 @@
+{
+  "topic": "Ballistospore launch: an off-centre round drop merging into a flat drop on the spore flings the spore tangentially, within about 20 degrees of a fixed direction",
+  "domain": "ballistospore-launch",
+  "wildcard_chosen": false,
+  "summary": "Basidiomycete fungi shoot spores with a tiny drop of surface-tension energy. A spherical Buller's drop sits at the spore's base and a flatter drop sits on its upper side. When they merge, surface area is lost, energy is released, and the spore is thrown. The pair is asymmetric in size, shape and position, and that asymmetry, not the energy alone, sets the launch direction: the spore goes mostly tangentially, along the flat face and the sterigma. The whole event takes under a microsecond, faster than most high-speed cameras can resolve.",
+  "facts": [
+    {
+      "claim": "Ballistospore launch uses a spherical Buller's drop at the spore's hilar appendix that merges with a flattened drop on the adaxial side of the spore.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550963",
+      "source_title": "Asymmetric drop coalescence launches fungal ballistospores with directionality (PMC)"
+    },
+    {
+      "claim": "The drop pair is asymmetric in size, shape and relative position, and this asymmetric coalescence is what produces a launch direction.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550963",
+      "source_title": "Asymmetric drop coalescence launches fungal ballistospores with directionality (PMC)"
+    },
+    {
+      "claim": "Launch momentum is predominantly tangential, and observed launch trajectories fall within about 20 degrees of the spore's tangential direction.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550963",
+      "source_title": "Asymmetric drop coalescence launches fungal ballistospores with directionality (PMC)"
+    },
+    {
+      "claim": "Real Buller's drop radius ranges from 0.3 to 10 um, and spore long radius ranges from 1.5 to 15 um. Typical launch speed is on the order of 1 m/s and travel distance on the order of 100 um.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5550963",
+      "source_title": "Asymmetric drop coalescence launches fungal ballistospores with directionality (PMC)"
+    },
+    {
+      "claim": "When the spherical Buller drop joins the second drop spread on the spore, the drops lose surface area and release surface energy, which provides the momentum for the launch.",
+      "source_url": "https://www.eurekalert.org/news-releases/506662",
+      "source_title": "Asymmetric drop coalescence launches fungal ballistospores with directionality (EurekAlert news release)"
+    },
+    {
+      "claim": "The launch event itself takes less than a microsecond, and a microsecond is also the time resolution of most high-speed cameras, which made the mechanism hard to observe directly.",
+      "source_url": "https://www.eurekalert.org/news-releases/506662",
+      "source_title": "Asymmetric drop coalescence launches fungal ballistospores with directionality (EurekAlert news release)"
+    },
+    {
+      "claim": "Noblin, Yang and Dumais describe a droplet condensing at the spore base; once it reaches a critical size it contacts a water film on the spore, and surface tension pulls the drop onto the spore, detaching it from the sterigma.",
+      "source_url": "https://arxiv.org/pdf/1010.3454",
+      "source_title": "Noblin, Yang, Dumais: ballistospore surface tension launch (arXiv 1010.3454)"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "off-centre tangential merge",
+      "description": "A small round Buller's drop sits off-centre on a flatter drop on the spore's upper side. When they coalesce, the asymmetry in size, shape and position turns the released surface energy into a momentum vector that points along the spore's flat face, not straight out.",
+      "render_or_sonify_hint": "Draw a small sphere touching an offset flat lens on a rod-like spore. On the merge frame, the lens collapses inward toward the sphere and a single arrow fires tangentially, within a narrow cone, while the spore rotates away from the stalk."
+    },
+    {
+      "name": "drain-into-flat-drop",
+      "description": "After contact, the Buller's drop drains toward the adaxial drop, and capillary and solid confinement redirect the merged liquid. The merged liquid's path sets the shape of the launch impulse.",
+      "render_or_sonify_hint": "Show liquid as a bead of many thin strands that slide downhill from the round drop into the flat pool across the spore surface, bending as the solid walls push them. Strands converge into one jet at the moment of launch."
+    },
+    {
+      "name": "critical-size condensation cascade",
+      "description": "Over time a droplet condenses at the spore base and grows. Only at a critical size does it touch the water film on the spore, and surface tension pulls it on to detach the spore from the sterigma. The launch is the last step of a slow build followed by a sub-microsecond snap.",
+      "render_or_sonify_hint": "Over the first several seconds a dew bead grows on a stalk tip, with a visible critical radius marked by a faint ring. At the ring it jumps onto a film, the pull travels across the spore in a wave, and the spore detaches with a short flash."
+    },
+    {
+      "name": "launch cone and sterigma axis",
+      "description": "The flat face of the spore and the slender sterigma define a shared direction. The launch cone of about 20 degrees around the tangential direction is set by that geometry, so the spores cluster into a fan rather than a sphere.",
+      "render_or_sonify_hint": "Place many spores on a stalk grid, each leaving on a short trace inside a fixed fan of about 20 degrees. Trails are short and tilted, and the fan opens or closes as the drop-size ratio changes."
+    }
+  ],
+  "open_questions": [
+    "How does the drop-size ratio between the Buller's drop and the adaxial drop change the launch cone angle across real species?",
+    "What share of the surface energy becomes spore kinetic energy versus viscous loss in the merged liquid?",
+    "Does the critical-size condensation phase vary with humidity and spore shape in ways that change how often launches occur?"
+  ],
+  "surprise": {
+    "score": 68,
+    "justification": "A generalist expects a spore to be pushed straight out by a symmetric burst of surface energy. In fact the launch is set by an off-centre, unequal drop merger that makes the spore leave tangentially within about 20 degrees of a fixed direction."
+  },
+  "dataset": null
+}

@@ -1,0 +1,22 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "shelve",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "No attempt passed the hard gates (attempt 1: motion, development; attempt 2: motion, development; attempt 3: strobe, novelty_phash).",
+  "feedback": null
+}

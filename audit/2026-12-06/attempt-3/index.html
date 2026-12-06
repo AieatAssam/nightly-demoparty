@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ballistospore launch</title>
+<style>html,body{margin:0;height:100%;background:#d9b8c8;overflow:hidden}svg{display:block;width:100vw;height:100vh}
+#t{position:fixed;left:24px;bottom:16px;font:13px Georgia,serif;color:#5b3a48;letter-spacing:.05em}</style></head>
+<body><svg id="s" viewBox="-640 -360 1280 720" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="bg"><stop offset="0" stop-color="#ead2dc"/><stop offset="1" stop-color="#c79eb2"/></radialGradient>
+<linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6ec"/><stop offset=".6" stop-color="#d9b8c8"/><stop offset="1" stop-color="#9c7486"/></linearGradient>
+<radialGradient id="dr" cx=".35" cy=".3"><stop offset="0" stop-color="#c9d6e2"/><stop offset=".5" stop-color="#5b7a9a"/><stop offset="1" stop-color="#2f4560"/></radialGradient></defs>
+<rect id="bgr" x="-2000" y="-2000" width="4000" height="4000" fill="url(#bg)"/>
+<g id="cam"><g id="fan"></g><g id="spore"><path id="stalk" d="M-40 70 Q-50 140 -30 260" stroke="#9c7486" stroke-width="14" fill="none" stroke-linecap="round"/>
+<ellipse rx="190" ry="78" fill="url(#sp)" stroke="#7d5a6a" stroke-width="3"/>
+<ellipse id="lens" cx="30" cy="-74" rx="120" ry="14" fill="#f1c4d6" stroke="#fff" stroke-width="2" opacity=".9"/>
+<circle id="drop" cx="-120" cy="-104" r="38" fill="url(#dr)"/>
+<g id="str" fill="none" stroke="#b5b24a" stroke-linecap="round"></g>
+<path id="jet" stroke="#b5b24a" stroke-width="0" fill="none" stroke-linecap="round"/></g>
+<circle id="ring" r="0" fill="none" stroke="#f1e4ea" stroke-width="10" opacity="0"/></g></svg>
+<div id="t">ballistospore launch &middot; off-centre drop merger &middot; ~20&deg; fan</div>
+<script type="module">
+function mb(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mb(20261206),N=90,NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const g=$('str'),B=[];
+for(let i=0;i<N;i++){const a=R()*6.28,r=R()*30;const p=document.createElementNS(NS,'polyline');p.setAttribute('stroke-width',(1.5+R()*2.5).toFixed(1));g.appendChild(p);
+B.push({x:-120+Math.cos(a)*r,y:-104+Math.sin(a)*r,vx:Math.cos(a+1.6)*2,vy:Math.sin(a+1.6)*2,h:[],p,ph:R()*6.28})}
+// fan traces: many spores' trajectories within 20 deg around tangent
+const fan=$('fan'),F=[];
+for(let i=0;i<46;i++){const a=(-10+R()*20)*Math.PI/180,l=500+R()*900,p=document.createElementNS(NS,'line');
+p.setAttribute('stroke','#c8553d');p.setAttribute('stroke-width',(1+R()*3).toFixed(1));p.setAttribute('stroke-linecap','round');fan.appendChild(p);F.push({a,l,p,d:R()*1.5})}
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const t0=performance.now();let last=0;
+function step(t,dt){const conv=sm(10,12.5,t),go=sm(5,6.5,t);
+for(const b of B){// topological: 7 nearest
+const ns=B.map(o=>[(o.x-b.x)**2+(o.y-b.y)**2,o]).sort((u,v)=>u[0]-v[0]).slice(1,8);
+let ax=0,ay=0,cx=0,cy=0;for(const[,o]of ns){ax+=o.vx;ay+=o.vy;cx+=o.x;cy+=o.y}ax/=7;ay/=7;cx=cx/7-b.x;cy=cy/7-b.y;
+let tx,ty;if(go<.5){tx=-120+Math.cos(t*2+b.ph)*24;ty=-104+Math.sin(t*2+b.ph)*24}
+else{const k=(Math.sin(t*1.3+b.ph)*.5+.5);tx=-80+k*230;ty=-70+Math.sin(t*3+b.x*.03)*40;}
+if(conv>0){tx=tx*(1-conv)+190*conv;ty=ty*(1-conv)+(-60)*conv}
+let fx=(tx-b.x)*.012+(ax-b.vx)*.15+cx*.01,fy=(ty-b.y)*.012+(ay-b.vy)*.15+cy*.01;
+b.vx=(b.vx+fx*dt*60)*.96;b.vy=(b.vy+fy*dt*60)*.96;
+b.x+=b.vx*dt*60;b.y+=b.vy*dt*60;
+// spore wall: stay inside ellipse band, bend
+const e=(b.x/200)**2+(b.y/85)**2;if(go>.5&&e<1){const s=1/Math.sqrt(e+1e-6);b.x*=s;b.y*=s;b.vy-=.5}
+b.h.push(b.x.toFixed(1)+','+b.y.toFixed(1));if(b.h.length>14)b.h.shift();b.p.setAttribute('points',b.h.join(' '))}}
+function frame(){let t=(performance.now()-t0)/1000;if(red)t*=.2;const dt=Math.min(.05,Math.max(.001,t-last));
+const n=Math.max(1,Math.ceil(dt/.02));for(let i=0;i<n;i++)step(last+(t-last)*(i+1)/n,dt/n);last=t;
+const L=sm(12.4,13.4,t),fade=1-sm(15,19,t)*.85;
+g.setAttribute('opacity',(fade).toFixed(2));
+$('drop').setAttribute('r',(38*(1-sm(11,12.6,t))+0.01).toFixed(1));
+$('lens').setAttribute('rx',(120+L*60).toFixed(0));
+const jw=sm(11.5,12.5,t)*(1-sm(13,15,t));$('jet').setAttribute('stroke-width',(jw*16).toFixed(1));
+$('jet').setAttribute('d','M-100 -95 Q60 -90 '+(200+jw*120)+' -70');
+// spore flight: tangential, travels toward upper right
+const fl=sm(12.5,17,t),ang=-12*Math.PI/180,D=fl*520;
+const sx=Math.cos(ang)*D,sy=Math.sin(ang)*D,rot=-fl*25+Math.sin(t*.7)*3*(1-fl*.5);
+$('spore').setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+$('stalk').setAttribute('opacity',(1-L).toFixed(2));
+// ring flash eased
+const rp=sm(12.4,14.5,t);$('ring').setAttribute('r',(40+rp*360).toFixed(0));$('ring').setAttribute('opacity',(Math.sin(rp*Math.PI)*.8).toFixed(2));
+$('ring').setAttribute('cx',(150).toString());$('ring').setAttribute('cy','-70');
+// fan grows from origin behind spore
+for(const f of F){const k=sm(12.5+f.d,18+f.d,t);const x0=150,y0=-70,l=f.l*k;
+f.p.setAttribute('x1',x0);f.p.setAttribute('y1',y0);f.p.setAttribute('x2',(x0+Math.cos(ang+f.a)*l).toFixed(0));f.p.setAttribute('y2',(y0+Math.sin(ang+f.a)*l).toFixed(0));f.p.setAttribute('opacity',(.25+.5*k).toFixed(2))}
+// camera: push in to 10s, then pull back, keep spore centred
+const z=1+sm(0,10,t)*.55-sm(11,18,t)*1.0,cxp=sx*.9+sm(12,18,t)*-150,cyp=sy*.9;
+$('cam').setAttribute('transform',`scale(${z.toFixed(3)}) translate(${(-cxp-20).toFixed(1)} ${(-cyp+20+Math.sin(t*.5)*6).toFixed(1)})`);
+$('bgr').setAttribute('opacity',(1-sm(12,18,t)*.5).toFixed(2));
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

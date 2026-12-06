@@ -1,0 +1,141 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-12-06/attempt-1/index.html",
+  "compo": "constraint-night",
+  "byte_size": 7590,
+  "size_budget_bytes": 16384,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 184.4369,
+    "t8": 250.9516,
+    "t20": 149.1486,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 0.0891,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 1.0756,
+    "development_floor": 2.5,
+    "passed": false
+  },
+  "strobe": {
+    "max_flashes_per_sec": 0,
+    "limit": 3,
+    "passed": true
+  },
+  "frame_time_ms": {
+    "median": 16.7,
+    "p90": 16.7,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "888888b0b0908888",
+      "t8": "888888a0b0b09088",
+      "t20": "888888b0b0908888"
+    },
+    "color_histogram": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000001,
+      0.001008,
+      0,
+      0,
+      0,
+      0.000023,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.010639,
+      0.000012,
+      0,
+      0,
+      0.000898,
+      0.000173,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.01226,
+      0.007151,
+      0,
+      0,
+      0,
+      0.000286,
+      0.001074,
+      0.966475,
+      0,
+      0,
+      0,
+      0
+    ],
+    "min_hamming_distance": 17,
+    "min_histogram_distance": 0.979951,
+    "closest_date": "2026-11-23",
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 0.228,
+    "reduced_motion": 0.0104,
+    "ratio": 0.0455
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-06/attempt-1/shot-02s.png",
+    "t8": "audit/2026-12-06/attempt-1/shot-08s.png",
+    "t20": "audit/2026-12-06/attempt-1/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "motion",
+      "message": "mean frame-to-frame difference 0.089 is below 0.8: the piece looks static",
+      "measured": 0.0891,
+      "threshold": 0.8
+    },
+    {
+      "gate": "development",
+      "message": "t=2s vs t=20s difference 1.076 is below 2.5: the piece does not develop",
+      "measured": 1.0756,
+      "threshold": 2.5
+    }
+  ]
+}
