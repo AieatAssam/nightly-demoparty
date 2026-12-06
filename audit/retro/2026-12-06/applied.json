@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "errors": [],
+  "week_ending": "2026-12-06",
+  "applied": {
+    "slop_static": [],
+    "slop_visual": [
+      "event-flash-pulse",
+      "static-diagram-moving-marker",
+      "ring-of-numbered-slots",
+      "plum-rose-peach-palette"
+    ],
+    "curriculum": [
+      "luminance-slew-limiter",
+      "accumulation-history-buffer",
+      "layered-stroke-shading"
+    ],
+    "publish_min": null
+  },
+  "rejected": [],
+  "threshold": {
+    "previous": 72,
+    "median_30d": 65.5,
+    "computed": 72,
+    "model_applied": 72
+  },
+  "usage_alerts": [
+    {
+      "stage": "brief",
+      "prior_7d_avg": 76697.16666666667,
+      "current_7d_avg": 101162.5,
+      "pct_change": 31.9
+    }
+  ]
+}

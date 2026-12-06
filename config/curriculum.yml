@@ -357,3 +357,103 @@ techniques:
 
       // ctx.setTransform(cam.s, 0, 0, cam.s, w / 2 - cam.cx * cam.s, h * (1 -
       capFrac) / 2 - cam.cy * cam.s);
+  - id: luminance-slew-limiter
+    name: Luminance slew limiter for event pulses
+    family: temporal-safety
+    how_to: Never write an event's brightness straight to the screen. Keep a
+      per-event 'shown' intensity, then each frame ease it toward the target
+      with k = 1 - exp(-rate*dt) and rate 3 to 5, and clamp the change per frame
+      to maxStep 0.03 to 0.05. That gives a rise time of at least 0.3 s, which
+      keeps the piece under 3 flashes per second. Keep the pulse to under 20
+      percent of the frame area and its luminance gain under 0.15 over the base.
+      Use size, a hue shift or stroke width as the event cue in place of
+      brightness. Under reduced motion, halve maxStep. The cost is a few flops
+      per event, so it is free on SwiftShader.
+    snippet: |
+      // Slew-limited intensity for event cues. Call once per frame per event.
+      function makeSlew(maxStep = 0.04, rate = 4) {
+        let shown = 0;
+        return function update(target, dt, reduced) {
+          const lim = reduced ? maxStep * 0.5 : maxStep;
+          const k = 1 - Math.exp(-rate * dt);
+          let d = (target - shown) * k;
+          if (d > lim) d = lim;
+          if (d < -lim) d = -lim;
+          shown += d;
+          return shown;
+        };
+      }
+      // Usage: const glow = makeSlew();
+      // const a = glow(eventActive ? 1 : 0, dt, reduced);
+      // colour = mix(base, accent, a * 0.15); radius = r0 * (1 + 0.3 * a);
+  - id: accumulation-history-buffer
+    name: Accumulation buffer so the subject leaves a growing history
+    family: temporal-accumulation
+    how_to: Keep an offscreen canvas the same size as the frame. Each frame, fade it
+      toward the ground colour with a fillRect at alpha 0.01 to 0.03, then draw
+      the current moving parts (marker, bell threads, spores) into it at low
+      alpha (0.2 to 0.4). Composite that buffer under the live layer. Over 20 s
+      the trails build density and structure, so shot-20s differs clearly from
+      shot-02s, which helps both the motion and development gates. Do not clear
+      the buffer on loop. Increase the drawn content over time, for example by
+      showing one more row or generation per act. It costs one extra drawImage
+      per frame, which is cheap on SwiftShader at 1280x720.
+    snippet: |
+      // History buffer for Canvas2D. ground is a CSS colour string.
+      function makeHistory(w, h, ground) {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const hx = c.getContext('2d');
+        hx.fillStyle = ground; hx.fillRect(0, 0, w, h);
+        return {
+          canvas: c,
+          ctx: hx,
+          fade(alpha = 0.02) {
+            hx.globalAlpha = alpha;
+            hx.fillStyle = ground;
+            hx.fillRect(0, 0, w, h);
+            hx.globalAlpha = 1;
+          },
+          stamp(drawFn, alpha = 0.3) {
+            hx.globalAlpha = alpha;
+            drawFn(hx);
+            hx.globalAlpha = 1;
+          },
+        };
+      }
+      // Per frame: hist.fade(0.02); hist.stamp(drawMovers, 0.3);
+      // ctx.drawImage(hist.canvas, 0, 0); drawMovers(ctx);
+  - id: layered-stroke-shading
+    name: Layered stroke shading with age falloff
+    family: stroke-rendering
+    how_to: "Draw every important line in three passes. First, an under-stroke in
+      the darkest palette colour, 2 to 2.5 times the width and offset 1 to 2 px
+      down and right at alpha 0.5. Second, the body stroke in the base colour.
+      Third, a highlight at 0.35 times the width in a lightened base colour,
+      offset 0.5 px up and left at alpha 0.6. Fade older segments: scale alpha
+      and width by exp(-age / tau) with tau at 3 to 6 rows or seconds, so recent
+      strokes stand forward and old ones recede. This addresses the repeated
+      'single flat line layer' critique. Batch the segments by age bucket (4 to
+      6 buckets) into a single path per pass to stay within the frame budget."
+    snippet: >
+      // Three-pass shaded polyline. pts: [{x, y}], colours are CSS strings.
+
+      function shadedStroke(ctx, pts, w, dark, base, light, alpha = 1) {
+        if (pts.length < 2) return;
+        const path = (dx, dy) => {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x + dx, pts[0].y + dy);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x + dx, pts[i].y + dy);
+        };
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.globalAlpha = 0.5 * alpha; ctx.strokeStyle = dark; ctx.lineWidth = w * 2.2;
+        path(1.5, 1.5); ctx.stroke();
+        ctx.globalAlpha = alpha; ctx.strokeStyle = base; ctx.lineWidth = w;
+        path(0, 0); ctx.stroke();
+        ctx.globalAlpha = 0.6 * alpha; ctx.strokeStyle = light; ctx.lineWidth = w * 0.35;
+        path(-0.5, -0.5); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      // Age falloff: const f = Math.exp(-age / 4); shadedStroke(ctx, seg, 3 *
+      f, d, b, l, f);

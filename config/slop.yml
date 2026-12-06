@@ -64,3 +64,17 @@ visual_slop:
     description: The palette is again built from umber, ochre, apricot and rust
       browns with a single vermilion or oxblood accent on a cream or brown
       ground.
+  - id: event-flash-pulse
+    description: A merge, step, impact or onset event is marked by a bright flash,
+      ring burst or fill pulse that jumps a large part of the frame from dark to
+      light within a few frames.
+  - id: static-diagram-moving-marker
+    description: The full diagram (ring, lattice, rails or cells) is already drawn
+      at shot-02s, and by shot-20s only a small marker, counter or highlighted
+      slot has changed.
+  - id: ring-of-numbered-slots
+    description: The subject is a circle of evenly spaced slots or cells around the
+      frame centre, with dots, chords or a marker placed on that ring.
+  - id: plum-rose-peach-palette
+    description: The palette is again plum, mulberry, rose or crimson accents on a
+      pale peach, salmon or blush ground.

@@ -1,0 +1,68 @@
+{
+  "week_ending": "2026-12-06",
+  "nights_reviewed": 6,
+  "summary": "Six nights: 0 published, 1 B-side, 5 shelved. Best night was 2026-12-03 (change-ringing-permutations, 66, B-side); worst scored night was 2026-12-05 (kotekan-interlock, 55). Four of the six nights hit the strobe gate, mostly from event flashes on merges, steps and impulses. Three nights failed motion and development because a mostly static diagram showed only a small moving marker. Critiques again asked for shaded strokes in place of flat lines, and three nights used the same ring-of-slots layout in plum, rose and peach. The new techniques add a luminance slew limiter for event pulses, an accumulation buffer so the late frames look different from the early ones, and layered stroke shading with age falloff.",
+  "slop_additions": [
+    {
+      "id": "event-flash-pulse",
+      "pattern_type": "visual",
+      "pattern": "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+      "rationale": "The strobe gate failed on 2026-11-30, 2026-12-04, 2026-12-05 and 2026-12-06 (3 of 3 attempts on 12-04). The 12-06 and 11-29 ledgers both list an impulse flash technique. Each failure shelves the night before jury scoring."
+    },
+    {
+      "id": "static-diagram-moving-marker",
+      "pattern_type": "visual",
+      "pattern": "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+      "rationale": "Motion and development gates failed on 2026-12-01, 2026-12-03 (attempt 2) and 2026-12-06 (attempts 1 and 2). The 12-04 concept had the same shape, with a marker stepping one cell. These pieces read as charts with no development."
+    },
+    {
+      "id": "ring-of-numbered-slots",
+      "pattern_type": "visual",
+      "pattern": "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+      "rationale": "This layout appeared three times in five nights: a 16-slot ring on 2026-12-01, an 84-slot ring on 2026-12-03 and a 17-cell ring on 2026-12-04. Critiques on 12-03 also flagged off-centre composition and a busy central rosette."
+    },
+    {
+      "id": "plum-rose-peach-palette",
+      "pattern_type": "visual",
+      "pattern": "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+      "rationale": "Plum, rose and peach palettes ran on 2026-11-30, 2026-12-03, 2026-12-04, 2026-12-05 and 2026-11-25. It is the new default after the umber rule, and it weakens distinctness and the palette novelty checks."
+    }
+  ],
+  "curriculum_additions": [
+    {
+      "id": "luminance-slew-limiter",
+      "name": "Luminance slew limiter for event pulses",
+      "family": "temporal-safety",
+      "how_to": "Never write an event's brightness straight to the screen. Keep a per-event 'shown' intensity, then each frame ease it toward the target with k = 1 - exp(-rate*dt) and rate 3 to 5, and clamp the change per frame to maxStep 0.03 to 0.05. That gives a rise time of at least 0.3 s, which keeps the piece under 3 flashes per second. Keep the pulse to under 20 percent of the frame area and its luminance gain under 0.15 over the base. Use size, a hue shift or stroke width as the event cue in place of brightness. Under reduced motion, halve maxStep. The cost is a few flops per event, so it is free on SwiftShader.",
+      "snippet": "// Slew-limited intensity for event cues. Call once per frame per event.\nfunction makeSlew(maxStep = 0.04, rate = 4) {\n  let shown = 0;\n  return function update(target, dt, reduced) {\n    const lim = reduced ? maxStep * 0.5 : maxStep;\n    const k = 1 - Math.exp(-rate * dt);\n    let d = (target - shown) * k;\n    if (d > lim) d = lim;\n    if (d < -lim) d = -lim;\n    shown += d;\n    return shown;\n  };\n}\n// Usage: const glow = makeSlew();\n// const a = glow(eventActive ? 1 : 0, dt, reduced);\n// colour = mix(base, accent, a * 0.15); radius = r0 * (1 + 0.3 * a);\n"
+    },
+    {
+      "id": "accumulation-history-buffer",
+      "name": "Accumulation buffer so the subject leaves a growing history",
+      "family": "temporal-accumulation",
+      "how_to": "Keep an offscreen canvas the same size as the frame. Each frame, fade it toward the ground colour with a fillRect at alpha 0.01 to 0.03, then draw the current moving parts (marker, bell threads, spores) into it at low alpha (0.2 to 0.4). Composite that buffer under the live layer. Over 20 s the trails build density and structure, so shot-20s differs clearly from shot-02s, which helps both the motion and development gates. Do not clear the buffer on loop. Increase the drawn content over time, for example by showing one more row or generation per act. It costs one extra drawImage per frame, which is cheap on SwiftShader at 1280x720.",
+      "snippet": "// History buffer for Canvas2D. ground is a CSS colour string.\nfunction makeHistory(w, h, ground) {\n  const c = document.createElement('canvas');\n  c.width = w; c.height = h;\n  const hx = c.getContext('2d');\n  hx.fillStyle = ground; hx.fillRect(0, 0, w, h);\n  return {\n    canvas: c,\n    ctx: hx,\n    fade(alpha = 0.02) {\n      hx.globalAlpha = alpha;\n      hx.fillStyle = ground;\n      hx.fillRect(0, 0, w, h);\n      hx.globalAlpha = 1;\n    },\n    stamp(drawFn, alpha = 0.3) {\n      hx.globalAlpha = alpha;\n      drawFn(hx);\n      hx.globalAlpha = 1;\n    },\n  };\n}\n// Per frame: hist.fade(0.02); hist.stamp(drawMovers, 0.3);\n// ctx.drawImage(hist.canvas, 0, 0); drawMovers(ctx);\n"
+    },
+    {
+      "id": "layered-stroke-shading",
+      "name": "Layered stroke shading with age falloff",
+      "family": "stroke-rendering",
+      "how_to": "Draw every important line in three passes. First, an under-stroke in the darkest palette colour, 2 to 2.5 times the width and offset 1 to 2 px down and right at alpha 0.5. Second, the body stroke in the base colour. Third, a highlight at 0.35 times the width in a lightened base colour, offset 0.5 px up and left at alpha 0.6. Fade older segments: scale alpha and width by exp(-age / tau) with tau at 3 to 6 rows or seconds, so recent strokes stand forward and old ones recede. This addresses the repeated 'single flat line layer' critique. Batch the segments by age bucket (4 to 6 buckets) into a single path per pass to stay within the frame budget.",
+      "snippet": "// Three-pass shaded polyline. pts: [{x, y}], colours are CSS strings.\nfunction shadedStroke(ctx, pts, w, dark, base, light, alpha = 1) {\n  if (pts.length < 2) return;\n  const path = (dx, dy) => {\n    ctx.beginPath();\n    ctx.moveTo(pts[0].x + dx, pts[0].y + dy);\n    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x + dx, pts[i].y + dy);\n  };\n  ctx.lineCap = 'round'; ctx.lineJoin = 'round';\n  ctx.globalAlpha = 0.5 * alpha; ctx.strokeStyle = dark; ctx.lineWidth = w * 2.2;\n  path(1.5, 1.5); ctx.stroke();\n  ctx.globalAlpha = alpha; ctx.strokeStyle = base; ctx.lineWidth = w;\n  path(0, 0); ctx.stroke();\n  ctx.globalAlpha = 0.6 * alpha; ctx.strokeStyle = light; ctx.lineWidth = w * 0.35;\n  path(-0.5, -0.5); ctx.stroke();\n  ctx.globalAlpha = 1;\n}\n// Age falloff: const f = Math.exp(-age / 4); shadedStroke(ctx, seg, 3 * f, d, b, l, f);\n"
+    }
+  ],
+  "threshold_recommendation": {
+    "previous": 72,
+    "median_30d": 65.5,
+    "computed": 72,
+    "applied": 72
+  },
+  "usage_alerts": [
+    {
+      "stage": "brief",
+      "prior_7d_avg": 76697.16666666667,
+      "current_7d_avg": 101162.5,
+      "pct_change": 31.9
+    }
+  ]
+}
