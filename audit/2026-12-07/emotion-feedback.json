@@ -1,0 +1,339 @@
+{
+  "event": {
+    "event": "Tonight's simulation piece on mycorrhizal-carbon-routing was shelved without a score.",
+    "event_id": "2026-12-07:verdict:shelved",
+    "topics": [
+      "mycorrhizal-carbon-routing",
+      "simulation"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "thread": "night-2026-12-07",
+    "relevance": 0.9,
+    "congruence": -0.7,
+    "novelty": 0.2,
+    "praiseworthiness": -0.45,
+    "control": 0.5
+  },
+  "elicited": {
+    "distress": 0.32097730233081045,
+    "shame": 0.32440726095342265,
+    "interest": 0.1725497171706802,
+    "boredom": 0.025242642549165608
+  },
+  "consolidated": {
+    "topic:tiling-geometry": 0.022,
+    "topic:simulation": -0.031,
+    "topic:particle-system": 0.101,
+    "topic:network-graph": 0.256,
+    "topic:data-form": 0.129,
+    "topic:mycorrhizal-carbon-routing": 0.093,
+    "topic:carbon-transfer": 0.27,
+    "topic:sink-strength": 0.195,
+    "thread:night-2026-12-07": 0.093,
+    "topic:root-carbon-status": 0.258,
+    "topic:recipient-share": 0.221,
+    "topic:shared-fungi": 0.279,
+    "topic:fungal-guild": 0.243,
+    "topic:strongest-sink": 0.304,
+    "topic:gradient-flattening": 0.24,
+    "topic:guild-gated-links": 0.229
+  },
+  "mood": {
+    "timestamp": "2026-12-07T11:53:21.801Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "joy",
+        "intensity": 0.673
+      },
+      {
+        "label": "interest",
+        "intensity": 0.658
+      },
+      {
+        "label": "shame",
+        "intensity": 0.324
+      },
+      {
+        "label": "distress",
+        "intensity": 0.321
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.303
+      }
+    ],
+    "pad": {
+      "pleasure": 0.315,
+      "arousal": 0.477,
+      "dominance": 0.174
+    },
+    "neurochemistry": {
+      "dopamine": 0.681,
+      "noradrenaline": 1,
+      "serotonin": 0.875,
+      "cortisol": 0.284,
+      "oxytocin": 0.425,
+      "opioids": 0.933
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.658,
+      "boredom": 0.03,
+      "frustration": 0.651
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.692
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.57
+      },
+      {
+        "topic": "physics",
+        "score": 0.541
+      },
+      {
+        "topic": "grammar",
+        "score": 0.525
+      },
+      {
+        "topic": "simulation",
+        "score": 0.506
+      },
+      {
+        "topic": "data-form",
+        "score": 0.4
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.338
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.309
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.306
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.304
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.295
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.289
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.284
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.284
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.281
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.279
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.274
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.273
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.27
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.265
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.261
+      },
+      {
+        "topic": "root-carbon-status",
+        "score": 0.258
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.256
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.253
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.253
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.252
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.247
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.246
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.246
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.243
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.243
+      },
+      {
+        "topic": "fungal-guild",
+        "score": 0.243
+      },
+      {
+        "topic": "gradient-flattening",
+        "score": 0.24
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.24
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.24
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.237
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.237
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.237
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.236
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.232
+      },
+      {
+        "topic": "surface-energy",
+        "score": 0.231
+      },
+      {
+        "topic": "guild-gated-links",
+        "score": 0.229
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.229
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.224
+      },
+      {
+        "topic": "pitch-partition",
+        "score": 0.222
+      },
+      {
+        "topic": "critical-size",
+        "score": 0.221
+      },
+      {
+        "topic": "recipient-share",
+        "score": 0.221
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.219
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.218
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.218
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.131
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.13
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.122
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.11
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.738,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "balanced",
+        "value": 0.315,
+        "guidance": "Mixed warm and cool palette, partial symmetry and open, neutral harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.174,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.658,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": true,
+        "polish_weight_boost": 0.651,
+        "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+      }
+    }
+  }
+}

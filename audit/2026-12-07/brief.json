@@ -1,0 +1,54 @@
+{
+  "title": "Strongest Sink: Carbon Packets Drawn to a Fungal Hub",
+  "concept": "Dashed carbon packets from twelve scattered donor roots steer toward a growing Gray-Scott fungal hub, so the strongest sink takes the flow.",
+  "mechanism_embodied": {
+    "mechanism_name": "strongest-sink pull",
+    "how_visualised": "Each of 12 donor roots is a fixed point that emits dashed packets at a rate set by its carbon status. Each packet steers toward the fungal hub with a pull proportional to the hub's current feed rate, so as the hub grows the streams bend inward and roots far from it dim."
+  },
+  "discarded_obvious_idea": "Obvious: a central tree sending glowing dots along lines to its neighbours, like a network diagram. Rejected: it reads as a generic network graph and hides the rule that flow follows sink strength.",
+  "compo": "simulation",
+  "constraint_honoured": null,
+  "techniques": [
+    "Gray-Scott reaction-diffusion",
+    "Dashed carbon packets steered by sink strength",
+    "Auto-fit framing with damped camera"
+  ],
+  "novel_technique": "Gray-Scott reaction-diffusion",
+  "technique_family": "simulation",
+  "palette": [
+    "#3f6b5c",
+    "#9cc3a1",
+    "#e0a458",
+    "#5e7d3a"
+  ],
+  "motion_sound_plan": "Mood applied: high tempo (about 80 to 120 packets in flight, continuous motion, no hard cuts), warm-consonant palette of spruce, celadon, sand and moss with mirrored-free radial growth, measured framing with one slow pull-back, experimental risk (ping-pong Gray-Scott), shrink_scope with 3 techniques and one rendering idea. Camera target freezes under reduced motion. No audio. Constraint: none.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Seed: spruce ground. 12 irregularly placed donor roots in celadon. A small sand-coloured Gray-Scott spot at the centre already emits the first dashed packets toward it, so the structure is visible by 2 s."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Instability: the hub spot widens and splits into three sand and moss lobes. Dashed packet streams from all roots bend toward the lobes, and roots farther from the hub fade toward 30 percent opacity. Shot at 8 s."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Climax: the hub reaches its largest size, branching Gray-Scott fingers covering about 35 percent of frame width. Packets pile along curved streams into the fingers, and the camera pushes in slightly."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Resolution: the camera pulls back and the hub settles into a stable spotted pattern in moss and sand. Streams thin to a few packets, distant roots stay dim, and the bottom 12 percent of the frame stays empty. Shot at 20 s."
+    }
+  ],
+  "memorable_moment": "Packets from a dozen scattered roots bend inward toward a sand-coloured hub that grows, splits into moss-tinted lobes, and leaves the distant roots dark.",
+  "self_declared_risk": "Gray-Scott tuning may not produce clean spots within 20 s on SwiftShader, so the hub could read as a blob or noise. Packet steering may look like a generic network if the pull is not clearly tied to hub size.",
+  "liner_note": "In 2024 Karst and co-authors at the University of Alberta found no evidence of trade. They reported that carbon is drawn to the strongest sink, which they identified as mycorrhizal fungi. A mixing model in a diverse tree community indicated that 4-29% of fine root carbon in recipient trees originated from donor trees. Here each donor root emits dashed packets, and a fungal hub grows at the centre. As the hub strengthens, packets bend toward it while distant roots dim. By twenty seconds the hub has settled and the distant roots stay dark."
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strongest Sink</title>
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:#3f6b5c;height:100%;overflow:hidden}
+#w{position:relative;width:100vw;height:100vh}
+canvas{position:absolute;left:0;top:0;width:100vw;height:100vh;display:block}
+#o{pointer-events:none}
+</style>
+</head>
+<body>
+<div id="w"><canvas id="c"></canvas><canvas id="o"></canvas></div>
+<script type="module">
+const GL_HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform float u_time,u_reduced;uniform vec2 u_res,u_mouse;uniform vec4 u_audio;out vec4 o;
+`,GL_VS=`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`;function glProgram(e,n,u=GL_VS){const i=e.createProgram();for(const[a,o]of[[e.VERTEX_SHADER,u],[e.FRAGMENT_SHADER,n]]){const t=e.createShader(a);if(e.shaderSource(t,o),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS))throw Error("GLSL compile failed: "+e.getShaderInfoLog(t));e.attachShader(i,t)}if(e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS))throw Error("GLSL link failed: "+e.getProgramInfoLog(i));return i}function glSetter(e,n){const u={[e.FLOAT]:"uniform1fv",[e.FLOAT_VEC2]:"uniform2fv",[e.FLOAT_VEC3]:"uniform3fv",[e.FLOAT_VEC4]:"uniform4fv",[e.INT]:"uniform1iv",[e.SAMPLER_2D]:"uniform1iv"},i={};for(let a=e.getProgramParameter(n,e.ACTIVE_UNIFORMS);a--;){const o=e.getActiveUniform(n,a);i[o.name.replace("[0]","")]=[e.getUniformLocation(n,o.name),u[o.type]]}return(a,o)=>{const t=i[a];t&&t[1]&&e[t[1]](t[0],typeof o=="number"?[o]:o)}}const glDraw=(e,n=null,u=e.drawingBufferWidth,i=e.drawingBufferHeight)=>{e.bindFramebuffer(e.FRAMEBUFFER,n),e.viewport(0,0,u,i),e.drawArrays(e.TRIANGLES,0,3)};function glStart(e,n,{scale:u=1,dprMax:i=1,reduce:a=.2,frame:o}={}){const t=e.getContext("webgl2",{antialias:!1});if(!t)throw Error("WebGL2 unavailable");const m=glProgram(t,n.startsWith("#version")?n:GL_HEAD+n),s=matchMedia("(prefers-reduced-motion: reduce)"),r={kind:"webgl2",gl:t,prog:m,set:glSetter(t,m),time:0,reduced:!1,mouse:[.5,.5],audio:[0,0,0,0],raf:0};e.addEventListener("pointermove",c=>{const f=e.getBoundingClientRect();r.mouse=[(c.clientX-f.left)/f.width,1-(c.clientY-f.top)/f.height]});let E=-1;const _=c=>{r.raf=requestAnimationFrame(_);const f=Math.min(devicePixelRatio,i)*u,d=Math.max(1,e.clientWidth*f|0),T=Math.max(1,e.clientHeight*f|0);(e.width!==d||e.height!==T)&&(e.width=d,e.height=T),r.reduced=s.matches,r.time+=E<0?0:Math.min((c-E)/1e3,.5)*(r.reduced?a:1),E=c,o&&o(r),t.useProgram(m),r.set("u_time",r.time),r.set("u_reduced",r.reduced?1:0),r.set("u_res",[d,T]),r.set("u_mouse",r.mouse),r.set("u_audio",r.audio),glDraw(t)};return r.raf=requestAnimationFrame(_),r.stop=()=>cancelAnimationFrame(r.raf),r}function createPingPong(e,n,u){const i=!!e.getExtension("EXT_color_buffer_float"),a=()=>{const t=e.createTexture(),m=e.createFramebuffer();e.bindTexture(e.TEXTURE_2D,t),e.texImage2D(e.TEXTURE_2D,0,i?e.RGBA16F:e.RGBA8,n,u,0,e.RGBA,i?e.HALF_FLOAT:e.UNSIGNED_BYTE,null);for(const[s,r]of[[e.TEXTURE_MIN_FILTER,e.LINEAR],[e.TEXTURE_MAG_FILTER,e.LINEAR],[e.TEXTURE_WRAP_S,e.REPEAT],[e.TEXTURE_WRAP_T,e.REPEAT]])e.texParameteri(e.TEXTURE_2D,s,r);return e.bindFramebuffer(e.FRAMEBUFFER,m),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,t,0),{tex:t,fb:m}},o={w:n,h:u,float:i,a:a(),b:a(),swap:()=>{[o.a,o.b]=[o.b,o.a]}};return e.bindFramebuffer(e.FRAMEBUFFER,null),o}export{GL_HEAD,glProgram,glSetter,glDraw,glStart,createPingPong};
+
+// Story clock helpers (smoothstep ramps between story seconds).
+const sm=v=>{v=v<0?0:v>1?1:v;return v*v*(3-2*v)},bt=(t,a,b)=>sm((t-a)/(b-a));
+
+// Gray-Scott reaction-diffusion on a 256 x 256 ping-pong pair. R = U, G = V.
+const SIM=GL_HEAD+`uniform sampler2D S;uniform float K;
+float hs(vec2 p){uvec2 u=uvec2(p);uint n=u.x*1597u^u.y*3812015801u;n=n*(n^(n>>15u));return float(n)/4294967295.;}
+void main(){
+vec2 q=gl_FragCoord.xy/256.;
+if(K>0.){
+  vec2 d=q-.5;float r=length(d);
+  float v=.3*smoothstep(.08,.05,r)*(.8+.4*hs(gl_FragCoord.xy));
+  o=vec4(1.-.5*v,v,0.,1.);
+  return;
+}
+vec2 px=vec2(1./256.);
+vec2 c=texture(S,q).rg;
+vec2 s4=texture(S,q+vec2(px.x,0.)).rg+texture(S,q-vec2(px.x,0.)).rg+texture(S,q+vec2(0.,px.y)).rg+texture(S,q-vec2(0.,px.y)).rg;
+vec2 sd=texture(S,q+px).rg+texture(S,q-px).rg+texture(S,q+vec2(px.x,-px.y)).rg+texture(S,q+vec2(-px.x,px.y)).rg;
+vec2 l=s4*.2+sd*.05-c;
+float r=c.r*c.g*c.g;
+float F=.0367,k=.0649;
+vec2 n=c+vec2(.2*l.r-r+F*(1.-c.r),.1*l.g+r-(F+k)*c.g);
+o=vec4(clamp(n,0.,1.),0.,1.);
+}`;
+
+// Render: spruce ground, moss and sand hub, relief from the V gradient, camera zoom Z.
+const RENDER=`uniform sampler2D S;uniform float Z;
+const vec3 SP=vec3(.247,.42,.361),CE=vec3(.612,.765,.631),SA=vec3(.878,.643,.345),MO=vec3(.369,.49,.227);
+void main(){
+vec2 q=gl_FragCoord.xy/u_res*2.-1.;
+vec2 tc=q/(2.*Z)+.5;
+vec2 e=vec2(1./256.,0.);
+float v=texture(S,tc).g;
+float gx=texture(S,tc+e.xy).g-texture(S,tc-e.xy).g;
+float gy=texture(S,tc+e.yx).g-texture(S,tc-e.yx).g;
+vec3 n=normalize(vec3(-gx*18.,-gy*18.,1.));
+float li=clamp(dot(n,normalize(vec3(-.5,.6,.8))),0.,1.);
+vec3 c=mix(SP,MO,smoothstep(.03,.12,v));
+c=mix(c,SA,smoothstep(.17,.27,v));
+c*=.72+.5*li;
+c+=CE*.06*pow(li,8.);
+c*=1.-.22*dot(q*.5,q*.5);
+o=vec4(c,1.);
+}`;
+
+const N=256,SPS=40,CAP=12;
+// Donor roots in world units (x spans +-aspect, y spans +-1). None below y = -0.6.
+const RT=[[-1.3,.5],[-.6,.66],[.25,.64],[.95,.5],[1.36,.1],[1.05,-.38],[.5,-.56],[-.25,-.58],[-.9,-.5],[-1.34,-.18],[-1.02,.22],[-.28,.3]];
+const hub=t=>bt(t,3,12);
+const zoom=t=>1+.14*bt(t,9,14)-.14*bt(t,15,20);
+
+const cv=document.getElementById('c'),ov=document.getElementById('o'),x=ov.getContext('2d');
+
+function drawOverlay(t,h,z){
+  const W=cv.clientWidth,Hh=cv.clientHeight;
+  if(ov.width!==W||ov.height!==Hh){ov.width=W;ov.height=Hh;}
+  x.clearRect(0,0,W,Hh);
+  const sc=Hh/2*z,cx=W/2,cy=Hh/2;
+  const P=(px,py)=>[cx+px*sc,cy-py*sc];
+  RT.forEach((r,i)=>{
+    const rx=r[0],ry=r[1],len=Math.hypot(rx,ry)||1;
+    const pr0=-ry/len,pr1=rx/len,side=i%2?1:-1;
+    const c0=rx*.5*(1-.3*h)+pr0*len*.3*side*(1-.6*h);
+    const c1=ry*.5*(1-.3*h)+pr1*len*.3*side*(1-.6*h);
+    const w=1-.65*h*sm((len-.9)/.7);
+    const at=s=>[(1-s)*(1-s)*rx+2*(1-s)*s*c0,(1-s)*(1-s)*ry+2*(1-s)*s*c1];
+    const rate=.5+.5*((i*.618)%1);
+    x.setLineDash([2,6]);x.lineWidth=1;
+    x.strokeStyle='rgba(156,195,161,'+(.28*w).toFixed(3)+')';
+    x.beginPath();
+    for(let j=0;j<=24;j++){const p=at(j/24*.96),s=P(p[0],p[1]);j?x.lineTo(s[0],s[1]):x.moveTo(s[0],s[1]);}
+    x.stroke();
+    x.setLineDash([]);
+    for(let k=0;k<5;k++){
+      const s=(t*.075*rate+k/5)%1;
+      const a=Math.min(1,s/.08)*(1-sm((s-.8)/.2));
+      if(a<=0)continue;
+      const p1=at(Math.max(0,s-.05)),p2=at(s),q1=P(p1[0],p1[1]),q2=P(p2[0],p2[1]);
+      x.lineWidth=2.4;
+      x.strokeStyle='rgba(156,195,161,'+(a*w).toFixed(3)+')';
+      x.beginPath();x.moveTo(q1[0],q1[1]);x.lineTo(q2[0],q2[1]);x.stroke();
+      x.fillStyle=s>.6?'rgba(224,164,88,'+(a*w).toFixed(3)+')':'rgba(156,195,161,'+(a*w).toFixed(3)+')';
+      x.beginPath();x.arc(q2[0],q2[1],2.4,0,6.2832);x.fill();
+    }
+    const rs=P(rx,ry);
+    x.fillStyle='rgba(156,195,161,'+w.toFixed(3)+')';
+    x.beginPath();x.arc(rs[0],rs[1],3+3*rate,0,6.2832);x.fill();
+  });
+}
+
+let sim,setS,pp,steps=0;
+const st=glStart(cv,RENDER,{scale:.5,frame(s){
+  const gl=s.gl,t=s.time;
+  gl.useProgram(sim||(sim=glProgram(gl,SIM)));gl.activeTexture(gl.TEXTURE0);
+  if(!pp){
+    setS=glSetter(gl,sim);pp=createPingPong(gl,N,N);
+    gl.bindTexture(gl.TEXTURE_2D,pp.a.tex);setS('K',1);glDraw(gl,pp.b.fb,N,N);pp.swap();setS('K',0);
+  }
+  for(let n=Math.min(CAP,Math.floor(t*SPS)-steps);n>0;n--){
+    steps++;gl.bindTexture(gl.TEXTURE_2D,pp.a.tex);glDraw(gl,pp.b.fb,N,N);pp.swap();
+  }
+  gl.bindTexture(gl.TEXTURE_2D,pp.a.tex);
+  gl.useProgram(s.prog);s.set('Z',zoom(t));
+  drawOverlay(t,hub(t),zoom(t));
+}});
+</script>
+</body>
+</html>

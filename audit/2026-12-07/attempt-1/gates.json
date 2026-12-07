@@ -1,0 +1,147 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-12-07/attempt-1/index.html",
+  "compo": "simulation",
+  "byte_size": 7947,
+  "size_budget_bytes": 24576,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 36.0576,
+    "t8": 26.6997,
+    "t20": 24.313,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 0.4674,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 0.7041,
+    "development_floor": 2.5,
+    "passed": false
+  },
+  "strobe": {
+    "max_flashes_per_sec": 0,
+    "limit": 3,
+    "passed": true
+  },
+  "frame_time_ms": {
+    "median": 33.3,
+    "p90": 50,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "0f17171f1b2f170f",
+      "t8": "0f17170f0f0f170f",
+      "t20": "0f071f0f0f2f170f"
+    },
+    "color_histogram": [
+      0,
+      0,
+      0,
+      0,
+      0.000327,
+      0.074504,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000941,
+      0.917488,
+      0,
+      0,
+      0.000077,
+      0.002564,
+      0.000851,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000196,
+      0.001326,
+      0,
+      0,
+      0,
+      0.001559,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000165,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "min_hamming_distance": 7,
+    "min_histogram_distance": 0.260424,
+    "closest_date": "2026-12-03",
+    "passed": false
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 0.5402,
+    "reduced_motion": 0.197,
+    "ratio": 0.3647
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-07/attempt-1/shot-02s.png",
+    "t8": "audit/2026-12-07/attempt-1/shot-08s.png",
+    "t20": "audit/2026-12-07/attempt-1/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "motion",
+      "message": "mean frame-to-frame difference 0.467 is below 0.8: the piece looks static",
+      "measured": 0.4674,
+      "threshold": 0.8
+    },
+    {
+      "gate": "development",
+      "message": "t=2s vs t=20s difference 0.704 is below 2.5: the piece does not develop",
+      "measured": 0.7041,
+      "threshold": 2.5
+    },
+    {
+      "gate": "novelty_phash",
+      "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 7",
+      "measured": 7,
+      "threshold": 10
+    }
+  ]
+}

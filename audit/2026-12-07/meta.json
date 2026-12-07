@@ -1,0 +1,1010 @@
+{
+  "date": "2026-12-07",
+  "status": "shelved",
+  "reason": "No attempt passed the hard gates (attempt 1: motion, development, novelty_phash; attempt 2: motion, development, novelty_phash; attempt 3: motion, development, novelty_phash).",
+  "publish_threshold": 72,
+  "best_attempt": 1,
+  "plan": {
+    "date": "2026-12-07",
+    "compo": "simulation",
+    "size_budget_bytes": 24576,
+    "constraint": null,
+    "domain": "mycorrhizal-carbon-routing",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "Topological boids",
+        "SVG stroke-dash liquid strands",
+        "merge impulse ring flash",
+        "three-rail pitch partition with alternating lane ticks",
+        "shared middle-rail overlap bar",
+        "mirrored two-lane symmetry",
+        "SVG turbulence displacement on type",
+        "Voronoi cells seeded on a 17-slot ring",
+        "Voronoi F2-F1 cell edges",
+        "straggler halo over four neighbouring slots",
+        "brood marker advancing one slot per year",
+        "one-place bell hunt threads",
+        "seven-lead ring closure",
+        "place-notation swap lattice",
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer",
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length",
+        "recursive substitution tiling",
+        "generation shell reveal",
+        "kite-dart count bars"
+      ],
+      "domains": [
+        "ballistospore-launch",
+        "kotekan-interlock",
+        "cicada-chorus-synchrony",
+        "change-ringing-permutations",
+        "euclidean-rhythm-distribution",
+        "ebru-marbling-combs",
+        "anchor-escapement-impulse",
+        "shibori-resist-folds",
+        "coral-accretion-morphology"
+      ],
+      "palette_hexes": [
+        "#d9b8c8",
+        "#b5b24a",
+        "#c8553d",
+        "#5b7a9a",
+        "#f4d6a8",
+        "#9e1f5c",
+        "#5c2b3e",
+        "#f2c4b0",
+        "#a33b2f",
+        "#7a2e8c",
+        "#3b1f2b",
+        "#ff9f1c",
+        "#d9476f",
+        "#e4dccd",
+        "#33403a",
+        "#8d6fb8",
+        "#2f9c7a",
+        "#f1e4ea",
+        "#d7788a",
+        "#7d3c5a",
+        "#f0c24a"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-12-07",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Carbon routed by sink strength, not trade: carbon-rich donor trees feed fungi and poorer neighbours, and transfer follows shared fungal guilds rather than kinship",
+    "domain": "mycorrhizal-carbon-routing",
+    "wildcard_chosen": false,
+    "summary": "Common mycorrhizal networks move carbon between trees, but the evidence favours routing toward the strongest sink (often the fungi) rather than market-like trade. Donor trees with more root carbon feed fungi and neighbours with less. Transfer tracks shared fungal guilds more than kinship or the raw number of shared fungi. The net size and direction of transfer remain disputed.",
+    "facts": [
+      {
+        "claim": "Karst and co-authors at the University of Alberta report 'We found no evidence of trade' and 'we found more support for the theory that carbon is drawn to the strongest sink', identified as mycorrhizal fungi, rather than carbon being regulated by price.",
+        "source_url": "https://ualberta.ca/en/folio/2024/10/are-plants-and-fungi-trading-carbon-for-nutrients.html",
+        "source_title": "Are plants and fungi trading carbon for nutrients? Not likely, say researchers"
+      },
+      {
+        "claim": "A review states the researchers hypothesised that carbon transfer may depend on the amount of carbon in the roots: trees with more carbon in their roots give carbon to fungi and on to trees with less carbon.",
+        "source_url": "https://kids.frontiersin.org/en/articles/10.3389/frym.2023.1194085",
+        "source_title": "Relationships Between Trees and Fungi in a Time of Climate Change"
+      },
+      {
+        "claim": "In a diverse tree community, a mixing model indicated that 4-29% of fine root carbon in recipient trees originated from donor trees.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325067",
+        "source_title": "Asymmetric belowground carbon transfer in a diverse tree community"
+      },
+      {
+        "claim": "There was no correlation between the number of shared mycorrhizal fungi and the amount of shared carbon between trees.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325067",
+        "source_title": "Asymmetric belowground carbon transfer in a diverse tree community"
+      },
+      {
+        "claim": "In most cases labelled carbon found in an unlabelled tree came from the same mycorrhizal group as the labelled tree sharing its box; similarity of the fungal guild mattered more to transfer than phylogenetic proximity.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325067",
+        "source_title": "Asymmetric belowground carbon transfer in a diverse tree community"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "strongest-sink pull",
+        "description": "Each fungal or root sink takes carbon in proportion to its demand, so flow follows the strongest sink rather than a price. A fungal hub that grows stronger draws streams away from nearby roots.",
+        "render_or_sonify_hint": "Donor roots as nodes emit dashed carbon streams; a central fungal hub node grows over the piece and pulls more streams toward it while distant nodes dim."
+      },
+      {
+        "name": "rich-to-poor root cascade",
+        "description": "Trees with more root carbon give to fungi and to neighbours with less, so carbon steps down a carbon-status gradient across the stand. Over time the gradient flattens as heights converge.",
+        "render_or_sonify_hint": "Each tree is a vertical stacked bar of root carbon; packets hop from tall bars to short ones, and the bar heights converge by the final seconds."
+      },
+      {
+        "name": "guild-gated links",
+        "description": "Carbon moves only along links between trees that host the same mycorrhizal guild; the number of shared fungi does not scale the amount moved.",
+        "render_or_sonify_hint": "Tree nodes in a loose grid; links appear only between nodes tagged with the same guild colour, and link thickness stays constant however many shared fungi exist."
+      }
+    ],
+    "open_questions": [
+      "Is net carbon transfer between trees large enough to matter in forests, given small isotope shifts?",
+      "Do the fungi or the trees control the direction of carbon flow?",
+      "Does the 4-29% recipient share hold outside the small sapling boxes that were studied?"
+    ],
+    "surprise": {
+      "score": 70,
+      "justification": "A generalist expects trees to trade carbon for nutrients or a hub mother tree to feed kin. Instead, flow follows sink strength and carbon status, and shared fungal guild matters more than kinship or the number of shared fungi."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-07T11:40:52.323Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.783
+      },
+      {
+        "label": "joy",
+        "intensity": 0.698
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.49
+      },
+      {
+        "label": "distress",
+        "intensity": 0.043
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.033
+      }
+    ],
+    "pad": {
+      "pleasure": 0.366,
+      "arousal": 0.477,
+      "dominance": 0.228
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.916,
+      "cortisol": 0.292,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.783,
+      "boredom": 0.033,
+      "frustration": 0.584
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.682
+      },
+      {
+        "topic": "simulation",
+        "score": 0.592
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.549
+      },
+      {
+        "topic": "physics",
+        "score": 0.541
+      },
+      {
+        "topic": "grammar",
+        "score": 0.525
+      },
+      {
+        "topic": "data-form",
+        "score": 0.376
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.338
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.309
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.306
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.295
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.289
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.284
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.284
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.281
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.274
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.273
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.27
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.265
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.261
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.256
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.253
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.253
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.252
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.247
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.246
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.246
+      },
+      {
+        "topic": "mycorrhizal-carbon-routing",
+        "score": 0.245
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.245
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.243
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.243
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.24
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.24
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.237
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.237
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.237
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.236
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.236
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.232
+      },
+      {
+        "topic": "surface-energy",
+        "score": 0.231
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.229
+      },
+      {
+        "topic": "root-carbon-status",
+        "score": 0.225
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.224
+      },
+      {
+        "topic": "pitch-partition",
+        "score": 0.222
+      },
+      {
+        "topic": "critical-size",
+        "score": 0.221
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.219
+      },
+      {
+        "topic": "growth-shells",
+        "score": 0.219
+      },
+      {
+        "topic": "optics-light",
+        "score": 0.218
+      },
+      {
+        "topic": "branch-thinning",
+        "score": 0.217
+      },
+      {
+        "topic": "interleaving",
+        "score": 0.213
+      },
+      {
+        "topic": "fungal-guild",
+        "score": 0.209
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.131
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.13
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.122
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.11
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.738,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.366,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.228,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "experimental",
+        "value": 0.783,
+        "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": true,
+        "polish_weight_boost": 0.584,
+        "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+      }
+    }
+  },
+  "brief": {
+    "title": "Strongest Sink: Carbon Packets Drawn to a Fungal Hub",
+    "concept": "Dashed carbon packets from twelve scattered donor roots steer toward a growing Gray-Scott fungal hub, so the strongest sink takes the flow.",
+    "mechanism_embodied": {
+      "mechanism_name": "strongest-sink pull",
+      "how_visualised": "Each of 12 donor roots is a fixed point that emits dashed packets at a rate set by its carbon status. Each packet steers toward the fungal hub with a pull proportional to the hub's current feed rate, so as the hub grows the streams bend inward and roots far from it dim."
+    },
+    "discarded_obvious_idea": "Obvious: a central tree sending glowing dots along lines to its neighbours, like a network diagram. Rejected: it reads as a generic network graph and hides the rule that flow follows sink strength.",
+    "compo": "simulation",
+    "constraint_honoured": null,
+    "techniques": [
+      "Gray-Scott reaction-diffusion",
+      "Dashed carbon packets steered by sink strength",
+      "Auto-fit framing with damped camera"
+    ],
+    "novel_technique": "Gray-Scott reaction-diffusion",
+    "technique_family": "simulation",
+    "palette": [
+      "#3f6b5c",
+      "#9cc3a1",
+      "#e0a458",
+      "#5e7d3a"
+    ],
+    "motion_sound_plan": "Mood applied: high tempo (about 80 to 120 packets in flight, continuous motion, no hard cuts), warm-consonant palette of spruce, celadon, sand and moss with mirrored-free radial growth, measured framing with one slow pull-back, experimental risk (ping-pong Gray-Scott), shrink_scope with 3 techniques and one rendering idea. Camera target freezes under reduced motion. No audio. Constraint: none.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Seed: spruce ground. 12 irregularly placed donor roots in celadon. A small sand-coloured Gray-Scott spot at the centre already emits the first dashed packets toward it, so the structure is visible by 2 s."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Instability: the hub spot widens and splits into three sand and moss lobes. Dashed packet streams from all roots bend toward the lobes, and roots farther from the hub fade toward 30 percent opacity. Shot at 8 s."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "Climax: the hub reaches its largest size, branching Gray-Scott fingers covering about 35 percent of frame width. Packets pile along curved streams into the fingers, and the camera pushes in slightly."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Resolution: the camera pulls back and the hub settles into a stable spotted pattern in moss and sand. Streams thin to a few packets, distant roots stay dim, and the bottom 12 percent of the frame stays empty. Shot at 20 s."
+      }
+    ],
+    "memorable_moment": "Packets from a dozen scattered roots bend inward toward a sand-coloured hub that grows, splits into moss-tinted lobes, and leaves the distant roots dark.",
+    "self_declared_risk": "Gray-Scott tuning may not produce clean spots within 20 s on SwiftShader, so the hub could read as a blob or noise. Packet steering may look like a generic network if the pull is not clearly tied to hub size.",
+    "liner_note": "In 2024 Karst and co-authors at the University of Alberta found no evidence of trade. They reported that carbon is drawn to the strongest sink, which they identified as mycorrhizal fungi. A mixing model in a diverse tree community indicated that 4-29% of fine root carbon in recipient trees originated from donor trees. Here each donor root emits dashed packets, and a fungal hub grows at the centre. As the hub strengthens, packets bend toward it while distant roots dim. By twenty seconds the hub has settled and the distant roots stay dark."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-07/attempt-1/index.html",
+        "compo": "simulation",
+        "byte_size": 7947,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 36.0576,
+          "t8": 26.6997,
+          "t20": 24.313,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.4674,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 0.7041,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 33.3,
+          "p90": 50,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f17171f1b2f170f",
+            "t8": "0f17170f0f0f170f",
+            "t20": "0f071f0f0f2f170f"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0.000327,
+            0.074504,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000941,
+            0.917488,
+            0,
+            0,
+            0.000077,
+            0.002564,
+            0.000851,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000196,
+            0.001326,
+            0,
+            0,
+            0,
+            0.001559,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000165,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 7,
+          "min_histogram_distance": 0.260424,
+          "closest_date": "2026-12-03",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 0.5402,
+          "reduced_motion": 0.197,
+          "ratio": 0.3647
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-07/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-07/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-07/attempt-1/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.467 is below 0.8: the piece looks static",
+            "measured": 0.4674,
+            "threshold": 0.8
+          },
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 0.704 is below 2.5: the piece does not develop",
+            "measured": 0.7041,
+            "threshold": 2.5
+          },
+          {
+            "gate": "novelty_phash",
+            "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 7",
+            "measured": 7,
+            "threshold": 10
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-07/attempt-2/index.html",
+        "compo": "simulation",
+        "byte_size": 6429,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 331.8081,
+          "t8": 272.9958,
+          "t20": 318.6942,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.738,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 2.0732,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 150,
+          "p90": 283.3,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f0f0f0f0f170f0f",
+            "t8": "0f0f0f1f0f070d0f",
+            "t20": "0f0b0f1f0f070f0f"
+          },
+          "color_histogram": [
+            0.003768,
+            0,
+            0,
+            0,
+            0.06858,
+            0.495264,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000828,
+            0.349579,
+            0,
+            0,
+            0.000044,
+            0.072777,
+            0.000689,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000148,
+            0.000233,
+            0,
+            0,
+            0.000001,
+            0.006028,
+            0.000573,
+            0,
+            0,
+            0,
+            0.000103,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001385,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 4,
+          "min_histogram_distance": 0.4882,
+          "closest_date": "2026-12-03",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 0.7866,
+          "reduced_motion": 1.0746,
+          "ratio": 1.3663
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-07/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-07/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-07/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.738 is below 0.8: the piece looks static",
+            "measured": 0.738,
+            "threshold": 0.8
+          },
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 2.073 is below 2.5: the piece does not develop",
+            "measured": 2.0732,
+            "threshold": 2.5
+          },
+          {
+            "gate": "novelty_phash",
+            "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 4",
+            "measured": 4,
+            "threshold": 10
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-07/attempt-3/index.html",
+        "compo": "simulation",
+        "byte_size": 4747,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 165.6776,
+          "t8": 188.197,
+          "t20": 178.1407,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.5835,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 1.1637,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "1f0f171f1f1f1f1f",
+            "t8": "0f0f171f1f0f0f1f",
+            "t20": "1f0f171f1f1f1f1f"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0.007453,
+            0.823384,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000086,
+            0.15722,
+            0,
+            0,
+            0.000089,
+            0.00168,
+            0.001086,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000005,
+            0,
+            0,
+            0,
+            0.001348,
+            0.002403,
+            0,
+            0,
+            0,
+            0.003191,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.002055,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 6,
+          "min_histogram_distance": 0.74955,
+          "closest_date": "2026-12-03",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 0.7777,
+          "reduced_motion": 0.2376,
+          "ratio": 0.3055
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-07/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-07/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-07/attempt-3/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.584 is below 0.8: the piece looks static",
+            "measured": 0.5835,
+            "threshold": 0.8
+          },
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 1.164 is below 2.5: the piece does not develop",
+            "measured": 1.1637,
+            "threshold": 2.5
+          },
+          {
+            "gate": "novelty_phash",
+            "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 6",
+            "measured": 6,
+            "threshold": 10
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    }
+  ],
+  "liner_note": "In 2024 Karst and co-authors at the University of Alberta found no evidence of trade. They reported that carbon is drawn to the strongest sink, which they identified as mycorrhizal fungi. A mixing model in a diverse tree community indicated that 4-29% of fine root carbon in recipient trees originated from donor trees. Here each donor root emits dashed packets, and a fungal hub grows at the centre. As the hub strengthens, packets bend toward it while distant roots dim. By twenty seconds the hub has settled and the distant roots stay dark.",
+  "screenshots": null,
+  "piece_rel_path": null
+}

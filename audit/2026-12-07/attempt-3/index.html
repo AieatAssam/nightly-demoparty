@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Strongest Sink</title>
+<style>*{margin:0}html,body{background:#2c4c41;overflow:hidden}canvas{width:100vw;height:100vh;display:block}
+#t{position:fixed;left:3vw;bottom:3.2vh;font:13px ui-monospace,Menlo,monospace;color:#9cc3a1;opacity:.75;letter-spacing:.08em}</style></head>
+<body><canvas id="c"></canvas><div id="t">STRONGEST SINK &middot; 12 donor roots &middot; 4&ndash;29% of recipient root C</div>
+<script type="module">
+const mulberry32=s=>()=>{s=s+1831565813|0;let t=Math.imul(s^s>>>15,1|s);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296};
+const R=mulberry32(20261207),RM=matchMedia('(prefers-reduced-motion: reduce)');
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+const G=128,CS=3.7,U=new Float32Array(G*G).fill(1),V=new Float32Array(G*G),U2=new Float32Array(G*G),V2=new Float32Array(G*G);
+const dot=(x,y,r,a)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const k=(y+j)*G+x+i;V[k]=a;U[k]=.5}};
+dot(64,64,3,.6);dot(60,66,2,.5);dot(68,61,2,.5);
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const rad=t=>6+52*sm(0,13,t)-8*sm(14,20,t);
+function step(t){const Rr=rad(t),f=.0367,k=.0649;
+for(let y=1;y<G-1;y++)for(let x=1;x<G-1;x++){const i=y*G+x,u=U[i],v=V[i],dx=x-64,dy=y-64,d=Math.sqrt(dx*dx+dy*dy);
+const lu=U[i-1]+U[i+1]+U[i-G]+U[i+G]-4*u,lv=V[i-1]+V[i+1]+V[i-G]+V[i+G]-4*v,uvv=u*v*v,ke=k+(d>Rr?.03:0);
+U2[i]=u+.2*lu-uvv+f*(1-u);V2[i]=Math.max(0,v+.1*lv+uvv-(f+ke)*v)}
+U.set(U2);V.set(V2)}
+const img=new ImageData(G,G),oc=new OffscreenCanvas(G,G),ox=oc.getContext('2d');
+const SAND=[224,164,88],MOSS=[94,125,58],DK=[47,72,52];
+function paint(){const D=img.data;for(let i=0;i<G*G;i++){const v=V[i],a=sm(.05,.16,v),m=sm(.16,.3,v),e=sm(.3,.42,v)*.35;
+for(let c=0;c<3;c++){let col=MOSS[c]+(SAND[c]-MOSS[c])*m;col+=(DK[c]-col)*e;D[i*4+c]=col}D[i*4+3]=a*255}
+ox.putImageData(img,0,0)}
+const roots=[];for(let i=0;i<12;i++){const a=i/12*6.283+R()*.45,d=170+R()*390;roots.push({x:Math.cos(a)*d*1.05,y:Math.sin(a)*d*.55-10,c:.45+R()*.55,d:0,b:1,acc:R()})}
+for(const r of roots)r.d=Math.hypot(r.x,r.y);
+const hy=[];for(let i=0;i<70;i++){const a=R()*6.283,l=120+R()*560,pts=[];let x=0,y=0,h=a;for(let s=0;s<14;s++){h+=(R()-.5)*.5;x+=Math.cos(h)*l/14*1.25;y+=Math.sin(h)*l/14*.7;pts.push([x,y])}hy.push(pts)}
+const P=[];let T=0,last=-1,steps=0,S=0,fr=0;
+function frame(m){requestAnimationFrame(frame);const W=innerWidth,H=innerHeight;if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+let dt=last<0?0:Math.min((m-last)/1e3,.5)*(RM.matches?.2:1);last=m;T+=dt;
+for(let n=Math.min(14,Math.floor(T*70)-steps);n>0;n--){steps++;step(steps/70)}
+if(T<15&&!RM.matches||T<15&&fr%5==0){const r=rad(T)*.9;for(let s=0;s<2;s++){const a=R()*6.283,q=Math.sqrt(R())*r,x=64+Math.cos(a)*q|0,y=64+Math.sin(a)*q|0;if(V[y*G+x]<.05&&V[y*G+x+3]>.1)dot(x,y,1,.45)}}
+if(fr++%6==0){let s=0;for(let i=0;i<G*G;i++)s+=V[i];S+=(Math.min(1,s/1400)-S)*.5}
+const hr=rad(T)*CS*.8;
+for(const r of roots){r.b+=(Math.max(.3,1-S*1.5*Math.max(0,r.d-200)/400)-r.b)*Math.min(1,dt*2);
+r.acc+=dt*r.c*r.b*(T>16?.7:2.2);while(r.acc>1){r.acc--;const a=R()*6.283;P.push({x:r.x,y:r.y,vx:Math.cos(a)*55-r.x*.05,vy:Math.sin(a)*55-r.y*.05,r})}}
+for(let i=P.length-1;i>=0;i--){const p=P[i],d=Math.hypot(p.x,p.y)+1e-3,pull=30+340*S;
+p.vx+=(-p.x/d*pull-p.vx*.35)*dt;p.vy+=(-p.y/d*pull-p.vy*.35)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(d<hr||P.length>160)P.splice(i,1)}
+const z=(.82+.1*sm(0,5,T)+.22*sm(8,13,T)-.3*sm(15,20,T))*Math.min(W/1280,H/720),ccx=W*.44+Math.sin(T*.2)*10*(1-sm(15,20,T)),ccy=H*.43;
+const g=cx.createRadialGradient(ccx,ccy,50,ccx,ccy,W*.75);g.addColorStop(0,'#46766a');g.addColorStop(1,'#223a33');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+cx.save();cx.translate(ccx,ccy);cx.scale(z,z);
+cx.strokeStyle='rgba(156,195,161,.09)';cx.lineWidth=1.2/z;cx.beginPath();for(const h of hy){cx.moveTo(0,0);const k=Math.min(h.length,4+(h.length*sm(0,14,T)|0));for(let s=0;s<k;s++)cx.lineTo(h[s][0],h[s][1])}cx.stroke();
+paint();cx.imageSmoothingEnabled=true;const hw=G*CS;cx.drawImage(oc,-hw/2,-hw/2,hw,hw);
+cx.lineCap='round';cx.lineWidth=3.2;
+for(const p of P){const v=Math.hypot(p.vx,p.vy)+1e-3,l=Math.min(16,4+v*.09);cx.strokeStyle=`rgba(224,164,88,${(.35+.65*p.r.b).toFixed(2)})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx/v*l,p.y-p.vy/v*l);cx.stroke()}
+for(const r of roots){const rr=7+r.c*9;cx.globalAlpha=r.b;cx.fillStyle='#9cc3a1';cx.beginPath();cx.arc(r.x,r.y,rr,0,6.283);cx.fill();cx.fillStyle='#3f6b5c';cx.beginPath();cx.arc(r.x,r.y,rr*.45,0,6.283);cx.fill();cx.strokeStyle='#9cc3a1';cx.lineWidth=1.5;cx.beginPath();cx.arc(r.x,r.y,rr+5+r.c*4,0,6.283*r.c);cx.stroke()}
+cx.globalAlpha=1;cx.restore()}
+requestAnimationFrame(frame);
+</script></body></html>
