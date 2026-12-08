@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "dry_run": false,
+  "compo": "interactive-toy",
+  "domain": "muqarnas-stalactite-cells",
+  "status": "shelved",
+  "reason": "Stopped at research: the job ended in failure; none of its outputs were used",
+  "best_attempt": null,
+  "attempts": [],
+  "llm_calls": 0,
+  "cost_usd": 0,
+  "tokens": 0,
+  "duration_s": 0
+}
