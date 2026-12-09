@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 14,
+    "craft": 17,
+    "distinctness": 13,
+    "polish": 7
+  },
+  "total": 67,
+  "evidence": {
+    "mechanism": "shot-02s: 52 grains tinted teal (n>6), slate and mid grey, packed edge to edge; by shot-20s only 16 larger grains remain, so the coarsening the rule predicts is visible on screen.",
+    "ambition": "shot-08s: 23 grains, one large teal cell with concentric contour banding and a faint arc network; one 2D layer running a live coarsening simulation, with no 3D or second render pass visible.",
+    "craft": "shot-08s: clean chalk and teal palette with crisp dark boundary arcs; contour banding inside the teal grains reads as slight shading noise; shot-20s mauve grains are flat with a soft radial highlight.",
+    "distinctness": "shot-02s: teal and slate Voronoi-like mosaic with arc boundaries; overlaps the tiling family of the 23 Nov Penrose night, but the teal and grey palette differs from the apricot and plum nights.",
+    "polish": "shot-20s: grain count falls from 52 at shot-02s to 16 and the composition changes clearly; the large mauve grain crowds the right third, while shot-02s is already a composed field."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight's shot-02s is a dense 52-grain teal and slate mosaic that visibly coarsens by shot-20s, while the median's shot-08s is a plum ground with a static orange ring of numbered slots.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Add a second render pass at shot-08s: stroke width and an edge highlight driven by each grain's n, so the 4-sided shrink and neighbour tint steps read as shaded depth rather than flat fills.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Remove the bottom legend text bar and let the tint classes and boundary motion carry the rule at all three frames, so the mechanism is shown rather than captioned.",
+      "expected_gain": 2
+    },
+    {
+      "rank": 3,
+      "change": "Rebalance the cell sizes at shot-20s so the large mauve grain no longer crowds the right third, letting the 16-grain network sit centred with an even margin.",
+      "expected_gain": 2
+    }
+  ]
+}

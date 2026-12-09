@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 12,
+    "craft": 14,
+    "distinctness": 16,
+    "polish": 5
+  },
+  "total": 61,
+  "evidence": {
+    "mechanism": "shot-02s: about 60 closed grains tinted slate, verdigris and mid-grey on a chalk ground, with arcs as boundaries; by shot-08s several grains shrink to round holes and their neighbours change tint, so the rule shows on screen.",
+    "ambition": "shot-08s: one flat 2D layer with thin light edges and side-count tint fills plus round holes; by shot-20s a radial glow is added to a few circles, but the piece stays a single fill pass with no shading layers.",
+    "craft": "shot-02s: crisp thin boundary lines, flat fills and clean triple junctions; shot-20s shows soft radial halos on circles and blurred gradient patches that read as artefacts at full size.",
+    "distinctness": "shot-02s: slate, verdigris and chalk grain network on an ellipse, unlike the maroon ring of 2026-12-03, the copper cascade and the sand grid in recent nights; no shared composition or palette.",
+    "polish": "shot-02s: centred ellipse with a clear bottom margin and a caption line; by shot-20s the network has collapsed to about six large regions and circles, so the end state reads sparse rather than resolved."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight's shot-08s shows a legible grain network with tinted cells and shrinking holes, while the 2026-12-03 Stedman frame is a single maroon ring of gold line work on a flat ground; tonight reads more clearly as a mechanism.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Keep the network dense at shot-20s: retain about 45 grains instead of collapsing to six large regions, so the end frame differs from shot-02s while still showing the full grain network.", "expected_gain": 6 },
+    { "rank": 2, "change": "Remove the radial glow halos from the circles at shot-20s and render shrinking holes with the same flat fill and edge as the other grains, so craft matches the shot-02s frame.", "expected_gain": 3 },
+    { "rank": 3, "change": "Add a second rendering pass, such as boundary stroke width set by grain age with faint accumulated trails, so the piece is more than one flat fill layer.", "expected_gain": 4 }
+  ]
+}

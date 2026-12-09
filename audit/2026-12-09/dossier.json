@@ -1,0 +1,75 @@
+{
+  "topic": "Von Neumann-Mullins rule: in 2D a grain's area change depends only on its side count, dA/dt = (pi/3) M gamma (n - 6)",
+  "domain": "grain-growth-annealing",
+  "wildcard_chosen": false,
+  "summary": "During annealing, grain boundaries move toward their centres of curvature. In 2D, the area rate of a grain depends only on its number of sides n, not on its size or shape: six-sided grains hold their area, grains with more than six sides grow and grains with fewer than six shrink, linearly in (n - 6). When a grain vanishes its neighbours lose sides, so growth fates cascade through the network over time.",
+  "facts": [
+    {
+      "claim": "In 2D, the rate of change of a domain's area depends only on its number of triple points n: dA/dt = 2*pi*M*gamma*(n/6 - 1), with M the domain wall mobility and gamma its surface tension. The rate is zero when n = 6.",
+      "source_url": "https://imechanica.egr.uh.edu/node/1302",
+      "source_title": "imechanica.egr.uh.edu node 1302 (comment on the 2D von Neumann-Mullins relation)"
+    },
+    {
+      "claim": "Grains with more than six neighbours grow and grains with fewer than six neighbours shrink, following from the 2D relation.",
+      "source_url": "https://arxiv.org/html/2411.15983v1",
+      "source_title": "Why is Grain Growth Not Curvature Flow?"
+    },
+    {
+      "claim": "The local velocity of a grain boundary at any point is proportional to the local curvature of the boundary, and a curved boundary typically migrates towards its centre of curvature.",
+      "source_url": "https://en.wikipedia.org/wiki/Grain_growth",
+      "source_title": "Grain growth"
+    },
+    {
+      "claim": "Grain growth starts once recovery and recrystallisation are complete; further reduction in internal energy can then only come from reducing the total grain boundary area.",
+      "source_url": "https://en.wikipedia.org/wiki/Grain_growth",
+      "source_title": "Grain growth"
+    },
+    {
+      "claim": "Experimental and simulation evidence shows that the simple view of grain growth as mean curvature flow is untrue; the paper attributes the failure to shear-coupled grain boundary migration.",
+      "source_url": "https://arxiv.org/abs/2411.15983",
+      "source_title": "Why is Grain Growth Not Curvature Flow?"
+    },
+    {
+      "claim": "A kinetic model of grain growth introduced by Fradkov is based on the von Neumann-Mullins law and consists of an infinite number of transport equations with tri-diagonal coupling.",
+      "source_url": "https://arxiv.org/abs/0807.3529",
+      "source_title": "A Kinetic Model for Grain Growth"
+    },
+    {
+      "claim": "The statistical steady-state microstructure from isotropic grain growth of a polycrystal is described as canonical, and its geometric and topological features were measured in large 2D and 3D simulations.",
+      "source_url": "https://arxiv.org/abs/1507.03379",
+      "source_title": "Geometric and topological properties of the canonical grain growth microstructure"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "six-side neutral threshold",
+      "description": "Every grain's area rate is set by whether its side count is above, at or below six. Six-sided grains keep their area, so they act as the reference that every other grain is measured against.",
+      "render_or_sonify_hint": "Tint each cell by its side count with six-sided cells in a neutral mid tone. Keep six-sided cells visibly steady while the cells on either side of the threshold visibly swell or shrink."
+    },
+    {
+      "name": "side-count growth ledger",
+      "description": "Growth rate is linear in (n - 6): a five-sided grain shrinks at one unit of rate and a four-sided grain at two units, while a seven-sided grain grows at one unit and an eight-sided grain at two. Size and shape do not enter the rule.",
+      "render_or_sonify_hint": "Animate boundary segments at speeds proportional to the neighbouring side-count deficit or excess. Big cells with six sides sit still while small many-sided cells move faster than large few-sided ones."
+    },
+    {
+      "name": "curvature-centre boundary migration",
+      "description": "Each boundary segment moves toward its own centre of curvature, so concave facets retreat and convex bulges advance. Triple junctions link these moving segments into one network.",
+      "render_or_sonify_hint": "Draw boundaries as arcs with visible curvature. Show each arc sliding toward the centre of its circle over time, with triple junctions as nodes where three arcs meet near 120 degrees."
+    },
+    {
+      "name": "neighbour-loss switch cascade",
+      "description": "When a shrinking grain's area reaches zero it disappears, its triple points vanish, and each of its neighbours loses one side. Their side counts change, which flips their growth sign and can start new shrinking or growing fronts across the network.",
+      "render_or_sonify_hint": "Over about 20 seconds, show a grain fading out, then its neighbours changing colour as their side counts drop by one. Let the disappearance spread outward in a slow wave across the network, with new grains growing in the freed area."
+    }
+  ],
+  "open_questions": [
+    "Does the (n - 6) rule still hold when boundary mobility depends on misorientation or when shear coupling is present, as the 2024 arXiv paper argues?",
+    "How quickly does the distribution of side counts relax during annealing, and what fraction of grains vanish per step in a simulation?",
+    "Which exact neighbour-switching events does the (n - 6) law predict, and how often do they occur compared with the area-only picture?"
+  ],
+  "surprise": {
+    "score": 72,
+    "justification": "A generalist expects big grains to swallow small ones by size alone. In 2D the fate depends only on side count: a large six-sided grain is stable while a small seven-sided grain grows."
+  },
+  "dataset": null
+}

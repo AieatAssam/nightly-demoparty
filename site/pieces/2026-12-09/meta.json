@@ -1,0 +1,1103 @@
+{
+  "date": "2026-12-09",
+  "status": "b-side",
+  "reason": "B-side: best attempt 3 scored 63, below the publish threshold 72.",
+  "publish_threshold": 72,
+  "best_attempt": 3,
+  "plan": {
+    "date": "2026-12-09",
+    "compo": "16k-demo",
+    "size_budget_bytes": 16384,
+    "constraint": null,
+    "domain": "grain-growth-annealing",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "Gray-Scott reaction-diffusion",
+        "Dashed carbon packets steered by sink strength",
+        "Auto-fit framing with damped camera",
+        "Topological boids",
+        "SVG stroke-dash liquid strands",
+        "merge impulse ring flash",
+        "three-rail pitch partition with alternating lane ticks",
+        "shared middle-rail overlap bar",
+        "mirrored two-lane symmetry",
+        "SVG turbulence displacement on type",
+        "Voronoi cells seeded on a 17-slot ring",
+        "Voronoi F2-F1 cell edges",
+        "straggler halo over four neighbouring slots",
+        "brood marker advancing one slot per year",
+        "one-place bell hunt threads",
+        "seven-lead ring closure",
+        "place-notation swap lattice",
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer",
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length",
+        "recursive substitution tiling",
+        "generation shell reveal",
+        "kite-dart count bars"
+      ],
+      "domains": [
+        "muqarnas-stalactite-cells",
+        "mycorrhizal-carbon-routing",
+        "ballistospore-launch",
+        "kotekan-interlock",
+        "cicada-chorus-synchrony",
+        "change-ringing-permutations",
+        "euclidean-rhythm-distribution",
+        "ebru-marbling-combs",
+        "anchor-escapement-impulse"
+      ],
+      "palette_hexes": [
+        "#3f6b5c",
+        "#9cc3a1",
+        "#e0a458",
+        "#5e7d3a",
+        "#d9b8c8",
+        "#b5b24a",
+        "#c8553d",
+        "#5b7a9a",
+        "#f4d6a8",
+        "#9e1f5c",
+        "#5c2b3e",
+        "#f2c4b0",
+        "#a33b2f",
+        "#7a2e8c",
+        "#3b1f2b",
+        "#ff9f1c",
+        "#d9476f"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-12-09",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Von Neumann-Mullins rule: in 2D a grain's area change depends only on its side count, dA/dt = (pi/3) M gamma (n - 6)",
+    "domain": "grain-growth-annealing",
+    "wildcard_chosen": false,
+    "summary": "During annealing, grain boundaries move toward their centres of curvature. In 2D, the area rate of a grain depends only on its number of sides n, not on its size or shape: six-sided grains hold their area, grains with more than six sides grow and grains with fewer than six shrink, linearly in (n - 6). When a grain vanishes its neighbours lose sides, so growth fates cascade through the network over time.",
+    "facts": [
+      {
+        "claim": "In 2D, the rate of change of a domain's area depends only on its number of triple points n: dA/dt = 2*pi*M*gamma*(n/6 - 1), with M the domain wall mobility and gamma its surface tension. The rate is zero when n = 6.",
+        "source_url": "https://imechanica.egr.uh.edu/node/1302",
+        "source_title": "imechanica.egr.uh.edu node 1302 (comment on the 2D von Neumann-Mullins relation)"
+      },
+      {
+        "claim": "Grains with more than six neighbours grow and grains with fewer than six neighbours shrink, following from the 2D relation.",
+        "source_url": "https://arxiv.org/html/2411.15983v1",
+        "source_title": "Why is Grain Growth Not Curvature Flow?"
+      },
+      {
+        "claim": "The local velocity of a grain boundary at any point is proportional to the local curvature of the boundary, and a curved boundary typically migrates towards its centre of curvature.",
+        "source_url": "https://en.wikipedia.org/wiki/Grain_growth",
+        "source_title": "Grain growth"
+      },
+      {
+        "claim": "Grain growth starts once recovery and recrystallisation are complete; further reduction in internal energy can then only come from reducing the total grain boundary area.",
+        "source_url": "https://en.wikipedia.org/wiki/Grain_growth",
+        "source_title": "Grain growth"
+      },
+      {
+        "claim": "Experimental and simulation evidence shows that the simple view of grain growth as mean curvature flow is untrue; the paper attributes the failure to shear-coupled grain boundary migration.",
+        "source_url": "https://arxiv.org/abs/2411.15983",
+        "source_title": "Why is Grain Growth Not Curvature Flow?"
+      },
+      {
+        "claim": "A kinetic model of grain growth introduced by Fradkov is based on the von Neumann-Mullins law and consists of an infinite number of transport equations with tri-diagonal coupling.",
+        "source_url": "https://arxiv.org/abs/0807.3529",
+        "source_title": "A Kinetic Model for Grain Growth"
+      },
+      {
+        "claim": "The statistical steady-state microstructure from isotropic grain growth of a polycrystal is described as canonical, and its geometric and topological features were measured in large 2D and 3D simulations.",
+        "source_url": "https://arxiv.org/abs/1507.03379",
+        "source_title": "Geometric and topological properties of the canonical grain growth microstructure"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "six-side neutral threshold",
+        "description": "Every grain's area rate is set by whether its side count is above, at or below six. Six-sided grains keep their area, so they act as the reference that every other grain is measured against.",
+        "render_or_sonify_hint": "Tint each cell by its side count with six-sided cells in a neutral mid tone. Keep six-sided cells visibly steady while the cells on either side of the threshold visibly swell or shrink."
+      },
+      {
+        "name": "side-count growth ledger",
+        "description": "Growth rate is linear in (n - 6): a five-sided grain shrinks at one unit of rate and a four-sided grain at two units, while a seven-sided grain grows at one unit and an eight-sided grain at two. Size and shape do not enter the rule.",
+        "render_or_sonify_hint": "Animate boundary segments at speeds proportional to the neighbouring side-count deficit or excess. Big cells with six sides sit still while small many-sided cells move faster than large few-sided ones."
+      },
+      {
+        "name": "curvature-centre boundary migration",
+        "description": "Each boundary segment moves toward its own centre of curvature, so concave facets retreat and convex bulges advance. Triple junctions link these moving segments into one network.",
+        "render_or_sonify_hint": "Draw boundaries as arcs with visible curvature. Show each arc sliding toward the centre of its circle over time, with triple junctions as nodes where three arcs meet near 120 degrees."
+      },
+      {
+        "name": "neighbour-loss switch cascade",
+        "description": "When a shrinking grain's area reaches zero it disappears, its triple points vanish, and each of its neighbours loses one side. Their side counts change, which flips their growth sign and can start new shrinking or growing fronts across the network.",
+        "render_or_sonify_hint": "Over about 20 seconds, show a grain fading out, then its neighbours changing colour as their side counts drop by one. Let the disappearance spread outward in a slow wave across the network, with new grains growing in the freed area."
+      }
+    ],
+    "open_questions": [
+      "Does the (n - 6) rule still hold when boundary mobility depends on misorientation or when shear coupling is present, as the 2024 arXiv paper argues?",
+      "How quickly does the distribution of side counts relax during annealing, and what fraction of grains vanish per step in a simulation?",
+      "Which exact neighbour-switching events does the (n - 6) law predict, and how often do they occur compared with the area-only picture?"
+    ],
+    "surprise": {
+      "score": 72,
+      "justification": "A generalist expects big grains to swallow small ones by size alone. In 2D the fate depends only on side count: a large six-sided grain is stable while a small seven-sided grain grows."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-09T14:58:51.852Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "joy",
+        "intensity": 0.715
+      },
+      {
+        "label": "interest",
+        "intensity": 0.689
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.367
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.131
+      },
+      {
+        "label": "distress",
+        "intensity": 0.058
+      }
+    ],
+    "pad": {
+      "pleasure": 0.315,
+      "arousal": 0.419,
+      "dominance": 0.241
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.749,
+      "cortisol": 0.309,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.689,
+      "boredom": 0.131,
+      "frustration": 0.592
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.71
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.56
+      },
+      {
+        "topic": "physics",
+        "score": 0.53
+      },
+      {
+        "topic": "grammar",
+        "score": 0.517
+      },
+      {
+        "topic": "simulation",
+        "score": 0.491
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.413
+      },
+      {
+        "topic": "data-form",
+        "score": 0.392
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.335
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.331
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.302
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.299
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.297
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.289
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.282
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.278
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.278
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.278
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.275
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.273
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.268
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.267
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.264
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.259
+      },
+      {
+        "topic": "grain-growth-annealing",
+        "score": 0.256
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.255
+      },
+      {
+        "topic": "root-carbon-status",
+        "score": 0.253
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.25
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.248
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.247
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.247
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.241
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.241
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.24
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.238
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.238
+      },
+      {
+        "topic": "fungal-guild",
+        "score": 0.238
+      },
+      {
+        "topic": "gradient-flattening",
+        "score": 0.235
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.234
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.232
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.232
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.231
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.23
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.227
+      },
+      {
+        "topic": "surface-energy",
+        "score": 0.226
+      },
+      {
+        "topic": "guild-gated-links",
+        "score": 0.224
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.224
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.219
+      },
+      {
+        "topic": "pitch-partition",
+        "score": 0.217
+      },
+      {
+        "topic": "critical-size",
+        "score": 0.216
+      },
+      {
+        "topic": "recipient-share",
+        "score": 0.216
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.26
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.198
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.129
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.12
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.109
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.71,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "balanced",
+        "value": 0.315,
+        "guidance": "Mixed warm and cool palette, partial symmetry and open, neutral harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.241,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.689,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": true,
+        "polish_weight_boost": 0.592,
+        "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+      }
+    }
+  },
+  "brief": {
+    "title": "Six-sided grains hold their area while the rest grow or shrink",
+    "concept": "A two-dimensional annealing grain network in which each grain's growth or shrinkage is set only by its count of boundary neighbours, so six-sided grains hold still while boundary arcs slide toward their centres of curvature.",
+    "mechanism_embodied": {
+      "mechanism_name": "side-count growth ledger",
+      "how_visualised": "About 60 grains are drawn as closed polygons whose boundaries are arcs. Each grain's tint encodes its side count: six-sided grains in a neutral mid tone, fewer-sided grains in slate, more-sided grains in verdigris. Each boundary segment moves at a speed proportional to the grain's (n - 6), so six-sided grains stay put and small many-sided grains move fastest. When a shrinking grain's area reaches zero it fades, and each neighbour loses one side and changes tint."
+    },
+    "discarded_obvious_idea": "Obvious: soap-bubble cells bulging and merging, with the largest cell swallowing the smaller ones by size. Rejected: the 2D rule says size and shape do not decide the fate, so this shows the wrong mechanism and is a generic bubble effect.",
+    "compo": "16k-demo",
+    "constraint_honoured": null,
+    "techniques": [
+      "side-count growth ledger tinting",
+      "curvature-centre boundary migration",
+      "neighbour-loss switch cascade",
+      "Layered stroke shading with age falloff"
+    ],
+    "novel_technique": "Layered stroke shading with age falloff",
+    "technique_family": "particle-system",
+    "palette": [
+      "#e6e1d3",
+      "#6f6a7d",
+      "#3d4a5c",
+      "#3fa393",
+      "#f2c230"
+    ],
+    "motion_sound_plan": "High tempo: a dense field of about 60 grains with continuous motion and four state changes, none faster than one per 0.34 s. Balanced palette: chalk ground with slate, verdigris and saffron accents, no forced symmetry. Measured framing with one deliberate pull-back at 15 s. Moderate risk: one unfamiliar layered stroke pass on the arc network. Shrink scope: four techniques, one rendering idea. No audio. Constraint null.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Irregular network of about 60 grains centred in the frame, boundaries drawn as curved arcs with triple junctions near 120 degrees. Six-sided grains in neutral mid tone, fewer-sided in slate, more-sided in verdigris on a chalk ground. Bottom 12 percent of the frame stays clear."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Boundary arcs slide toward their circle centres, small many-sided grains creep fastest. A four-sided slate grain at upper left shrinks to nothing by 8 s, leaving a small hole. Its neighbours change tint as their side counts drop. Grain count falls from about 60 to about 56."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "The vanishing spreads outward as a slow wave: each lost grain steps its neighbours' tint and stroke width. New grains grow into the freed space in verdigris. Peak richness at about 45 grains with faint trails. The cue is tint and stroke width, not brightness."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Camera pulls back slightly to fit the surviving network inside the same 12 percent bottom margin. Grains settle toward the neutral mid tone, and older boundary positions remain as faint accumulated trails. The composition differs clearly from the 2 s frame."
+      }
+    ],
+    "memorable_moment": "A four-sided grain fades out while its neighbours change tint, and that change ripples outward across the network.",
+    "self_declared_risk": "The grain network may tile unevenly or the cascade may stall, so the 2 s and 20 s frames could look too similar.",
+    "liner_note": "The 2024 arXiv paper Why is Grain Growth Not Curvature Flow? builds on a two-dimensional rule: a grain's area rate is proportional to its side count n divided by six, minus one. Grains with more than six neighbours grow, and grains with fewer than six shrink, whatever their size. On screen each grain is tinted by its side count, with six-sided grains in a neutral mid tone. Boundary arcs slide toward their centres of curvature, so small many-sided grains move faster than large few-sided ones. When a shrinking grain vanishes, its neighbours lose a side and change tint, and that change spreads outward as a slow wave."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-09/attempt-1/index.html",
+        "compo": "16k-demo",
+        "byte_size": 5769,
+        "size_budget_bytes": 16384,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 3510.9126,
+          "t8": 3709.5457,
+          "t20": 3256.8149,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 3.9137,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 15.776,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 33.4,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "70ecf4deacec6080",
+            "t8": "70eca49a8ce87080",
+            "t20": "60e4c49494f07080"
+          },
+          "color_histogram": [
+            0,
+            0.002668,
+            0,
+            0,
+            0,
+            0.083105,
+            0,
+            0,
+            0,
+            0.007397,
+            0.158229,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.147136,
+            0.00268,
+            0,
+            0,
+            0.007389,
+            0.074494,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000383,
+            0,
+            0,
+            0.000006,
+            0.01216,
+            0,
+            0,
+            0,
+            0.002651,
+            0.000042,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001695,
+            0,
+            0,
+            0,
+            0.003573,
+            0.496392
+          ],
+          "min_hamming_distance": 26,
+          "min_histogram_distance": 0.442367,
+          "closest_date": "2026-11-28",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 6.3974,
+          "reduced_motion": 0.5904,
+          "ratio": 0.0923
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-09/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-09/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-09/attempt-1/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 13,
+          "ambition": 12,
+          "craft": 14,
+          "distinctness": 12,
+          "polish": 6
+        },
+        "total": 57,
+        "evidence": {
+          "mechanism": "shot-08s: small circular holes sit inside teal and slate grains, and by shot-20s the network has fewer, larger grains; the n-6 rate appears only as caption text at bottom-left, so the rule is told more than shown.",
+          "ambition": "shot-02s: one flat 2D layer of about 40 polygons with thin cream boundaries on a chalk ground; shot-20s adds soft radial glows on a few grains, the only second rendering idea visible.",
+          "craft": "shot-08s: fills are flat teal, slate and mauve with no shading on most grains, and the circles have hard cream outlines that look pasted on; edges stay clean and spacing is even at full size.",
+          "distinctness": "shot-02s: Voronoi-like cell network in teal and slate on chalk, unlike the apricot sand grid or ochre Penrose kites of recent nights; the cell layout still resembles those tile and cell structures.",
+          "polish": "shot-02s: the ellipse is centred with an empty bottom band for the caption; by shot-20s the grain count has dropped and a large slate region dominates, so the piece develops across the run."
+        },
+        "pairwise_beats_median": false,
+        "pairwise_median_ref": "2026-12-03",
+        "pairwise_justification": "Median's plum frame at shot-08s has a dense gold line ring with numbered slots and glow; tonight's flat teal and slate grains have fewer layers, so the median wins the head-to-head vote.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-08",
+          "anchor-09",
+          "anchor-12"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Replace the caption rule at bottom-left with grain tints that visibly separate six-sided grains (neutral mid tone) from fewer- and more-sided grains at shot-02s, so the n-6 rule reads from the picture alone.",
+            "expected_gain": 6
+          },
+          {
+            "rank": 2,
+            "change": "Replace the drawn circular holes at shot-08s and shot-20s with grains that shrink along their own polygon edges, so they stop reading as bubbles, and add shading to the flat fills.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 3,
+            "change": "Add a second rendering pass (edge shading or depth falloff) across the whole network, and let the shot-20s frame differ more from shot-02s through tint migration rather than only grain loss.",
+            "expected_gain": 4
+          }
+        ]
+      },
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-09/attempt-2/index.html",
+        "compo": "16k-demo",
+        "byte_size": 5801,
+        "size_budget_bytes": 16384,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 2970.5693,
+          "t8": 2904.744,
+          "t20": 3904.9339,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 4.6383,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 46.0207,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "46532f2909154510",
+            "t8": "6753272929050510",
+            "t20": "b6d6acaa84849410"
+          },
+          "color_histogram": [
+            0,
+            0.006837,
+            0,
+            0,
+            0,
+            0.229513,
+            0,
+            0,
+            0,
+            0.00055,
+            0.031566,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.260481,
+            0.086978,
+            0,
+            0,
+            0.00018,
+            0.09168,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000033,
+            0.003544,
+            0,
+            0,
+            0.000823,
+            0.060698,
+            0,
+            0,
+            0.000001,
+            0.00435,
+            0.000975,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000387,
+            0.001735,
+            0,
+            0,
+            0.000571,
+            0.006076,
+            0.21302
+          ],
+          "min_hamming_distance": 18,
+          "min_histogram_distance": 0.579033,
+          "closest_date": "2026-11-25",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 5.2669,
+          "reduced_motion": 2.5264,
+          "ratio": 0.4797
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-09/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-09/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-09/attempt-2/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 9,
+          "ambition": 7,
+          "craft": 12,
+          "distinctness": 10,
+          "polish": 4
+        },
+        "total": 42,
+        "evidence": {
+          "mechanism": "shot-02s: about 60 slate, mid-mauve and verdigris grains tiled edge to edge with cream boundaries; by shot-20s the same tiling with a few boundaries shifted, and no visible growth or shrink front.",
+          "ambition": "shot-08s: one flat fill layer of polygons with thin cream strokes and faint edge glow; no second pass, lighting or visible simulation beyond the tint, so ambition is modest for a 16k budget.",
+          "craft": "shot-02s: clean edges and even tints, but the bottom 12 percent (y 620 to 720) is an empty beige band, leaving the network top-heavy and off-centre.",
+          "distinctness": "shot-08s: a Voronoi-like grain mosaic, distinct from the Penrose tiling and Stedman rings of recent nights, but close to common cell-mosaic demo looks; by shot-20s no new idea appears.",
+          "polish": "shot-20s: nearly the same frame as shot-02s with the grain layout shifted only slightly; the beige band stays unused, so the piece does not visibly resolve or develop."
+        },
+        "pairwise_beats_median": false,
+        "pairwise_median_ref": "2026-12-03",
+        "pairwise_justification": "Median's gold zigzag rings on plum build a closed ring across its three frames; tonight's slate mosaic repeats nearly one layout, so the median wins a head-to-head vote.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-08",
+          "anchor-09",
+          "anchor-12"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Make the grain cascade visible between 2s and 20s: at shot-08s shrink the four-sided grain to a clear hole with its neighbours' tints stepping, and at shot-20s show the new verdigris grains growing into that space instead of a near-identical tiling.",
+            "expected_gain": 7
+          },
+          {
+            "rank": 2,
+            "change": "Add a second rendering pass: per-grain inner shading or edge darkening plus faded trails of old boundary positions, so shot-20s differs from shot-02s in material and not only in layout.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 3,
+            "change": "Fill the empty beige band at the bottom 12 percent with the network, or re-centre the tiling, so the 1280x720 frame is used evenly in shot-02s, shot-08s and shot-20s.",
+            "expected_gain": 3
+          }
+        ]
+      },
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-09/attempt-3/index.html",
+        "compo": "16k-demo",
+        "byte_size": 4566,
+        "size_budget_bytes": 16384,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 1007.6023,
+          "t8": 589.0011,
+          "t20": 630.944,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 8.8832,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 29.8308,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 33.3,
+          "p90": 33.4,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "a5b2d2e8bb9755e5",
+            "t8": "2333b3b333246466",
+            "t20": "3b1b1ababc9c351a"
+          },
+          "color_histogram": [
+            0,
+            0.023367,
+            0,
+            0,
+            0,
+            0.008496,
+            0.000013,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.025843,
+            0.004216,
+            0,
+            0,
+            0.000799,
+            0.331187,
+            0.000089,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000435,
+            0.000301,
+            0,
+            0,
+            0.00649,
+            0.504659,
+            0.00011,
+            0,
+            0,
+            0.060092,
+            0.000234,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000155,
+            0.001051,
+            0.000001,
+            0,
+            0,
+            0.001459,
+            0.031003
+          ],
+          "min_hamming_distance": 18,
+          "min_histogram_distance": 0.87285,
+          "closest_date": "2026-11-26",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 12.6727,
+          "reduced_motion": 5.1551,
+          "ratio": 0.4068
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-09/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-09/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-09/attempt-3/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 14,
+          "ambition": 15,
+          "craft": 15,
+          "distinctness": 13,
+          "polish": 6
+        },
+        "total": 63,
+        "evidence": {
+          "mechanism": "shot-02s: about 52 grains tinted slate, mid grey and verdigris by side count, with curved boundaries; by shot-20s only 16 grains remain and the tint split is harder to read.",
+          "ambition": "shot-08s: per-grain radial shading with fine contour bands inside verdigris grains and a live formula legend; 4566 of 16384 bytes, one shading idea over a grain simulation.",
+          "craft": "shot-08s: contour banding inside grains is smooth, but boundary strokes stair-step at full size; by shot-20s grains are cut by the 1280x720 edges and a dark formula bar runs along the bottom.",
+          "distinctness": "shot-02s: pale grey and verdigris cell mosaic, unlike the maroon lace ring of 2026-12-03 or the apricot sand grid of 2026-11-26; by shot-20s the palette shifts to mauve.",
+          "polish": "shot-02s: 52 cells already fill the frame as a composed field; by shot-20s the camera has zoomed to 16 large grains cut by the edges, so the end state resolves but loses the network read."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2026-12-03",
+        "pairwise_justification": "shot-08s vs median: tonight's shaded verdigris and slate cells fill the whole frame, while the median's maroon ground holds one thin orange lace ring with small numeric readouts. Tonight wins on density.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-08",
+          "anchor-09",
+          "anchor-12"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Limit the zoom so at shot-20s roughly 40 grains stay fully inside the 1280x720 frame, instead of 16 large grains cut by the edges. Keep the network readable as a whole.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 2,
+            "change": "Anti-alias the boundary strokes and add one highlight or depth-falloff pass on the arcs, so the edges stop stair-stepping at full size and the craft reads as finished.",
+            "expected_gain": 4
+          },
+          {
+            "rank": 3,
+            "change": "Remove the dark formula bar along the bottom and let the tint and stroke-width changes carry the side-count rule on screen, with a visible shrinking grain at shot-08s.",
+            "expected_gain": 4
+          }
+        ]
+      },
+      "outcome": "below_threshold"
+    }
+  ],
+  "liner_note": "The 2024 arXiv paper Why is Grain Growth Not Curvature Flow? builds on a two-dimensional rule: a grain's area rate is proportional to its side count n divided by six, minus one. Grains with more than six neighbours grow, and grains with fewer than six shrink, whatever their size. On screen each grain is tinted by its side count, with six-sided grains in a neutral mid tone. Boundary arcs slide toward their centres of curvature, so small many-sided grains move faster than large few-sided ones. When a shrinking grain vanishes, its neighbours lose a side and change tint, and that change spreads outward as a slow wave.",
+  "screenshots": {
+    "t2": "shot-02s.png",
+    "t8": "shot-08s.png",
+    "t20": "shot-20s.png"
+  },
+  "piece_rel_path": "pieces/2026-12-09/index.html"
+}

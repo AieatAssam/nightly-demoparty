@@ -1,0 +1,34 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 57,
+  "reason": "Attempt 1: scored 57, below 72. Retrying (2/3).",
+  "feedback": {
+    "gate_failures": [],
+    "critique": [
+      {
+        "rank": 1,
+        "change": "Replace the caption rule at bottom-left with grain tints that visibly separate six-sided grains (neutral mid tone) from fewer- and more-sided grains at shot-02s, so the n-6 rule reads from the picture alone.",
+        "expected_gain": 6
+      },
+      {
+        "rank": 2,
+        "change": "Replace the drawn circular holes at shot-08s and shot-20s with grains that shrink along their own polygon edges, so they stop reading as bubbles, and add shading to the flat fills.",
+        "expected_gain": 5
+      },
+      {
+        "rank": 3,
+        "change": "Add a second rendering pass (edge shading or depth falloff) across the whole network, and let the shot-20s frame differ more from shot-02s through tint migration rather than only grain loss.",
+        "expected_gain": 4
+      }
+    ],
+    "build_failed": false
+  }
+}

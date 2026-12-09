@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-09",
+  "dry_run": false,
+  "compo": "16k-demo",
+  "domain": "grain-growth-annealing",
+  "status": "b-side",
+  "reason": "B-side: best attempt 3 scored 63, below the publish threshold 72.",
+  "best_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 57
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 42
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 63
+    }
+  ],
+  "llm_calls": 15,
+  "cost_usd": 0.6748,
+  "tokens": 1832295,
+  "duration_s": 887
+}

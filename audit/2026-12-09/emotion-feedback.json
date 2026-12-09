@@ -1,0 +1,339 @@
+{
+  "event": {
+    "event": "Tonight's 16k-demo piece on grain-growth-annealing went to the B-sides at 63.",
+    "event_id": "2026-12-09:verdict:b-side",
+    "topics": [
+      "grain-growth-annealing",
+      "16k-demo",
+      "particle-system"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "thread": "night-2026-12-09",
+    "relevance": 0.8,
+    "congruence": 0.05,
+    "novelty": 0.3,
+    "praiseworthiness": 0.1,
+    "control": 0.6
+  },
+  "elicited": {
+    "joy": 0.046934868142444686,
+    "pride": 0.15545728969066236,
+    "interest": 0.24763038330384363,
+    "boredom": 0.06821477327653065
+  },
+  "consolidated": {
+    "topic:tiling-geometry": 0.036,
+    "topic:simulation": -0.003,
+    "topic:physics": 0.007,
+    "topic:cellular-automaton": 0.194,
+    "topic:topological-neighbours": 0.207,
+    "topic:particle-system": -0.041,
+    "topic:network-graph": 0.18,
+    "topic:grain-growth-annealing": 0.147,
+    "thread:night-2026-12-09": 0.147,
+    "topic:curvature-flow": 0.152,
+    "topic:16k-demo": 0.098
+  },
+  "mood": {
+    "timestamp": "2026-12-09T15:17:50.328Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "joy",
+        "intensity": 0.662
+      },
+      {
+        "label": "interest",
+        "intensity": 0.618
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.177
+      },
+      {
+        "label": "pride",
+        "intensity": 0.155
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.109
+      }
+    ],
+    "pad": {
+      "pleasure": 0.319,
+      "arousal": 0.419,
+      "dominance": 0.255
+    },
+    "neurochemistry": {
+      "dopamine": 0.919,
+      "noradrenaline": 0.855,
+      "serotonin": 0.758,
+      "cortisol": 0.296,
+      "oxytocin": 0.425,
+      "opioids": 0.983
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.618,
+      "boredom": 0.109,
+      "frustration": 0.588
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.719
+      },
+      {
+        "topic": "physics",
+        "score": 0.54
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.519
+      },
+      {
+        "topic": "grammar",
+        "score": 0.517
+      },
+      {
+        "topic": "simulation",
+        "score": 0.497
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.442
+      },
+      {
+        "topic": "data-form",
+        "score": 0.392
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.364
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.331
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.303
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.302
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.299
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.297
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.288
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.282
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.278
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.278
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.275
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.273
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.268
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.267
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.264
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.259
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.255
+      },
+      {
+        "topic": "root-carbon-status",
+        "score": 0.253
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.25
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.248
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.247
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.247
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.241
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.241
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.24
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.238
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.238
+      },
+      {
+        "topic": "fungal-guild",
+        "score": 0.238
+      },
+      {
+        "topic": "gradient-flattening",
+        "score": 0.235
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.234
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.232
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.232
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.231
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.23
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.227
+      },
+      {
+        "topic": "surface-energy",
+        "score": 0.226
+      },
+      {
+        "topic": "guild-gated-links",
+        "score": 0.224
+      },
+      {
+        "topic": "shade-light-split",
+        "score": 0.224
+      },
+      {
+        "topic": "growth-latency",
+        "score": 0.219
+      },
+      {
+        "topic": "pitch-partition",
+        "score": 0.217
+      },
+      {
+        "topic": "critical-size",
+        "score": 0.216
+      },
+      {
+        "topic": "recipient-share",
+        "score": 0.216
+      },
+      {
+        "topic": "avalanche-cascade",
+        "score": 0.214
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.26
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.198
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.129
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.12
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.109
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.71,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "balanced",
+        "value": 0.319,
+        "guidance": "Mixed warm and cool palette, partial symmetry and open, neutral harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.255,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.618,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": true,
+        "polish_weight_boost": 0.588,
+        "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+      }
+    }
+  }
+}

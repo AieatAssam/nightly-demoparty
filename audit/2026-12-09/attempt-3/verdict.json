@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 15,
+    "craft": 15,
+    "distinctness": 13,
+    "polish": 6
+  },
+  "total": 63,
+  "evidence": {
+    "mechanism": "shot-02s: about 52 grains tinted slate, mid grey and verdigris by side count, with curved boundaries; by shot-20s only 16 grains remain and the tint split is harder to read.",
+    "ambition": "shot-08s: per-grain radial shading with fine contour bands inside verdigris grains and a live formula legend; 4566 of 16384 bytes, one shading idea over a grain simulation.",
+    "craft": "shot-08s: contour banding inside grains is smooth, but boundary strokes stair-step at full size; by shot-20s grains are cut by the 1280x720 edges and a dark formula bar runs along the bottom.",
+    "distinctness": "shot-02s: pale grey and verdigris cell mosaic, unlike the maroon lace ring of 2026-12-03 or the apricot sand grid of 2026-11-26; by shot-20s the palette shifts to mauve.",
+    "polish": "shot-02s: 52 cells already fill the frame as a composed field; by shot-20s the camera has zoomed to 16 large grains cut by the edges, so the end state resolves but loses the network read."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "shot-08s vs median: tonight's shaded verdigris and slate cells fill the whole frame, while the median's maroon ground holds one thin orange lace ring with small numeric readouts. Tonight wins on density.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Limit the zoom so at shot-20s roughly 40 grains stay fully inside the 1280x720 frame, instead of 16 large grains cut by the edges. Keep the network readable as a whole.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 2,
+      "change": "Anti-alias the boundary strokes and add one highlight or depth-falloff pass on the arcs, so the edges stop stair-stepping at full size and the craft reads as finished.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Remove the dark formula bar along the bottom and let the tint and stroke-width changes carry the side-count rule on screen, with a visible shrinking grain at shot-08s.",
+      "expected_gain": 4
+    }
+  ]
+}

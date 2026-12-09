@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Side-count growth ledger</title>
+<style>
+*{margin:0}
+html,body{height:100%;overflow:hidden;background:#e6e1d3}
+canvas{width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const W=640,H=360,N=W*H,S=128,NS=100,NUC=3,EX=320,EY=152,RX=262,RY=140;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+cv.width=W;cv.height=H;
+const img=ctx.createImageData(W,H),px=img.data;
+const LAB=new Int16Array(N),GAP=new Float32Array(N),TRL=new Float32Array(N);
+const SX=new Float64Array(S),SY=new Float64Array(S),SR=new Float64Array(S),IR=new Float64Array(S);
+const AGE=new Float64Array(S).fill(-1),SH=new Float64Array(S).fill(0.5),SN=new Int32Array(S);
+const ALV=new Uint8Array(S),AL=new Int32Array(S),ADJ=new Uint8Array(S*S),TC=new Float64Array(S*3);
+const XW=new Float64Array(W),YW=new Float64Array(H),Q=[];
+const CHALK=[230,225,211],MID=[111,106,125],SLATE=[61,74,92],VERD=[63,163,147],SAFF=[242,194,48];
+
+let s0=20261209;
+const rnd=()=>{s0=s0+0x6D2B79F5|0;let z=Math.imul(s0^s0>>>15,1|s0);z=z+Math.imul(z^z>>>7,61|z)^z;return((z^z>>>14)>>>0)/4294967296};
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const kRate=t=>0.35+0.95*ss(4,6,t)-0.4*ss(9.5,12,t)-0.4*ss(14,18,t);
+const zoom=t=>1-0.14*ss(14,20,t);
+const mixC=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];
+
+// seed: best-candidate sites over a 1.3x ellipse so the visible cut has no edge-starved grains
+const pl=[];
+for(let k=0;k<NS;k++){
+  let bx=0,by=0,bd=-1;
+  for(let c=0;c<10;c++){
+    const a=rnd()*6.2832,q=Math.sqrt(rnd())*1.3,x=EX+Math.cos(a)*q*RX,y=EY+Math.sin(a)*q*RY;
+    let m=1e9;for(const u of pl){const d=(x-u[0])**2+(y-u[1])**2;if(d<m)m=d}
+    if(m>bd){bd=m;bx=x;by=y}
+  }
+  pl.push([bx,by]);SX[k]=bx;SY[k]=by;SR[k]=0.85+0.3*rnd();ALV[k]=1;
+}
+for(let k=NS;k<S;k++){
+  const a=rnd()*6.2832,q=Math.sqrt(rnd())*0.9;
+  SX[k]=EX+Math.cos(a)*q*RX;SY[k]=EY+Math.sin(a)*q*RY;SR[k]=0.05;Q.push(k);
+}
+
+let nAl=0,T=0,lastM=-1,nextSpawn=9.5;
+const buildAL=()=>{nAl=0;for(let k=0;k<S;k++)if(ALV[k]){AL[nAl++]=k;IR[k]=1/(SR[k]*SR[k])}};
+buildAL();
+
+// multiplicatively weighted Voronoi: boundaries are circular arcs; each grain claims pixels by dist/radius
+function labels(){
+  const Z=zoom(T);
+  for(let i=0;i<W;i++)XW[i]=(i-EX)/Z+EX;
+  for(let j=0;j<H;j++)YW[j]=(j-EY)/Z+EY;
+  for(let j=0;j<H;j++){
+    const y=YW[j];
+    for(let i=0;i<W;i++){
+      const p=j*W+i,x=XW[i];
+      let b1=1e30,b2=1e30,bk=-1;
+      for(let q=0;q<nAl;q++){
+        const k=AL[q],dx=x-SX[k],dy=y-SY[k],v=(dx*dx+dy*dy)*IR[k];
+        if(v<b1){b2=b1;b1=v;bk=k}else if(v<b2)b2=v;
+      }
+      LAB[p]=bk;GAP[p]=Math.sqrt(b2)-Math.sqrt(b1);
+    }
+  }
+}
+
+// side count n = number of distinct alive neighbours on the label grid
+function countSides(){
+  ADJ.fill(0);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+    const p=j*W+i,a=LAB[p];
+    if(a<0)continue;
+    if(i+1<W){const b=LAB[p+1];if(b>=0&&b!==a){ADJ[a*S+b]=1;ADJ[b*S+a]=1}}
+    if(j+1<H){const b=LAB[p+W];if(b>=0&&b!==a){ADJ[a*S+b]=1;ADJ[b*S+a]=1}}
+  }
+  for(let q=0;q<nAl;q++){const k=AL[q];let c=0;for(let b=0;b<S;b++)c+=ADJ[k*S+b];SN[k]=c}
+}
+
+// area rate ~ (n - 6): radius grows for n > 6, shrinks for n < 6; slow grains with big radius
+function evolve(dt){
+  const K=kRate(T),nsub=Math.ceil(dt/0.05),h=dt/nsub;
+  for(let s=0;s<nsub;s++){
+    for(let q=0;q<nAl;q++){
+      const k=AL[q];
+      if(AGE[k]>=0){
+        AGE[k]+=h;SR[k]+=0.2*h;
+        if(AGE[k]>NUC)AGE[k]=-1;
+      }else{
+        if(SR[k]<=0.06)continue;
+        SR[k]+=K*((SN[k]-6)/6)/(0.6+SR[k])*h;
+        if(SR[k]>1.7)SR[k]=1.7;
+      }
+    }
+  }
+  for(let q=0;q<nAl;q++){
+    const k=AL[q];
+    if(AGE[k]<0&&SR[k]<0.06){ALV[k]=0;Q.push(k)}
+  }
+  if(T>=nextSpawn){
+    nextSpawn=T+0.6;
+    let c=0;for(let k=0;k<S;k++)c+=ALV[k];
+    if(c<NS&&Q.length){const k=Q.shift();ALV[k]=1;SR[k]=0.05;AGE[k]=0;SH[k]=0.5}
+  }
+  buildAL();
+}
+
+// tint eases toward the side-count state, so neighbours of a lost grain change colour over ~1 s
+function tints(dt){
+  const e=dt>0?Math.min(1,1.6*dt):1;
+  for(let q=0;q<nAl;q++){
+    const k=AL[q],n=SN[k],tg=AGE[k]>=0?1:n<6?0:n===6?0.5:1;
+    SH[k]+=(tg-SH[k])*e;
+    const h=SH[k];
+    let c=h<0.5?mixC(SLATE,MID,h*2):mixC(MID,VERD,(h-0.5)*2);
+    if(AGE[k]>=0)c=mixC(c,SAFF,0.5*(1-AGE[k]/NUC));
+    TC[k*3]=c[0];TC[k*3+1]=c[1];TC[k*3+2]=c[2];
+  }
+}
+
+function render(dt){
+  const TA=0.7*ss(8,13,T),td=Math.exp(-dt/4);
+  for(let j=0;j<H;j++){
+    const ey=(j-EY)/RY;
+    for(let i=0;i<W;i++){
+      const p=j*W+i,a=LAB[p],ex=(i-EX)/RX,e2=ex*ex+ey*ey;
+      let bn=false;
+      if(a>=0){
+        if(i+1<W){const b=LAB[p+1];if(b!==a&&b>=0)bn=true}
+        if(j+1<H){const b=LAB[p+W];if(b!==a&&b>=0)bn=true}
+      }
+      TRL[p]=Math.max(bn?1:0,TRL[p]*td);
+      let r,g,b;
+      if(e2>0.985&&e2<=1){r=SLATE[0];g=SLATE[1];b=SLATE[2]}
+      else if(a<0||bn||e2>1){r=CHALK[0];g=CHALK[1];b=CHALK[2]}
+      else{
+        const f=0.72+0.28*Math.min(1,GAP[p]/6),c=a*3;
+        r=TC[c]*f;g=TC[c+1]*f;b=TC[c+2]*f;
+        const m=Math.min(0.45,TRL[p]*TA*0.6);
+        r+=(SLATE[0]-r)*m;g+=(SLATE[1]-g)*m;b+=(SLATE[2]-b)*m;
+      }
+      const o=p*4;px[o]=r;px[o+1]=g;px[o+2]=b;px[o+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+  ctx.font='9px ui-monospace,Menlo,monospace';
+  ctx.fillStyle='#3d4a5c';
+  ctx.fillText('side-count growth ledger: rate = n - 6',12,350);
+}
+
+function frame(m){
+  requestAnimationFrame(frame);
+  const dt=lastM<0?0:Math.min((m-lastM)/1000,0.5)*(RM.matches?0.2:1);
+  lastM=m;T+=dt;
+  labels();
+  countSides();
+  if(dt>0)evolve(dt);
+  tints(dt);
+  render(dt);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

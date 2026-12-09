@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 13,
+    "ambition": 12,
+    "craft": 14,
+    "distinctness": 12,
+    "polish": 6
+  },
+  "total": 57,
+  "evidence": {
+    "mechanism": "shot-08s: small circular holes sit inside teal and slate grains, and by shot-20s the network has fewer, larger grains; the n-6 rate appears only as caption text at bottom-left, so the rule is told more than shown.",
+    "ambition": "shot-02s: one flat 2D layer of about 40 polygons with thin cream boundaries on a chalk ground; shot-20s adds soft radial glows on a few grains, the only second rendering idea visible.",
+    "craft": "shot-08s: fills are flat teal, slate and mauve with no shading on most grains, and the circles have hard cream outlines that look pasted on; edges stay clean and spacing is even at full size.",
+    "distinctness": "shot-02s: Voronoi-like cell network in teal and slate on chalk, unlike the apricot sand grid or ochre Penrose kites of recent nights; the cell layout still resembles those tile and cell structures.",
+    "polish": "shot-02s: the ellipse is centred with an empty bottom band for the caption; by shot-20s the grain count has dropped and a large slate region dominates, so the piece develops across the run."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Median's plum frame at shot-08s has a dense gold line ring with numbered slots and glow; tonight's flat teal and slate grains have fewer layers, so the median wins the head-to-head vote.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Replace the caption rule at bottom-left with grain tints that visibly separate six-sided grains (neutral mid tone) from fewer- and more-sided grains at shot-02s, so the n-6 rule reads from the picture alone.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Replace the drawn circular holes at shot-08s and shot-20s with grains that shrink along their own polygon edges, so they stop reading as bubbles, and add shading to the flat fills.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Add a second rendering pass (edge shading or depth falloff) across the whole network, and let the shot-20s frame differ more from shot-02s through tint migration rather than only grain loss.",
+      "expected_gain": 4
+    }
+  ]
+}

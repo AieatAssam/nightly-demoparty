@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 15,
+    "craft": 15,
+    "distinctness": 13,
+    "polish": 5
+  },
+  "total": 62,
+  "evidence": {
+    "mechanism": "shot-02s: about 52 polygon grains tinted verdigris, slate and mid-grey with triple junctions; by shot-20s only 16 grains remain as large mauve discs, so the shrinking cascade is visible in the count.",
+    "ambition": "shot-08s: contour-line stroke rings and radial shading across large verdigris and slate grains, so two layers (gradient fill plus contour strokes) on one 2D rule with no second pass.",
+    "craft": "shot-08s: contour banding and a grain clipped at the top-right edge; shot-20s: soft radial highlight on mauve grains with clean outlines, but the cropped large discs read as bubbles.",
+    "distinctness": "shot-02s: slate, verdigris and chalk polygon network tinted by side count, not a sphere, plasma or tiling copy; it differs from the 11-23 Penrose tiling and the 12-03 ring by its cell cascade.",
+    "polish": "shot-02s: a composed full network with a clear bottom margin; shot-20s: count drops to 16 and the frame resolves, but 8s and 20s crop the network so the framing shifts sharply between beats."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "The median's ring fills in from a partial fan at 2s to a full orange-lit ring on maroon by 20s, a readable arc; tonight's 8s and 20s zoom to a few large grains and lose the network that made 2s work.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Pull the camera back at shot-08s and shot-20s so the full grain network stays in frame; stop the verdigris and mauve grains being cropped at the edges and zoomed into a few bubbles.", "expected_gain": 4 },
+    { "rank": 2, "change": "Make boundary migration visible between 2s and 8s: draw faint trails of the arcs sliding toward their centres, so the viewer sees the motion rather than relying on the bottom legend text.", "expected_gain": 3 },
+    { "rank": 3, "change": "Add a second rendering pass to each grain (edge shading or ink-stroke layers with depth falloff) so the 8s and 20s frames show material beyond the contour rings and the flat radial fill.", "expected_gain": 3 }
+  ]
+}

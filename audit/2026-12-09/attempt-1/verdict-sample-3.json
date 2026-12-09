@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 13,
+    "ambition": 8,
+    "craft": 14,
+    "distinctness": 12,
+    "polish": 6
+  },
+  "total": 53,
+  "evidence": {
+    "mechanism": "shot-02s: about 45 polygon grains tiled inside an ellipse in slate, teal and grey; by shot-08s small round holes open among them and by shot-20s only about 12 large grains remain, so the count-driven change is visible on screen.",
+    "ambition": "shot-08s: one flat-fill polygon layer with thin outlines and small circles as holes; by shot-20s a soft radial gradient appears inside a few grains, but no second rendering pass or material beyond that is visible.",
+    "craft": "shot-02s: clean polygon edges and even tints, but every grain is a flat fill with no shading; by shot-20s the round holes read as bubble-like overlays with a faint glow, and the caption at bottom-left is small.",
+    "distinctness": "shot-02s: teal, slate and chalk cell network that does not repeat the recent Penrose kites, Stedman threads or coral branches; by shot-20s the circular overlays and honeycomb-like tiling are close to common cell demos.",
+    "polish": "shot-02s: network is centred in the ellipse with the caption beneath it; by shot-20s the layout is a few large grains with an empty dark slate upper-left area, so the loop resolves but thinly."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "shot-02s: flat teal and slate grain cells with no line density; the median's 2026-12-03 Stedman thread rings have finer line work and layered glow, so the median wins the head-to-head on craft and visual richness.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Give every grain interior shading at shot-02s, such as a darker rim and a soft gradient toward each centre, so the network stops reading as one flat-fill layer.", "expected_gain": 6 },
+    { "rank": 2, "change": "Replace the circle holes at shot-08s and shot-20s with grains whose curved boundaries visibly slide inward until the grain closes, so vanishing reads as boundary migration, not bubble overlays.", "expected_gain": 5 },
+    { "rank": 3, "change": "Add the faint accumulated boundary trails described in the brief to shot-20s and tint the surviving grains by side count, so the end frame differs clearly from shot-02s and the caption is not doing the work.", "expected_gain": 4 }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 57,
+  "reason": "Attempt 2: scored 42, below 72. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [],
+    "critique": [
+      {
+        "rank": 1,
+        "change": "Make the grain cascade visible between 2s and 20s: at shot-08s shrink the four-sided grain to a clear hole with its neighbours' tints stepping, and at shot-20s show the new verdigris grains growing into that space instead of a near-identical tiling.",
+        "expected_gain": 7
+      },
+      {
+        "rank": 2,
+        "change": "Add a second rendering pass: per-grain inner shading or edge darkening plus faded trails of old boundary positions, so shot-20s differs from shot-02s in material and not only in layout.",
+        "expected_gain": 5
+      },
+      {
+        "rank": 3,
+        "change": "Fill the empty beige band at the bottom 12 percent with the network, or re-centre the tiling, so the 1280x720 frame is used evenly in shot-02s, shot-08s and shot-20s.",
+        "expected_gain": 3
+      }
+    ],
+    "build_failed": false
+  }
+}
