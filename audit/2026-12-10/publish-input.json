@@ -1,0 +1,1084 @@
+{
+  "status": "shelved",
+  "reason": "Best attempt 1 scored 59, below the B-side floor of 60. Top critique: Stop the accumulation trails from fading to an indigo slab: fade history back to the cream ground so the 20s frame keeps cream corridors and does not overflow the maze edge.",
+  "publishThreshold": 72,
+  "plan": {
+    "date": "2026-12-10",
+    "compo": "audiovisual",
+    "size_budget_bytes": 24576,
+    "constraint": null,
+    "domain": "wildcard",
+    "wildcard": true,
+    "banned": {
+      "techniques": [
+        "side-count growth ledger tinting",
+        "curvature-centre boundary migration",
+        "neighbour-loss switch cascade",
+        "Layered stroke shading with age falloff",
+        "Gray-Scott reaction-diffusion",
+        "Dashed carbon packets steered by sink strength",
+        "Auto-fit framing with damped camera",
+        "Topological boids",
+        "SVG stroke-dash liquid strands",
+        "merge impulse ring flash",
+        "three-rail pitch partition with alternating lane ticks",
+        "shared middle-rail overlap bar",
+        "mirrored two-lane symmetry",
+        "SVG turbulence displacement on type",
+        "Voronoi cells seeded on a 17-slot ring",
+        "Voronoi F2-F1 cell edges",
+        "straggler halo over four neighbouring slots",
+        "brood marker advancing one slot per year",
+        "one-place bell hunt threads",
+        "seven-lead ring closure",
+        "place-notation swap lattice",
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer",
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length",
+        "recursive substitution tiling",
+        "generation shell reveal",
+        "kite-dart count bars"
+      ],
+      "domains": [
+        "grain-growth-annealing",
+        "muqarnas-stalactite-cells",
+        "mycorrhizal-carbon-routing",
+        "ballistospore-launch",
+        "kotekan-interlock",
+        "cicada-chorus-synchrony",
+        "change-ringing-permutations",
+        "euclidean-rhythm-distribution",
+        "ebru-marbling-combs"
+      ],
+      "palette_hexes": [
+        "#e6e1d3",
+        "#6f6a7d",
+        "#3d4a5c",
+        "#3fa393",
+        "#f2c230",
+        "#3f6b5c",
+        "#9cc3a1",
+        "#e0a458",
+        "#5e7d3a",
+        "#d9b8c8",
+        "#b5b24a",
+        "#c8553d",
+        "#5b7a9a",
+        "#f4d6a8",
+        "#9e1f5c",
+        "#5c2b3e",
+        "#f2c4b0",
+        "#a33b2f",
+        "#7a2e8c",
+        "#3b1f2b",
+        "#ff9f1c",
+        "#d9476f"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": true,
+    "seed": "2026-12-10",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Physarum polycephalum tube networks: a signal molecule carried by flow feeds back on wall contraction, so tubes thicken, shrink and retract without any central controller",
+    "domain": "slime mould tube-network adaptation",
+    "wildcard_chosen": true,
+    "summary": "Physarum is a single-celled slime mould with a branching network of tubes. A stimulus releases a signal molecule that makes the local tube wall contract more, which pushes fluid and carries the molecule further. The result is a self-propagating contraction front. Tubes contract where signal concentration is above a reference level and relax where it is below, and the tube radius adapts to the flow. In a maze with food at two spots, the organism withdraws from every branch except the shortest route between them. The network is built by local feedback rules, not planning.",
+    "facts": [
+      {
+        "claim": "Experiments suggest a basic feedback loop: a stimulus releases a molecule that increases local wall contraction and fluid flow, and greater flow spreads the molecule downstream, so the process repeats as a self-propagating front.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5441820",
+        "source_title": "Mechanism of signal propagation in Physarum polycephalum"
+      },
+      {
+        "claim": "In the model, tubes contract where the signal concentration is above a reference concentration and the tube contracts; the model uses a contraction period of around 120 s and reports an experimental front speed of about 13 micrometres per second.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5441820",
+        "source_title": "Mechanism of signal propagation in Physarum polycephalum"
+      },
+      {
+        "claim": "When grown in a maze with oatmeal at two spots, the organism retracts from everywhere in the maze except the shortest route connecting the two food sources.",
+        "source_url": "https://en.wikipedia.org/wiki/Physarum_polycephalum",
+        "source_title": "Physarum polycephalum - Wikipedia"
+      },
+      {
+        "claim": "The plasmodium is a multinucleate cell shaped as a network of interlaced tubes, and the network can grow to a foot or more in diameter while nutrients are available.",
+        "source_url": "https://en.wikipedia.org/wiki/Physarum_polycephalum",
+        "source_title": "Physarum polycephalum - Wikipedia"
+      },
+      {
+        "claim": "Oat flakes were dispersed to represent Tokyo and 36 surrounding towns, and the organism produced a network with comparable efficiency, fault tolerance and cost to the existing train system.",
+        "source_url": "https://en.wikipedia.org/wiki/Physarum_polycephalum",
+        "source_title": "Physarum polycephalum - Wikipedia"
+      },
+      {
+        "claim": "In a NetLogo toy model, each fluid agent sets the fluid in its patch to 1 per tick, and each patch diffuses part of its fluid to its 8 adjacent patches while losing slightly more than it disperses.",
+        "source_url": "https://ccl.northwestern.edu/netlogo/models/SlimeMoldNetwork",
+        "source_title": "Slime Mold Network (NetLogo model library)"
+      },
+      {
+        "claim": "Tero et al. (Science, 2010) argue that the core mechanisms of adaptive network formation can be captured in a biologically inspired mathematical model that could guide network design in other domains.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/20093467/",
+        "source_title": "Rules for biologically inspired adaptive network design"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "contraction-wave feedback front",
+        "description": "A signal molecule released at a stimulus raises local wall contraction. Flow carries the molecule downstream, where it triggers the next contraction, so a front propagates through the whole organism. The wave's wavelength is roughly the organism's length.",
+        "render_or_sonify_hint": "Tube network drawn as lines. Bands of contracted and relaxed phase sweep outward from a food spot along the tubes, each sweep adding a new band, with tube widths pulsing as the front passes."
+      },
+      {
+        "name": "concentration-gated tube radius",
+        "description": "Each tube contracts where signal concentration exceeds a reference level and relaxes where it is below. Flow then concentrates in tubes that keep their radius, so the network reorganises around them.",
+        "render_or_sonify_hint": "Each tube's stroke width is driven by local signal value: fat, bright tubes where the signal pools; thin, dim tubes where it has drained away."
+      },
+      {
+        "name": "retract-to-shortest-route",
+        "description": "With food at two spots in a maze, tubes withdraw from every dead end and keep only the shortest route connecting the two sources. The result emerges from local thinning, not from a planner.",
+        "render_or_sonify_hint": "A maze grid with two food nodes, starting as a dense tube mesh. Dead-end branches shrink and vanish over time until a single bright path connects the two nodes."
+      },
+      {
+        "name": "flux-thickening with first-order thinning",
+        "description": "In the Tero-style tube model, tubes carrying large flux thicken and tubes with small flux thin toward disappearance, while total fluid is conserved across the network. Trunk routes persist and side branches are lost.",
+        "render_or_sonify_hint": "Fixed food nodes joined by branching lines whose widths grow for busy routes and fade for quiet ones, settling into a few trunk routes by the end of the piece."
+      }
+    ],
+    "open_questions": [
+      "Whether tube adaptation is driven by flow itself or by the pressure gradient along a tube is contested; the pressure-gradient hypothesis was not confirmed from a readable source.",
+      "The rate constants for tube thickening and first-order thinning were not retrieved, so the piece has to choose its own timescales.",
+      "Whether the around 120 s contraction period holds across strains and conditions was not checked."
+    ],
+    "surprise": {
+      "score": 55,
+      "justification": "A generalist expects a slime mould to solve mazes by intelligence or memory. The mechanism is local: a signal carried by flow feeds back on tube contraction, and the shortest route emerges from tubes thickening or shrinking without any central planner."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-10T16:58:45.616Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.791
+      },
+      {
+        "label": "joy",
+        "intensity": 0.788
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.48
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.035
+      }
+    ],
+    "pad": {
+      "pleasure": 0.439,
+      "arousal": 0.541,
+      "dominance": 0.339
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.924,
+      "cortisol": 0.302,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.791,
+      "boredom": 0.035,
+      "frustration": 0.076
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.714
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.578
+      },
+      {
+        "topic": "physics",
+        "score": 0.563
+      },
+      {
+        "topic": "simulation",
+        "score": 0.539
+      },
+      {
+        "topic": "grammar",
+        "score": 0.513
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.437
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.409
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.4
+      },
+      {
+        "topic": "data-form",
+        "score": 0.389
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.328
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.299
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.296
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.294
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.285
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.279
+      },
+      {
+        "topic": "maze",
+        "score": 0.279
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.275
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.275
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.272
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.27
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.265
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.264
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.261
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.257
+      },
+      {
+        "topic": "shortest-route",
+        "score": 0.256
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.252
+      },
+      {
+        "topic": "root-carbon-status",
+        "score": 0.25
+      },
+      {
+        "topic": "wave-propagation",
+        "score": 0.248
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.247
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.245
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.244
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.244
+      },
+      {
+        "topic": "feedback-loop",
+        "score": 0.239
+      },
+      {
+        "topic": "signal-propagation",
+        "score": 0.239
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.238
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.238
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.238
+      },
+      {
+        "topic": "abelian-property",
+        "score": 0.235
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.235
+      },
+      {
+        "topic": "fungal-guild",
+        "score": 0.235
+      },
+      {
+        "topic": "gradient-flattening",
+        "score": 0.232
+      },
+      {
+        "topic": "tip-instability",
+        "score": 0.232
+      },
+      {
+        "topic": "escapement-timing",
+        "score": 0.229
+      },
+      {
+        "topic": "flow-set-form",
+        "score": 0.229
+      },
+      {
+        "topic": "slime-mould-tube-network-adaptation",
+        "score": 0.229
+      },
+      {
+        "topic": "substitution-rules",
+        "score": 0.229
+      },
+      {
+        "topic": "pile-growth",
+        "score": 0.228
+      },
+      {
+        "topic": "tube-radius",
+        "score": 0.226
+      },
+      {
+        "topic": "band-pitch",
+        "score": 0.224
+      },
+      {
+        "topic": "surface-energy",
+        "score": 0.223
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.259
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.197
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.128
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.12
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.108
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.771,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.439,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "assertive",
+        "value": 0.339,
+        "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+      },
+      "technical_risk_budget": {
+        "level": "experimental",
+        "value": 0.791,
+        "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.076,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "Tube Retraction Between Two Oatmeal Spots",
+    "concept": "A Physarum tube maze in which a signal carried by flow thickens busy corridors and retracts dead ends until only the shortest route between two oatmeal spots remains.",
+    "mechanism_embodied": {
+      "mechanism_name": "retract-to-shortest-route",
+      "how_visualised": "Each maze corridor is a tube whose stroke width equals its local signal value. Lime contraction bands leave the left food node and sweep along the tubes, one new band every 2 seconds; each band thickens tubes where signal pools and thins the rest. Dead-end branches reach zero width and vanish, so at 20 seconds one thick route joins the two tomato nodes."
+    },
+    "discarded_obvious_idea": "Obvious: an animated maze where a pathfinder draws a bright yellow line from one food dot to the other. Rejected: it is a solver visualisation that hides the local feedback, and the route is drawn before anything retracts.",
+    "compo": "audiovisual",
+    "constraint_honoured": null,
+    "techniques": [
+      "maze tube mesh with flux-gated stroke width",
+      "contraction band wave fronts swept along tubes",
+      "dead-end branch thinning to one route",
+      "Accumulation buffer for fading tube history",
+      "Karplus-Strong pluck on each wave front"
+    ],
+    "novel_technique": "Accumulation buffer for fading tube history",
+    "technique_family": "network-graph",
+    "palette": [
+      "#f7e7a1",
+      "#22305a",
+      "#9acd32",
+      "#e8473a"
+    ],
+    "motion_sound_plan": "Mood: high tempo (120 BPM, four beat changes at 5 s spacing), warm-consonant palette with a left-right mirrored maze and a D major pluck set, assertive framing (maze fills the frame, push-in at 10 s, pull-back at 15 s), experimental technique (accumulation trails). Sound starts only after a click: each contraction band plays a Karplus-Strong pluck on D, A or F sharp, over a soft 1:2 sine pair, peak under 0.9. Bands and node glows ease through a slew limiter, with no screen-wide flash. Constraint: none.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Square maze grid filled edge to edge with indigo tubes at medium width, inside an 8 percent margin on all sides. Tomato oatmeal nodes sit at the left and right corridor ends. A lime contraction band already crosses the left corridors by 2 s."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Bands sweep out from the left tomato node, one every 2 s, in lime. Busy corridors swell to thick strokes; dead-end branches narrow to hairlines. At 8 s about half the dead-end branches are gone, leaving a sparser maze with clear bands crossing it."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "Climax: flux pools into a few corridors that swell to thick lime-edged bars. Side branches vanish. The camera pushes in on the central corridors so the surviving route fills more of the frame, with a band sweep every 2 s."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "The camera pulls back to the full maze. One thick indigo and lime route joins the two tomato nodes, surrounded by faded traces of retracted branches. The last band dims at the right node and the route stays lit."
+      }
+    ],
+    "memorable_moment": "A single lit route between the two tomato nodes, with the faded history of every retracted branch still visible around it.",
+    "self_declared_risk": "The cream ground and lime band sit near banned hexes, so the palette gate may fail. Accumulation trails may wash the maze to grey by 20 s, and thinned branches may be too faint to read in screenshots.",
+    "liner_note": "In a maze with oatmeal at two spots, Physarum polycephalum retracts from every branch except the shortest route between the two food sources. A signal molecule carried by flow raises wall contraction, so a front repeats along the tubes at about 13 micrometres per second. Tero and colleagues argued in Science in 2010 that adaptive network design can be captured in a model. Each tube's width follows its local signal: bands sweep out from the left food node, thickening busy tubes and thinning the rest. Dead ends fall to zero width, leaving one route between the two nodes at 20 seconds. Each band plucks a string tone."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-10/attempt-1/index.html",
+        "compo": "audiovisual",
+        "byte_size": 11807,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 983.628,
+          "t8": 1100.6887,
+          "t20": 6520.3491,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.6835,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 94.8225,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.8,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": {
+          "required": true,
+          "autoplayed": false,
+          "rms": 0.057798,
+          "peak": 0.399561,
+          "clipped_ratio": 0,
+          "passed": true
+        },
+        "novelty_b": {
+          "phashes": {
+            "t2": "5468505850687468",
+            "t8": "4464504054605460",
+            "t20": "ccecdcccccecd4fc"
+          },
+          "color_histogram": [
+            0.000203,
+            0.146811,
+            0.000003,
+            0,
+            0.000003,
+            0.048719,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000005,
+            0,
+            0,
+            0.000004,
+            0.008861,
+            0.000002,
+            0,
+            0.00263,
+            0.003256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000001,
+            0.000006,
+            0,
+            0,
+            0.000017,
+            0.000012,
+            0,
+            0,
+            0.003364,
+            0.000565,
+            0.000001,
+            0,
+            0.006702,
+            0.000023,
+            0,
+            0,
+            0.000008,
+            0,
+            0,
+            0,
+            0.001169,
+            0.000003,
+            0,
+            0,
+            0.00009,
+            0.000031,
+            0,
+            0,
+            0,
+            0.000199,
+            0.777312,
+            0
+          ],
+          "min_hamming_distance": 18,
+          "min_histogram_distance": 0.854898,
+          "closest_date": "2026-11-23",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 2.3852,
+          "reduced_motion": 0.0585,
+          "ratio": 0.0245
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-10/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-10/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-10/attempt-1/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 15,
+          "ambition": 14,
+          "craft": 12,
+          "distinctness": 13,
+          "polish": 5
+        },
+        "total": 59,
+        "evidence": {
+          "mechanism": "shot-08s: lime edge bands sit on the navy tube walls and some side corridors look thicker than at shot-02s; by shot-20s the dark indigo mass hides which corridors survive, so the retraction is hard to read.",
+          "ambition": "shot-08s: lime-edged tubes, lime glows at both red nodes and a dark shadow layer under the maze; by shot-20s accumulation trails add a stacked layer. Modest layer count for the bytes used.",
+          "craft": "shot-20s: a dark indigo rectangle bleeds past the maze edge and the cream corridors are cut into blocks; shot-02s hairline navy walls are crisp, but the 20s shadow artefacts lower craft.",
+          "distinctness": "shot-02s: cream ground with navy maze walls and lime bands, a palette and tube layout not seen in the recent strip; shot-08s lime edges partly echo the 2026-12-09 grain boundary reading.",
+          "polish": "shot-20s: the frame does not resolve; the maze is swallowed by a dark slab and the route is not isolated, while shot-02s is already composed with a centred maze and clear margins."
+        },
+        "pairwise_beats_median": false,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "shot-20s: a dark indigo slab overflows the maze and hides the route, while the 2026-11-26 median's centred apricot fronts with vermilion flashes read as one finished frame at shot-08s.",
+        "calibration_anchors_used": [
+          "anchor-03",
+          "anchor-05",
+          "anchor-06",
+          "anchor-10"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Stop the accumulation trails from fading to an indigo slab: fade history back to the cream ground so the 20s frame keeps cream corridors and does not overflow the maze edge.",
+            "expected_gain": 6
+          },
+          {
+            "rank": 2,
+            "change": "Make the thinning readable: at shot-08s hairline the dead-end walls clearly, and at shot-20s leave one lime-lit route between the two red nodes with every other corridor faded to hairline.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 3,
+            "change": "Remove the blurred shadow halo under the maze at shot-08s and shot-20s so the lime bands are the only tone change and the tube widths read as the mechanism at thumbnail size.",
+            "expected_gain": 3
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-10/attempt-2/index.html",
+        "compo": "audiovisual",
+        "byte_size": 10303,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 1943.3564,
+          "t8": 1717.1094,
+          "t20": 3550.5685,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.6474,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 56.8094,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.8,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": {
+          "required": true,
+          "autoplayed": false,
+          "rms": 0.085652,
+          "peak": 0.345234,
+          "clipped_ratio": 0,
+          "passed": true
+        },
+        "novelty_b": {
+          "phashes": {
+            "t2": "e8a8ea9cdab4b2ae",
+            "t8": "e8a8aa9c9eb0b2ae",
+            "t20": "cb4c6a1e9cceaaac"
+          },
+          "color_histogram": [
+            0.000177,
+            0.044988,
+            0,
+            0,
+            0.000002,
+            0.03066,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000007,
+            0,
+            0,
+            0.000316,
+            0.049311,
+            0,
+            0,
+            0.003366,
+            0.019389,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000001,
+            0.000004,
+            0,
+            0,
+            0,
+            0.000027,
+            0,
+            0,
+            0.006952,
+            0.065931,
+            0.01424,
+            0,
+            0.000824,
+            0.001929,
+            0,
+            0,
+            0.000005,
+            0,
+            0,
+            0,
+            0.00063,
+            0.001084,
+            0,
+            0,
+            0,
+            0.000006,
+            0.000116,
+            0,
+            0,
+            0.000089,
+            0.759944,
+            0
+          ],
+          "min_hamming_distance": 20,
+          "min_histogram_distance": 0.840544,
+          "closest_date": "2026-11-27",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 0.6188,
+          "reduced_motion": 0.1122,
+          "ratio": 0.1812
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-10/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-10/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-10/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.647 is below 0.8: the piece looks static",
+            "measured": 0.6474,
+            "threshold": 0.8
+          }
+        ]
+      },
+      "verdict": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-10/attempt-3/index.html",
+        "compo": "audiovisual",
+        "byte_size": 7743,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 3475.4946,
+          "t8": 3563.1425,
+          "t20": 3351.9897,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 7.1664,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 47.4617,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 1,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.8,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": {
+          "required": true,
+          "autoplayed": false,
+          "rms": 0.079045,
+          "peak": 0.475299,
+          "clipped_ratio": 0,
+          "passed": true
+        },
+        "novelty_b": {
+          "phashes": {
+            "t2": "ca9696d2daf692ba",
+            "t8": "aeb6a6d21ab690b2",
+            "t20": "aed697131a361cd4"
+          },
+          "color_histogram": [
+            0,
+            0.104721,
+            0,
+            0,
+            0,
+            0.002941,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000015,
+            0,
+            0,
+            0,
+            0.008873,
+            0,
+            0,
+            0.000303,
+            0.001031,
+            0.000001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000011,
+            0,
+            0,
+            0,
+            0.005209,
+            0,
+            0,
+            0.004855,
+            0.189251,
+            0.008424,
+            0,
+            0.002475,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.002951,
+            0.000115,
+            0,
+            0,
+            0,
+            0.00053,
+            0.002716,
+            0,
+            0,
+            0.000046,
+            0.665533,
+            0
+          ],
+          "min_hamming_distance": 23,
+          "min_histogram_distance": 0.823515,
+          "closest_date": "2026-11-26",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 8.2876,
+          "reduced_motion": 2.5924,
+          "ratio": 0.3128
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-10/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-10/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-10/attempt-3/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 15,
+          "ambition": 11,
+          "craft": 12,
+          "distinctness": 14,
+          "polish": 6
+        },
+        "total": 58,
+        "evidence": {
+          "mechanism": "shot-08s: several maze corridors swell to thick indigo bars while dead-end branches thin to grey hairlines; by shot-20s lime bands still cross the bottom row and left column, so one route is not yet isolated.",
+          "ambition": "shot-02s: one flat maze of indigo tubes on a cream ground with lime bands and two red nodes; shot-20s adds a grey wash and ghosted background shapes, but the bytes buy essentially one tube layer plus trails.",
+          "craft": "shot-08s: clean indigo and lime tubes with rounded joins on cream and no shimmer; by shot-20s the grey-olive background wash muddies the ground and tube ends taper unevenly near the right-hand node.",
+          "distinctness": "shot-08s: indigo maze tubes with lime contraction bands are a network-graph idea absent from the last seven nights; the cream ground sits close to the coral and Penrose palettes, so distinctness is only partial.",
+          "polish": "shot-02s: the maze fills the frame inside an even margin and reads as composed; by shot-20s the thick route has not yet isolated, and the small caption at bottom-left is the only text."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "shot-08s beats the median strip: tonight shows swelling indigo tubes and lime bands across a maze, while the 2026-11-26 median is a plain apricot sand fill with little structure at 8s.",
+        "calibration_anchors_used": [
+          "anchor-03",
+          "anchor-05",
+          "anchor-06",
+          "anchor-10"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "At shot-20s thin the remaining bottom-row and left-column corridors to hairlines so only one indigo route joins the two red nodes, as the brief claims, instead of leaving many thick corridors.",
+            "expected_gain": 4
+          },
+          {
+            "rank": 2,
+            "change": "Remove the grey-olive wash and ghosted background shapes at shot-20s; keep the cream ground flat so the lime bands and accumulated tube traces read cleanly.",
+            "expected_gain": 3
+          },
+          {
+            "rank": 3,
+            "change": "Add a highlight or shading pass along the thick tubes at shot-08s so the swelling reads as material rather than one flat indigo fill layer.",
+            "expected_gain": 3
+          }
+        ]
+      }
+    }
+  ],
+  "bestAttempt": 1,
+  "dryRun": false
+}

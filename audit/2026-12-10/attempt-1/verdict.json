@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 14,
+    "craft": 12,
+    "distinctness": 13,
+    "polish": 5
+  },
+  "total": 59,
+  "evidence": {
+    "mechanism": "shot-08s: lime edge bands sit on the navy tube walls and some side corridors look thicker than at shot-02s; by shot-20s the dark indigo mass hides which corridors survive, so the retraction is hard to read.",
+    "ambition": "shot-08s: lime-edged tubes, lime glows at both red nodes and a dark shadow layer under the maze; by shot-20s accumulation trails add a stacked layer. Modest layer count for the bytes used.",
+    "craft": "shot-20s: a dark indigo rectangle bleeds past the maze edge and the cream corridors are cut into blocks; shot-02s hairline navy walls are crisp, but the 20s shadow artefacts lower craft.",
+    "distinctness": "shot-02s: cream ground with navy maze walls and lime bands, a palette and tube layout not seen in the recent strip; shot-08s lime edges partly echo the 2026-12-09 grain boundary reading.",
+    "polish": "shot-20s: the frame does not resolve; the maze is swallowed by a dark slab and the route is not isolated, while shot-02s is already composed with a centred maze and clear margins."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-20s: a dark indigo slab overflows the maze and hides the route, while the 2026-11-26 median's centred apricot fronts with vermilion flashes read as one finished frame at shot-08s.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-05",
+    "anchor-06",
+    "anchor-10"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Stop the accumulation trails from fading to an indigo slab: fade history back to the cream ground so the 20s frame keeps cream corridors and does not overflow the maze edge.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Make the thinning readable: at shot-08s hairline the dead-end walls clearly, and at shot-20s leave one lime-lit route between the two red nodes with every other corridor faded to hairline.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Remove the blurred shadow halo under the maze at shot-08s and shot-20s so the lime bands are the only tone change and the tube widths read as the mechanism at thumbnail size.",
+      "expected_gain": 3
+    }
+  ]
+}

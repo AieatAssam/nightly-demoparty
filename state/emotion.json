@@ -18,920 +18,1016 @@
   0.287
  ],
  "mood": [
-  0.31933542260963754,
-  0.4190257222982021,
-  0.2553071798890808
+  0.36720030234805495,
+  0.5412245848611814,
+  0.271069671325821
  ],
  "emotions": {
-  "distress": {
-   "i": 0.05608483540611799,
-   "target": null,
-   "cause": "Tonight's interactive-toy piece on muqarnas-stalactite-cells was shelved without a score.",
-   "source": null,
-   "thread": "night-2026-12-08"
-  },
   "joy": {
-   "i": 0.6621806661057881,
+   "i": 0.6760337015876834,
    "target": null,
-   "cause": "Found a buildable mechanism: neighbour-loss switch cascade.",
+   "cause": "Found a buildable mechanism: flux-thickening with first-order thinning.",
    "source": null,
-   "thread": "night-2026-12-09"
+   "thread": "night-2026-12-10"
   },
   "surprise": {
-   "i": 0.17689453483589218,
+   "i": 0.22341404196812065,
    "target": null,
-   "cause": "Found a buildable mechanism: neighbour-loss switch cascade.",
+   "cause": "Found a buildable mechanism: concentration-gated tube radius.",
    "source": null,
-   "thread": "night-2026-12-09"
+   "thread": "night-2026-12-10"
   },
   "interest": {
-   "i": 0.6175423341799899,
+   "i": 0.705481730851868,
    "target": null,
-   "cause": "Found a buildable mechanism: neighbour-loss switch cascade.",
+   "cause": "Found a buildable mechanism: flux-thickening with first-order thinning.",
    "source": null,
-   "thread": "night-2026-12-09"
+   "thread": "night-2026-12-10"
   },
   "boredom": {
-   "i": 0.1091380416473673,
+   "i": 0.04296611104924489,
    "target": null,
-   "cause": "Tonight's 16k-demo piece on grain-growth-annealing went to the B-sides at 63.",
+   "cause": "Tonight's audiovisual piece on slime mould tube-network adaptation was shelved at 59.",
    "source": null,
-   "thread": "night-2026-12-09"
+   "thread": "night-2026-12-10"
   },
-  "pride": {
-   "i": 0.15545728969066236,
+  "distress": {
+   "i": 0.30085305067236084,
    "target": null,
-   "cause": "Tonight's 16k-demo piece on grain-growth-annealing went to the B-sides at 63.",
+   "cause": "Tonight's audiovisual piece on slime mould tube-network adaptation was shelved at 59.",
    "source": null,
-   "thread": "night-2026-12-09"
+   "thread": "night-2026-12-10"
+  },
+  "shame": {
+   "i": 0.3060702593815006,
+   "target": null,
+   "cause": "Tonight's audiovisual piece on slime mould tube-network adaptation was shelved at 59.",
+   "source": null,
+   "thread": "night-2026-12-10"
   }
  },
  "chem": {
-  "da": 0.9186367098646951,
-  "ne": 0.8549827496830549,
-  "sht": 0.7584498328681353,
-  "cort": 0.2958793383246737,
+  "da": 0.6925235936865264,
+  "ne": 0.9532144057955398,
+  "sht": 0.8830929902568246,
+  "cort": 0.28676017431184103,
   "oxt": 0.42500000000000004,
-  "opi": 0.9825467393554456
+  "opi": 0.8974941787630542
  },
- "stress": 1.1416152748876043e-20,
- "load": 0.005740320815452855,
- "opp": -0.016014961524577348,
+ "stress": 0.378,
+ "load": 0.005156142368881604,
+ "opp": 0.06769197192562884,
  "drives": {
   "novelty": 0,
-  "social": 0.9999999908479823,
+  "social": 0.9999999971463694,
   "fatigue": 0.0
  },
  "sentiments": {
   "topic:penrose-inflation": {
-   "L": 0.14927982789057184,
-   "W": 0.3919423152972654,
+   "L": 0.1475901950589904,
+   "W": 0.37146382080216933,
    "n": 1,
    "ep": null
   },
   "topic:tiling-geometry": {
-   "L": 0.7187340819925511,
-   "W": 0.6706771328654444,
+   "L": 0.7140130413334084,
+   "W": 0.6356350936741542,
    "n": 9,
    "ep": null
   },
   "topic:kite-dart-angles": {
-   "L": 0.06979078632850465,
-   "W": 0.03863504311781746,
+   "L": 0.06900085505923116,
+   "W": 0.036616410561631334,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-11-23": {
-   "L": 0.14927982789057184,
-   "W": 0.3919423152972654,
+   "L": 0.1475901950589904,
+   "W": 0.37146382080216933,
    "n": 1,
    "ep": null
   },
   "topic:substitution-rules": {
-   "L": 0.23141376344359188,
-   "W": 0.2093735418377367,
+   "L": 0.22879449265584192,
+   "W": 0.1984340368223343,
    "n": 1,
    "ep": null
   },
   "topic:golden-ratio": {
-   "L": 0.24658068809008513,
-   "W": 0.2623860194698883,
+   "L": 0.24378974954119856,
+   "W": 0.24867667897362428,
    "n": 1,
    "ep": null
   },
   "topic:aperiodicity": {
-   "L": 0.1856064000847572,
-   "W": 0.1857490381253651,
+   "L": 0.1835056027314488,
+   "W": 0.17604388380479966,
    "n": 1,
    "ep": null
   },
   "topic:iterated-map": {
-   "L": 0.3309846104709852,
-   "W": 0.31549822705171326,
+   "L": 0.3275489039116727,
+   "W": 0.29901384030977435,
    "n": 2,
    "ep": null
   },
   "topic:growth-shells": {
-   "L": 0.21438983378376492,
-   "W": 0.15182821485608491,
+   "L": 0.2119632493815919,
+   "W": 0.143895381016053,
    "n": 1,
    "ep": null
   },
   "topic:simulation": {
-   "L": 0.4971008014979113,
-   "W": 0.6605947087827808,
-   "n": 11,
+   "L": 0.5448727292376726,
+   "W": 0.765963668952706,
+   "n": 12,
    "ep": null
   },
   "topic:dendritic-solidification": {
-   "L": 0.13221816091884564,
-   "W": 0.4657921035660139,
+   "L": 0.13072164160490615,
+   "W": 0.44145505023840553,
    "n": 1,
    "ep": null
   },
   "topic:physics": {
-   "L": 0.5404593301966586,
-   "W": 0.6401596702191162,
-   "n": 8,
+   "L": 0.5714810947461428,
+   "W": 0.6679013050834288,
+   "n": 9,
    "ep": null
   },
   "topic:tip-speed-radius-lock": {
-   "L": 0.24038629945057655,
-   "W": 0.24371209438956898,
+   "L": 0.23766547246709557,
+   "W": 0.23097844306243465,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-11-25": {
-   "L": 0.13221816091884564,
-   "W": 0.4657921035660139,
+   "L": 0.13072164160490615,
+   "W": 0.44145505023840553,
    "n": 1,
    "ep": null
   },
   "topic:convection-regimes": {
-   "L": 0.15776893380406304,
-   "W": 0.107227877582217,
+   "L": 0.1559832165097321,
+   "W": 0.10162535543779676,
    "n": 1,
    "ep": null
   },
   "topic:side-branch-defect": {
-   "L": 0.24986388697490225,
-   "W": 0.2642881498267844,
+   "L": 0.24703578733930498,
+   "W": 0.250479425404564,
    "n": 1,
    "ep": null
   },
   "topic:tip-instability": {
-   "L": 0.23417738870803673,
-   "W": 0.17650194553915316,
+   "L": 0.23152683765926974,
+   "W": 0.16727994021075193,
    "n": 1,
    "ep": null
   },
   "topic:grammar": {
-   "L": 0.5173797856146208,
-   "W": 0.5991837813182599,
+   "L": 0.5133466337328917,
+   "W": 0.5678771800956527,
    "n": 6,
    "ep": null
   },
   "topic:recursive-branching": {
-   "L": 0.1735965971953202,
-   "W": 0.13342971881630872,
+   "L": 0.17163173352809355,
+   "W": 0.12645818332341455,
    "n": 1,
    "ep": null
   },
   "topic:growth-latency": {
-   "L": 0.21902220842616402,
-   "W": 0.24749022332585136,
+   "L": 0.21654319220922683,
+   "W": 0.2345591694994111,
    "n": 1,
    "ep": null
   },
   "topic:six-fold-symmetry": {
-   "L": 0.18605785684753032,
-   "W": 0.1914854955319834,
+   "L": 0.18395194965333317,
+   "W": 0.18148061850519856,
    "n": 1,
    "ep": null
   },
   "topic:kinetic-type": {
-   "L": -0.10851933589828419,
-   "W": 0.05123350812464073,
+   "L": -0.107997970988845,
+   "W": 0.048556621569793575,
    "n": 3,
    "ep": null
   },
   "topic:typography-sdf": {
-   "L": 0.08445360682148434,
-   "W": 0.056633849645963005,
+   "L": 0.08349771352466427,
+   "W": 0.053674802018427996,
    "n": 1,
    "ep": null
   },
   "topic:self-organised-criticality-sandpiles": {
-   "L": 0.19409558482370695,
-   "W": 0.4916547182606943,
+   "L": 0.1918987021154583,
+   "W": 0.4659663757459204,
    "n": 1,
    "ep": null
   },
   "topic:cellular-automaton": {
-   "L": 0.3638467220086607,
-   "W": 0.5697361711763896,
-   "n": 2,
+   "L": 0.43365176108183723,
+   "W": 0.586677003474303,
+   "n": 3,
    "ep": null
   },
   "topic:toppling-cascade": {
-   "L": 0.24093231114289274,
-   "W": 0.25517033026932145,
+   "L": 0.23820530409278923,
+   "W": 0.24183800048561613,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-11-26": {
-   "L": 0.12646788577987134,
-   "W": 0.49230925427966793,
+   "L": 0.12503645130561,
+   "W": 0.46658671307866334,
    "n": 1,
    "ep": null
   },
   "topic:abelian-property": {
-   "L": 0.23763718625114968,
-   "W": 0.25931329441320855,
+   "L": 0.23494747527299323,
+   "W": 0.245764499948088,
    "n": 1,
    "ep": null
   },
   "topic:pile-growth": {
-   "L": 0.23026936664517378,
-   "W": 0.2586427917289861,
+   "L": 0.22766304878234536,
+   "W": 0.24512903018833399,
    "n": 1,
    "ep": null
   },
   "topic:fractal-pattern": {
-   "L": 0.1992541519568592,
-   "W": 0.2280369473629919,
+   "L": 0.19699888169206484,
+   "W": 0.21612230281202083,
    "n": 1,
    "ep": null
   },
   "topic:stable-threshold": {
-   "L": 0.17504872747304528,
-   "W": 0.1316707918601825,
+   "L": 0.17306742778075318,
+   "W": 0.12479115809512548,
    "n": 1,
    "ep": null
   },
   "topic:avalanche-cascade": {
-   "L": 0.2136365053231751,
-   "W": 0.25208780998505625,
+   "L": 0.21121844751510363,
+   "W": 0.23891653802085294,
    "n": 1,
    "ep": null
   },
   "topic:self-organised criticality sandpiles": {
-   "L": 0.08728941683013178,
-   "W": 0.06143511190303864,
+   "L": 0.0863014262448673,
+   "W": 0.05822520434315245,
    "n": 1,
    "ep": null
   },
   "topic:coral-accretion-morphology": {
-   "L": 0.14484391682225883,
-   "W": 0.4969697344257979,
+   "L": 0.14320449212050249,
+   "W": 0.47100368898120415,
    "n": 1,
    "ep": null
   },
   "topic:flow-threshold": {
-   "L": 0.2683420425796923,
-   "W": 0.30163235873712785,
+   "L": 0.26530479681351526,
+   "W": 0.2858724462274101,
    "n": 1,
    "ep": null
   },
   "topic:stagnant-interior": {
-   "L": 0.24117063210210088,
-   "W": 0.19442091267313036,
+   "L": 0.23844092760169333,
+   "W": 0.18426266378161027,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-11-27": {
-   "L": 0.14484391682225883,
-   "W": 0.4969697344257979,
+   "L": 0.14320449212050249,
+   "W": 0.47100368898120415,
    "n": 1,
    "ep": null
   },
   "topic:flow-set-form": {
-   "L": 0.2320364746862146,
-   "W": 0.17976551921174896,
+   "L": 0.22941015570330664,
+   "W": 0.17037299625133878,
    "n": 1,
    "ep": null
   },
   "topic:boundary-layer": {
-   "L": 0.16970645928575603,
-   "W": 0.12982007896240472,
+   "L": 0.16778562638158864,
+   "W": 0.12303714262554043,
    "n": 1,
    "ep": null
   },
   "topic:flow-distribution": {
-   "L": 0.13859733952910416,
-   "W": 0.10282078215395181,
+   "L": 0.13702861709321099,
+   "W": 0.09744852521934604,
    "n": 1,
    "ep": null
   },
   "topic:optics-light": {
-   "L": 0.21361129595509995,
-   "W": 0.3265010536861613,
+   "L": 0.21139395500498193,
+   "W": 0.3094417830496545,
    "n": 2,
    "ep": null
   },
   "topic:branch-geometry": {
-   "L": 0.126589760919427,
-   "W": 0.09649932156798474,
+   "L": 0.1251569469939695,
+   "W": 0.09145735302214994,
    "n": 1,
    "ep": null
   },
   "topic:shade-light-split": {
-   "L": 0.2235606258012429,
-   "W": 0.2724948975262031,
+   "L": 0.22103024123059903,
+   "W": 0.2582573808276047,
    "n": 1,
    "ep": null
   },
   "topic:branch-thinning": {
-   "L": 0.21180859600936683,
-   "W": 0.17638214211191355,
+   "L": 0.20941122750428698,
+   "W": 0.1671663963623571,
    "n": 1,
    "ep": null
   },
   "topic:boundary-layer-halo": {
-   "L": 0.1448488024524635,
-   "W": 0.11456120201641172,
+   "L": 0.14320932245240386,
+   "W": 0.10857552286598535,
    "n": 1,
    "ep": null
   },
   "topic:audiovisual": {
-   "L": 0.15248174158908434,
-   "W": 0.1172490396863751,
-   "n": 2,
+   "L": 0.041656675310895536,
+   "W": 0.10443244721298955,
+   "n": 3,
    "ep": null
   },
   "topic:shibori-resist-folds": {
-   "L": 0.14272231587340556,
-   "W": 0.4969451162474324,
+   "L": 0.14110690464131453,
+   "W": 0.4709803570717881,
    "n": 1,
    "ep": null
   },
   "topic:pleat-compression": {
-   "L": 0.20256935573621973,
-   "W": 0.1701180304734185,
+   "L": 0.20027656213536488,
+   "W": 0.1612295767020408,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-11-28": {
-   "L": 0.14272231587340556,
-   "W": 0.4969451162474324,
+   "L": 0.14110690464131453,
+   "W": 0.4709803570717881,
    "n": 1,
    "ep": null
   },
   "topic:pole-wrap-setup": {
-   "L": 0.17472901984346237,
-   "W": 0.1364318146493715,
+   "L": 0.172751338781464,
+   "W": 0.1293034234137018,
    "n": 1,
    "ep": null
   },
   "topic:band-pitch": {
-   "L": 0.22695123318323795,
-   "W": 0.27520319691964873,
+   "L": 0.22438247181626084,
+   "W": 0.2608241749738364,
    "n": 1,
    "ep": null
   },
   "topic:fold-measurement": {
-   "L": 0.0965279691084744,
-   "W": 0.06774593036409178,
+   "L": 0.09543541140609606,
+   "W": 0.06420629045311661,
    "n": 1,
    "ep": null
   },
   "topic:dye-resist": {
-   "L": 0.15204812981766264,
-   "W": 0.12160481190269157,
+   "L": 0.15032716379197295,
+   "W": 0.11525111296809776,
    "n": 1,
    "ep": null
   },
   "topic:clamp-resist": {
-   "L": 0.12260255977682026,
-   "W": 0.09692148765309827,
+   "L": 0.12121487523054189,
+   "W": 0.09185746145869479,
    "n": 1,
    "ep": null
   },
   "topic:board-clamp": {
-   "L": 0.06133492824990583,
-   "W": 0.0346320227920091,
+   "L": 0.06064070512573596,
+   "W": 0.03282254302822727,
    "n": 1,
    "ep": null
   },
   "topic:diagonal-bands": {
-   "L": 0.26677375387886276,
-   "W": 0.2248781344422701,
+   "L": 0.2637542588839437,
+   "W": 0.21312853390538813,
    "n": 1,
    "ep": null
   },
   "topic:edge-exposure": {
-   "L": 0.20302739906067638,
-   "W": 0.17528562835907271,
+   "L": 0.20072942106853287,
+   "W": 0.16612717407812005,
    "n": 1,
    "ep": null
   },
   "topic:4k-shader": {
-   "L": 0.09188409167159874,
-   "W": 0.07054021022854204,
+   "L": 0.09084409597906501,
+   "W": 0.06685457269855882,
    "n": 1,
    "ep": null
   },
   "topic:noise-field": {
-   "L": 0.09188409167159874,
-   "W": 0.07054021022854204,
+   "L": 0.09084409597906501,
+   "W": 0.06685457269855882,
    "n": 1,
    "ep": null
   },
   "topic:anchor-escapement-impulse": {
-   "L": 0.047737557645349815,
-   "W": 0.4992954506401188,
+   "L": 0.047197237189218116,
+   "W": 0.4732078894396772,
    "n": 1,
    "ep": null
   },
   "topic:escapement-timing": {
-   "L": 0.23208571686566973,
-   "W": 0.5148468259517743,
+   "L": 0.22945884053215196,
+   "W": 0.4879467248920696,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-11-29": {
-   "L": 0.047737557645349815,
-   "W": 0.4992954506401188,
+   "L": 0.047197237189218116,
+   "W": 0.4732078894396772,
    "n": 1,
    "ep": null
   },
   "topic:ratchet-stepping": {
-   "L": 0.15759783180590262,
-   "W": 0.2153813537162313,
+   "L": 0.15581405113996766,
+   "W": 0.20412794806372106,
    "n": 1,
    "ep": null
   },
   "topic:ebru-marbling-combs": {
-   "L": 0.031176521220496505,
-   "W": 0.5382688774643622,
+   "L": 0.030823647864645233,
+   "W": 0.5101450035833927,
    "n": 1,
    "ep": null
   },
   "topic:fluid-wake": {
-   "L": 0.24758999422124842,
-   "W": 0.30107982874905787,
+   "L": 0.2447876317793923,
+   "W": 0.2853487852383673,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-11-30": {
-   "L": 0.031176521220496505,
-   "W": 0.5382688774643622,
+   "L": 0.030823647864645233,
+   "W": 0.5101450035833927,
    "n": 1,
    "ep": null
   },
   "topic:tine-deformation": {
-   "L": 0.20434833414914008,
-   "W": 0.17610157266177504,
+   "L": 0.20203540507267798,
+   "W": 0.16690048631416607,
    "n": 1,
    "ep": null
   },
   "topic:topological-neighbours": {
-   "L": 0.4416477085354632,
-   "W": 0.5960837904241081,
+   "L": 0.4370632901633781,
+   "W": 0.5649391598384621,
    "n": 2,
    "ep": null
   },
   "topic:interfacial-spreading": {
-   "L": 0.13953697321052225,
-   "W": 0.11685227964793315,
+   "L": 0.13795761547352897,
+   "W": 0.11074689456417483,
    "n": 1,
    "ep": null
   },
   "topic:particle-system": {
-   "L": 0.518769171775121,
-   "W": 0.6299314542164204,
-   "n": 5,
+   "L": 0.5926095219398793,
+   "W": 0.6643065619253167,
+   "n": 6,
    "ep": null
   },
   "topic:layered-rings": {
-   "L": 0.17891105074177907,
-   "W": 0.2450645194651427,
+   "L": 0.17688603510813541,
+   "W": 0.23226020562369382,
    "n": 1,
    "ep": null
   },
   "topic:svg-motion": {
-   "L": 0.0703636374068867,
-   "W": 0.38691120440580984,
+   "L": 0.06963324450362778,
+   "W": 0.3666955791459907,
    "n": 2,
    "ep": null
   },
   "topic:comb-pass": {
-   "L": 0.17847616765741992,
-   "W": 0.2488856437041076,
+   "L": 0.1764560742744756,
+   "W": 0.23588168091270195,
    "n": 1,
    "ep": null
   },
   "topic:interactive-toy": {
-   "L": -0.2602690593946017,
+   "L": -0.2589147052387197,
    "W": 0.0,
    "n": 2,
    "ep": null
   },
   "topic:euclidean-rhythm-distribution": {
-   "L": 0.036114352337198743,
-   "W": 0.58820620790915,
+   "L": 0.035705589838859304,
+   "W": 0.5574731711317533,
    "n": 1,
    "ep": null
   },
   "topic:even-spacing": {
-   "L": 0.2551463338117879,
-   "W": 0.3905474862015082,
+   "L": 0.252258444479667,
+   "W": 0.3701418697776084,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-01": {
-   "L": 0.036114352337198743,
-   "W": 0.58820620790915,
+   "L": 0.035705589838859304,
+   "W": 0.5574731711317533,
    "n": 1,
    "ep": null
   },
   "topic:world-timelines": {
-   "L": 0.13173502345435692,
-   "W": 0.2167900607742121,
+   "L": 0.13024397256125972,
+   "W": 0.2054630519443818,
    "n": 1,
    "ep": null
   },
   "topic:bjorklund-algorithm": {
-   "L": 0.23790045678655233,
-   "W": 0.3332774059034938,
+   "L": 0.23520776596479284,
+   "W": 0.31586407936089217,
    "n": 1,
    "ep": null
   },
   "topic:note-rest-symmetry": {
-   "L": 0.1826351848332825,
-   "W": 0.25889594125145415,
+   "L": 0.18056801736091332,
+   "W": 0.24536895296569194,
    "n": 1,
    "ep": null
   },
   "topic:periodicity": {
-   "L": 0.2594155532069296,
-   "W": 0.35012861698753533,
+   "L": 0.2564793424548473,
+   "W": 0.3318348357965028,
    "n": 1,
    "ep": null
   },
   "topic:interleaving": {
-   "L": 0.20836856473694332,
-   "W": 0.20596786657239619,
+   "L": 0.20601013243551328,
+   "W": 0.19520630381903423,
    "n": 1,
    "ep": null
   },
   "topic:network-graph": {
-   "L": 0.3026098293436915,
-   "W": 0.7881324948898015,
-   "n": 3,
+   "L": 0.3050366870643484,
+   "W": 0.8307088591684644,
+   "n": 4,
    "ep": null
   },
   "topic:change-ringing-permutations": {
-   "L": 0.14877851338880824,
-   "W": 0.6289214099731101,
+   "L": 0.14709455471597346,
+   "W": 0.5960610549430232,
    "n": 1,
    "ep": null
   },
   "topic:method-structure": {
-   "L": 0.17253134023251343,
-   "W": 0.16932663935991302,
+   "L": 0.1705785337411548,
+   "W": 0.1604795347818448,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-03": {
-   "L": 0.14877851338880824,
-   "W": 0.6289214099731101,
+   "L": 0.14709455471597346,
+   "W": 0.5960610549430232,
    "n": 1,
    "ep": null
   },
   "topic:permutations": {
-   "L": 0.1756119152965832,
-   "W": 0.16369680866201788,
+   "L": 0.17362424112858033,
+   "W": 0.15514385567834366,
    "n": 1,
    "ep": null
   },
   "topic:full-extent": {
-   "L": 0.1756119152965832,
-   "W": 0.16369680866201788,
+   "L": 0.17362424112858033,
+   "W": 0.15514385567834366,
    "n": 1,
    "ep": null
   },
   "topic:closed-loop": {
-   "L": 0.282407608317202,
-   "W": 0.40461400691136207,
+   "L": 0.2792111605878349,
+   "W": 0.38347343241919796,
    "n": 1,
    "ep": null
   },
   "topic:adjacent-moves": {
-   "L": 0.19655727291069602,
-   "W": 0.19280286675093217,
+   "L": 0.19433252743577845,
+   "W": 0.18272915872988538,
    "n": 1,
    "ep": null
   },
   "topic:place-notation": {
-   "L": 0.1780901305609628,
-   "W": 0.17090340726675826,
+   "L": 0.17607440656242626,
+   "W": 0.16197391854275806,
    "n": 1,
    "ep": null
   },
   "topic:blue-line": {
-   "L": 0.12759592899088062,
-   "W": 0.1639000963073495,
+   "L": 0.12615172669077374,
+   "W": 0.15533652179912086,
    "n": 1,
    "ep": null
   },
   "topic:threads": {
-   "L": 0.1904596271243738,
-   "W": 0.19495482608997244,
+   "L": 0.18830389822498095,
+   "W": 0.18476868089192733,
    "n": 1,
    "ep": null
   },
   "topic:data-form": {
-   "L": 0.3922886175220538,
-   "W": 0.48638682853508614,
+   "L": 0.38852828832848213,
+   "W": 0.46097372665276304,
    "n": 3,
    "ep": null
   },
   "topic:cicada-chorus-synchrony": {
-   "L": 0.06829003836612635,
-   "W": 0.6413864766589058,
+   "L": 0.06751709340414565,
+   "W": 0.6078748375251557,
    "n": 1,
    "ep": null
   },
   "topic:emergence-timing": {
-   "L": 0.1947935832889629,
-   "W": 0.20045941712542195,
+   "L": 0.19258880024253758,
+   "W": 0.18998566394830038,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-04": {
-   "L": 0.06829003836612635,
-   "W": 0.6413864766589058,
+   "L": 0.06751709340414565,
+   "W": 0.6078748375251557,
    "n": 1,
    "ep": null
   },
   "topic:species-count": {
-   "L": 0.140018402255455,
-   "W": 0.1320634798618235,
+   "L": 0.13843359543447037,
+   "W": 0.125163328641095,
    "n": 1,
    "ep": null
   },
   "topic:brood-numbering": {
-   "L": 0.1656675543563558,
-   "W": 0.16618527466606325,
+   "L": 0.16379243604383006,
+   "W": 0.15750230245410943,
    "n": 1,
    "ep": null
   },
   "topic:phase-locking": {
-   "L": 0.27783479117160875,
-   "W": 0.4178181654885607,
+   "L": 0.2746901011518477,
+   "W": 0.39598769026819775,
    "n": 1,
    "ep": null
   },
   "topic:local-coupling": {
-   "L": 0.2471747620443381,
-   "W": 0.3848214977433818,
+   "L": 0.24437709943318753,
+   "W": 0.3647150570362703,
    "n": 1,
    "ep": null
   },
   "topic:brood-table": {
-   "L": 0.09158857900129841,
-   "W": 0.08181890078483546,
+   "L": 0.09055192808693693,
+   "W": 0.0775439658162897,
    "n": 1,
    "ep": null
   },
   "topic:periodic-comb": {
-   "L": 0.2776947719853624,
-   "W": 0.2953028971969893,
+   "L": 0.274551666781296,
+   "W": 0.2798736911158651,
    "n": 1,
    "ep": null
   },
   "topic:straggler-spread": {
-   "L": 0.18093980035824997,
-   "W": 0.1884674350437838,
+   "L": 0.17889182219840646,
+   "W": 0.17862024789298642,
    "n": 1,
    "ep": null
   },
   "topic:distance-field": {
-   "L": 0.08447401002686072,
-   "W": 0.22473217496381329,
+   "L": 0.0835178857951169,
+   "W": 0.21299020062665366,
    "n": 1,
    "ep": null
   },
   "topic:data-sculpture": {
-   "L": -0.12038815032758281,
+   "L": -0.11970490116742986,
    "W": 0.0,
    "n": 1,
    "ep": null
   },
   "topic:kotekan-interlock": {
-   "L": 0.0571598015457705,
-   "W": 0.6843675460238778,
+   "L": 0.05651283484770323,
+   "W": 0.6486101999122619,
    "n": 1,
    "ep": null
   },
   "topic:alternating-split": {
-   "L": 0.16192488330316096,
-   "W": 0.25421557732302963,
+   "L": 0.1600921266410916,
+   "W": 0.24093313218354798,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-05": {
-   "L": 0.0571598015457705,
-   "W": 0.6843675460238778,
+   "L": 0.05651283484770323,
+   "W": 0.6486101999122619,
    "n": 1,
    "ep": null
   },
   "topic:pitch-partition": {
-   "L": 0.21713074925420078,
-   "W": 0.4288823973250715,
+   "L": 0.2146731416331985,
+   "W": 0.4064738298653324,
    "n": 1,
    "ep": null
   },
   "topic:time-scaling": {
-   "L": 0.27473820776890123,
-   "W": 0.4385246352847729,
+   "L": 0.2716285666171412,
+   "W": 0.41561227298260045,
    "n": 1,
    "ep": null
   },
   "topic:pokok-elaboration": {
-   "L": 0.16564975790810202,
-   "W": 0.17889097325749284,
+   "L": 0.16377484102576065,
+   "W": 0.16954414422654868,
    "n": 1,
    "ep": null
   },
   "topic:offbeat-accents": {
-   "L": 0.08976239736698102,
-   "W": 0.0831353472397918,
+   "L": 0.08874641620076552,
+   "W": 0.07879162959474308,
    "n": 1,
    "ep": null
   },
   "topic:shared-middle-pitch": {
-   "L": 0.28848874198719987,
-   "W": 0.32404865573661634,
+   "L": 0.2852234645757032,
+   "W": 0.3071175198177693,
    "n": 1,
    "ep": null
   },
   "topic:propagating-change": {
-   "L": 0.19094532729542063,
-   "W": 0.21314058978076494,
+   "L": 0.18878410096903508,
+   "W": 0.20200426123405907,
    "n": 1,
    "ep": null
   },
   "topic:ballistospore-launch": {
-   "L": 0.058960016129454784,
-   "W": 0.7322151482127197,
+   "L": 0.05829267359288699,
+   "W": 0.6939578248856185,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-06": {
-   "L": 0.058960016129454784,
-   "W": 0.7322151482127197,
+   "L": 0.05829267359288699,
+   "W": 0.6939578248856185,
    "n": 1,
    "ep": null
   },
   "topic:asymmetry": {
-   "L": 0.3023699217111037,
-   "W": 0.34138239271341636,
+   "L": 0.2989475293207514,
+   "W": 0.323545590773309,
    "n": 1,
    "ep": null
   },
   "topic:launch-cone": {
-   "L": 0.29910805279007796,
-   "W": 0.34138239271341636,
+   "L": 0.295722580061941,
+   "W": 0.323545590773309,
    "n": 1,
    "ep": null
   },
   "topic:scale": {
-   "L": 0.1279824274359999,
-   "W": 0.13343664404098227,
+   "L": 0.12653385052968225,
+   "W": 0.12646474671378286,
    "n": 1,
    "ep": null
   },
   "topic:surface-energy": {
-   "L": 0.22552337313242027,
-   "W": 0.2569883071002375,
+   "L": 0.22297077308646593,
+   "W": 0.24356099030678335,
    "n": 1,
    "ep": null
   },
   "topic:timing": {
-   "L": 0.14343788514881728,
-   "W": 0.15371890166200058,
+   "L": 0.1418143747022638,
+   "W": 0.14568728180720136,
    "n": 1,
    "ep": null
   },
   "topic:critical-size": {
-   "L": 0.21602366984052546,
-   "W": 0.24922568520400507,
+   "L": 0.21357859276535077,
+   "W": 0.23620395567062752,
    "n": 1,
    "ep": null
   },
   "topic:agent-flocking": {
-   "L": 0.07098013227054459,
-   "W": 0.21937546971230518,
+   "L": 0.07017673931672755,
+   "W": 0.20791337650745365,
    "n": 1,
    "ep": null
   },
   "topic:constraint-night": {
-   "L": -0.12862463262603363,
+   "L": -0.12789463825385014,
    "W": 0.0,
    "n": 1,
    "ep": null
   },
   "topic:mycorrhizal-carbon-routing": {
-   "L": 0.09128572071160515,
-   "W": 0.7400533402215576,
+   "L": 0.0902524977172568,
+   "W": 0.7013864811907577,
    "n": 1,
    "ep": null
   },
   "topic:carbon-transfer": {
-   "L": 0.2638415941491467,
-   "W": 0.6679812708337998,
+   "L": 0.2608552869828632,
+   "W": 0.6330800870531652,
    "n": 1,
    "ep": null
   },
   "topic:sink-strength": {
-   "L": 0.1905433592751145,
-   "W": 0.22529953597454788,
+   "L": 0.18838668264826944,
+   "W": 0.2135279177360242,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-07": {
-   "L": 0.09128572071160515,
-   "W": 0.7400533402215576,
+   "L": 0.0902524977172568,
+   "W": 0.7013864811907577,
    "n": 1,
    "ep": null
   },
   "topic:root-carbon-status": {
-   "L": 0.25270976443049803,
-   "W": 0.28966502021266094,
+   "L": 0.24984945355744437,
+   "W": 0.27453038613430714,
    "n": 1,
    "ep": null
   },
   "topic:recipient-share": {
-   "L": 0.2158102520671905,
-   "W": 0.24701318222957197,
+   "L": 0.21336759057409255,
+   "W": 0.23410705320222286,
    "n": 1,
    "ep": null
   },
   "topic:shared-fungi": {
-   "L": 0.2730898847871215,
-   "W": 0.3258354048142865,
+   "L": 0.269998900279507,
+   "W": 0.30881091349663947,
    "n": 1,
    "ep": null
   },
   "topic:fungal-guild": {
-   "L": 0.23776409867590245,
-   "W": 0.2828611897659135,
+   "L": 0.23507295123173028,
+   "W": 0.26808204729668494,
    "n": 1,
    "ep": null
   },
   "topic:strongest-sink": {
-   "L": 0.2969203594072304,
-   "W": 0.359596996015053,
+   "L": 0.2935596482200017,
+   "W": 0.34080850389278194,
    "n": 1,
    "ep": null
   },
   "topic:gradient-flattening": {
-   "L": 0.2351188906844807,
-   "W": 0.2869979519726023,
+   "L": 0.2324576831882025,
+   "W": 0.27200266886540014,
    "n": 1,
    "ep": null
   },
   "topic:guild-gated-links": {
-   "L": 0.2239151257268606,
-   "W": 0.27354506885945507,
+   "L": 0.2213807287271995,
+   "W": 0.259252682025565,
    "n": 1,
    "ep": null
   },
   "topic:muqarnas-stalactite-cells": {
-   "L": -0.19761950231012135,
+   "L": -0.1964979354564416,
    "W": 0.0,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-08": {
-   "L": -0.19761950231012135,
+   "L": -0.1964979354564416,
    "W": 0.0,
    "n": 1,
    "ep": null
   },
   "topic:grain-growth-annealing": {
-   "L": 0.14714472586341848,
-   "W": 0.8702369800286422,
+   "L": 0.14547925931428007,
+   "W": 0.8247681890627336,
    "n": 1,
    "ep": null
   },
   "thread:night-2026-12-09": {
-   "L": 0.14714472586341848,
-   "W": 0.8702369800286422,
+   "L": 0.14547925931428007,
+   "W": 0.8247681890627336,
    "n": 1,
    "ep": null
   },
   "topic:curvature-flow": {
-   "L": 0.15187871579221823,
-   "W": 0.1945712384895324,
+   "L": 0.15015966728950245,
+   "W": 0.18440513526260757,
    "n": 1,
    "ep": null
   },
   "topic:16k-demo": {
-   "L": 0.09751352057898725,
-   "W": 0.11328241877527179,
+   "L": 0.09640980785221398,
+   "W": 0.10736355444565455,
+   "n": 1,
+   "ep": null
+  },
+  "topic:slime-mould-tube-network-adaptation": {
+   "L": 0.21326091103631384,
+   "W": 0.9336304426391857,
+   "n": 1,
+   "ep": null
+  },
+  "topic:signal-propagation": {
+   "L": 0.2727422777899095,
+   "W": 0.3533102564158918,
+   "n": 1,
+   "ep": null
+  },
+  "topic:feedback-loop": {
+   "L": 0.2727422777899095,
+   "W": 0.3533102564158918,
+   "n": 1,
+   "ep": null
+  },
+  "thread:night-2026-12-10": {
+   "L": 0.06450789611800627,
+   "W": 0.8686234192207942,
+   "n": 1,
+   "ep": null
+  },
+  "topic:wave-modal": {
+   "L": 0.235493169475685,
+   "W": 0.2943302429829057,
+   "n": 1,
+   "ep": null
+  },
+  "topic:contraction-timing": {
+   "L": 0.235493169475685,
+   "W": 0.2943302429829057,
+   "n": 1,
+   "ep": null
+  },
+  "topic:shortest-route": {
+   "L": 0.28970082517340573,
+   "W": 0.5323309055483377,
+   "n": 1,
+   "ep": null
+  },
+  "topic:maze": {
+   "L": 0.3131362419123641,
+   "W": 0.3997269648835304,
+   "n": 1,
+   "ep": null
+  },
+  "topic:plasmodium-form": {
+   "L": 0.18336687242078759,
+   "W": 0.2230846713195333,
+   "n": 1,
+   "ep": null
+  },
+  "topic:transport-network": {
+   "L": 0.19764694638853614,
+   "W": 0.24883880868126237,
+   "n": 1,
+   "ep": null
+  },
+  "topic:adaptive-design": {
+   "L": 0.20901530345731478,
+   "W": 0.27013427376165516,
+   "n": 1,
+   "ep": null
+  },
+  "topic:wave-propagation": {
+   "L": 0.28144250288278816,
+   "W": 0.37280912755161505,
+   "n": 1,
+   "ep": null
+  },
+  "topic:tube-radius": {
+   "L": 0.2594196339653012,
+   "W": 0.3471060467352534,
+   "n": 1,
+   "ep": null
+  },
+  "topic:local-thinning": {
+   "L": 0.2499069425013476,
+   "W": 0.3326411045205471,
+   "n": 1,
+   "ep": null
+  },
+  "topic:flux-thinning": {
+   "L": 0.19544798424138898,
+   "W": 0.25695461651960677,
+   "n": 1,
+   "ep": null
+  },
+  "topic:slime mould tube-network adaptation": {
+   "L": -0.12135700603538775,
+   "W": 0.0,
    "n": 1,
    "ep": null
   }
@@ -939,52 +1035,127 @@
  "relationships": {},
  "threads": {
   "night-2026-11-23": {
-   "exposure": 2.349198314094627e-10
+   "exposure": 5.228317779657503e-11
   },
   "night-2026-11-25": {
-   "exposure": 5.367710765790689e-09
+   "exposure": 1.194624458244525e-09
   },
   "night-2026-11-26": {
-   "exposure": 2.0947980244079307e-08
+   "exposure": 4.662130774610387e-09
   },
   "night-2026-11-27": {
-   "exposure": 7.687146513858668e-08
+   "exposure": 1.710832352982038e-08
   },
   "night-2026-11-28": {
-   "exposure": 2.993025460463163e-07
+   "exposure": 6.661203584226994e-08
   },
   "night-2026-11-29": {
-   "exposure": 1.4121719392091828e-06
+   "exposure": 3.1428950095029667e-07
   },
   "night-2026-11-30": {
-   "exposure": 6.061018138282233e-06
+   "exposure": 1.3489252356891982e-06
   },
   "night-2026-12-01": {
-   "exposure": 4.0811063571410356e-05
+   "exposure": 9.08280956941563e-06
   },
   "night-2026-12-03": {
-   "exposure": 0.0001727088936409016
+   "exposure": 3.843766504981964e-05
   },
   "night-2026-12-04": {
-   "exposure": 0.0008071381040162246
+   "exposure": 0.0001796346640702166
   },
   "night-2026-12-05": {
-   "exposure": 0.005433313357782364
+   "exposure": 0.0012092248091831335
   },
   "night-2026-12-06": {
-   "exposure": 0.021319732704679444
+   "exposure": 0.004744867084598596
   },
   "night-2026-12-07": {
-   "exposure": 0.0685625381482987
+   "exposure": 0.01525910924882252
   },
   "night-2026-12-08": {
-   "exposure": 0.033529380147082115
+   "exposure": 0.007462216080784377
   },
   "night-2026-12-09": {
-   "exposure": 1.7701367506527037
+   "exposure": 0.39395726577598345
+  },
+  "night-2026-12-10": {
+   "exposure": 1.7687533303529095
   }
  },
  "memory": [
+  {
+   "t": 430.87433557808396,
+   "event": "Learned that in a maze with food at two spots, the organism retracts from everywhere except the shortest route between them.",
+   "emotion": "joy",
+   "i": 1.177,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Learned that the contraction model uses a period of about 120 s and an experimental front speed of about 13 micrometres per second.",
+   "emotion": "interest",
+   "i": 1.096,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Learned that a stimulus releases a molecule that raises local wall contraction and flow, and the flow carries it downstream to repeat as a f",
+   "emotion": "interest",
+   "i": 1.033,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Learned that the plasmodium is a multinucleate cell shaped as interlaced tubes and can grow to a foot or more across while nutrients last.",
+   "emotion": "interest",
+   "i": 1.008,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Found a buildable mechanism: contraction-wave feedback front.",
+   "emotion": "joy",
+   "i": 0.972,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Learned that oat flakes standing for Tokyo and 36 towns produced a network with comparable efficiency, fault tolerance and cost to the train",
+   "emotion": "interest",
+   "i": 0.937,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Found a buildable mechanism: concentration-gated tube radius.",
+   "emotion": "joy",
+   "i": 0.887,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Found a buildable mechanism: retract-to-shortest-route.",
+   "emotion": "joy",
+   "i": 0.885,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Learned that Tero and colleagues argue the core mechanisms of adaptive network formation can be captured in a simple biologically inspired m",
+   "emotion": "interest",
+   "i": 0.879,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
   {
    "t": 404.8761274941762,
    "event": "Found a buildable mechanism: six-side neutral threshold.",
@@ -992,6 +1163,22 @@
    "i": 1.076,
    "source": null,
    "thread": "night-2026-12-09"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Learned that a NetLogo toy model sets fluid to 1 per tick in each patch and diffuses part of it to the eight neighbours while losing slightl",
+   "emotion": "interest",
+   "i": 0.775,
+   "source": null,
+   "thread": "night-2026-12-10"
+  },
+  {
+   "t": 430.87433557808396,
+   "event": "Found a buildable mechanism: flux-thickening with first-order thinning.",
+   "emotion": "interest",
+   "i": 0.763,
+   "source": null,
+   "thread": "night-2026-12-10"
   },
   {
    "t": 404.8761274941762,
@@ -1136,104 +1323,17 @@
    "i": 0.874,
    "source": null,
    "thread": "night-2026-12-07"
-  },
-  {
-   "t": 353.57633826679654,
-   "event": "Found a buildable mechanism: guild-gated links, where links appear only between tree nodes sharing a guild colour, at constant thickness on ",
-   "emotion": "interest",
-   "i": 0.84,
-   "source": null,
-   "thread": "night-2026-12-07"
-  },
-  {
-   "t": 353.57633826679654,
-   "event": "Learned that Karst and co-authors found no evidence of carbon trade, and more support for carbon being drawn to the strongest sink, identifi",
-   "emotion": "interest",
-   "i": 0.777,
-   "source": null,
-   "thread": "night-2026-12-07"
-  },
-  {
-   "t": 328.37891949792703,
-   "event": "Learned that the merge releases surface energy as the drops lose surface area, and that this energy provides the launch momentum.",
-   "emotion": "interest",
-   "i": 0.963,
-   "source": null,
-   "thread": "night-2026-12-06"
-  },
-  {
-   "t": 328.37891949792703,
-   "event": "Found a buildable mechanism: off-centre tangential merge.",
-   "emotion": "joy",
-   "i": 0.945,
-   "source": null,
-   "thread": "night-2026-12-06"
-  },
-  {
-   "t": 328.37891949792703,
-   "event": "Learned that ballistospore launch uses a spherical Buller's drop that merges with a flattened drop on the spore.",
-   "emotion": "interest",
-   "i": 0.908,
-   "source": null,
-   "thread": "night-2026-12-06"
-  },
-  {
-   "t": 328.37891949792703,
-   "event": "Learned that a droplet condenses at the spore base until it reaches a critical size and surface tension pulls it onto the spore.",
-   "emotion": "interest",
-   "i": 0.885,
-   "source": null,
-   "thread": "night-2026-12-06"
-  },
-  {
-   "t": 304.7054965025849,
-   "event": "Learned that in kotekan telu, the two parts share three pitches, with the middle pitch shared by both.",
-   "emotion": "interest",
-   "i": 1.087,
-   "source": null,
-   "thread": "night-2026-12-05"
-  },
-  {
-   "t": 304.7054965025849,
-   "event": "Learned that kotekan subdivisions run four or eight times faster than the pokok, which is the same pattern at a quarter speed.",
-   "emotion": "joy",
-   "i": 1.085,
-   "source": null,
-   "thread": "night-2026-12-05"
-  },
-  {
-   "t": 379.2547552910116,
-   "event": "Tonight's interactive-toy piece on muqarnas-stalactite-cells was shelved without a score.",
-   "emotion": "distress",
-   "i": 0.529,
-   "source": null,
-   "thread": "night-2026-12-08"
-  },
-  {
-   "t": 304.7054965025849,
-   "event": "Learned that in kotekan empat, there are four pitches and the two parts share none of them.",
-   "emotion": "interest",
-   "i": 1.061,
-   "source": null,
-   "thread": "night-2026-12-05"
-  },
-  {
-   "t": 328.37891949792703,
-   "event": "Found a buildable mechanism: drain-into-flat-drop.",
-   "emotion": "interest",
-   "i": 0.818,
-   "source": null,
-   "thread": "night-2026-12-06"
   }
  ],
- "t": 405.19233268857,
- "wall": 1796829470.3175466,
+ "t": 431.20532994045146,
+ "wall": 1796923117.2769644,
  "emotion_adaptation": {
-  "joy": 0.51822948669368,
-  "surprise": 0.28276574125026477,
-  "interest": 0.7309819537859482,
-  "boredom": 0.11651542490886241,
-  "pride": 0.03886432242266559
+  "joy": 0.6580329612584114,
+  "surprise": 0.4077006372004206,
+  "interest": 0.7522200118718169,
+  "boredom": 0.036643330146168274,
+  "distress": 0.07521326266809021,
+  "shame": 0.07651756484537516
  },
  "seen_event_ids": [
   "2026-11-23:1:fact-1",
@@ -1399,6 +1499,18 @@
   "2026-12-09:9:mech-2",
   "2026-12-09:10:mech-3",
   "2026-12-09:11:mech-4",
-  "2026-12-09:verdict:b-side"
+  "2026-12-09:verdict:b-side",
+  "2026-12-10:1:fact-1",
+  "2026-12-10:2:fact-2",
+  "2026-12-10:3:fact-3",
+  "2026-12-10:4:fact-4",
+  "2026-12-10:5:fact-5",
+  "2026-12-10:6:fact-6",
+  "2026-12-10:7:fact-7",
+  "2026-12-10:8:mech-1",
+  "2026-12-10:9:mech-2",
+  "2026-12-10:10:mech-3",
+  "2026-12-10:11:mech-4",
+  "2026-12-10:verdict:shelved"
  ]
 }

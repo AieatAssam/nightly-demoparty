@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "dry_run": false,
+  "compo": "audiovisual",
+  "domain": "wildcard",
+  "status": "shelved",
+  "reason": "Best attempt 1 scored 59, below the B-side floor of 60. Top critique: Stop the accumulation trails from fading to an indigo slab: fade history back to the cream ground so the 20s frame keeps cream corridors and does not overflow the maze edge.",
+  "best_attempt": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 59
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 58
+    }
+  ],
+  "llm_calls": 12,
+  "cost_usd": 0.7099,
+  "tokens": 1779319,
+  "duration_s": 822
+}

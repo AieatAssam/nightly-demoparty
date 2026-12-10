@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 12,
+    "craft": 11,
+    "distinctness": 13,
+    "polish": 6
+  },
+  "total": 57,
+  "evidence": {
+    "mechanism": "shot-08s: lime-edged corridors swell to thick navy bars while hairline dead-end branches are gone; by shot-20s the navy accumulation wash hides much of the surviving route.",
+    "ambition": "shot-08s: one flat 2D tube layer with a lime band sweep and a fading trail buffer; no shading, lighting or material, and the 20s wash is the only second pass.",
+    "craft": "shot-02s: clean cream ground with navy tube walls and red node dots, crisp straight line work; shot-20s: dark navy blotches and a grey-blue wash dull the palette.",
+    "distinctness": "shot-02s: navy-on-cream maze grid with lime accents, a tube-network layout not seen in the recent grain, sand, coral or Penrose frames.",
+    "polish": "shot-02s: maze already fully drawn and composed inside its margins; shot-20s: the route between the red nodes is not clearly isolated and the end state reads as a muddy fill."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s: lime-edged navy tubes on cream read as a clear maze; the median's apricot sand grid is a near-uniform orange field with umber scars, so tonight wins the head-to-head.",
+  "calibration_anchors_used": ["anchor-03", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Cap the accumulation trail alpha so the navy wash at shot-20s stays light enough that the surviving route between the two red nodes reads clearly against the cream ground.", "expected_gain": 6 },
+    { "rank": 2, "change": "Fade every retracted branch to a cream-toned hairline by shot-20s and brighten the lime band on the surviving route, so the single lit route is the obvious subject of the end frame.", "expected_gain": 4 },
+    { "rank": 3, "change": "Add a width-based inner highlight or soft shadow to the tube walls at shot-08s so the thickened corridors read as shaded material rather than flat navy line strokes.", "expected_gain": 3 }
+  ]
+}

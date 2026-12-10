@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tube Retraction</title>
+<style>*{margin:0}html,body{height:100%;background:#f7e7a1;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+const srng=e=>()=>{e=e+1831565813|0;let t=Math.imul(e^e>>>15,1|e);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296},mtof=e=>440*2**((e-69)/12);function synthBus(e,{delay:t=.3,feedback:n=.35,wet:l=.25}={}){const a=h=>{const p=e.createGain();return p.gain.value=h,p},i=a(1),o=a(1),u=a(l),c=a(n),r=e.createDelay(2),s=e.createDelay(2),f=e.createChannelMerger(2),d=e.createDynamicsCompressor(),A=e.createWaveShaper(),g=e.createAnalyser(),q=new Float32Array(1024);for(let h=0;h<1024;h++)q[h]=.9*Math.tanh(2*(h/511.5-1));A.curve=q,d.threshold.value=-18,d.ratio.value=4,d.attack.value=.003,d.release.value=.2,r.delayTime.value=s.delayTime.value=t,i.connect(o),i.connect(u).connect(r).connect(s).connect(c).connect(r),r.connect(f,0,0),s.connect(f,0,1),f.connect(o),o.connect(d).connect(A).connect(g).connect(e.destination),g.fftSize=1024;const w=new Uint8Array(g.frequencyBinCount),v=new Float32Array(g.fftSize),y={bass:0,mid:0,high:0,rms:0};let R=0;const M=(h,p)=>{const b=e.sampleRate/g.fftSize,m=Math.round(h/b),k=Math.max(m+1,Math.round(p/b));let B=0;for(let T=m;T<k;T++)B+=w[T];return B/(k-m)/255};return{input:i,analyser:g,bands:()=>{g.getByteFrequencyData(w),g.getFloatTimeDomainData(v);let h=0;for(const m of v)h+=m*m;const p={bass:M(20,250),mid:M(250,2e3),high:M(2e3,1e4),rms:Math.min(1,Math.sqrt(h/v.length)*2)},b=Math.max(0,e.currentTime-R);R=e.currentTime;for(const m in y)y[m]=p[m]+(y[m]-p[m])*Math.exp(-b/(p[m]>y[m]?.05:.25));return{...y}}}}const env=(e,t,n,l,a)=>{const i=e.createGain();return i.gain.setValueAtTime(0,t),i.gain.linearRampToValueAtTime(a,t+n),i.gain.exponentialRampToValueAtTime(1e-4,t+n+l),i};function fm(e,t,n,l,a=.4,{ratio:i=2,index:o=3,vol:u=.3}={}){const c=e.createOscillator(),r=e.createOscillator(),s=e.createGain(),f=env(e,n,.005,a,u);c.frequency.value=l,r.frequency.value=l*i,s.gain.setValueAtTime(l*o,n),s.gain.exponentialRampToValueAtTime(l*o*.05+.001,n+a),r.connect(s).connect(c.frequency),c.connect(f).connect(t);for(const d of[c,r])d.start(n),d.stop(n+a+.05)}function sub(e,t,n,l,a=.3,{cutoff:i=1800,q:o=6,vol:u=.25,type:c="sawtooth"}={}){const r=e.createOscillator(),s=e.createBiquadFilter(),f=env(e,n,.005,a,u);r.type=c,r.frequency.value=l,s.type="lowpass",s.Q.value=o,s.frequency.setValueAtTime(i,n),s.frequency.exponentialRampToValueAtTime(Math.max(60,l),n+a),r.connect(s).connect(f).connect(t),r.start(n),r.stop(n+a+.05)}function ksBuffer(e,t,n=1,l=1,a=.996){const i=Math.max(2,Math.round(e/t)),o=new Float32Array(Math.ceil(e*n)),u=srng(l);for(let c=0;c<i&&c<o.length;c++)o[c]=u()*2-1;for(let c=i;c<o.length;c++)o[c]=a*.5*(o[c-i]+o[c-i+1]);return o}function pluck(e,t,n,l,a=1,{vol:i=.4,seed:o=1,damp:u=.996}={}){const c=e.createBuffer(1,Math.ceil(e.sampleRate*a),e.sampleRate),r=e.createBufferSource(),s=e.createGain();c.copyToChannel(ksBuffer(e.sampleRate,l,a,o,u),0),r.buffer=c,s.gain.value=i,r.connect(s).connect(t),r.start(n)}const seq=({bpm:e=120,div:t=4,seed:n=1}={},l)=>(a,i,o,u,c=0)=>{const r=60/e/t;for(let s=Math.max(0,Math.ceil(o/r-1e-9));s*r<u;s++)l(a,i,c+s*r,s,srng(n^Math.imul(s+1,2654435761)))};function startSynth(e,{target:t=document,ahead:n=.2,bus:l}={}){const a={ctx:null,bus:null,bands:()=>({bass:0,mid:0,high:0,rms:0})},i=()=>{if(a.ctx)return void a.ctx.resume();const o=a.ctx=new AudioContext,u=a.bus=synthBus(o,l),c=o.currentTime+.05;let r=0;a.bands=u.bands;const s=()=>{const f=o.currentTime-c+n;f>r&&(e(o,u.input,r,f,c),r=f)};s(),setInterval(s,50)};for(const o of["pointerdown","keydown"])t.addEventListener(o,i);return a}const registerAudioProbe=(e,t)=>{window.__demopartyAudioProbe=async n=>e(n,synthBus(n,t).input,0,n.length/n.sampleRate,0)};export{mtof,synthBus,fm,sub,ksBuffer,pluck,seq,startSynth,registerAudioProbe};
+const clamp01=t=>t<0?0:t>1?1:t,lerp=(t,n,c)=>t+(n-t)*c,smooth=t=>(t=clamp01(t),t*t*(3-2*t)),quintic=t=>(t=clamp01(t),t*t*t*(t*(t*6-15)+10)),cubicInOut=t=>(t=clamp01(t),t<.5?4*t*t*t:1-(-2*t+2)**3/2),expoOut=t=>(t=clamp01(t),t===1?1:1-2**(-10*t)),backOut=(t,n=1.70158)=>(t=clamp01(t)-1,1+t*t*((n+1)*t+n)),elasticOut=t=>(t=clamp01(t),t===0||t===1?t:2**(-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1),beat=(t,n,c,e=smooth)=>n===c?t>=c?1:0:e((t-n)/(c-n)),CUTS=[0,5,10,15,20],act=(t,n=CUTS)=>{let c=0;for(;c<n.length-2&&t>=n[c+1];)c++;return{i:c,p:clamp01((t-n[c])/(n[c+1]-n[c]))}},acts=(t,n=CUTS,c=1)=>{const e=o=>o===0?1:o===n.length-1?0:smooth((t-n[o])/c+.5);return n.slice(0,-1).map((o,s)=>e(s)-e(s+1))},storyClock=({reduce:t=.2,cuts:n=CUTS}={})=>{const c=matchMedia("(prefers-reduced-motion: reduce)");let e=0,o=-1;return s=>{const r=c.matches;return e+=o<0?0:Math.min((s-o)/1e3,.5)*(r?t:1),o=s,{t:e,reduced:r,...act(e,n)}}};export{clamp01,lerp,smooth,quintic,cubicInOut,expoOut,backOut,elasticOut,beat,CUTS,act,acts,storyClock};
+
+// ---- Tube retraction: maze flow network, pressure solve, flux-gated tube width ----
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+const CREAM='#f7e7a1',IND='#22305a',LIME='#9acd32',TOM='#e8473a';
+let sd=20261210;
+const rnd=()=>{sd=sd+0x6D2B79F5|0;let q=Math.imul(sd^sd>>>15,1|sd);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296};
+
+// maze: 17 x 9 nodes, perfect maze from a randomised walk, plus 36 loops
+const GW=17,GH=9,NN=GW*GH,SRC=4*GW,SNK=4*GW+16;
+const EAL=[],EBL=[],ADJ=[];for(let i=0;i<NN;i++)ADJ.push([]);
+const addE=(a,b)=>{const e=EAL.length;EAL.push(a);EBL.push(b);ADJ[a].push(e);ADJ[b].push(e)};
+const NB=i=>{const r=i/GW|0,c=i%GW,o=[];if(c>0)o.push(i-1);if(c<GW-1)o.push(i+1);if(r>0)o.push(i-GW);if(r<GH-1)o.push(i+GW);return o};
+const vis=new Uint8Array(NN),stk=[0];vis[0]=1;
+while(stk.length){const cur=stk[stk.length-1],nb=NB(cur).filter(j=>!vis[j]);if(!nb.length){stk.pop();continue}const nx=nb[rnd()*nb.length|0];vis[nx]=1;addE(cur,nx);stk.push(nx)}
+const has=new Set();for(let e=0;e<EAL.length;e++)has.add(Math.min(EAL[e],EBL[e])*NN+Math.max(EAL[e],EBL[e]));
+const cand=[];for(let i=0;i<NN;i++)for(const j of NB(i))if(j>i&&!has.has(i*NN+j))cand.push([i,j]);
+for(let k=0;k<36&&cand.length;k++){const [a,b]=cand.splice(rnd()*cand.length|0,1)[0];addE(a,b)}
+const NE=EAL.length;
+
+// hop distance from the left node
+const DIST=new Float64Array(NN).fill(1e9);DIST[SRC]=0;
+{const q=[SRC];for(let h=0;h<q.length;h++){const i=q[h];for(const e of ADJ[i]){const j=EAL[e]===i?EBL[e]:EAL[e];if(DIST[j]>DIST[i]+1){DIST[j]=DIST[i]+1;q.push(j)}}}}
+
+// 8% margins on a 1280 x 720 frame
+const PX=new Float64Array(NN),PY=new Float64Array(NN),SX=new Float64Array(NN),SY=new Float64Array(NN);
+for(let i=0;i<NN;i++){PX[i]=102.4+(i%GW)*67.2;PY[i]=57.6+((i/GW)|0)*75.6}
+
+// tube state: conductance D, per-edge decay DEC, normalised flux QN, node pressure PP
+const D=new Float64Array(NE).fill(0.9),DEC=new Float64Array(NE),QN=new Float64Array(NE),PP=new Float64Array(NN);
+for(let e=0;e<NE;e++)DEC[e]=0.22+0.28*rnd();
+PP[SRC]=1;
+
+// contraction bands: one every 2 s, front moves 1.15 hops/s, fades after 6 s, gone by 13 s
+const bandSum=(dm,t)=>{let s=0;for(let k=0;k<11;k++){const a=t-2*k;if(a<0||a>13)continue;const amp=a<6?1:1-(a-6)/7;const f=1.15*a,z=(dm-f)/0.75;s+=amp*Math.exp(-z*z*0.5)}return s>1?1:s};
+
+// one sim step: Gauss-Seidel pressure solve, then conductance grows with flux and decays
+const step=(dt,t)=>{
+  for(let it=0;it<70;it++)for(let i=0;i<NN;i++){
+    if(i===SRC||i===SNK)continue;
+    let s=0,w=0;
+    for(const e of ADJ[i]){const d=D[e];if(d<=0.02)continue;const j=EAL[e]===i?EBL[e]:EAL[e];s+=d*PP[j];w+=d}
+    if(w>1e-9)PP[i]=s/w;
+  }
+  let I=0;
+  for(let e=0;e<NE;e++)QN[e]=D[e]>0.02?D[e]*Math.abs(PP[EAL[e]]-PP[EBL[e]]):0;
+  for(const e of ADJ[SRC])I+=QN[e];
+  const inv=I>1e-9?1/I:0;
+  for(let e=0;e<NE;e++){
+    const q=QN[e]*inv;QN[e]=q;
+    if(dt>0){const bE=bandSum((DIST[EAL[e]]+DIST[EBL[e]])/2,t);D[e]=Math.min(4,Math.max(0,D[e]+dt*(1.2*Math.pow(q,1.3)+0.5*bE*q-DEC[e]*D[e])))}
+  }
+};
+
+// audio: plucks on each band front, soft 1:2 sine pair under them
+const tone=(ctx,out,t,f,d,v)=>{for(const m of[1,2]){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/m,t+0.3);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+0.05)}};
+const PITCH=[62,69,66,62];
+const play=seq({bpm:120,div:1,seed:7},(ctx,out,t,i)=>{if(i%4)return;const k=i/4|0;pluck(ctx,out,t,mtof(PITCH[k%4]),1.6,{vol:0.35,seed:k+1});tone(ctx,out,t,mtof(50),2.2,0.07)});
+registerAudioProbe(play);
+let off=null,NOW=0;
+for(const ev of['pointerdown','keydown'])document.addEventListener(ev,()=>{if(off===null)off=NOW});
+startSynth((ctx,out,t0,t1,base)=>play(ctx,out,t0+off,t1+off,base-off));
+
+// render loop on story time
+const clk=storyClock();let lastT=0,simT=0,inited=false;
+const frame=ms=>{
+  const {t}=clk(ms),dt=Math.max(0,t-lastT);lastT=t;NOW=t;
+  for(let n=0;simT+0.05<=t+1e-9&&n<12;n++){simT+=0.05;step(0.05,simT)}
+  const z=1+0.2*(beat(t,10,12.5)-beat(t,15,18));
+  for(let i=0;i<NN;i++){SX[i]=640+(PX[i]-640)*z;SY[i]=360+(PY[i]-360)*z}
+  // accumulation: fade the previous frame back toward cream, so retracted tubes leave faint traces
+  cx.globalAlpha=inited?1-Math.exp(-0.3*dt):1;inited=true;
+  cx.fillStyle=CREAM;cx.fillRect(0,0,1280,720);
+  cx.lineCap='round';
+  for(let e=0;e<NE;e++){
+    const d=D[e];if(d<=0.02)continue;
+    const a=EAL[e],b=EBL[e],x0=SX[a],y0=SY[a],x1=SX[b],y1=SY[b];
+    const thin=d<0.2;
+    const w=(thin?0.9:0.9+9.5*Math.min(1,d/3.2))*z;
+    cx.strokeStyle=IND;cx.globalAlpha=thin?0.4:1;cx.lineWidth=w;
+    cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();
+    const bl=bandSum((DIST[a]+DIST[b])/2,t);
+    if(bl>0.03){cx.strokeStyle=LIME;cx.globalAlpha=bl*0.95;cx.lineWidth=Math.max(1,w*0.5);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke()}
+  }
+  cx.globalAlpha=1;cx.fillStyle=TOM;
+  for(const i of[SRC,SNK]){cx.beginPath();cx.arc(SX[i],SY[i],8*z,0,6.283185);cx.fill()}
+  requestAnimationFrame(frame);
+};
+cx.fillStyle=CREAM;cx.fillRect(0,0,1280,720);
+for(let r=0;r<5;r++)step(0,0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

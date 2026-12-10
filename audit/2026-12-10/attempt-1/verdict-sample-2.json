@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 13,
+    "ambition": 14,
+    "craft": 12,
+    "distinctness": 12,
+    "polish": 5
+  },
+  "total": 56,
+  "evidence": {
+    "mechanism": "shot-02s: cream ground with navy maze walls and a faint lime band on the left corridors; shot-08s: lime edges on some tubes but few thick bars yet; by shot-20s a dark slate wash covers the maze and the two red nodes are lit.",
+    "ambition": "shot-08s: lime glow around both tomato nodes and lime tube edges over navy walls, plus a fading trail layer; shot-20s: slate accumulation layer and cream holes show a second rendering pass beyond flat tubes.",
+    "craft": "shot-02s: crisp navy walls on cream with clean joins at corridor corners; shot-20s: the slate wash flattens the maze and the cream holes read as blotches against the palette.",
+    "distinctness": "shot-02s: navy maze on cream with lime bands, a tube network not seen in the last seven nights; shot-20s: the slate and cream wash is close in value to the apricot sand grid of 2026-11-26.",
+    "polish": "shot-02s: maze fills the frame inside the margin with nodes at corridor ends; shot-20s: the frame resolves into a dark wash, so the end state reads muddy and the single lit route is not clear."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Median shows vivid vermilion fronts spreading across apricot grains at shot-08s; tonight at shot-20s is a dark slate wash over the maze with cream holes, which reads muddier at a party.",
+  "calibration_anchors_used": ["anchor-03", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Remove the dark slate accumulation wash by shot-20s. Keep the fading trails as thin navy traces over the cream ground so the maze stays legible and the lit route between the two tomato nodes stands out.", "expected_gain": 5 },
+    { "rank": 2, "change": "Make the thickening visible between frames: at shot-02s draw all tubes at one medium width, and at shot-08s swell the busy corridors into thick lime bars while dead-end branches thin to hairlines.", "expected_gain": 4 },
+    { "rank": 3, "change": "Drop the on-screen title line that states RETRACT TO SHORTEST ROUTE and let the single thick lime route joining the two nodes at shot-20s carry the concept.", "expected_gain": 3 }
+  ]
+}

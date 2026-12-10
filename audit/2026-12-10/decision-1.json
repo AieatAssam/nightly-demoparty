@@ -1,0 +1,34 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 59,
+  "reason": "Attempt 1: scored 59, below 72. Retrying (2/3).",
+  "feedback": {
+    "gate_failures": [],
+    "critique": [
+      {
+        "rank": 1,
+        "change": "Stop the accumulation trails from fading to an indigo slab: fade history back to the cream ground so the 20s frame keeps cream corridors and does not overflow the maze edge.",
+        "expected_gain": 6
+      },
+      {
+        "rank": 2,
+        "change": "Make the thinning readable: at shot-08s hairline the dead-end walls clearly, and at shot-20s leave one lime-lit route between the two red nodes with every other corridor faded to hairline.",
+        "expected_gain": 5
+      },
+      {
+        "rank": 3,
+        "change": "Remove the blurred shadow halo under the maze at shot-08s and shot-20s so the lime bands are the only tone change and the tube widths read as the mechanism at thumbnail size.",
+        "expected_gain": 3
+      }
+    ],
+    "build_failed": false
+  }
+}

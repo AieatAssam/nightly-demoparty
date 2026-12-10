@@ -1,0 +1,38 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 13,
+    "craft": 12,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 61,
+  "evidence": {
+    "mechanism": "shot-08s: dead-end branches have thinned to grey hairlines while busy corridors swell to thick navy bars; by shot-20s the thick routes dominate, but several side branches stay thick, so the single-route end state is only partial.",
+    "ambition": "shot-20s: a khaki perspective wash of ghost slabs sits behind the maze and the lime bands are dashed overlays inside navy tubes; that is two layers plus a camera push, with no real material or lighting.",
+    "craft": "shot-02s: cream ground with navy tubes and grey ghost tubes, clean edges; but the shot-20s background wash reads muddy and the lime bands overlap the navy corridors untidily, with a tiny caption bottom-left.",
+    "distinctness": "shot-08s: a navy and lime maze on cream shares no idea, palette or grid with the recent sand grid, coral, dendrite, pleat or tiling pieces; the cream ground and lime bands edge toward the palette gate.",
+    "polish": "shot-02s: a composed maze filling the frame; by shot-20s the layout has developed, but the route between the two red nodes is not a single lit line and the wash behind it reads as an unfinished overlay."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s shows crisp navy maze tubes on cream with lime bands; the median's apricot sand grid reads muddier at thumbnail scale, so tonight's width changes read clearer head-to-head.",
+  "calibration_anchors_used": ["anchor-03", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "At shot-20s, retract the thick side branches in the lower-left and right columns to zero width so the surviving route between the two red nodes is the only navy bar, as the brief claims.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 2,
+      "change": "Remove or flatten the khaki perspective wash behind the maze at shot-20s so the background stops muddying the cream ground and the tubes stand out.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Drop the small bottom-left caption 'tube retraction · two oatmeal spots' and draw the lime bands as solid moving bands instead of dashed overlays, so the visuals carry the concept.",
+      "expected_gain": 2
+    }
+  ]
+}

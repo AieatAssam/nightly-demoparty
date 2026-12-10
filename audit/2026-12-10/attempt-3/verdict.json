@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 11,
+    "craft": 12,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 58,
+  "evidence": {
+    "mechanism": "shot-08s: several maze corridors swell to thick indigo bars while dead-end branches thin to grey hairlines; by shot-20s lime bands still cross the bottom row and left column, so one route is not yet isolated.",
+    "ambition": "shot-02s: one flat maze of indigo tubes on a cream ground with lime bands and two red nodes; shot-20s adds a grey wash and ghosted background shapes, but the bytes buy essentially one tube layer plus trails.",
+    "craft": "shot-08s: clean indigo and lime tubes with rounded joins on cream and no shimmer; by shot-20s the grey-olive background wash muddies the ground and tube ends taper unevenly near the right-hand node.",
+    "distinctness": "shot-08s: indigo maze tubes with lime contraction bands are a network-graph idea absent from the last seven nights; the cream ground sits close to the coral and Penrose palettes, so distinctness is only partial.",
+    "polish": "shot-02s: the maze fills the frame inside an even margin and reads as composed; by shot-20s the thick route has not yet isolated, and the small caption at bottom-left is the only text."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s beats the median strip: tonight shows swelling indigo tubes and lime bands across a maze, while the 2026-11-26 median is a plain apricot sand fill with little structure at 8s.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-05",
+    "anchor-06",
+    "anchor-10"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "At shot-20s thin the remaining bottom-row and left-column corridors to hairlines so only one indigo route joins the two red nodes, as the brief claims, instead of leaving many thick corridors.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Remove the grey-olive wash and ghosted background shapes at shot-20s; keep the cream ground flat so the lime bands and accumulated tube traces read cleanly.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Add a highlight or shading pass along the thick tubes at shot-08s so the swelling reads as material rather than one flat indigo fill layer.",
+      "expected_gain": 3
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 11,
+    "craft": 12,
+    "distinctness": 12,
+    "polish": 5
+  },
+  "total": 55,
+  "evidence": {
+    "mechanism": "shot-08s: thick indigo corridors and lime bands sit beside faded hairline dead ends on cream; by shot-20s several thick routes remain on the left and bottom, not one joined route.",
+    "ambition": "shot-08s: one flat tube-mesh layer with stroke-width variation and lime band strokes; shot-20s adds a grey perspective wash behind the maze, the only second rendering idea visible.",
+    "craft": "shot-02s: clean rounded indigo tubes and lime bands on a cream ground, with a small caption in the bottom-left corner; shot-20s: the grey wash muddies the cream ground.",
+    "distinctness": "shot-02s: indigo maze tubes on cream with two tomato nodes; no recent night uses a maze or tube network, though the cream ground sits close to the risky palette.",
+    "polish": "shot-20s: the route does not resolve to one joined path, and the pale grey wash over the frame makes the end state muddier than the clean 2s start."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Head-to-head: tonight's cream ground with crisp indigo tubes and lime bands reads more clearly than the median's apricot sand grid, whose orange diamond blurs into its umber scars.",
+  "calibration_anchors_used": ["anchor-03", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Make shot-20s resolve to one route: delete every side tube except the thick path between the two tomato nodes, so the end frame shows the single surviving route the brief promises.", "expected_gain": 6 },
+    { "rank": 2, "change": "Add a second rendering idea that shows material: shade the thick corridors with a highlight and depth falloff at shot-08s, instead of flat strokes, so the flux reads as tube volume.", "expected_gain": 4 },
+    { "rank": 3, "change": "Remove the grey perspective wash at shot-20s and keep the cream ground clean, and move the bottom-left caption into a clear margin or drop it so the text does not compete with the maze.", "expected_gain": 3 }
+  ]
+}

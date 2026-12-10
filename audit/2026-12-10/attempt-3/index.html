@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Tube Retraction Between Two Oatmeal Spots</title>
+<style>html,body{margin:0;height:100%;background:#f7e7a1;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#t{position:fixed;left:14px;bottom:8px;font:12px Georgia,serif;color:#22305a;opacity:.7}</style></head>
+<body><canvas id="c"></canvas><div id="t">tube retraction &middot; two oatmeal spots</div>
+<script type="module">
+const mulberry32=s=>()=>{s=s+1831565813|0;let t=Math.imul(s^s>>>15,1|s);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296};
+const srng=mulberry32,mtof=e=>440*2**((e-69)/12);function synthBus(e,{delay:t=.3,feedback:n=.35,wet:l=.25}={}){const a=h=>{const p=e.createGain();return p.gain.value=h,p},i=a(1),o=a(1),u=a(l),c=a(n),r=e.createDelay(2),s=e.createDelay(2),f=e.createChannelMerger(2),d=e.createDynamicsCompressor(),A=e.createWaveShaper(),g=e.createAnalyser(),q=new Float32Array(1024);for(let h=0;h<1024;h++)q[h]=.9*Math.tanh(2*(h/511.5-1));A.curve=q,d.threshold.value=-18,d.ratio.value=4,d.attack.value=.003,d.release.value=.2,r.delayTime.value=s.delayTime.value=t,i.connect(o),i.connect(u).connect(r).connect(s).connect(c).connect(r),r.connect(f,0,0),s.connect(f,0,1),f.connect(o),o.connect(d).connect(A).connect(g).connect(e.destination),g.fftSize=1024;return{input:i}}const env=(e,t,n,l,a)=>{const i=e.createGain();return i.gain.setValueAtTime(0,t),i.gain.linearRampToValueAtTime(a,t+n),i.gain.exponentialRampToValueAtTime(1e-4,t+n+l),i};function sub(e,t,n,l,a=.3,{cutoff:i=1800,q:o=6,vol:u=.25,type:c="sawtooth"}={}){const r=e.createOscillator(),s=e.createBiquadFilter(),f=env(e,n,.005,a,u);r.type=c,r.frequency.value=l,s.type="lowpass",s.Q.value=o,s.frequency.setValueAtTime(i,n),s.frequency.exponentialRampToValueAtTime(Math.max(60,l),n+a),r.connect(s).connect(f).connect(t),r.start(n),r.stop(n+a+.05)}function ksBuffer(e,t,n=1,l=1,a=.996){const i=Math.max(2,Math.round(e/t)),o=new Float32Array(Math.ceil(e*n)),u=srng(l);for(let c=0;c<i&&c<o.length;c++)o[c]=u()*2-1;for(let c=i;c<o.length;c++)o[c]=a*.5*(o[c-i]+o[c-i+1]);return o}function pluck(e,t,n,l,a=1,{vol:i=.4,seed:o=1,damp:u=.996}={}){const c=e.createBuffer(1,Math.ceil(e.sampleRate*a),e.sampleRate),r=e.createBufferSource(),s=e.createGain();c.copyToChannel(ksBuffer(e.sampleRate,l,a,o,u),0),r.buffer=c,s.gain.value=i,r.connect(s).connect(t),r.start(n)}const seq=({bpm:e=120,div:t=4,seed:n=1}={},l)=>(a,i,o,u,c=0)=>{const r=60/e/t;for(let s=Math.max(0,Math.ceil(o/r-1e-9));s*r<u;s++)l(a,i,c+s*r,s,srng(n^Math.imul(s+1,2654435761)))};function startSynth(e,{target:t=document,ahead:n=.2,bus:l}={}){const a={ctx:null},i=()=>{if(a.ctx)return void a.ctx.resume();const o=a.ctx=new AudioContext,u=synthBus(o,l),c=o.currentTime+.05;let r=0;const s=()=>{const f=o.currentTime-c+n;f>r&&(e(o,u.input,r,f,c),r=f)};s(),setInterval(s,50)};for(const o of["pointerdown","keydown"])t.addEventListener(o,i);return a}const registerAudioProbe=(e,t)=>{window.__demopartyAudioProbe=async n=>e(n,synthBus(n,t).input,0,n.length/n.sampleRate,0)};
+
+// ---- sound: one pluck per contraction band (every 2 s), D A F# + soft 1:2 sine pair
+const NOTES=[62,69,66,74,69,62,66,57];
+const play=seq({bpm:120,div:.25,seed:7},(ctx,out,t,s)=>{
+ pluck(ctx,out,t,mtof(NOTES[s%8]),1.8,{vol:.5,seed:s+1});
+ pluck(ctx,out,t+.25,mtof(NOTES[(s+3)%8]+12),1.2,{vol:.22,seed:s+9});
+ sub(ctx,out,t,mtof(38),1.9,{type:"sine",vol:.12,cutoff:400,q:1});
+ sub(ctx,out,t,mtof(50),1.9,{type:"sine",vol:.06,cutoff:600,q:1});
+});
+startSynth(play);registerAudioProbe(play);
+
+// ---- maze (seeded perfect maze = tree of tubes)
+const C=21,R=11,N=C*R,rnd=mulberry32(20261210);
+const adj=Array.from({length:N},()=>[]),seen=new Uint8Array(N),st=[0];seen[0]=1;
+const E=[];
+while(st.length){const c=st[st.length-1],x=c%C,y=c/C|0,nb=[];
+ if(x>0&&!seen[c-1])nb.push(c-1);if(x<C-1&&!seen[c+1])nb.push(c+1);
+ if(y>0&&!seen[c-C])nb.push(c-C);if(y<R-1&&!seen[c+C])nb.push(c+C);
+ if(!nb.length){st.pop();continue}const n=nb[rnd()*nb.length|0];seen[n]=1;adj[c].push(n);adj[n].push(c);E.push([c,n]);st.push(n)}
+const S=((R>>1)*C),T=S+C-1;
+// distance from source along tubes
+const D=new Int32Array(N).fill(-1),par=new Int32Array(N).fill(-1),q=[S];D[S]=0;
+for(let i=0;i<q.length;i++){const c=q[i];for(const n of adj[c])if(D[n]<0){D[n]=D[c]+1;par[n]=c;q.push(n)}}
+const onP=new Uint8Array(N);for(let c=T;c>=0;c=par[c])onP[c]=1;
+// leaf pruning order = retraction time
+const deg=adj.map(a=>a.length),it=new Int32Array(N).fill(1e9);let lv=[],k=0;
+for(let i=0;i<N;i++)if(deg[i]==1&&!onP[i])lv.push(i);
+while(lv.length){const nx=[];for(const c of lv){it[c]=k;for(const n of adj[c])if(it[n]>=1e9&&!onP[n]&&--deg[n]==1)nx.push(n)}lv=nx;k++}
+const maxIt=k,maxD=Math.max(...D);
+const ED=E.map(([a,b])=>{const ch=D[a]>D[b]?a:b,o=ch==a?b:a;return{a:o,b:ch,p:onP[a]&&onP[b],r:onP[ch]?1e9:2.5+12.5*Math.pow(it[ch]/maxIt,.8)}});
+
+// ---- render
+const cv=document.getElementById('c'),g=cv.getContext('2d'),acc=document.createElement('canvas'),ag=acc.getContext('2d');
+let W,H,cell,ox,oy;
+const rs=()=>{W=cv.width=acc.width=innerWidth;H=cv.height=acc.height=innerHeight;cell=Math.min(W*.84/(C-1),H*.84/(R-1));ox=(W-cell*(C-1))/2;oy=(H-cell*(R-1))/2;ag.fillStyle='#f7e7a1';ag.fillRect(0,0,W,H)};
+rs();addEventListener('resize',rs);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+const px=c=>ox+(c%C)*cell,py=c=>oy+(c/C|0)*cell;
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const SP=maxD/9; // band speed: crosses tree in 9 s
+function width(e,t){
+ const w0=cell*.2;let w;
+ if(e.p)w=w0*(1+1.4*sm((t-3)/9));
+ else w=w0*sm((e.r-t)/3)*(1-.35*sm(t/6));
+ return w;
+}
+function frame(){
+ const t=(performance.now()-t0)/1000*(red?.2:1);
+ // camera: push in 10-15, pull back 15-20
+ const z=1+.38*sm((t-10)/3)-.38*sm((t-15)/3.5);
+ const cx=W/2,cy=H/2;
+ // accumulation of tube history (ghosts of retracted branches)
+ ag.setTransform(z,0,0,z,cx-cx*z,cy-cy*z);ag.globalAlpha=.035;ag.strokeStyle='#22305a';ag.lineCap='round';
+ for(const e of ED){const w=width(e,t);if(w<.3)continue;ag.lineWidth=w*1.3;ag.beginPath();ag.moveTo(px(e.a),py(e.a));ag.lineTo(px(e.b),py(e.b));ag.stroke()}
+ ag.globalAlpha=1;ag.setTransform(1,0,0,1,0,0);
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#f7e7a1';g.fillRect(0,0,W,H);
+ g.globalAlpha=.45;g.drawImage(acc,0,0);g.globalAlpha=1;
+ g.setTransform(z,0,0,z,cx-cx*z,cy-cy*z);g.lineCap='round';
+ const fronts=[];for(let b=Math.floor(t/2);b>=0&&b>Math.floor(t/2)-6;b--)fronts.push((t-2*b+1)*SP);
+ for(const e of ED){let w=width(e,t);if(w<.3)continue;
+  const x1=px(e.a),y1=py(e.a),x2=px(e.b),y2=py(e.b),da=D[e.a];
+  // peristaltic contraction wave along tube distance
+  const n=4;for(let i=0;i<n;i++){const u0=i/n,u1=(i+1)/n,d=da+(u0+u1)/2;
+   const pul=1+.45*Math.sin(d*1.3-t*5);g.lineWidth=w*pul;g.strokeStyle='#22305a';
+   g.beginPath();g.moveTo(x1+(x2-x1)*u0,y1+(y2-y1)*u0);g.lineTo(x1+(x2-x1)*u1,y1+(y2-y1)*u1);g.stroke()}
+  // lime contraction bands
+  for(const f of fronts){const lo=Math.max(da,f-1.2),hi=Math.min(da+1,f+.2);if(hi<=lo)continue;
+   g.strokeStyle='#9acd32';g.lineWidth=w*(e.p?.75:.6)+1;g.beginPath();g.moveTo(x1+(x2-x1)*(lo-da),y1+(y2-y1)*(lo-da));g.lineTo(x1+(x2-x1)*(hi-da),y1+(y2-y1)*(hi-da));g.stroke()}
+  if(e.p&&t>9){g.strokeStyle='#9acd32';g.globalAlpha=sm((t-9)/4)*.8;g.lineWidth=Math.max(1,w*.18);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.globalAlpha=1}
+ }
+ for(const c of[S,T]){const r=cell*(.42+.06*Math.sin(t*3+(c==T?2:0)));g.fillStyle='#e8473a';g.beginPath();g.arc(px(c),py(c),r,0,7);g.fill();g.fillStyle='#f7e7a1';g.globalAlpha=.6;g.beginPath();g.arc(px(c)-r*.3,py(c)-r*.3,r*.3,0,7);g.fill();g.globalAlpha=1}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

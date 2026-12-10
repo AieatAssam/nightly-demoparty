@@ -1,0 +1,516 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-10/attempt-1/index.html",
+      "compo": "audiovisual",
+      "byte_size": 11807,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 983.628,
+        "t8": 1100.6887,
+        "t20": 6520.3491,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.6835,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 94.8225,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.8,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.057798,
+        "peak": 0.399561,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "5468505850687468",
+          "t8": "4464504054605460",
+          "t20": "ccecdcccccecd4fc"
+        },
+        "color_histogram": [
+          0.000203,
+          0.146811,
+          0.000003,
+          0,
+          0.000003,
+          0.048719,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000005,
+          0,
+          0,
+          0.000004,
+          0.008861,
+          0.000002,
+          0,
+          0.00263,
+          0.003256,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000001,
+          0.000006,
+          0,
+          0,
+          0.000017,
+          0.000012,
+          0,
+          0,
+          0.003364,
+          0.000565,
+          0.000001,
+          0,
+          0.006702,
+          0.000023,
+          0,
+          0,
+          0.000008,
+          0,
+          0,
+          0,
+          0.001169,
+          0.000003,
+          0,
+          0,
+          0.00009,
+          0.000031,
+          0,
+          0,
+          0,
+          0.000199,
+          0.777312,
+          0
+        ],
+        "min_hamming_distance": 18,
+        "min_histogram_distance": 0.854898,
+        "closest_date": "2026-11-23",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 2.3852,
+        "reduced_motion": 0.0585,
+        "ratio": 0.0245
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-10/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-10/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-10/attempt-1/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 15,
+        "ambition": 14,
+        "craft": 12,
+        "distinctness": 13,
+        "polish": 5
+      },
+      "total": 59,
+      "evidence": {
+        "mechanism": "shot-08s: lime edge bands sit on the navy tube walls and some side corridors look thicker than at shot-02s; by shot-20s the dark indigo mass hides which corridors survive, so the retraction is hard to read.",
+        "ambition": "shot-08s: lime-edged tubes, lime glows at both red nodes and a dark shadow layer under the maze; by shot-20s accumulation trails add a stacked layer. Modest layer count for the bytes used.",
+        "craft": "shot-20s: a dark indigo rectangle bleeds past the maze edge and the cream corridors are cut into blocks; shot-02s hairline navy walls are crisp, but the 20s shadow artefacts lower craft.",
+        "distinctness": "shot-02s: cream ground with navy maze walls and lime bands, a palette and tube layout not seen in the recent strip; shot-08s lime edges partly echo the 2026-12-09 grain boundary reading.",
+        "polish": "shot-20s: the frame does not resolve; the maze is swallowed by a dark slab and the route is not isolated, while shot-02s is already composed with a centred maze and clear margins."
+      },
+      "pairwise_beats_median": false,
+      "pairwise_median_ref": "2026-11-26",
+      "pairwise_justification": "shot-20s: a dark indigo slab overflows the maze and hides the route, while the 2026-11-26 median's centred apricot fronts with vermilion flashes read as one finished frame at shot-08s.",
+      "calibration_anchors_used": [
+        "anchor-03",
+        "anchor-05",
+        "anchor-06",
+        "anchor-10"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Stop the accumulation trails from fading to an indigo slab: fade history back to the cream ground so the 20s frame keeps cream corridors and does not overflow the maze edge.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 2,
+          "change": "Make the thinning readable: at shot-08s hairline the dead-end walls clearly, and at shot-20s leave one lime-lit route between the two red nodes with every other corridor faded to hairline.",
+          "expected_gain": 5
+        },
+        {
+          "rank": 3,
+          "change": "Remove the blurred shadow halo under the maze at shot-08s and shot-20s so the lime bands are the only tone change and the tube widths read as the mechanism at thumbnail size.",
+          "expected_gain": 3
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-10/attempt-2/index.html",
+      "compo": "audiovisual",
+      "byte_size": 10303,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 1943.3564,
+        "t8": 1717.1094,
+        "t20": 3550.5685,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.6474,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 56.8094,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.8,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.085652,
+        "peak": 0.345234,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "e8a8ea9cdab4b2ae",
+          "t8": "e8a8aa9c9eb0b2ae",
+          "t20": "cb4c6a1e9cceaaac"
+        },
+        "color_histogram": [
+          0.000177,
+          0.044988,
+          0,
+          0,
+          0.000002,
+          0.03066,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000007,
+          0,
+          0,
+          0.000316,
+          0.049311,
+          0,
+          0,
+          0.003366,
+          0.019389,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000001,
+          0.000004,
+          0,
+          0,
+          0,
+          0.000027,
+          0,
+          0,
+          0.006952,
+          0.065931,
+          0.01424,
+          0,
+          0.000824,
+          0.001929,
+          0,
+          0,
+          0.000005,
+          0,
+          0,
+          0,
+          0.00063,
+          0.001084,
+          0,
+          0,
+          0,
+          0.000006,
+          0.000116,
+          0,
+          0,
+          0.000089,
+          0.759944,
+          0
+        ],
+        "min_hamming_distance": 20,
+        "min_histogram_distance": 0.840544,
+        "closest_date": "2026-11-27",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.6188,
+        "reduced_motion": 0.1122,
+        "ratio": 0.1812
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-10/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-10/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-10/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.647 is below 0.8: the piece looks static",
+          "measured": 0.6474,
+          "threshold": 0.8
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-10/attempt-3/index.html",
+      "compo": "audiovisual",
+      "byte_size": 7743,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 3475.4946,
+        "t8": 3563.1425,
+        "t20": 3351.9897,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 7.1664,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 47.4617,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.8,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.079045,
+        "peak": 0.475299,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "ca9696d2daf692ba",
+          "t8": "aeb6a6d21ab690b2",
+          "t20": "aed697131a361cd4"
+        },
+        "color_histogram": [
+          0,
+          0.104721,
+          0,
+          0,
+          0,
+          0.002941,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000015,
+          0,
+          0,
+          0,
+          0.008873,
+          0,
+          0,
+          0.000303,
+          0.001031,
+          0.000001,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000011,
+          0,
+          0,
+          0,
+          0.005209,
+          0,
+          0,
+          0.004855,
+          0.189251,
+          0.008424,
+          0,
+          0.002475,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.002951,
+          0.000115,
+          0,
+          0,
+          0,
+          0.00053,
+          0.002716,
+          0,
+          0,
+          0.000046,
+          0.665533,
+          0
+        ],
+        "min_hamming_distance": 23,
+        "min_histogram_distance": 0.823515,
+        "closest_date": "2026-11-26",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 8.2876,
+        "reduced_motion": 2.5924,
+        "ratio": 0.3128
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-10/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-10/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-10/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 15,
+        "ambition": 11,
+        "craft": 12,
+        "distinctness": 14,
+        "polish": 6
+      },
+      "total": 58,
+      "evidence": {
+        "mechanism": "shot-08s: several maze corridors swell to thick indigo bars while dead-end branches thin to grey hairlines; by shot-20s lime bands still cross the bottom row and left column, so one route is not yet isolated.",
+        "ambition": "shot-02s: one flat maze of indigo tubes on a cream ground with lime bands and two red nodes; shot-20s adds a grey wash and ghosted background shapes, but the bytes buy essentially one tube layer plus trails.",
+        "craft": "shot-08s: clean indigo and lime tubes with rounded joins on cream and no shimmer; by shot-20s the grey-olive background wash muddies the ground and tube ends taper unevenly near the right-hand node.",
+        "distinctness": "shot-08s: indigo maze tubes with lime contraction bands are a network-graph idea absent from the last seven nights; the cream ground sits close to the coral and Penrose palettes, so distinctness is only partial.",
+        "polish": "shot-02s: the maze fills the frame inside an even margin and reads as composed; by shot-20s the thick route has not yet isolated, and the small caption at bottom-left is the only text."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-11-26",
+      "pairwise_justification": "shot-08s beats the median strip: tonight shows swelling indigo tubes and lime bands across a maze, while the 2026-11-26 median is a plain apricot sand fill with little structure at 8s.",
+      "calibration_anchors_used": [
+        "anchor-03",
+        "anchor-05",
+        "anchor-06",
+        "anchor-10"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "At shot-20s thin the remaining bottom-row and left-column corridors to hairlines so only one indigo route joins the two red nodes, as the brief claims, instead of leaving many thick corridors.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Remove the grey-olive wash and ghosted background shapes at shot-20s; keep the cream ground flat so the lime bands and accumulated tube traces read cleanly.",
+          "expected_gain": 3
+        },
+        {
+          "rank": 3,
+          "change": "Add a highlight or shading pass along the thick tubes at shot-08s so the swelling reads as material rather than one flat indigo fill layer.",
+          "expected_gain": 3
+        }
+      ]
+    }
+  }
+]
