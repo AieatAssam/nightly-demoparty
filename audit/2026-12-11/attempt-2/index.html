@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thrust lines in thirty-eight Gothic naves</title>
+<style>*{margin:0}html,body{height:100%;background:#e2e9c6;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Thirty-eight pointed arches, one per nave (dataset: nave height in metres, Gothic churches).
+// Crown height = nave height. A thrust line runs as a mirrored pair inside each masonry band.
+// Load pulse sweeps left to right; its eccentricity pushes the thrust lines toward the ring edges,
+// where hinge dots mark contact. Taller naves are steeper, so their base eccentricity is lower.
+const cv = document.getElementById('c');
+const g = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const NAVE = [47,45,45,44.24,44,43.35,42.3,41.79,41.41,41,41,37.95,37.5,37,37,36,36,36.54,35.4,35,34.5,34,33,33,33,33,32,32,32,32,32,31.85,31,31,27.4,25.5,25,24];
+const GROUND = '#e2e9c6', LICHEN = '#8fa06a', TAN = '#a9865c', DARK = '#3f4a2e';
+const SPRING = [318, 606];
+const PX_PER_M = 4.7, HALF = 24, BAND = 5, N = 18;
+const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+// Linear slew: a rate-limited ramp from a to b (no flash, no overshoot).
+const slew = (t, a, b) => cl((t - a) / (b - a));
+
+// Left half of a pointed arch, v = 0 at springing, v = 1 at apex (cubic Bezier, local px, y up is negative).
+// Returns [x, y, outward nx, outward ny].
+function side(h, v) {
+  const u = 1 - v, b = u * u * u, c = 3 * u * u * v, d = 3 * u * v * v, e = v * v * v;
+  const x = -HALF * (b + c) - 0.5 * HALF * d;
+  const y = -0.62 * h * c - 0.8 * h * d - h * e;
+  const dx = 1.5 * HALF * (2 * u * v + v * v);
+  const dy = -3 * h * (0.62 * u * u + 0.36 * u * v + 0.2 * v * v);
+  const L = Math.hypot(dx, dy) || 1;
+  return [x, y, dy / L, -dx / L];
+}
+// s = +1 left half, -1 right half (mirror). off = signed offset along the outward normal, in px.
+function at(cx, ys, h, v, s, off) {
+  const r = side(h, v);
+  return [cx + s * (r[0] + r[2] * off), ys + r[1] + r[3] * off];
+}
+// Closed polyline of one thrust curve (sigma = +1 outer pass, -1 inner pass, 0 = centreline).
+function poly(cx, ys, h, sigma, ecc) {
+  g.beginPath();
+  for (let pass = 0; pass < 2; pass++) {
+    const s = pass ? -1 : 1;
+    for (let j = 0; j <= N; j++) {
+      const v = (pass ? N - j : j) / N;
+      const o = sigma * Math.min(ecc * (1 - v) * (1 - v), 0.96) * BAND;
+      const p = at(cx, ys, h, v, s, o);
+      if (pass === 0 && j === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+    }
+  }
+}
+function arch(cx, ys, h, ecc, load) {
+  // vault interior, alpha rises with the load pulse
+  g.beginPath(); g.moveTo(cx - HALF, ys);
+  for (let j = 0; j <= N; j++) { const p = at(cx, ys, h, j / N, 1, 0); g.lineTo(p[0], p[1]); }
+  for (let j = N; j >= 0; j--) { const p = at(cx, ys, h, j / N, -1, 0); g.lineTo(p[0], p[1]); }
+  g.closePath();
+  g.globalAlpha = 0.18 + 0.22 * load; g.fillStyle = LICHEN; g.fill(); g.globalAlpha = 1;
+  // masonry band with a darker under-stroke 1 px down and right
+  g.lineJoin = 'round';
+  g.save(); g.translate(1, 1); poly(cx, ys, h, 0, 0); g.strokeStyle = DARK; g.lineWidth = 2 * BAND; g.stroke(); g.restore();
+  poly(cx, ys, h, 0, 0); g.strokeStyle = TAN; g.lineWidth = 2 * BAND; g.stroke();
+  // mirrored pair of thin thrust curves
+  g.strokeStyle = GROUND; g.lineWidth = 1.4;
+  poly(cx, ys, h, 1, ecc); g.stroke();
+  poly(cx, ys, h, -1, ecc); g.stroke();
+  // hinge dots where a curve touches a ring edge; they shrink as the curves retreat
+  if (ecc > 0.98) {
+    const vh = ecc > 1 ? 1 - 1 / Math.sqrt(ecc) : 0;
+    const rad = 3.4 * cl((ecc - 0.98) / 0.3);
+    g.fillStyle = DARK;
+    for (const s of [1, -1]) for (const sg of [1, -1]) {
+      const p = at(cx, ys, h, vh, s, sg * 0.96 * BAND);
+      g.beginPath(); g.arc(p[0], p[1], rad, 0, 6.2832); g.fill();
+    }
+  }
+}
+function draw(t) {
+  const W = cv.width, H = cv.height;
+  const k = Math.min(W / 1280, H / 720);
+  const cam = 1 - 0.08 * sm((t - 15) / 4); // beat 4: ease back 8 percent
+  const s = k * cam;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = GROUND; g.fillRect(0, 0, W, H);
+  g.setTransform(s, 0, 0, s, W / 2 - 640 * s, H / 2 - 360 * s);
+  g.strokeStyle = DARK; g.globalAlpha = 0.35; g.lineWidth = 1;
+  for (const ys of SPRING) { g.beginPath(); g.moveTo(32, ys + 0.5); g.lineTo(1248, ys + 0.5); g.stroke(); }
+  g.globalAlpha = 1;
+  const retreat = 1 - 0.25 * sm((t - 10) / 5);
+  for (let row = 0; row < 2; row++) for (let c = 0; c < 19; c++) {
+    const i = row ? 37 - c : 18 - c; // tallest (Beauvais) at top right; each row rises left to right
+    const tp = 5.2 + 4.6 * c / 18;   // pulse arrives at this column
+    const load = slew(t, tp - 0.5, tp + 0.7);
+    const base = 0.5 + 2.1 * (1 - NAVE[i] / 47); // taller crown, steeper line, less thrust
+    arch(64 + c * 64, SPRING[row], NAVE[i] * PX_PER_M, base * load * retreat, load);
+  }
+  // labels in margins only
+  g.setTransform(s, 0, 0, s, W / 2 - 640 * s, H / 2 - 360 * s);
+  g.fillStyle = DARK;
+  g.textAlign = 'left';
+  g.font = '13px ui-monospace,Menlo,monospace'; g.fillText('THRUST LINE INSIDE THE MASONRY RING', 32, 40);
+  g.font = '11px ui-monospace,Menlo,monospace'; g.fillText('38 GOTHIC NAVES, CROWN HEIGHT = NAVE HEIGHT', 32, 58);
+  g.textAlign = 'center'; g.fillText('BEAUVAIS 47 M', 64 + 18 * 64, 84);
+  g.textAlign = 'left'; g.fillText('HINGE = THRUST LINE TOUCHES THE RING EDGE', 32, 700);
+}
+function fit() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+window.addEventListener('resize', fit);
+fit();
+// story clock: frame-driven, 0.5 s delta cap, 0.2x under reduced motion
+let T = 0, last = null;
+function frame(ms) {
+  if (last !== null) T += Math.min((ms - last) / 1000, 0.5) * (RM.matches ? 0.2 : 1);
+  last = ms;
+  draw(T);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

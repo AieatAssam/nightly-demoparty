@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thrust lines in thirty-eight Gothic naves</title>
+<style>*{margin:0}html,body{background:#e2e9c6;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// nave heights (m), Gothic list rows
+const NH=[47,45,45,44.24,44,43.35,42.3,41.79,41.41,41,41,37.95,37.5,37,37,36,36,36.54,35.4,35,34.5,34,33,33,33,33,32,32,32,32,32,31.85,31,31,27.4,25.5,25,24];
+const NM=['Beauvais','Florence','Milan','S.Petronio','Palma','Cologne','Amiens','Malaga','Metz','Ulm','Narbonne','Reims','Nantes','Bourges','Chartres','Seville','Tournai','Liverpool','Salamanca','Notre Dame','Granada','Girona','Le Mans','Segovia','St. Vitus','Speyer','Aachen','Bayeux','Strasbourg','Ely','Magdeburg','Regensburg','Westminster','York','Lancing','Salisbury','Lincoln','Canterbury'];
+const idx=NH.map((h,i)=>i).sort((a,b)=>NH[a]-NH[b]);
+const A=idx.map((i,k)=>({h:NH[i],n:NM[i],row:k<19?1:0,col:k%19,hs:0,hs2:0,ld:0}));
+const GR='#e2e9c6',MD='#8fa06a',TN='#a9865c',DK='#3f4a2e';
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const cl=x=>x<0?0:x>1?1:x,sm=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+let T=0,L=-1;
+function centre(x,a,H){const c=(H*H-a*a)/(2*a),R=a+c,ax=Math.abs(x);const q=R*R-(ax+c)*(ax+c);return q>0?Math.sqrt(q):0}
+// thrust line: funicular of self weight (parabola-like, crown ratio k) plus a point load P at xp
+function thrust(x,a,H,k,P,xp){let y=H*k*(1-Math.pow(Math.abs(x)/a,1.6));const tri=x<xp?(x+a)/(xp+a):(a-x)/(a-xp);return y-P*H*tri*.5+P*H*.12}
+function frame(m){requestAnimationFrame(frame);
+ const dt=L<0?0:Math.min((m-L)/1e3,.5)*(RM.matches?.2:1);L=m;T+=dt;const t=T;
+ const W=cv.clientWidth,Hh=cv.clientHeight;if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}
+ // ground with soft vertical lichen gradient
+ const bg=g.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,'#e9eed3');bg.addColorStop(1,'#cfd8ad');g.fillStyle=bg;g.fillRect(0,0,W,Hh);
+ const b2=sm(5,7,t),b3=sm(10,12.5,t),b4=sm(15,18,t);
+ const zoom=1-.08*b4;
+ g.save();g.translate(W/2,Hh*.44);g.scale(zoom,zoom);g.translate(-W/2,-Hh*.44);
+ const cw=W*.92/19,x0=W*.04,a=cw*.36,d=cw*.13;
+ const rowBase=[Hh*.43,Hh*.82],unit=Hh*.0072;
+ // load pulse sweeps: one pulse launched every 0.5 s, travelling left to right
+ const spd=RM.matches?6:14;
+ const kk=.78+.2*b3-.06*b2*(1-b3);
+ const amp=.05+.9*b2*(1-.75*b3)-.0*b4;
+ // moving load shade columns (wide, smooth)
+ for(let p=0;p<3;p++){const sx=((t*spd*.5+p*12.7)%38)/38;const px=x0+(sx*2%1)*19*cw,row=sx<.5?0:1;
+  const gr=g.createLinearGradient(px-cw*3,0,px+cw*3,0);gr.addColorStop(0,'rgba(169,134,92,0)');gr.addColorStop(.5,'rgba(169,134,92,'+(.12+.1*b2)+')');gr.addColorStop(1,'rgba(169,134,92,0)');
+  g.fillStyle=gr;g.fillRect(px-cw*3,rowBase[row]-Hh*.37,cw*6,Hh*.39)}
+ for(const r of A){
+  const cx=x0+cw*(r.col+.5),by=rowBase[r.row];
+  const H=Math.max(a*1.05,unit*(r.h-12)*(.25+.75*sm(0,1.4,t+1)));
+  const gi=r.row*19+r.col;
+  let ld=0;for(let p=0;p<40;p++){const pos=(t-p*.5)*spd;if(pos<-4)continue;const dd=pos-gi;ld+=Math.exp(-dd*dd/6)}
+  r.ld+=(Math.min(ld,1.3)-r.ld)*Math.min(1,dt*5);
+  const shortF=1+2.2*cl((30-r.h)/6);
+  const P=(amp*r.ld+.03*b4*shortF*(1+.4*Math.sin(t*2+gi)))*(1.6-.012*(r.h-24)*1.4*(1-b3*.3))*(b4>0?1:1);
+  const xp=a*(-.55+.35*Math.sin(t*1.3+gi*.7));
+  // band: outer & inner edges (pointed two-centred arcs)
+  const N=36;const C=[],O=[],I=[];
+  for(let i=0;i<=N;i++){const x=-a+2*a*i/N,y=centre(x,a,H);C.push([x,y]);
+   const e=i===0?1e-3:i===N?-1e-3:0;const yl=centre(x-.5,a,H),yr=centre(x+.5,a,H);let nx=-(yr-yl),ny=1,ln=Math.hypot(nx,ny);nx/=ln;ny/=ln;
+   O.push([x+nx*d,y+ny*d]);I.push([x-nx*d,y-ny*d])}
+  const path=(pts,dx,dy)=>{for(const[p,q]of pts)g.lineTo(cx+p+dx,by-q+dy)};
+  // under-stroke offset 1px
+  for(const s of[1,0]){g.beginPath();path(O,s,s);path(I.slice().reverse(),s,s);g.closePath();
+   if(s){g.fillStyle=DK;g.globalAlpha=.55;g.fill();g.globalAlpha=1}
+   else{const lt=cl(r.ld);g.fillStyle='rgb('+Math.round(143+26*lt)+','+Math.round(160-26*lt)+','+Math.round(106-14*lt)+')';g.fill()}}
+  // piers
+  g.fillStyle=DK;g.globalAlpha=.7;g.fillRect(cx-a-d,by,d*2,Hh*.012);g.fillRect(cx+a-d,by,d*2,Hh*.012);g.globalAlpha=1;
+  // thrust curves (mirrored pair from beat 3)
+  const curves=[[P,xp]];if(b3>.02)curves.push([P,-xp]);
+  let hmax=0,hx=0,hy=0;
+  curves.forEach(([PP,xx],ci)=>{const pts=[];
+   for(let i=0;i<=N;i++){const x=C[i][0];let y=thrust(x,a,H,kk,PP,xx);const yc=C[i][1],dev=y-yc,lim=d*1.25;const cdev=Math.max(-lim,Math.min(lim,dev));
+    const ex=Math.abs(cdev)-d;if(ex>hmax*(ci?1:1)&&i>2&&i<N-2){hmax=ex;hx=x;hy=yc+cdev}pts.push([x,yc+cdev])}
+   if(ci&&b3>0){// thrust envelope fill between the mirrored pair
+    g.beginPath();path(pts,0,0);g.globalAlpha=.25*b3;g.strokeStyle=DK;g.lineWidth=d*1.6;g.stroke();g.globalAlpha=1}
+   g.beginPath();path(pts,0,0);g.strokeStyle=ci?TN:DK;g.lineWidth=ci?1.3:1.5;g.globalAlpha=ci?b3:1;g.stroke();g.globalAlpha=1});
+  // luminance slew limiter: hinge dot size eased, never jumps
+  const tgt=hmax>0?Math.min(1,.4+hmax/d*2):0;const sl=dt*2.2;r.hs+=Math.max(-sl,Math.min(sl,tgt-r.hs));
+  if(hmax>0){r.hx=hx;r.hy=hy}
+  if(r.hs>.02&&r.hx!==undefined){const rad=1.5+d*.9*r.hs;g.beginPath();g.arc(cx+r.hx,by-r.hy,rad,0,7);g.fillStyle=TN;g.fill();g.lineWidth=1;g.strokeStyle=DK;g.stroke()}
+  // springing reaction arrows (horizontal push falls as crown climbs)
+  const Hx=a*a/(H)*.9*(1+P);g.strokeStyle=DK;g.globalAlpha=.6;g.lineWidth=1;g.beginPath();g.moveTo(cx+a,by+Hh*.02);g.lineTo(cx+a+Math.min(Hx,cw*.3),by+Hh*.02);g.stroke();g.globalAlpha=1;
+ }
+ g.restore();
+ // bottom margin band labels
+ g.fillStyle=DK;g.font='12px ui-monospace,Menlo,monospace';g.globalAlpha=.85;
+ g.fillText('THRUST-LINE RING TEST   38 GOTHIC NAVES, CROWN = NAVE HEIGHT   24 m → 47 m',W*.04,Hh*.955);
+ g.textAlign='right';g.fillText('BEAUVAIS 47 m  top right',W*.96,Hh*.955);g.textAlign='left';g.globalAlpha=1;
+}
+requestAnimationFrame(frame);
+</script></body></html>

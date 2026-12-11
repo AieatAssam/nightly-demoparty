@@ -1,0 +1,460 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-11/attempt-1/index.html",
+      "compo": "data-sculpture",
+      "byte_size": 3838,
+      "size_budget_bytes": 32768,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 812.0283,
+        "t8": 901.6703,
+        "t20": 747.4457,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.1804,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 21.738,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "b2cccceecccccc88",
+          "t8": "b2cccce2cccccc88",
+          "t20": "9caaaaaaaaaaaa88"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0.000183,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000229,
+          0.000554,
+          0,
+          0,
+          0,
+          0.000605,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.006319,
+          0,
+          0,
+          0,
+          0.171565,
+          0.034762,
+          0,
+          0,
+          0,
+          0.003102,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.002492,
+          0,
+          0,
+          0,
+          0.037183,
+          0.743006
+        ],
+        "min_hamming_distance": 19,
+        "min_histogram_distance": 0.197193,
+        "closest_date": "2026-11-28",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.6215,
+        "reduced_motion": 0,
+        "ratio": 0
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-11/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-11/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-11/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.18 is below 0.8: the piece looks static",
+          "measured": 0.1804,
+          "threshold": 0.8
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-11/attempt-2/index.html",
+      "compo": "data-sculpture",
+      "byte_size": 6045,
+      "size_budget_bytes": 32768,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 1041.4016,
+        "t8": 1015.5185,
+        "t20": 860.5581,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.2189,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 19.0036,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "89ffaa8e8feaae88",
+          "t8": "89f3a2868fe28688",
+          "t20": "88d6d4aaf6d4aa88"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0.002001,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.006067,
+          0.006552,
+          0,
+          0,
+          0,
+          0.001127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.003538,
+          0,
+          0,
+          0,
+          0.094573,
+          0.008159,
+          0,
+          0,
+          0,
+          0.002048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.007132,
+          0,
+          0,
+          0,
+          0.173691,
+          0.695111
+        ],
+        "min_hamming_distance": 27,
+        "min_histogram_distance": 0.192469,
+        "closest_date": "2026-11-28",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.8758,
+        "reduced_motion": 0,
+        "ratio": 0
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-11/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-11/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-11/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.219 is below 0.8: the piece looks static",
+          "measured": 0.2189,
+          "threshold": 0.8
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-11/attempt-3/index.html",
+      "compo": "data-sculpture",
+      "byte_size": 6074,
+      "size_budget_bytes": 32768,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 1180.3956,
+        "t8": 1175.1602,
+        "t20": 1179.5571,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 3.1532,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 18.3682,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0c3eacec62e2e8c2",
+          "t8": "cfd6eac818fae8c2",
+          "t20": "9c9cdcaa62e4aac2"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0.002899,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.005826,
+          0.018409,
+          0,
+          0,
+          0,
+          0.002053,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.018005,
+          0,
+          0,
+          0,
+          0.124128,
+          0.006611,
+          0,
+          0,
+          0,
+          0.001238,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000375,
+          0,
+          0,
+          0,
+          0.499379,
+          0.321077
+        ],
+        "min_hamming_distance": 27,
+        "min_histogram_distance": 0.573926,
+        "closest_date": "2026-11-27",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 4.2258,
+        "reduced_motion": 0.3091,
+        "ratio": 0.0731
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-11/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-11/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-11/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 13,
+        "ambition": 10,
+        "craft": 16,
+        "distinctness": 12,
+        "polish": 5
+      },
+      "total": 56,
+      "evidence": {
+        "mechanism": "shot-08s: two rows of 38 tan arches with thin thrust curves inside the bands and hinge dots on their edges; by shot-20s the curves and dots sit close to where they were at shot-02s, so the load pulse barely reads.",
+        "ambition": "shot-02s: one flat 2D layer of 76 arch shapes with soft fog gradients behind them; by shot-20s only a hatched stroke texture is added to the arches, with no simulation and no visible second rendering pass.",
+        "craft": "shot-08s: clean olive and tan stroke work on a pale lichen ground, with caption text kept in a clear bottom margin; the arch feet are small blocky rectangles and the shot-20s hatching reads busy at full size.",
+        "distinctness": "shot-02s: 76 tan pointed arches in two rows on a pale green ground; none of the last seven nights shows arches, and the olive-tan palette differs from the apricot sand grid of the median piece.",
+        "polish": "shot-02s: arch rows sit in a composed frame with a clear bottom band and the tallest arch top right; by shot-20s the framing barely changes and only the tallest arch tip reads more clearly, so the loop barely resolves."
+      },
+      "pairwise_beats_median": false,
+      "pairwise_median_ref": "2026-11-26",
+      "pairwise_justification": "The median's apricot sand grid shows vermilion fronts spreading and leaving umber scars, a live cascade; tonight's arch rows are near-static tan diagrams, so the median wins the head-to-head vote.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-04",
+        "anchor-07",
+        "anchor-11"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Make the load pulse visible: at shot-08s slide a single hinge dot along one arch band while its thrust curve visibly shifts toward the outer edge, instead of leaving the dots static on the arches.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 2,
+          "change": "Give the piece a visible development: by shot-20s the tallest arches should steepen further and their thrust curves should bend, so the shot-20s frame differs clearly from shot-02s.",
+          "expected_gain": 5
+        },
+        {
+          "rank": 3,
+          "change": "Add a second rendering pass at shot-08s: shade the arch bands with depth falloff and a highlight so the flat tan fill reads as stone rather than a single colour layer.",
+          "expected_gain": 4
+        }
+      ]
+    }
+  }
+]

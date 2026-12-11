@@ -1,0 +1,22 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "shelve",
+  "best_attempt": 3,
+  "best_total": 56,
+  "reason": "Best attempt 3 scored 56, below the B-side floor of 60. Top critique: Make the load pulse visible: at shot-08s slide a single hinge dot along one arch band while its thrust curve visibly shifts toward the outer edge, instead of leaving the dots static on the arches.",
+  "feedback": null
+}

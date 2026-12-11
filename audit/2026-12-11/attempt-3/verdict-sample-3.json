@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 12,
+    "ambition": 10,
+    "craft": 15,
+    "distinctness": 13,
+    "polish": 6
+  },
+  "total": 56,
+  "evidence": {
+    "mechanism": "shot-08s: two rows of 19 pointed arch bands, each with a thin dark thrust curve inside the stone and tan hinge dots on the left arches; by shot-20s the dots and curves have shifted slightly but the arch geometry is unchanged.",
+    "ambition": "shot-02s: 38 arch bands in flat tan and olive fill with a darker under-stroke and fine hatch texture; no shading pass, simulation or second rendering layer is visible at shot-20s.",
+    "craft": "shot-08s: clean pale lichen ground with tan and sage bands and neat dark footing blocks; the arch edges are flat with no depth falloff, and the shot-20s hatching reads busy at full size.",
+    "distinctness": "shot-02s: pale lichen ground with tan and sage arch bands and a Gothic-nave subject that none of the recent nights shows; the nearest recent piece, 2026-11-26, is apricot sand cells.",
+    "polish": "shot-02s: composed two-row grid with a clear bottom margin; by shot-20s the tallest arch stays top right and the rows settle, but the change from shot-02s is small."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s: tonight is a largely static arch grid where only the dots and curves move; the median 2026-11-26 shows branching fronts spreading across its apricot grid from frame to frame.",
+  "calibration_anchors_used": ["anchor-02", "anchor-04", "anchor-07", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Animate the load pulse so each thrust curve visibly crosses its band edge at shot-08s and leaves a hinge dot that stays at shot-20s, instead of the curves sitting nearly still between frames.", "expected_gain": 5 },
+    { "rank": 2, "change": "Replace the flat tan arch fill with shaded stone: add a light-side highlight and a depth falloff across each ring so the arches read as masonry at shot-08s and shot-20s.", "expected_gain": 4 },
+    { "rank": 3, "change": "Shrink or remove the bottom label line at shot-08s so the arch rows carry the mechanism without caption text, and let the pull-back at shot-20s change the framing more clearly.", "expected_gain": 3 }
+  ]
+}

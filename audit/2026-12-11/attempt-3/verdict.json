@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 13,
+    "ambition": 10,
+    "craft": 16,
+    "distinctness": 12,
+    "polish": 5
+  },
+  "total": 56,
+  "evidence": {
+    "mechanism": "shot-08s: two rows of 38 tan arches with thin thrust curves inside the bands and hinge dots on their edges; by shot-20s the curves and dots sit close to where they were at shot-02s, so the load pulse barely reads.",
+    "ambition": "shot-02s: one flat 2D layer of 76 arch shapes with soft fog gradients behind them; by shot-20s only a hatched stroke texture is added to the arches, with no simulation and no visible second rendering pass.",
+    "craft": "shot-08s: clean olive and tan stroke work on a pale lichen ground, with caption text kept in a clear bottom margin; the arch feet are small blocky rectangles and the shot-20s hatching reads busy at full size.",
+    "distinctness": "shot-02s: 76 tan pointed arches in two rows on a pale green ground; none of the last seven nights shows arches, and the olive-tan palette differs from the apricot sand grid of the median piece.",
+    "polish": "shot-02s: arch rows sit in a composed frame with a clear bottom band and the tallest arch top right; by shot-20s the framing barely changes and only the tallest arch tip reads more clearly, so the loop barely resolves."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "The median's apricot sand grid shows vermilion fronts spreading and leaving umber scars, a live cascade; tonight's arch rows are near-static tan diagrams, so the median wins the head-to-head vote.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-04",
+    "anchor-07",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Make the load pulse visible: at shot-08s slide a single hinge dot along one arch band while its thrust curve visibly shifts toward the outer edge, instead of leaving the dots static on the arches.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Give the piece a visible development: by shot-20s the tallest arches should steepen further and their thrust curves should bend, so the shot-20s frame differs clearly from shot-02s.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Add a second rendering pass at shot-08s: shade the arch bands with depth falloff and a highlight so the flat tan fill reads as stone rather than a single colour layer.",
+      "expected_gain": 4
+    }
+  ]
+}

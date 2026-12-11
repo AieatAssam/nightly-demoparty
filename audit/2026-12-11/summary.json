@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-11",
+  "dry_run": false,
+  "compo": "data-sculpture",
+  "domain": "gothic-rib-vault-thrust",
+  "status": "shelved",
+  "reason": "Best attempt 3 scored 56, below the B-side floor of 60. Top critique: Make the load pulse visible: at shot-08s slide a single hinge dot along one arch band while its thrust curve visibly shifts toward the outer edge, instead of leaving the dots static on the arches.",
+  "best_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 56
+    }
+  ],
+  "llm_calls": 9,
+  "cost_usd": 0.71,
+  "tokens": 1633532,
+  "duration_s": 794
+}
