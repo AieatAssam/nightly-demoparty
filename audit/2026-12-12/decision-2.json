@@ -1,0 +1,35 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "Attempt 2: hard gates failed: motion, development. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "motion",
+        "message": "mean frame-to-frame difference 0.305 is below 0.8: the piece looks static",
+        "measured": 0.3046,
+        "threshold": 0.8
+      },
+      {
+        "gate": "development",
+        "message": "t=2s vs t=20s difference 1.799 is below 2.5: the piece does not develop",
+        "measured": 1.799,
+        "threshold": 2.5
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}

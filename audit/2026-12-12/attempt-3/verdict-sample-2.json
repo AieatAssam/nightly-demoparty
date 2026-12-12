@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 15,
+    "craft": 15,
+    "distinctness": 13,
+    "polish": 8
+  },
+  "total": 67,
+  "evidence": {
+    "mechanism": "shot-08s: 15 peaks and 4 switches; navy ribbon loops around both wing markers while purple dots sit on the return-map curve and navy dots land past the dashed cut-off line at x=642.",
+    "ambition": "shot-08s: one Lorenz ribbon with ghost chestnut loops, a dashed cut-off ring, a return-map strip and stacked loop-count columns at both edges; by shot-20s 35 peaks and 12 switches with denser loops.",
+    "craft": "shot-08s: thin flat-stroke lines on sand ground with no shading or highlight and small header text at top-left; the sand, chestnut, navy and heather palette is controlled and the attractor sits centred.",
+    "distinctness": "shot-08s: sand ground with chestnut and heather ink and a return-map curve; the median apricot sand-cell grid shares the warm ground, but the Lorenz ribbon and map are a different subject from the last 7 nights.",
+    "polish": "shot-02s: attractor sits high with two markers at the wing centres and one short loop; by shot-20s the loops fill the frame with margin and the return map is full, so the piece resolves."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-20s: 35 peaks drawn as a live ribbon and a filling return-map curve, versus the median's flat apricot grid with one ring blob; tonight shows the switch rule moving on screen, so it wins the head-to-head.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Thicken the dashed cut-off ring and label its value beside the return-map line at shot-08s so the switch rule reads from the frame alone; keep the z-peak dots on the ribbon in sync with the map.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Add a thin highlight line and soft shading along the chestnut and navy ribbon loops so they stop reading as flat strokes, and give the sand ground a faint depth falloff.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Enlarge the header text and the return-map strip, and centre the attractor with margin at shot-02s so the opening frame is composed as well as shot-20s.",
+      "expected_gain": 3
+    }
+  ]
+}

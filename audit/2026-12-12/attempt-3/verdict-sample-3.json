@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 14,
+    "craft": 14,
+    "distinctness": 12,
+    "polish": 7
+  },
+  "total": 62,
+  "evidence": {
+    "mechanism": "shot-08s: 15 peaks and 4 switches counted; the ribbon loops round the left marker, crosses the dashed ring to the right marker, and each peak lands as a heather dot on the return-map curve; by shot-20s 35 peaks and 12 switches.",
+    "ambition": "shot-08s: one integrated Lorenz ribbon, a return-map panel and stacked loop-count columns, all drawn as flat strokes and dots with no shading; by shot-20s the ghost loops add only faint layering.",
+    "craft": "shot-02s: thin chestnut strokes on a flat sand ground with no highlight or depth falloff on the ribbon; a faint dashed ring and grey HUD text sit top-left; by shot-20s the attractor keeps clean margins.",
+    "distinctness": "shot-08s: a Lorenz wing-switch rendering, unlike the sandpile, Penrose and spectral pieces of the last 7 nights; the sand and chestnut ground overlaps the apricot palette of 2026-11-26, so the warm-earth family repeats.",
+    "polish": "shot-02s: five peaks and one switch already composed with both markers in frame; by shot-20s the loops widen and the return-map strip fills with dots, so the piece develops and resolves on the attractor centre."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-20s: thin heather and chestnut lines on beige sand; the median 2026-11-26 has a bold apricot diamond of sand cells with a vermilion mass that reads at a glance, while tonight's strokes fade at thumbnail size.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Give the chestnut ribbon a brighter highlight line and an alpha falloff by loop age, so the older circuits recede and the wings read with depth rather than as flat strokes at shot-08s and shot-20s.", "expected_gain": 4 },
+    { "rank": 2, "change": "Enlarge the z-peak dots and the return-map curve in the bottom strip, and mark the cut-off crossings with a brighter dot, so the peak-to-switch rule reads at shot-08s without zooming in.", "expected_gain": 3 },
+    { "rank": 3, "change": "Replace the faint dashed ghost ring with a visible Chladni mode line that the ribbon actually crosses, so the cut-off reads as part of the mechanism rather than decoration at shot-02s.", "expected_gain": 2 }
+  ]
+}

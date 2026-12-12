@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lorenz Cut-Off</title>
+<style>
+*{margin:0}
+html,body{height:100%;background:#d8c7a6;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;object-fit:contain}
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+const W=1280,H=720,TAU=6.283185307;
+const SAND='#d8c7a6',CHEST='#7d4f36',HEATH='#8a6fa8',SLATE='#2a2f3a';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const SIG=10,RHO=28,BET=8/3,DT=0.005,RATE=1.4,PRE=20,KEEP=40,CUT=23.5;
+const MX=510,MY=680,MW=260,MH=120,ZLO=12,ZHI=50;
+const SX=15,SY=10,CX0=640,CY0=282;
+const WX=Math.sqrt(BET*(RHO-1)),WZ=RHO-1;
+const clamp01=v=>v<0?0:v>1?1:v;
+const sm=v=>{v=clamp01(v);return v*v*(3-2*v)};
+
+// Lorenz state and run bookkeeping
+let X=1,Y=1,Z=1.05,simT=0,dzPrev=0,steps=0,lastPeak=null,wing=0,runId=0,runLoops=0;
+const trail=[],peaks=[],pairs=[],runs=[];
+const deriv=(x,y,z)=>[SIG*(y-x),x*(RHO-z)-y,x*y-BET*z];
+
+function onPeak(zp,xp){
+  const w=xp>0?1:-1;
+  if(wing!==0&&w!==wing){runs.push({w:wing,n:runLoops});if(runs.length>16)runs.shift();runId++;runLoops=0;}
+  wing=w;runLoops++;
+  if(lastPeak!==null)pairs.push([lastPeak,zp]);
+  lastPeak=zp;
+  peaks.push({x:xp,z:zp,r:runId,t:simT});
+}
+
+function stepOnce(){
+  const h=DT;
+  const a=deriv(X,Y,Z);
+  const b=deriv(X+h*a[0]/2,Y+h*a[1]/2,Z+h*a[2]/2);
+  const c=deriv(X+h*b[0]/2,Y+h*b[1]/2,Z+h*b[2]/2);
+  const d=deriv(X+h*c[0],Y+h*c[1],Z+h*c[2]);
+  const nx=X+h*(a[0]+2*b[0]+2*c[0]+d[0])/6;
+  const ny=Y+h*(a[1]+2*b[1]+2*c[1]+d[1])/6;
+  const nz=Z+h*(a[2]+2*b[2]+2*c[2]+d[2])/6;
+  const dz=nz-Z;
+  if(dzPrev>0&&dz<=0)onPeak(Z,X);
+  dzPrev=dz;
+  X=nx;Y=ny;Z=nz;
+  simT+=h;steps++;
+  if(steps%2===0)trail.push({x:X,z:Z,r:runId,t:simT});
+}
+
+function advance(target){while(simT<target)stepOnce();}
+function trim(){
+  while(trail.length&&trail[0].t<simT-KEEP)trail.shift();
+  while(peaks.length&&peaks[0].t<simT-KEEP)peaks.shift();
+}
+
+// Projection helpers
+const P=(x,z,k)=>[CX0+x*SX*k,CY0-(z-25)*SY*k];
+const mapX=z=>MX+(z-ZLO)/(ZHI-ZLO)*MW;
+const mapY=z=>MY-(z-ZLO)/(ZHI-ZLO)*MH;
+
+// Chladni plate mode (3,2) as a faint nodal-line ground, rendered once
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+const bgc=bg.getContext('2d'),img=bgc.createImageData(W,H),px=img.data;
+const A3=new Float64Array(W),A2=new Float64Array(W),B2=new Float64Array(H),B3=new Float64Array(H);
+for(let i=0;i<W;i++){const u=i/(W-1);A3[i]=Math.cos(3*Math.PI*u);A2[i]=Math.cos(2*Math.PI*u);}
+for(let j=0;j<H;j++){const v=j/(H-1);B2[j]=Math.cos(2*Math.PI*v);B3[j]=Math.cos(3*Math.PI*v);}
+for(let j=0;j<H;j++){
+  for(let i=0;i<W;i++){
+    const f=A3[i]*B2[j]-A2[i]*B3[j],a=Math.abs(f),o=(j*W+i)*4;
+    if(a<0.012){px[o]=0x8a;px[o+1]=0x6f;px[o+2]=0xa8;px[o+3]=Math.round((1-a/0.012)*60);}
+  }
+}
+bgc.putImageData(img,0,0);
+
+function draw(story){
+  const k=1.04-0.16*sm((story-12)/8);
+  const win=9+9*sm((story-2)/8);
+  const cut=simT-win;
+  cx.fillStyle=SAND;cx.fillRect(0,0,W,H);
+  cx.drawImage(bg,0,0);
+
+  // return-map strip
+  cx.lineWidth=1;
+  cx.strokeStyle='rgba(42,47,58,0.45)';
+  cx.strokeRect(MX,MY-MH,MW,MH);
+  cx.setLineDash([3,4]);
+  cx.strokeStyle='rgba(42,47,58,0.3)';
+  cx.beginPath();cx.moveTo(mapX(ZLO),mapY(ZLO));cx.lineTo(mapX(ZHI),mapY(ZHI));cx.stroke();
+  cx.strokeStyle='rgba(42,47,58,0.75)';
+  cx.beginPath();cx.moveTo(MX,mapY(CUT));cx.lineTo(MX+MW,mapY(CUT));cx.stroke();
+  cx.setLineDash([]);
+  cx.fillStyle=HEATH;
+  for(const q of pairs){cx.beginPath();cx.arc(mapX(q[0]),mapY(q[1]),2.6,0,TAU);cx.fill();}
+
+  // wing markers and cut-off rings
+  for(const s of [-1,1]){
+    const m=P(s*WX,WZ,k);
+    cx.setLineDash([2,5]);cx.strokeStyle='rgba(42,47,58,0.35)';
+    cx.beginPath();cx.arc(m[0],m[1],70*k,0,TAU);cx.stroke();
+    cx.setLineDash([]);
+    cx.fillStyle=SLATE;cx.beginPath();cx.arc(m[0],m[1],3.5,0,TAU);cx.fill();
+  }
+
+  // ribbon: whole window in chestnut, current run bright with a sand highlight
+  cx.lineJoin='round';cx.lineCap='round';
+  cx.strokeStyle='rgba(125,79,54,0.32)';cx.lineWidth=1.3;
+  cx.beginPath();let first=true;
+  for(const p of trail){
+    if(p.t<cut)continue;
+    const s=P(p.x,p.z,k);
+    if(first){cx.moveTo(s[0],s[1]);first=false;}else cx.lineTo(s[0],s[1]);
+  }
+  cx.stroke();
+  cx.strokeStyle=CHEST;cx.lineWidth=2.6;
+  cx.beginPath();first=true;
+  for(const p of trail){
+    if(p.t<cut||p.r!==runId)continue;
+    const s=P(p.x,p.z,k);
+    if(first){cx.moveTo(s[0],s[1]);first=false;}else cx.lineTo(s[0],s[1]);
+  }
+  cx.stroke();
+  cx.strokeStyle='rgba(216,199,166,0.8)';cx.lineWidth=0.8;
+  cx.beginPath();first=true;
+  for(const p of trail){
+    if(p.t<cut||p.r!==runId)continue;
+    const s=P(p.x,p.z,k);
+    if(first){cx.moveTo(s[0],s[1]);first=false;}else cx.lineTo(s[0],s[1]);
+  }
+  cx.stroke();
+
+  // z-peak dots on the ribbon
+  cx.fillStyle=HEATH;
+  for(const q of peaks){
+    if(q.t<cut)continue;
+    const s=P(q.x,q.z,k);
+    cx.beginPath();cx.arc(s[0],s[1],3.4,0,TAU);cx.fill();
+  }
+  const head=trail[trail.length-1];
+  if(head){const s=P(head.x,head.z,k);cx.fillStyle=SLATE;cx.beginPath();cx.arc(s[0],s[1],3,0,TAU);cx.fill();}
+
+  // loop-count columns in the outer margins
+  for(const side of [-1,1]){
+    const x0=side<0?40:1200;
+    const list=runs.filter(r=>r.w===side);
+    if(wing===side)list.push({w:side,n:runLoops,cur:true});
+    let y=670;
+    for(const r of list.slice(-12)){
+      const hg=4+r.n*6;
+      y-=hg;
+      cx.fillStyle=r.cur?HEATH:'rgba(125,79,54,0.85)';
+      cx.fillRect(x0,y,40,hg);
+      y-=4;
+    }
+  }
+
+  // small labels
+  cx.fillStyle=SLATE;
+  cx.font='12px ui-monospace,Menlo,monospace';
+  cx.fillText('LORENZ CUT-OFF',40,38);
+  cx.fillText('z(n) -> z(n+1)',MX,MY-MH-8);
+  cx.fillText('cut',MX+MW-26,mapY(CUT)-5);
+}
+
+let last=-1,story=0;
+function frame(ms){
+  requestAnimationFrame(frame);
+  if(last<0)last=ms;
+  const dt=Math.min(Math.max(ms-last,0)/1000,0.5);
+  last=ms;
+  story+=dt*(RM.matches?0.2:1);
+  advance(PRE+story*RATE);
+  trim();
+  draw(story);
+}
+
+advance(PRE);
+trim();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lorenz Cut-Off</title>
+<style>html,body{margin:0;height:100%;background:#d8c7a6;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=1280,H=720;cv.width=W;cv.height=H;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=mulberry32(20261212);
+const S=10,R=28,B=8/3,DT=0.004,b0=Math.sqrt(B*(R-1));
+let x=1+rnd(),y=1+rnd(),z=20+rnd()*5;
+function step(){const dx=S*(y-x),dy=x*(R-z)-y,dz=x*y-B*z;
+const x2=x+dx*DT/2,y2=y+dy*DT/2,z2=z+dz*DT/2;
+x+=S*(y2-x2)*DT;y+=(x2*(R-z2)-y2)*DT;z+=(x2*y2-B*z2)*DT;}
+for(let i=0;i<4000;i++)step();
+// presim: estimate cut-off from peaks and the wing that follows
+let px=x,py=y,pz=z;const pre=[];let lz=z,lz2=z,pk=null;
+for(let i=0;i<120000;i++){step();if(lz>lz2&&lz>z){if(pk)pk.n=lz;pk={z:lz,w:Math.sign(x)};pre.push(pk)}
+lz2=lz;lz=z;if(pre.length>1){const a=pre[pre.length-2];if(a.sw===undefined&&Math.abs(x)>b0*0.5&&a!==pk){}}}
+// switch: wing of peak k+1 differs from wing of k
+let lo=99,hi=0;for(let i=0;i<pre.length-1;i++){const s=pre[i+1].w!==pre[i].w;if(s)lo=Math.min(lo,pre[i].z);else hi=Math.max(hi,pre[i].z)}
+const CUT=(lo+hi)/2;
+x=px;y=py;z=pz;
+const P=[];let simT=0,qz=z,qz2=z;const peaks=[];const runs=[];let curW=Math.sign(x),runN=0;
+function adv(){step();simT+=DT;P.push(x,y,z);if(qz>qz2&&qz>z){const w=Math.sign(x);
+if(w===curW)runN++;else{runs.push([curW,runN]);curW=w;runN=1}
+peaks.push([qz,x,y,P.length/3-2,w])}qz2=qz;qz=z}
+const SPEED=RM?0.25:1.25;
+for(let i=0;i<400;i++)adv();
+const t0=performance.now();
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const col={sand:'#d8c7a6',ch:'#7d4f36',he:'#8a6fa8',ink:'#2a2f3a'};
+function frame(){
+const t=(performance.now()-t0)/1000*(RM?0.2:1);
+const target=1.6+t*SPEED/(RM?0.2:1)*(RM?0.2:1);
+while(simT<target)adv();
+g.fillStyle=col.sand;g.fillRect(0,0,W,H);
+const pull=ease((t-15)/4);
+const sc=10.2-2.2*pull, cx=W/2, cy=(RM?20:20)+50*sc-50*pull*0;
+const yaw=(RM?0.15:0.5)*Math.sin(t*0.45)+0.15;
+const ca=Math.cos(yaw),sa=Math.sin(yaw);
+const top=24+pull*20;
+const PX=(a,b)=>cx+(a*ca+b*sa)*sc, PY=c=>top+(48-c)*sc*0.92;
+// Chladni-mode cut-off rings around each unstable centre
+const ringA=0.25+0.35*ease((t-1)/3);
+for(const s of[-1,1]){const mx=PX(s*b0,s*b0),my=PY(R-1);
+g.strokeStyle=col.he;g.globalAlpha=ringA;g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();
+const rr=(CUT-(R-1))*sc*0.92;
+for(let k=0;k<=96;k++){const th=k/96*Math.PI*2;const r=rr*(1+0.09*Math.cos(4*th+t*0.6*s)*Math.cos(3*th));
+const X=mx+Math.cos(th)*r*1.15,Y=my+Math.sin(th)*r;k?g.lineTo(X,Y):g.moveTo(X,Y)}
+g.stroke();g.setLineDash([]);g.globalAlpha=1;
+g.fillStyle=col.ink;g.beginPath();g.arc(mx,my,4.5,0,7);g.fill();
+g.strokeStyle=col.ink;g.lineWidth=1;g.beginPath();g.arc(mx,my,9,0,7);g.stroke();}
+// ribbon, chunked by age
+const n=P.length/3,CH=120,maxN=Math.min(n,9000);
+for(let s=n-maxN;s<n-1;s+=CH){const e=Math.min(n-1,s+CH);const age=(n-e)/maxN;
+const fresh=n-e<700;
+g.strokeStyle=fresh?col.ink:col.ch;g.globalAlpha=fresh?0.95:Math.max(0.08,0.75*(1-age));
+g.lineWidth=fresh?2.6:1.4;g.beginPath();
+for(let i=s;i<=e;i++){const X=PX(P[i*3],P[i*3+1]),Y=PY(P[i*3+2]);i===s?g.moveTo(X,Y):g.lineTo(X,Y)}
+g.stroke();
+if(fresh&&t>8){g.strokeStyle=col.sand;g.globalAlpha=0.7;g.lineWidth=0.7;g.stroke()}}
+g.globalAlpha=1;
+// head
+const hx=PX(x,y),hy=PY(z);g.fillStyle=col.ch;g.beginPath();g.arc(hx,hy,7,0,7);g.fill();
+g.strokeStyle=col.ink;g.lineWidth=1.5;g.stroke();
+// z-peak dots
+for(let i=Math.max(0,peaks.length-60);i<peaks.length;i++){const p=peaks[i];const above=p[0]>CUT;
+g.fillStyle=above?col.ink:col.he;g.globalAlpha=0.35+0.65*(i/peaks.length);
+g.beginPath();g.arc(PX(p[1],p[2]),PY(p[0]),above?5:3.6,0,7);g.fill()}
+g.globalAlpha=1;
+// loop-count columns at outer edges
+const bh=9;let lc=0,rc=0;
+for(let i=0;i<runs.length;i++){const [w,c]=runs[i];const idx=w<0?lc++:rc++;
+const bx=w<0?60+idx*16:W-76-idx*16;
+for(let k=0;k<c;k++){g.fillStyle=k%2?col.ch:col.he;g.fillRect(bx,500-k*(bh+2)-bh,11,bh)}}
+// return map strip
+const sy0=548,sh=158,sx0=300,sw=680;
+g.fillStyle='#cdb995';g.fillRect(sx0-10,sy0-6,sw+20,sh+12);
+const zl=29,zh=48;const MX=v=>sx0+(v-zl)/(zh-zl)*sw, MY=v=>sy0+sh-(v-zl)/(zh-zl)*sh;
+const ghost=ease((t-5)/4);
+if(ghost>0){g.fillStyle=col.ch;g.globalAlpha=0.18*ghost;
+for(let i=0;i<pre.length-1;i+=2)g.fillRect(MX(pre[i].z)-1,MY(pre[i+1].z)-1,2,2);g.globalAlpha=1}
+g.strokeStyle=col.ink;g.lineWidth=1.3;g.setLineDash([7,5]);g.beginPath();g.moveTo(MX(CUT),sy0);g.lineTo(MX(CUT),sy0+sh);g.stroke();g.setLineDash([]);
+g.globalAlpha=0.5;g.lineWidth=1;g.beginPath();g.moveTo(sx0,sy0+sh);g.lineTo(sx0+sw,sy0);g.stroke();g.globalAlpha=1;
+for(let i=1;i<peaks.length;i++){const a=peaks[i-1][0],b=peaks[i][0];const last=i===peaks.length-1;
+g.fillStyle=a>CUT?col.ink:col.he;g.beginPath();g.arc(MX(a),MY(b),last?6:3.5,0,7);g.fill()}
+g.fillStyle=col.ink;g.font='13px ui-monospace,Menlo,monospace';
+g.fillText('z(n)',sx0+sw-30,sy0+sh+0);g.fillText('z(n+1)',sx0-62,sy0+12);
+g.fillText('cut-off '+CUT.toFixed(1),MX(CUT)+6,sy0+14);
+g.font='15px Georgia,serif';g.fillText('Lorenz cut-off  σ=10 ρ=28 β=8/3',24,30);
+g.font='12px ui-monospace,Menlo,monospace';g.fillText('peaks '+peaks.length+'  switches '+runs.length,24,50);
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-12",
+  "status": "b-side",
+  "score": "64",
+  "compo": "simulation",
+  "domain": "lorenz-lobe-switching",
+  "technique_family": "iterated-map"
+}

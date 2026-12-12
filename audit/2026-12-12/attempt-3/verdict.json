@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 14,
+    "craft": 15,
+    "distinctness": 12,
+    "polish": 7
+  },
+  "total": 64,
+  "evidence": {
+    "mechanism": "shot-08s: ribbon loops on both wings with 15 peak dots and 4 switches counted; the return-map strip shows peak pairs and a dashed cut-off line at 38.6, so the switch rule is visible. By shot-20s 35 peaks and 12 switches fill the strip.",
+    "ambition": "shot-08s: one line-drawn Lorenz trajectory plus a 2D return-map panel and stacked loop-count columns; no shading, depth or second rendering pass is visible. By shot-20s only the loop count and map density grow.",
+    "craft": "shot-20s: crisp thin strokes on a sand ground with a clean dashed cut-off and counters, but the ribbons overplot into dark bands at the wing centres and the top-left caption is small and unshaded.",
+    "distinctness": "shot-02s: sand ground with a chestnut ribbon and heather dots; the Lorenz two-wing subject is new against the last 7 nights, but the warm sand and brown palette repeats the apricot grid of 2026-11-26.",
+    "polish": "shot-02s: five peaks and one switch already composed around two centred markers; by shot-20s the frame grows to 35 peaks and 12 switches, but the attractor is not pulled back to frame both wings with margin."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Tonight's shot-08s shows a two-wing attractor with a live return-map plot; the median's shot-08s is a near-flat apricot square of spreading fronts. Tonight wins head-to-head on a clearer, moving mechanism.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Enlarge the return-map strip and draw each switch as a dot that visibly crosses the dashed cut-off line at shot-08s, so the wing-switch rule reads without the caption.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Shade the ribbon with a depth or alpha falloff along each loop and a thin highlight line, so the trajectory gains a second rendering pass instead of flat strokes at shot-20s.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Shift the ground and ribbon away from the sand and chestnut family used by the apricot grid of 2026-11-26, for example a cool slate ground with a single warm ribbon, to lift distinctness.",
+      "expected_gain": 3
+    }
+  ]
+}

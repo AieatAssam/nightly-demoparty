@@ -1,0 +1,472 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-12/attempt-1/index.html",
+      "compo": "simulation",
+      "byte_size": 5867,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 105.3907,
+        "t8": 136.2291,
+        "t20": 145.1959,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.1521,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 2.0787,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0ba8a0303033f0f0",
+          "t8": "0ba8a0303032f0f0",
+          "t20": "0ba8a0b0b023f0f0"
+        },
+        "color_histogram": [
+          0.000489,
+          0.000199,
+          0,
+          0,
+          0,
+          0.000058,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000853,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.006532,
+          0.001156,
+          0,
+          0,
+          0.01289,
+          0.005605,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.008284,
+          0,
+          0,
+          0,
+          0.963935,
+          0
+        ],
+        "min_hamming_distance": 16,
+        "min_histogram_distance": 0.894481,
+        "closest_date": "2026-11-23",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.1226,
+        "reduced_motion": 0.0127,
+        "ratio": 0.1039
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-12/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-12/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-12/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.152 is below 0.8: the piece looks static",
+          "measured": 0.1521,
+          "threshold": 0.8
+        },
+        {
+          "gate": "development",
+          "message": "t=2s vs t=20s difference 2.079 is below 2.5: the piece does not develop",
+          "measured": 2.0787,
+          "threshold": 2.5
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-12/attempt-2/index.html",
+      "compo": "simulation",
+      "byte_size": 6121,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 139.8448,
+        "t8": 174.2591,
+        "t20": 126.809,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.3046,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 1.799,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.3,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "4ae8e87ab374333b",
+          "t8": "4ae8f872b375333b",
+          "t20": "2aeae832b34d333b"
+        },
+        "color_histogram": [
+          0.00024,
+          0.000061,
+          0,
+          0,
+          0,
+          0.000014,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000038,
+          0.000417,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000159,
+          0.011318,
+          0.00167,
+          0,
+          0,
+          0.000904,
+          0.011293,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.020847,
+          0,
+          0,
+          0,
+          0.953039,
+          0
+        ],
+        "min_hamming_distance": 24,
+        "min_histogram_distance": 0.876847,
+        "closest_date": "2026-11-25",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.332,
+        "reduced_motion": 0.065,
+        "ratio": 0.1956
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-12/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-12/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-12/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.305 is below 0.8: the piece looks static",
+          "measured": 0.3046,
+          "threshold": 0.8
+        },
+        {
+          "gate": "development",
+          "message": "t=2s vs t=20s difference 1.799 is below 2.5: the piece does not develop",
+          "measured": 1.799,
+          "threshold": 2.5
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-12/attempt-3/index.html",
+      "compo": "simulation",
+      "byte_size": 5562,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 207.1709,
+        "t8": 190.0232,
+        "t20": 218.9169,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.8465,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 3.1827,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "28f8d0f8b008f0f0",
+          "t8": "28a8b0b01009f0e8",
+          "t20": "28a0b0b0080bf0e8"
+        },
+        "color_histogram": [
+          0.001374,
+          0.002822,
+          0,
+          0,
+          0,
+          0.000163,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000009,
+          0.000001,
+          0,
+          0,
+          0.000844,
+          0.004287,
+          0.000015,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.001759,
+          0.001588,
+          0,
+          0,
+          0.0041,
+          0.003947,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.131362,
+          0,
+          0,
+          0,
+          0.847729,
+          0
+        ],
+        "min_hamming_distance": 19,
+        "min_histogram_distance": 0.868802,
+        "closest_date": "2026-11-23",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 2.0002,
+        "reduced_motion": 0.2849,
+        "ratio": 0.1424
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-12/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-12/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-12/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 16,
+        "ambition": 14,
+        "craft": 15,
+        "distinctness": 12,
+        "polish": 7
+      },
+      "total": 64,
+      "evidence": {
+        "mechanism": "shot-08s: ribbon loops on both wings with 15 peak dots and 4 switches counted; the return-map strip shows peak pairs and a dashed cut-off line at 38.6, so the switch rule is visible. By shot-20s 35 peaks and 12 switches fill the strip.",
+        "ambition": "shot-08s: one line-drawn Lorenz trajectory plus a 2D return-map panel and stacked loop-count columns; no shading, depth or second rendering pass is visible. By shot-20s only the loop count and map density grow.",
+        "craft": "shot-20s: crisp thin strokes on a sand ground with a clean dashed cut-off and counters, but the ribbons overplot into dark bands at the wing centres and the top-left caption is small and unshaded.",
+        "distinctness": "shot-02s: sand ground with a chestnut ribbon and heather dots; the Lorenz two-wing subject is new against the last 7 nights, but the warm sand and brown palette repeats the apricot grid of 2026-11-26.",
+        "polish": "shot-02s: five peaks and one switch already composed around two centred markers; by shot-20s the frame grows to 35 peaks and 12 switches, but the attractor is not pulled back to frame both wings with margin."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-11-26",
+      "pairwise_justification": "Tonight's shot-08s shows a two-wing attractor with a live return-map plot; the median's shot-08s is a near-flat apricot square of spreading fronts. Tonight wins head-to-head on a clearer, moving mechanism.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-08",
+        "anchor-09",
+        "anchor-12"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Enlarge the return-map strip and draw each switch as a dot that visibly crosses the dashed cut-off line at shot-08s, so the wing-switch rule reads without the caption.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Shade the ribbon with a depth or alpha falloff along each loop and a thin highlight line, so the trajectory gains a second rendering pass instead of flat strokes at shot-20s.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 3,
+          "change": "Shift the ground and ribbon away from the sand and chestnut family used by the apricot grid of 2026-11-26, for example a cool slate ground with a single warm ribbon, to lift distinctness.",
+          "expected_gain": 3
+        }
+      ]
+    }
+  }
+]
