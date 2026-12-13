@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Anisotropy Selects the Needle Ladder</title><style>*{margin:0}html,body{background:#4a3a12}canvas{width:100vw;height:100vh;display:block}</style></head><body><canvas id=c></canvas><script type="module">
+const c=document.getElementById('c'),g=c.getContext('webgl2'),R=matchMedia('(prefers-reduced-motion: reduce)'),P=g.createProgram();
+const F=`#version 300 es
+precision highp float;uniform vec4 U;out vec4 o;
+float hs(float n){uint k=uint(n)*747796405u+2891336453u;k=(k^(k>>13u))*1274126177u;return float(k&65535u)/65535.;}
+float sm(float a,float b){float x=clamp((U.x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
+void main(){
+float H=U.z,Z=(1.+.05*sm(5.,8.))*(1.-.06*sm(15.,20.)),aa=1.2/(H*Z),Y=gl_FragCoord.y/H,
+g=clamp((U.x-5.)/1.5,0.,2.),k=floor(g),thr=.45*(k+smoothstep(0.,1.,clamp(fract(g)/.4,0.,1.))),
+bl=sm(10.7,11.3)*(1.-sm(12.2,12.9));
+vec2 p=vec2((gl_FragCoord.x-.5*U.y)/H,Y-.12)/Z;
+float fr=U.w>.5?0.:floor(U.x*30.);
+vec3 c=vec3(.29,.227,.071)*(.85+.2*Y)+(hs(floor(gl_FragCoord.x)+floor(gl_FragCoord.y)*1531.+fr*2203.)-.5)*.03;
+c=mix(c,vec3(.83,.63,.09)*.6,(1.-smoothstep(0.,aa*2.,abs(p.y)))*step(abs(p.x),.55)*.8);
+for(int i=0;i<25;i++){
+float fi=float(i),m=abs(fi-12.),u=(fi-12.)/12.,
+s=m<.5?1.:.15+.6*hs(m+3.)+.25*(1.-m/12.),
+key=mod(m,4.)<.5?1.:.8*s,
+al=smoothstep(0.,1.,clamp((key-thr)/.08+.5,0.,1.));
+if(al<.01)continue;
+float L=(.2+.55*s)*(1.+.06*sm(5.,8.)),wb=.011+.012*(1.-s),y=p.y,
+xc=u*.32*(1.+.8*max(y,0.)),
+wn=wb*sqrt(max(L-y,0.)/L),
+dh=y-(L-.05),
+wc=sqrt(max(.0025-dh*dh,0.)),
+w=max(wn,(m<.5?bl:0.)*wc),
+dx=abs(p.x-xc),
+cov=clamp((w-dx)/aa+.5,0.,1.)*clamp(y/aa+.5,0.,1.)*clamp((L-y)/aa+.5,0.,1.)*al;
+if(cov<=0.)continue;
+float xi=clamp((p.x-xc)/max(w,1e-3),-1.,1.),
+lit=mix(.42,1.,.5-.5*xi),
+d=(abs(xi)-.72)/.16,
+hl=exp(-d*d)*(.4+.3*(1.+cos(U.x*1.2+m)));
+vec3 b=mix(mix(vec3(.549,.604,.18),vec3(.831,.627,.09),s)*lit,vec3(1.,.624,.11),hl*.6);
+c=mix(c,b,cov);
+}
+vec2 q=gl_FragCoord.xy/U.yz-.5;
+o=vec4(c*(1.-.35*dot(q,q)),1.);
+}`;
+[[35633,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[35632,F]].forEach(([k,s])=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(P,h)});
+g.linkProgram(P);g.useProgram(P);const L=g.getUniformLocation(P,'U');let T=0,M=-1;
+const f=m=>{requestAnimationFrame(f);const w=c.clientWidth>>1,h=c.clientHeight>>1;if(c.width!=w||c.height!=h){c.width=w;c.height=h}T+=M<0?0:Math.min((m-M)/1e3,.5)*(R.matches?.1:1);M=m;g.viewport(0,0,w,h);g.uniform4f(L,T,w,h,R.matches?1:0);g.drawArrays(4,0,3)};
+requestAnimationFrame(f);
+</script></body></html>

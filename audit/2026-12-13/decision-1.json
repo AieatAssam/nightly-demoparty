@@ -1,0 +1,31 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "Attempt 1: hard gates failed: motion, novelty_phash. Retrying (2/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "motion",
+        "message": "mean frame-to-frame difference 0.31 is below 0.8: the piece looks static",
+        "measured": 0.3101,
+        "threshold": 0.8
+      },
+      {
+        "gate": "novelty_phash",
+        "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 3",
+        "measured": 3,
+        "threshold": 10
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}

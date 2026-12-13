@@ -1,0 +1,56 @@
+{
+  "title": "Anisotropy Selects the Needle Ladder",
+  "concept": "Anisotropic surface energy selects a discrete ladder of dendrite needle tips from the continuum of Ivantsov solutions, leaving only the fastest needle standing.",
+  "mechanism_embodied": {
+    "mechanism_name": "anisotropy-selected needle ladder",
+    "how_visualised": "Each needle is a paraboloid profile rising from one shared base, with tip radius and velocity set so their product is fixed. Slow and fat needles fade out in steps until a few discrete survivors remain, the sharpest the tallest. In the climax the anisotropy term is removed and the centre tip breaks into a rounded front with no needle."
+  },
+  "discarded_obvious_idea": "Obvious: a six-armed snowflake crystal grown from a seed, with its tips drifting toward the cursor. Rejected: six-fold arms are already in the ledger, and the cursor hides the selection rule that the piece is about.",
+  "compo": "4k-shader",
+  "constraint_honoured": null,
+  "techniques": [
+    "Ivantsov paraboloid tip profile",
+    "discrete needle ladder selected by anisotropy term",
+    "fade-out selection of slow fat tips",
+    "anisotropy toggle that breaks the tip into a rounded front",
+    "age-faded needle shading"
+  ],
+  "novel_technique": "Ivantsov paraboloid tip profile",
+  "technique_family": "physics",
+  "palette": [
+    "#4a3a12",
+    "#d4a017",
+    "#8c9a2e",
+    "#ff9f1c"
+  ],
+  "motion_sound_plan": "High tempo: 24 needles at 2 s, with a fade step every 2 s and never a cut faster than one per 0.34 s. Warm-consonant palette: dark bronze ground, gold and olive needles, mirrored symmetry about the vertical axis. Assertive framing: needles fill the frame height, then a slow 6 percent pull-back in beat 4. Experimental risk: paraboloid tips with a removable anisotropy term. No audio, no constraint.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Dark bronze ground fills the 1280x720 frame. From a horizontal base at 78 percent of frame height, 24 faint paraboloid needles of mixed width and length rise in a mirrored fan centred on the vertical axis, each lit on one flank. The bottom 12 percent of the frame stays empty."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Fat and slow needles fade in steps, each step removing the widest and shortest pair, so the 24-needle fan drops to about 7 by 8 s. The survivors lengthen toward the top, and the central needle grows tallest and sharpest. The camera eases in to a tighter scale."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Climax: the anisotropy term switches off for about 1.5 s, and the central tip loses its point and breaks into a broad rounded front with no needle. The term then returns and a sharp needle reforms at the same spot. Gold highlights on each flank brighten and dim with the tip."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "The camera pulls back 6 percent to a final symmetric frame. A single sharp needle stands at the centre with 3 thinner survivors on each side at even spacing, from the same base as beat 1. The fan is far sparser than at 2 s."
+    }
+  ],
+  "memorable_moment": "The 24-needle fan thins to one sharp needle at the centre, then the anisotropy term switches off and the tip collapses into a blunt rounded front.",
+  "self_declared_risk": "Paraboloid tips may read as flat wedges without shading, and the step fade may look like a dissolve rather than a selection. The blunt-front flip could flash too bright, so keep its luminance gain low.",
+  "liner_note": "A selection theory paper on free dendritic growth in a potential flow reports that anisotropic surface tension reduces the continuum of Ivantsov needle solutions to a discrete set, and that only the fastest needle crystal is linearly stable. Diffusion alone allows many tip radius and velocity pairs, so surface energy anisotropy picks which ones survive. On screen, paraboloid needles grow from one base in a mirrored fan. Slower and fatter tips fade out in steps until one sharp needle stands at the centre. In the climax the anisotropy term is removed, and the tip breaks into a blunt front with no steady needle at all."
+}

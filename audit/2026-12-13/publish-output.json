@@ -1,0 +1,1098 @@
+{
+  "meta": {
+    "date": "2026-12-13",
+    "status": "shelved",
+    "reason": "No attempt passed the hard gates (attempt 1: motion, novelty_phash; attempt 2: strobe, novelty_phash, novelty_histogram; attempt 3: strobe, novelty_phash).",
+    "publish_threshold": 72,
+    "best_attempt": 1,
+    "plan": {
+      "date": "2026-12-13",
+      "compo": "4k-shader",
+      "size_budget_bytes": 4096,
+      "constraint": null,
+      "domain": "dendritic-solidification",
+      "wildcard": false,
+      "banned": {
+        "techniques": [
+          "Lorenz ribbon trajectory with z-peak dots",
+          "z-peak return-map curve with dashed cut-off line",
+          "loop-count columns stacked per wing run",
+          "Chladni plate eigenmodes",
+          "thrust-line ring test",
+          "crown-rise steepening",
+          "Luminance slew limiter for event pulses",
+          "hinge dots at ring-edge contact",
+          "maze tube mesh with flux-gated stroke width",
+          "contraction band wave fronts swept along tubes",
+          "dead-end branch thinning to one route",
+          "Accumulation buffer for fading tube history",
+          "Karplus-Strong pluck on each wave front",
+          "side-count growth ledger tinting",
+          "curvature-centre boundary migration",
+          "neighbour-loss switch cascade",
+          "Layered stroke shading with age falloff",
+          "Gray-Scott reaction-diffusion",
+          "Dashed carbon packets steered by sink strength",
+          "Auto-fit framing with damped camera",
+          "Topological boids",
+          "SVG stroke-dash liquid strands",
+          "merge impulse ring flash",
+          "three-rail pitch partition with alternating lane ticks",
+          "shared middle-rail overlap bar",
+          "mirrored two-lane symmetry",
+          "SVG turbulence displacement on type",
+          "Voronoi cells seeded on a 17-slot ring",
+          "Voronoi F2-F1 cell edges",
+          "straggler halo over four neighbouring slots",
+          "brood marker advancing one slot per year",
+          "one-place bell hunt threads",
+          "seven-lead ring closure",
+          "place-notation swap lattice",
+          "evenness polygon chord graph",
+          "Bjorklund column-transfer onset placement",
+          "Tonal cross-hatching as a second rendering layer",
+          "tine point-force displacement field with no curl",
+          "advected nested colour rings",
+          "Relief lighting of a 2D field from its gradient",
+          "concentric locking arc with force-line rendering",
+          "slide-off impulse flash on slanted face",
+          "Verlet cloth with constraints",
+          "block-tooth escape wheel stepping",
+          "mirrored pivot pair symmetry",
+          "diagonal wrap-and-scrunch band field",
+          "two-pitch band spacing",
+          "domain warping of band coordinates",
+          "Stochastic L-system",
+          "shelter-count node occlusion",
+          "flow-threshold stagnant-core dimming",
+          "boundary-layer halo around branches",
+          "abelian toppling cascade on integer height grid",
+          "four-neighbour threshold relaxation per frame",
+          "ping-pong integer height buffers",
+          "flash-decay topple front rendering with umber scars",
+          "signed-distance glyph edges",
+          "fixed-lag defect birth behind the tip",
+          "six-fold mirrored lattice arms",
+          "latency-controlled arm length",
+          "recursive substitution tiling",
+          "generation shell reveal",
+          "kite-dart count bars"
+        ],
+        "domains": [
+          "lorenz-lobe-switching",
+          "gothic-rib-vault-thrust",
+          "slime mould tube-network adaptation",
+          "grain-growth-annealing",
+          "muqarnas-stalactite-cells",
+          "mycorrhizal-carbon-routing",
+          "ballistospore-launch",
+          "kotekan-interlock",
+          "cicada-chorus-synchrony",
+          "change-ringing-permutations"
+        ],
+        "palette_hexes": [
+          "#d8c7a6",
+          "#7d4f36",
+          "#8a6fa8",
+          "#2a2f3a",
+          "#e2e9c6",
+          "#8fa06a",
+          "#a9865c",
+          "#3f4a2e",
+          "#f7e7a1",
+          "#22305a",
+          "#9acd32",
+          "#e8473a",
+          "#e6e1d3",
+          "#6f6a7d",
+          "#3d4a5c",
+          "#3fa393",
+          "#f2c230",
+          "#3f6b5c",
+          "#9cc3a1",
+          "#e0a458",
+          "#5e7d3a",
+          "#d9b8c8",
+          "#b5b24a",
+          "#c8553d",
+          "#5b7a9a"
+        ],
+        "slop_patterns": [
+          "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+          "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+          "Matrix rain is on the permanent slop list.",
+          "Four-sine plasma boilerplate. Build a field with development instead.",
+          "Plain plasma: sine sums as the whole picture.",
+          "Plain starfield: points drifting toward the camera with no structure behind them.",
+          "Plain tunnel: concentric rings flying past with nothing else happening.",
+          "Matrix rain: falling glyph columns.",
+          "Mouse-following particles with no system behind them.",
+          "A single raymarched sphere or torus on a gradient.",
+          "Untouched Mandelbrot or Julia zoom.",
+          "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+          "Bloom or chromatic aberration used to hide an empty scene.",
+          "Math.random() noise as the main visual idea.",
+          "A loop with no development: the 20 s frame looks like the 2 s frame.",
+          "Title cards or captions doing the work the visuals should do.",
+          "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+          "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+          "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+          "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+          "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+          "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+          "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+          "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+          "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground."
+        ]
+      },
+      "boredom_override": false,
+      "requires_audio": false,
+      "seed": "2026-12-13",
+      "dry_run": false,
+      "overrides": {
+        "domain": null,
+        "compo": null,
+        "mood_preset": null
+      }
+    },
+    "dossier": {
+      "topic": "Surface-energy anisotropy turns the continuum of Ivantsov needle-tip solutions into a discrete set, with only the fastest needle stable",
+      "domain": "dendritic-solidification",
+      "wildcard_chosen": false,
+      "summary": "A growing dendrite tip is a paraboloid needle. Diffusion alone (the Ivantsov solution) allows a continuous family of needle shapes at one undercooling, from fat slow tips to sharp fast tips, because tip radius and velocity enter only as a product. Weak anisotropy in surface energy is what selects a discrete set of tips. Among them only the fastest needle is linearly stable. With isotropic surface energy no such needle exists, and the tip instead breaks up. Anisotropy can also drive tip splitting and side-branching.",
+      "facts": [
+        {
+          "claim": "With anisotropic surface tension, the continuum of Ivantsov needle solutions is reduced to a discrete set, and the fastest needle crystal is the only linearly stable one.",
+          "source_url": "https://ar5iv.labs.arxiv.org/html/1302.6892",
+          "source_title": "Selection theory of free dendritic growth in a potential flow"
+        },
+        {
+          "claim": "With isotropic surface tension there are no solutions with a shape close to the Ivantsov parabolas, so no steady needle crystal forms in that case.",
+          "source_url": "https://ar5iv.labs.arxiv.org/html/1302.6892",
+          "source_title": "Selection theory of free dendritic growth in a potential flow"
+        },
+        {
+          "claim": "Origin of sidebranching study: the authors find that below a critical anisotropy value the needle crystals are linearly unstable to tip splitting, while above it they show a finite-amplitude instability.",
+          "source_url": "https://www.osti.gov/biblio/6816257",
+          "source_title": "Origin of sidebranching in dendritic growth"
+        },
+        {
+          "claim": "The paper names solvability-induced sidebranching as a mechanism, which depends on the steady states forming a discrete family of solutions.",
+          "source_url": "https://www.osti.gov/biblio/6816257",
+          "source_title": "Origin of sidebranching in dendritic growth"
+        },
+        {
+          "claim": "Anisotropy in surface energy makes the interface deform toward the energetically most favourable shape, and for strong anisotropy the surface stiffness can be negative for some orientations.",
+          "source_url": "https://en.wikipedia.org/wiki/Dendrite_(crystal)",
+          "source_title": "Dendrite (crystal) - Wikipedia"
+        },
+        {
+          "claim": "Under a given growth condition the dendrite tip velocity takes a unique maximum value, which is the maximum velocity principle for tip growth.",
+          "source_url": "https://en.wikipedia.org/wiki/Dendrite_(crystal)",
+          "source_title": "Dendrite (crystal) - Wikipedia"
+        }
+      ],
+      "visualisable_mechanisms": [
+        {
+          "name": "anisotropy-selected needle ladder",
+          "description": "At one undercooling, diffusion allows a continuous family of parabolic needle tips with different radius-velocity products. Anisotropic surface energy keeps only a discrete set of them, and only the fastest is linearly stable. Cause: the tip-region boundary condition adds a second relation that the diffusion field alone cannot give.",
+          "render_or_sonify_hint": "Show a row of paraboloid needle tips of different widths and lengths grown from one base. Fade out the slower or fatter ones so that a few discrete needles remain, with the fastest the sharpest and longest."
+        },
+        {
+          "name": "isotropic no-needle collapse",
+          "description": "With isotropic surface energy there is no steady needle solution close to the Ivantsov parabola. The tip cannot settle into one shape, so the growth reorganises into a bushier form instead of a single needle.",
+          "render_or_sonify_hint": "Use the same paraboloid tip and switch the anisotropy term on and off. With it off, the tip shape fails to hold, breaks into a broad rounded front and loses its needle. With it on, a crisp sharp tip re-forms."
+        },
+        {
+          "name": "anisotropy-threshold tip split",
+          "description": "Below a critical anisotropy strength the needle tip is linearly unstable to splitting. The split is a development over time: a single needle becomes two, and the process repeats as the growth continues.",
+          "render_or_sonify_hint": "Animate a single needle tip that over several seconds elongates, then bifurcates into a fork and then into a fan. Set the anisotropy strength as a dial that moves the split point closer to the base."
+        },
+        {
+          "name": "discrete-family sidebranch comb",
+          "description": "The solvability account of sidebranching relies on the discrete family of steady states. Side branches are then expected to appear at spaced positions set by that family, rather than at random positions along the needle.",
+          "render_or_sonify_hint": "Grow a needle and let side branches appear at regular intervals behind the tip, each one a short thin arm that lengthens as the tip moves on. Keep the spacing even and the arms the same length near each other."
+        }
+      ],
+      "open_questions": [
+        "What is the exact critical anisotropy strength below which the needle tip splits, and how does it depend on undercooling?",
+        "Is the side-branch spacing set by the discrete steady-state family or by amplified thermal noise?",
+        "Does the selected discrete set of needles match measured tip radii in metal alloys as well as in transparent analogues?"
+      ],
+      "surprise": {
+        "score": 72,
+        "justification": "A generalist expects diffusion to fix the snowflake tip shape. In fact diffusion leaves a continuum of tip shapes, and a tiny anisotropy in surface energy is what selects a discrete set. With isotropic surface energy no steady needle exists at all."
+      },
+      "dataset": null
+    },
+    "mood": {
+      "timestamp": "2026-12-13T16:05:41.546Z",
+      "preset_override": null,
+      "dominant_emotions": [
+        {
+          "label": "interest",
+          "intensity": 0.768
+        },
+        {
+          "label": "joy",
+          "intensity": 0.729
+        },
+        {
+          "label": "surprise",
+          "intensity": 0.363
+        },
+        {
+          "label": "boredom",
+          "intensity": 0.06
+        }
+      ],
+      "pad": {
+        "pleasure": 0.417,
+        "arousal": 0.504,
+        "dominance": 0.34
+      },
+      "neurochemistry": {
+        "dopamine": 1,
+        "noradrenaline": 1,
+        "serotonin": 0.923,
+        "cortisol": 0.291,
+        "oxytocin": 0.425,
+        "opioids": 1
+      },
+      "drives": {
+        "novelty": 0,
+        "social": 1,
+        "fatigue": 0
+      },
+      "derived_signals": {
+        "interest": 0.768,
+        "boredom": 0.06,
+        "frustration": 0.073
+      },
+      "likes": [
+        {
+          "topic": "tiling-geometry",
+          "score": 0.699
+        },
+        {
+          "topic": "physics",
+          "score": 0.656
+        },
+        {
+          "topic": "particle-system",
+          "score": 0.58
+        },
+        {
+          "topic": "grammar",
+          "score": 0.575
+        },
+        {
+          "topic": "simulation",
+          "score": 0.543
+        },
+        {
+          "topic": "topological-neighbours",
+          "score": 0.425
+        },
+        {
+          "topic": "cellular-automaton",
+          "score": 0.422
+        },
+        {
+          "topic": "iterated-map",
+          "score": 0.413
+        },
+        {
+          "topic": "maze",
+          "score": 0.304
+        },
+        {
+          "topic": "thrust-line",
+          "score": 0.302
+        },
+        {
+          "topic": "dendritic-solidification",
+          "score": 0.301
+        },
+        {
+          "topic": "network-graph",
+          "score": 0.298
+        },
+        {
+          "topic": "asymmetry",
+          "score": 0.29
+        },
+        {
+          "topic": "launch-cone",
+          "score": 0.287
+        },
+        {
+          "topic": "strongest-sink",
+          "score": 0.285
+        },
+        {
+          "topic": "shortest-route",
+          "score": 0.281
+        },
+        {
+          "topic": "shared-middle-pitch",
+          "score": 0.277
+        },
+        {
+          "topic": "wave-propagation",
+          "score": 0.273
+        },
+        {
+          "topic": "discrete-needle-selection",
+          "score": 0.272
+        },
+        {
+          "topic": "closed-loop",
+          "score": 0.271
+        },
+        {
+          "topic": "periodic-comb",
+          "score": 0.266
+        },
+        {
+          "topic": "phase-locking",
+          "score": 0.266
+        },
+        {
+          "topic": "feedback-loop",
+          "score": 0.264
+        },
+        {
+          "topic": "signal-propagation",
+          "score": 0.264
+        },
+        {
+          "topic": "time-scaling",
+          "score": 0.263
+        },
+        {
+          "topic": "shared-fungi",
+          "score": 0.262
+        },
+        {
+          "topic": "flow-threshold",
+          "score": 0.257
+        },
+        {
+          "topic": "diagonal-bands",
+          "score": 0.256
+        },
+        {
+          "topic": "carbon-transfer",
+          "score": 0.253
+        },
+        {
+          "topic": "tube-radius",
+          "score": 0.252
+        },
+        {
+          "topic": "crown-profile",
+          "score": 0.25
+        },
+        {
+          "topic": "periodicity",
+          "score": 0.249
+        },
+        {
+          "topic": "even-spacing",
+          "score": 0.245
+        },
+        {
+          "topic": "local-thinning",
+          "score": 0.242
+        },
+        {
+          "topic": "root-carbon-status",
+          "score": 0.242
+        },
+        {
+          "topic": "side-branch-defect",
+          "score": 0.24
+        },
+        {
+          "topic": "fluid-wake",
+          "score": 0.237
+        },
+        {
+          "topic": "local-coupling",
+          "score": 0.237
+        },
+        {
+          "topic": "golden-ratio",
+          "score": 0.236
+        },
+        {
+          "topic": "stagnant-interior",
+          "score": 0.231
+        },
+        {
+          "topic": "toppling-cascade",
+          "score": 0.231
+        },
+        {
+          "topic": "tip-speed-radius-lock",
+          "score": 0.23
+        },
+        {
+          "topic": "abelian-property",
+          "score": 0.228
+        },
+        {
+          "topic": "bjorklund-algorithm",
+          "score": 0.228
+        },
+        {
+          "topic": "contraction-timing",
+          "score": 0.228
+        },
+        {
+          "topic": "fungal-guild",
+          "score": 0.228
+        },
+        {
+          "topic": "wave-modal",
+          "score": 0.228
+        },
+        {
+          "topic": "gradient-flattening",
+          "score": 0.225
+        },
+        {
+          "topic": "tip-instability",
+          "score": 0.224
+        },
+        {
+          "topic": "escapement-timing",
+          "score": 0.222
+        }
+      ],
+      "dislikes": [
+        {
+          "topic": "interactive-toy",
+          "score": -0.255
+        },
+        {
+          "topic": "data-sculpture",
+          "score": -0.195
+        },
+        {
+          "topic": "muqarnas-stalactite-cells",
+          "score": -0.193
+        },
+        {
+          "topic": "constraint-night",
+          "score": -0.126
+        },
+        {
+          "topic": "slime mould tube-network adaptation",
+          "score": -0.119
+        },
+        {
+          "topic": "kinetic-type",
+          "score": -0.107
+        }
+      ],
+      "creative_parameters": {
+        "tempo_density_cut_rate": {
+          "level": "high",
+          "value": 0.752,
+          "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+        },
+        "palette_warmth_consonance_symmetry": {
+          "level": "warm-consonant",
+          "value": 0.417,
+          "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+        },
+        "scale_contrast_camera": {
+          "level": "assertive",
+          "value": 0.34,
+          "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+        },
+        "technical_risk_budget": {
+          "level": "experimental",
+          "value": 0.768,
+          "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+        },
+        "boredom_force_unused_30d": false,
+        "frustration_scope_polish_weight": {
+          "shrink_scope": false,
+          "polish_weight_boost": 0.073,
+          "guidance": "Normal scope: polish weight follows the usual rubric."
+        }
+      }
+    },
+    "brief": {
+      "title": "Anisotropy Selects the Needle Ladder",
+      "concept": "Anisotropic surface energy selects a discrete ladder of dendrite needle tips from the continuum of Ivantsov solutions, leaving only the fastest needle standing.",
+      "mechanism_embodied": {
+        "mechanism_name": "anisotropy-selected needle ladder",
+        "how_visualised": "Each needle is a paraboloid profile rising from one shared base, with tip radius and velocity set so their product is fixed. Slow and fat needles fade out in steps until a few discrete survivors remain, the sharpest the tallest. In the climax the anisotropy term is removed and the centre tip breaks into a rounded front with no needle."
+      },
+      "discarded_obvious_idea": "Obvious: a six-armed snowflake crystal grown from a seed, with its tips drifting toward the cursor. Rejected: six-fold arms are already in the ledger, and the cursor hides the selection rule that the piece is about.",
+      "compo": "4k-shader",
+      "constraint_honoured": null,
+      "techniques": [
+        "Ivantsov paraboloid tip profile",
+        "discrete needle ladder selected by anisotropy term",
+        "fade-out selection of slow fat tips",
+        "anisotropy toggle that breaks the tip into a rounded front",
+        "age-faded needle shading"
+      ],
+      "novel_technique": "Ivantsov paraboloid tip profile",
+      "technique_family": "physics",
+      "palette": [
+        "#4a3a12",
+        "#d4a017",
+        "#8c9a2e",
+        "#ff9f1c"
+      ],
+      "motion_sound_plan": "High tempo: 24 needles at 2 s, with a fade step every 2 s and never a cut faster than one per 0.34 s. Warm-consonant palette: dark bronze ground, gold and olive needles, mirrored symmetry about the vertical axis. Assertive framing: needles fill the frame height, then a slow 6 percent pull-back in beat 4. Experimental risk: paraboloid tips with a removable anisotropy term. No audio, no constraint.",
+      "storyboard": [
+        {
+          "beat": 1,
+          "t_start_s": 0,
+          "t_end_s": 5,
+          "description": "Dark bronze ground fills the 1280x720 frame. From a horizontal base at 78 percent of frame height, 24 faint paraboloid needles of mixed width and length rise in a mirrored fan centred on the vertical axis, each lit on one flank. The bottom 12 percent of the frame stays empty."
+        },
+        {
+          "beat": 2,
+          "t_start_s": 5,
+          "t_end_s": 10,
+          "description": "Fat and slow needles fade in steps, each step removing the widest and shortest pair, so the 24-needle fan drops to about 7 by 8 s. The survivors lengthen toward the top, and the central needle grows tallest and sharpest. The camera eases in to a tighter scale."
+        },
+        {
+          "beat": 3,
+          "t_start_s": 10,
+          "t_end_s": 15,
+          "description": "Climax: the anisotropy term switches off for about 1.5 s, and the central tip loses its point and breaks into a broad rounded front with no needle. The term then returns and a sharp needle reforms at the same spot. Gold highlights on each flank brighten and dim with the tip."
+        },
+        {
+          "beat": 4,
+          "t_start_s": 15,
+          "t_end_s": 20,
+          "description": "The camera pulls back 6 percent to a final symmetric frame. A single sharp needle stands at the centre with 3 thinner survivors on each side at even spacing, from the same base as beat 1. The fan is far sparser than at 2 s."
+        }
+      ],
+      "memorable_moment": "The 24-needle fan thins to one sharp needle at the centre, then the anisotropy term switches off and the tip collapses into a blunt rounded front.",
+      "self_declared_risk": "Paraboloid tips may read as flat wedges without shading, and the step fade may look like a dissolve rather than a selection. The blunt-front flip could flash too bright, so keep its luminance gain low.",
+      "liner_note": "A selection theory paper on free dendritic growth in a potential flow reports that anisotropic surface tension reduces the continuum of Ivantsov needle solutions to a discrete set, and that only the fastest needle crystal is linearly stable. Diffusion alone allows many tip radius and velocity pairs, so surface energy anisotropy picks which ones survive. On screen, paraboloid needles grow from one base in a mirrored fan. Slower and fatter tips fade out in steps until one sharp needle stands at the centre. In the climax the anisotropy term is removed, and the tip breaks into a blunt front with no steady needle at all."
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-13/attempt-1/index.html",
+          "compo": "4k-shader",
+          "byte_size": 2048,
+          "size_budget_bytes": 4096,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 2311.2559,
+            "t8": 1309.3903,
+            "t20": 1330.6118,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 0.3101,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 23.1393,
+            "development_floor": 2.5,
+            "passed": false
+          },
+          "strobe": {
+            "max_flashes_per_sec": 0,
+            "limit": 3,
+            "passed": true
+          },
+          "frame_time_ms": {
+            "median": 49.9,
+            "p90": 66.7,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "0f0f0f3f3f3f1f0f",
+              "t8": "0f0f0f0f0f0f0f0f",
+              "t20": "0f0f0f0f0f0f0f0f"
+            },
+            "color_histogram": [
+              0.280366,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.455686,
+              0,
+              0,
+              0,
+              0.006561,
+              0,
+              0,
+              0,
+              0.001658,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.001848,
+              0,
+              0,
+              0,
+              0.203116,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.050765,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_hamming_distance": 3,
+            "min_histogram_distance": 0.32409,
+            "closest_date": "2026-12-03",
+            "passed": false
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 1.078,
+            "reduced_motion": 0.0084,
+            "ratio": 0.0078
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-13/attempt-1/shot-02s.png",
+            "t8": "audit/2026-12-13/attempt-1/shot-08s.png",
+            "t20": "audit/2026-12-13/attempt-1/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "motion",
+              "message": "mean frame-to-frame difference 0.31 is below 0.8: the piece looks static",
+              "measured": 0.3101,
+              "threshold": 0.8
+            },
+            {
+              "gate": "novelty_phash",
+              "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 3",
+              "measured": 3,
+              "threshold": 10
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 2,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-13/attempt-2/index.html",
+          "compo": "4k-shader",
+          "byte_size": 2621,
+          "size_budget_bytes": 4096,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 537.5105,
+            "t8": 186.2655,
+            "t20": 169.9879,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 1.7535,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 8.8413,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 0,
+            "limit": 3,
+            "passed": false
+          },
+          "frame_time_ms": {
+            "median": 66.6,
+            "p90": 100,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "0f0f0f171717170f",
+              "t8": "0f0f0f171717171f",
+              "t20": "0f0f0f171717170f"
+            },
+            "color_histogram": [
+              0.247392,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.658045,
+              0,
+              0,
+              0,
+              0.041997,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.032814,
+              0,
+              0,
+              0,
+              0.015762,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.003991,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_hamming_distance": 5,
+            "min_histogram_distance": 0.124045,
+            "closest_date": "2026-12-03",
+            "passed": false
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 1.9561,
+            "reduced_motion": 0.0744,
+            "ratio": 0.038
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-13/attempt-2/shot-02s.png",
+            "t8": "audit/2026-12-13/attempt-2/shot-08s.png",
+            "t20": "audit/2026-12-13/attempt-2/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "strobe",
+              "message": "strobe check could not sample the piece densely enough (7.2 fps while the page ran at 16.5 fps, need 14 fps)",
+              "measured": 7.2,
+              "threshold": 14
+            },
+            {
+              "gate": "novelty_phash",
+              "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 5",
+              "measured": 5,
+              "threshold": 10
+            },
+            {
+              "gate": "novelty_histogram",
+              "message": "colour histogram matches a recent piece (closest: 2026-12-03): distance 0.124",
+              "measured": 0.124,
+              "threshold": 0.18
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 3,
+        "model": "opus",
+        "effort": "low",
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-13/attempt-3/index.html",
+          "compo": "4k-shader",
+          "byte_size": 2784,
+          "size_budget_bytes": 4096,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 718.7255,
+            "t8": 1031.8192,
+            "t20": 834.8084,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 4.5064,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 13.1175,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 0,
+            "limit": 3,
+            "passed": false
+          },
+          "frame_time_ms": {
+            "median": 50,
+            "p90": 83.3,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "0f0f0f0f2b17170f",
+              "t8": "0f0f55175555550f",
+              "t20": "0f0f2b171717170f"
+            },
+            "color_histogram": [
+              0.339566,
+              0,
+              0,
+              0,
+              0.000792,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.263712,
+              0,
+              0,
+              0,
+              0.316914,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.026902,
+              0,
+              0,
+              0,
+              0.022365,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.021357,
+              0,
+              0,
+              0,
+              0.008392,
+              0,
+              0,
+              0
+            ],
+            "min_hamming_distance": 7,
+            "min_histogram_distance": 0.508694,
+            "closest_date": "2026-12-03",
+            "passed": false
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 7.6658,
+            "reduced_motion": 0.2819,
+            "ratio": 0.0368
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-13/attempt-3/shot-02s.png",
+            "t8": "audit/2026-12-13/attempt-3/shot-08s.png",
+            "t20": "audit/2026-12-13/attempt-3/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "strobe",
+              "message": "strobe check could not sample the piece densely enough (9.4 fps while the page ran at 20.5 fps, need 14 fps)",
+              "measured": 9.4,
+              "threshold": 14
+            },
+            {
+              "gate": "novelty_phash",
+              "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 7",
+              "measured": 7,
+              "threshold": 10
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      }
+    ],
+    "liner_note": "A selection theory paper on free dendritic growth in a potential flow reports that anisotropic surface tension reduces the continuum of Ivantsov needle solutions to a discrete set, and that only the fastest needle crystal is linearly stable. Diffusion alone allows many tip radius and velocity pairs, so surface energy anisotropy picks which ones survive. On screen, paraboloid needles grow from one base in a mirrored fan. Slower and fatter tips fade out in steps until one sharp needle stands at the centre. In the climax the anisotropy term is removed, and the tip breaks into a blunt front with no steady needle at all.",
+    "screenshots": null,
+    "piece_rel_path": null
+  },
+  "ledgerEntry": {
+    "date": "2026-12-13",
+    "status": "shelved",
+    "compo": "4k-shader",
+    "domain": "dendritic-solidification",
+    "topic": "Surface-energy anisotropy turns the continuum of Ivantsov needle-tip solutions into a discrete set, with only the fastest needle stable",
+    "concept": "Anisotropic surface energy selects a discrete ladder of dendrite needle tips from the continuum of Ivantsov solutions, leaving only the fastest needle standing.",
+    "techniques": [
+      "Ivantsov paraboloid tip profile",
+      "discrete needle ladder selected by anisotropy term",
+      "fade-out selection of slow fat tips",
+      "anisotropy toggle that breaks the tip into a rounded front",
+      "age-faded needle shading"
+    ],
+    "technique_family": "physics",
+    "palette": [
+      "#4a3a12",
+      "#d4a017",
+      "#8c9a2e",
+      "#ff9f1c"
+    ],
+    "phashes": {
+      "t2": null,
+      "t8": null,
+      "t20": null
+    },
+    "color_histogram": null,
+    "score": null,
+    "attempts": 3,
+    "mood_pad": {
+      "pleasure": 0.417,
+      "arousal": 0.504,
+      "dominance": 0.34
+    },
+    "dominant_emotion": "interest"
+  },
+  "emotionEvent": {
+    "event": "Nothing was released tonight: No attempt passed the hard gates (attempt 1: motion, novelty_phash; attempt 2: strobe, novelty_phash, novelty_histogram; attempt 3: strobe, novelty_phash).",
+    "relevance": 0.9,
+    "congruence": -0.7,
+    "novelty": 0.2,
+    "praiseworthiness": -0.4,
+    "control": 0.5,
+    "event_id": "verdict-2026-12-13",
+    "topics": [
+      "physics",
+      "4k-shader"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "source": "verdict",
+    "thread": "2026-12-13"
+  },
+  "written": [
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-13/meta.json",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/ledger/ledger.jsonl"
+  ]
+}

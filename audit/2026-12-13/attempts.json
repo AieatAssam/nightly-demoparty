@@ -1,0 +1,449 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-13/attempt-1/index.html",
+      "compo": "4k-shader",
+      "byte_size": 2048,
+      "size_budget_bytes": 4096,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 2311.2559,
+        "t8": 1309.3903,
+        "t20": 1330.6118,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.3101,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 23.1393,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 49.9,
+        "p90": 66.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f0f0f3f3f3f1f0f",
+          "t8": "0f0f0f0f0f0f0f0f",
+          "t20": "0f0f0f0f0f0f0f0f"
+        },
+        "color_histogram": [
+          0.280366,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.455686,
+          0,
+          0,
+          0,
+          0.006561,
+          0,
+          0,
+          0,
+          0.001658,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.001848,
+          0,
+          0,
+          0,
+          0.203116,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.050765,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 3,
+        "min_histogram_distance": 0.32409,
+        "closest_date": "2026-12-03",
+        "passed": false
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 1.078,
+        "reduced_motion": 0.0084,
+        "ratio": 0.0078
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-13/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-13/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-13/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.31 is below 0.8: the piece looks static",
+          "measured": 0.3101,
+          "threshold": 0.8
+        },
+        {
+          "gate": "novelty_phash",
+          "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 3",
+          "measured": 3,
+          "threshold": 10
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-13/attempt-2/index.html",
+      "compo": "4k-shader",
+      "byte_size": 2621,
+      "size_budget_bytes": 4096,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 537.5105,
+        "t8": 186.2655,
+        "t20": 169.9879,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.7535,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 8.8413,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": false
+      },
+      "frame_time_ms": {
+        "median": 66.6,
+        "p90": 100,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f0f0f171717170f",
+          "t8": "0f0f0f171717171f",
+          "t20": "0f0f0f171717170f"
+        },
+        "color_histogram": [
+          0.247392,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.658045,
+          0,
+          0,
+          0,
+          0.041997,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.032814,
+          0,
+          0,
+          0,
+          0.015762,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.003991,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 5,
+        "min_histogram_distance": 0.124045,
+        "closest_date": "2026-12-03",
+        "passed": false
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 1.9561,
+        "reduced_motion": 0.0744,
+        "ratio": 0.038
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-13/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-13/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-13/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "strobe",
+          "message": "strobe check could not sample the piece densely enough (7.2 fps while the page ran at 16.5 fps, need 14 fps)",
+          "measured": 7.2,
+          "threshold": 14
+        },
+        {
+          "gate": "novelty_phash",
+          "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 5",
+          "measured": 5,
+          "threshold": 10
+        },
+        {
+          "gate": "novelty_histogram",
+          "message": "colour histogram matches a recent piece (closest: 2026-12-03): distance 0.124",
+          "measured": 0.124,
+          "threshold": 0.18
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-13/attempt-3/index.html",
+      "compo": "4k-shader",
+      "byte_size": 2784,
+      "size_budget_bytes": 4096,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 718.7255,
+        "t8": 1031.8192,
+        "t20": 834.8084,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 4.5064,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 13.1175,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": false
+      },
+      "frame_time_ms": {
+        "median": 50,
+        "p90": 83.3,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f0f0f0f2b17170f",
+          "t8": "0f0f55175555550f",
+          "t20": "0f0f2b171717170f"
+        },
+        "color_histogram": [
+          0.339566,
+          0,
+          0,
+          0,
+          0.000792,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.263712,
+          0,
+          0,
+          0,
+          0.316914,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.026902,
+          0,
+          0,
+          0,
+          0.022365,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.021357,
+          0,
+          0,
+          0,
+          0.008392,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 7,
+        "min_histogram_distance": 0.508694,
+        "closest_date": "2026-12-03",
+        "passed": false
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 7.6658,
+        "reduced_motion": 0.2819,
+        "ratio": 0.0368
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-13/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-13/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-13/attempt-3/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "strobe",
+          "message": "strobe check could not sample the piece densely enough (9.4 fps while the page ran at 20.5 fps, need 14 fps)",
+          "measured": 9.4,
+          "threshold": 14
+        },
+        {
+          "gate": "novelty_phash",
+          "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 7",
+          "measured": 7,
+          "threshold": 10
+        }
+      ]
+    },
+    "verdict": null
+  }
+]

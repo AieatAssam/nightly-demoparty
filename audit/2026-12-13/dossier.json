@@ -1,0 +1,70 @@
+{
+  "topic": "Surface-energy anisotropy turns the continuum of Ivantsov needle-tip solutions into a discrete set, with only the fastest needle stable",
+  "domain": "dendritic-solidification",
+  "wildcard_chosen": false,
+  "summary": "A growing dendrite tip is a paraboloid needle. Diffusion alone (the Ivantsov solution) allows a continuous family of needle shapes at one undercooling, from fat slow tips to sharp fast tips, because tip radius and velocity enter only as a product. Weak anisotropy in surface energy is what selects a discrete set of tips. Among them only the fastest needle is linearly stable. With isotropic surface energy no such needle exists, and the tip instead breaks up. Anisotropy can also drive tip splitting and side-branching.",
+  "facts": [
+    {
+      "claim": "With anisotropic surface tension, the continuum of Ivantsov needle solutions is reduced to a discrete set, and the fastest needle crystal is the only linearly stable one.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/1302.6892",
+      "source_title": "Selection theory of free dendritic growth in a potential flow"
+    },
+    {
+      "claim": "With isotropic surface tension there are no solutions with a shape close to the Ivantsov parabolas, so no steady needle crystal forms in that case.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/1302.6892",
+      "source_title": "Selection theory of free dendritic growth in a potential flow"
+    },
+    {
+      "claim": "Origin of sidebranching study: the authors find that below a critical anisotropy value the needle crystals are linearly unstable to tip splitting, while above it they show a finite-amplitude instability.",
+      "source_url": "https://www.osti.gov/biblio/6816257",
+      "source_title": "Origin of sidebranching in dendritic growth"
+    },
+    {
+      "claim": "The paper names solvability-induced sidebranching as a mechanism, which depends on the steady states forming a discrete family of solutions.",
+      "source_url": "https://www.osti.gov/biblio/6816257",
+      "source_title": "Origin of sidebranching in dendritic growth"
+    },
+    {
+      "claim": "Anisotropy in surface energy makes the interface deform toward the energetically most favourable shape, and for strong anisotropy the surface stiffness can be negative for some orientations.",
+      "source_url": "https://en.wikipedia.org/wiki/Dendrite_(crystal)",
+      "source_title": "Dendrite (crystal) - Wikipedia"
+    },
+    {
+      "claim": "Under a given growth condition the dendrite tip velocity takes a unique maximum value, which is the maximum velocity principle for tip growth.",
+      "source_url": "https://en.wikipedia.org/wiki/Dendrite_(crystal)",
+      "source_title": "Dendrite (crystal) - Wikipedia"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "anisotropy-selected needle ladder",
+      "description": "At one undercooling, diffusion allows a continuous family of parabolic needle tips with different radius-velocity products. Anisotropic surface energy keeps only a discrete set of them, and only the fastest is linearly stable. Cause: the tip-region boundary condition adds a second relation that the diffusion field alone cannot give.",
+      "render_or_sonify_hint": "Show a row of paraboloid needle tips of different widths and lengths grown from one base. Fade out the slower or fatter ones so that a few discrete needles remain, with the fastest the sharpest and longest."
+    },
+    {
+      "name": "isotropic no-needle collapse",
+      "description": "With isotropic surface energy there is no steady needle solution close to the Ivantsov parabola. The tip cannot settle into one shape, so the growth reorganises into a bushier form instead of a single needle.",
+      "render_or_sonify_hint": "Use the same paraboloid tip and switch the anisotropy term on and off. With it off, the tip shape fails to hold, breaks into a broad rounded front and loses its needle. With it on, a crisp sharp tip re-forms."
+    },
+    {
+      "name": "anisotropy-threshold tip split",
+      "description": "Below a critical anisotropy strength the needle tip is linearly unstable to splitting. The split is a development over time: a single needle becomes two, and the process repeats as the growth continues.",
+      "render_or_sonify_hint": "Animate a single needle tip that over several seconds elongates, then bifurcates into a fork and then into a fan. Set the anisotropy strength as a dial that moves the split point closer to the base."
+    },
+    {
+      "name": "discrete-family sidebranch comb",
+      "description": "The solvability account of sidebranching relies on the discrete family of steady states. Side branches are then expected to appear at spaced positions set by that family, rather than at random positions along the needle.",
+      "render_or_sonify_hint": "Grow a needle and let side branches appear at regular intervals behind the tip, each one a short thin arm that lengthens as the tip moves on. Keep the spacing even and the arms the same length near each other."
+    }
+  ],
+  "open_questions": [
+    "What is the exact critical anisotropy strength below which the needle tip splits, and how does it depend on undercooling?",
+    "Is the side-branch spacing set by the discrete steady-state family or by amplified thermal noise?",
+    "Does the selected discrete set of needles match measured tip radii in metal alloys as well as in transparent analogues?"
+  ],
+  "surprise": {
+    "score": 72,
+    "justification": "A generalist expects diffusion to fix the snowflake tip shape. In fact diffusion leaves a continuum of tip shapes, and a tiny anisotropy in surface energy is what selects a discrete set. With isotropic surface energy no steady needle exists at all."
+  },
+  "dataset": null
+}
