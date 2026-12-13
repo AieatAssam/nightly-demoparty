@@ -457,3 +457,122 @@ techniques:
 
       // Age falloff: const f = Math.exp(-age / 4); shadedStroke(ctx, seg, 3 *
       f, d, b, l, f);
+  - id: act-schedule-choreography
+    name: Timed act schedule that guarantees motion and development
+    family: temporal-choreography
+    how_to: Split the 20 s piece into 3 or 4 acts, for example 0-4 s, 4-10 s and
+      10-20 s. Give each act a target state for camera scale, how many elements
+      are revealed, a parameter value and a tint. Each frame, find the current
+      act and its progress u in [0, 1], ease u with smoothstep, and interpolate
+      between the previous target and the current one. Make sure that by 2 s
+      something already moves at least 5 percent of the frame width, and that
+      every act adds or removes visible structure. Do not loop back to the act-1
+      state. Under reduced motion, use the same schedule but halve the camera
+      and position deltas. It costs nothing per frame.
+    snippet: |-
+      // Act schedule. acts: [{t: startSeconds, s: {...numeric targets}}], sorted by t.
+      function makeSchedule(acts) {
+        const ease = (u) => u * u * (3 - 2 * u);
+        return function at(time, reduced) {
+          let i = 0;
+          for (let k = 0; k < acts.length; k++) if (time >= acts[k].t) i = k;
+          const a = acts[i], b = acts[Math.min(i + 1, acts.length - 1)];
+          const span = Math.max(b.t - a.t, 1e-6);
+          const u = b === a ? 1 : ease(Math.min(Math.max((time - a.t) / span, 0), 1));
+          const out = {};
+          for (const key in a.s) {
+            let v = a.s[key] + (b.s[key] - a.s[key]) * u;
+            if (reduced && key === 'zoom') v = a.s[key] + (v - a.s[key]) * 0.5;
+            out[key] = v;
+          }
+          out.act = i; out.u = u;
+          return out;
+        };
+      }
+      // const sched = makeSchedule([{t:0,s:{zoom:1,reveal:0.2}},{t:4,s:{zoom:0.8,reveal:0.6}},{t:10,s:{zoom:0.6,reveal:1}}]);
+      // const st = sched(elapsed, reduced);
+  - id: sdf-antialiased-segments
+    name: Anti-aliased SDF line segments with glow falloff
+    family: vector-sdf-rendering
+    how_to: Draw boundaries and trajectories in a fragment shader as distance to
+      line segments, not as canvas hairlines. Upload up to 64 segments per draw
+      call as a uniform vec4 array (ax, ay, bx, by in pixels). For each pixel,
+      take the minimum capsule distance, then use coverage = 1 - smoothstep(w -
+      aa, w + aa, d) with aa = 1.0. Add a soft halo exp(-d / 6) at 0.2 alpha in
+      a darker tone for depth. Widths of 1.5 to 3 px look clean. Keep the
+      segment count constant so the loop bound is constant. On SwiftShader, at
+      most 64 segments per pass stays within budget. Batch longer paths into
+      several passes or a lower-resolution target.
+    snippet: |-
+      #version 300 es
+      precision highp float;
+      uniform vec4 uSeg[64];
+      uniform int uCount;
+      uniform vec3 uInk;
+      uniform vec3 uGround;
+      uniform float uWidth;
+      out vec4 outColor;
+      float segDist(vec2 p, vec2 a, vec2 b) {
+        vec2 pa = p - a, ba = b - a;
+        float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+        return length(pa - ba * h);
+      }
+      void main() {
+        vec2 p = gl_FragCoord.xy;
+        float d = 1e9;
+        for (int i = 0; i < 64; i++) {
+          if (i >= uCount) break;
+          d = min(d, segDist(p, uSeg[i].xy, uSeg[i].zw));
+        }
+        float aa = 1.0;
+        float core = 1.0 - smoothstep(uWidth - aa, uWidth + aa, d);
+        float halo = exp(-d / 6.0) * 0.2;
+        vec3 col = mix(uGround, uGround * 0.6, halo);
+        col = mix(col, uInk, core);
+        outColor = vec4(col, 1.0);
+      }
+  - id: semi-lagrangian-advection
+    name: Semi-Lagrangian dye advection on a velocity grid
+    family: fluid-advection
+    how_to: Store velocity (vx, vy) and dye on an n*n Float32Array grid, with n = 96
+      to 160. Each step, trace each cell backward by dt * velocity and
+      bilinearly sample the old dye there. This is stable for any dt. Drive the
+      velocity from a few seeded rotating vortices or the gradient of your own
+      field, and decay the dye by 0.995 per step so history fades. Render by
+      upscaling the dye grid through a palette ramp with an ImageData blit, then
+      drawImage scaled to 1280x720 with smoothing on. This gives continuous
+      motion that passes the motion and development gates without strobing. Each
+      step is O(n^2), well under 5 ms at n = 128.
+    snippet: >-
+      // Advect dye q by velocity (vx, vy) into qn on an n*n grid. dt is in
+      cells.
+
+      function advect(q, qn, vx, vy, n, dt, decay = 0.995) {
+        const at = (x, y) => q[y * n + x];
+        for (let y = 0; y < n; y++) {
+          for (let x = 0; x < n; x++) {
+            const i = y * n + x;
+            let px = x - dt * vx[i], py = y - dt * vy[i];
+            px = Math.min(Math.max(px, 0), n - 1.001);
+            py = Math.min(Math.max(py, 0), n - 1.001);
+            const x0 = Math.floor(px), y0 = Math.floor(py);
+            const fx = px - x0, fy = py - y0;
+            const a = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx;
+            const b = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx;
+            qn[i] = (a * (1 - fy) + b * fy) * decay;
+          }
+        }
+      }
+
+      // Vortex velocity field: centres [{x, y, s}] from a seeded rng.
+
+      function vortexField(vx, vy, n, centres) {
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+          let ux = 0, uy = 0;
+          for (const c of centres) {
+            const dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy + 20;
+            ux += -dy * c.s / r2; uy += dx * c.s / r2;
+          }
+          vx[y * n + x] = ux; vy[y * n + x] = uy;
+        }
+      }

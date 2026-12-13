@@ -78,3 +78,19 @@ visual_slop:
   - id: plum-rose-peach-palette
     description: The palette is again plum, mulberry, rose or crimson accents on a
       pale peach, salmon or blush ground.
+  - id: near-frozen-opening
+    description: The subject at shot-08s sits in the same position, size and colour
+      as at shot-02s, with only small marker dots or thin strokes changed
+      between the two frames.
+  - id: formula-bar-explaining-rule
+    description: A dark bar, strip or caption line along the bottom or a corner
+      holds a formula, rule statement or legend that explains the mechanism,
+      which the picture does not show on its own.
+  - id: aliased-hairlines-on-cream
+    description: Thin one-pixel boundary or trajectory strokes with visible
+      stair-stepping, drawn flat on a pale cream, sand or beige ground with no
+      tonal variation.
+  - id: repeat-domain-restaging
+    description: The frame restages a subject from the last 30 nights, such as
+      branching dendrite needles, a reaction-diffusion blob or a polygon grain
+      mosaic, in a similar layout and tone.

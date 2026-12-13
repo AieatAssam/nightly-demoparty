@@ -1,0 +1,61 @@
+{
+  "week_ending": "2026-12-13",
+  "nights_reviewed": 7,
+  "summary": "Seven nights: no publishes, two B-sides and five shelved. Best night was 2026-12-12 (Lorenz lobe switching, 64), then 2026-12-09 (grain growth, 63). Worst scored night was 2026-12-11 (rib vault thrust, 56); 2026-12-07 and 2026-12-13 passed no gates, and 2026-12-08 stopped at research. The main habit is pieces that barely move: the motion gate failed on five nights, mostly on the first two attempts, and critiques kept asking for visible change between shot-02s and shot-20s. Other repeats were formula or caption bars explaining the rule, stair-stepped hairline strokes on pale cream or sand grounds, and the strobe gate. The new techniques add a timed act schedule that forces change, anti-aliased SDF line rendering, and semi-Lagrangian advection for motion that keeps flowing.",
+  "slop_additions": [
+    {
+      "id": "near-frozen-opening",
+      "pattern_type": "visual",
+      "pattern": "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+      "rationale": "The motion gate failed on 2026-12-07, 12-10, 12-11, 12-12 and 12-13, and the 2026-12-11 and 12-09 critiques asked for visible change. Pieces that are static early on lose their attempts before the jury sees them."
+    },
+    {
+      "id": "formula-bar-explaining-rule",
+      "pattern_type": "visual",
+      "pattern": "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+      "rationale": "On 2026-12-09 the critiques asked twice to remove the caption rule and the formula bar, and on 2026-12-12 they asked for the switch rule to read without the caption. It costs mechanism and polish points."
+    },
+    {
+      "id": "aliased-hairlines-on-cream",
+      "pattern_type": "visual",
+      "pattern": "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+      "rationale": "On 2026-12-09 critiques asked to anti-alias the boundary strokes and fill the empty beige band. Nights 2026-12-10 and 12-12 used cream or sand grounds with flat strokes, as did 2026-11-23 earlier."
+    },
+    {
+      "id": "repeat-domain-restaging",
+      "pattern_type": "visual",
+      "pattern": "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+      "rationale": "Dendritic solidification came back on 2026-12-13 after 2026-11-25, and Gray-Scott came back on 2026-12-07. Both nights failed novelty_phash on every attempt."
+    }
+  ],
+  "curriculum_additions": [
+    {
+      "id": "act-schedule-choreography",
+      "name": "Timed act schedule that guarantees motion and development",
+      "family": "temporal-choreography",
+      "how_to": "Split the 20 s piece into 3 or 4 acts, for example 0-4 s, 4-10 s and 10-20 s. Give each act a target state for camera scale, how many elements are revealed, a parameter value and a tint. Each frame, find the current act and its progress u in [0, 1], ease u with smoothstep, and interpolate between the previous target and the current one. Make sure that by 2 s something already moves at least 5 percent of the frame width, and that every act adds or removes visible structure. Do not loop back to the act-1 state. Under reduced motion, use the same schedule but halve the camera and position deltas. It costs nothing per frame.",
+      "snippet": "// Act schedule. acts: [{t: startSeconds, s: {...numeric targets}}], sorted by t.\nfunction makeSchedule(acts) {\n  const ease = (u) => u * u * (3 - 2 * u);\n  return function at(time, reduced) {\n    let i = 0;\n    for (let k = 0; k < acts.length; k++) if (time >= acts[k].t) i = k;\n    const a = acts[i], b = acts[Math.min(i + 1, acts.length - 1)];\n    const span = Math.max(b.t - a.t, 1e-6);\n    const u = b === a ? 1 : ease(Math.min(Math.max((time - a.t) / span, 0), 1));\n    const out = {};\n    for (const key in a.s) {\n      let v = a.s[key] + (b.s[key] - a.s[key]) * u;\n      if (reduced && key === 'zoom') v = a.s[key] + (v - a.s[key]) * 0.5;\n      out[key] = v;\n    }\n    out.act = i; out.u = u;\n    return out;\n  };\n}\n// const sched = makeSchedule([{t:0,s:{zoom:1,reveal:0.2}},{t:4,s:{zoom:0.8,reveal:0.6}},{t:10,s:{zoom:0.6,reveal:1}}]);\n// const st = sched(elapsed, reduced);"
+    },
+    {
+      "id": "sdf-antialiased-segments",
+      "name": "Anti-aliased SDF line segments with glow falloff",
+      "family": "vector-sdf-rendering",
+      "how_to": "Draw boundaries and trajectories in a fragment shader as distance to line segments, not as canvas hairlines. Upload up to 64 segments per draw call as a uniform vec4 array (ax, ay, bx, by in pixels). For each pixel, take the minimum capsule distance, then use coverage = 1 - smoothstep(w - aa, w + aa, d) with aa = 1.0. Add a soft halo exp(-d / 6) at 0.2 alpha in a darker tone for depth. Widths of 1.5 to 3 px look clean. Keep the segment count constant so the loop bound is constant. On SwiftShader, at most 64 segments per pass stays within budget. Batch longer paths into several passes or a lower-resolution target.",
+      "snippet": "#version 300 es\nprecision highp float;\nuniform vec4 uSeg[64];\nuniform int uCount;\nuniform vec3 uInk;\nuniform vec3 uGround;\nuniform float uWidth;\nout vec4 outColor;\nfloat segDist(vec2 p, vec2 a, vec2 b) {\n  vec2 pa = p - a, ba = b - a;\n  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);\n  return length(pa - ba * h);\n}\nvoid main() {\n  vec2 p = gl_FragCoord.xy;\n  float d = 1e9;\n  for (int i = 0; i < 64; i++) {\n    if (i >= uCount) break;\n    d = min(d, segDist(p, uSeg[i].xy, uSeg[i].zw));\n  }\n  float aa = 1.0;\n  float core = 1.0 - smoothstep(uWidth - aa, uWidth + aa, d);\n  float halo = exp(-d / 6.0) * 0.2;\n  vec3 col = mix(uGround, uGround * 0.6, halo);\n  col = mix(col, uInk, core);\n  outColor = vec4(col, 1.0);\n}"
+    },
+    {
+      "id": "semi-lagrangian-advection",
+      "name": "Semi-Lagrangian dye advection on a velocity grid",
+      "family": "fluid-advection",
+      "how_to": "Store velocity (vx, vy) and dye on an n*n Float32Array grid, with n = 96 to 160. Each step, trace each cell backward by dt * velocity and bilinearly sample the old dye there. This is stable for any dt. Drive the velocity from a few seeded rotating vortices or the gradient of your own field, and decay the dye by 0.995 per step so history fades. Render by upscaling the dye grid through a palette ramp with an ImageData blit, then drawImage scaled to 1280x720 with smoothing on. This gives continuous motion that passes the motion and development gates without strobing. Each step is O(n^2), well under 5 ms at n = 128.",
+      "snippet": "// Advect dye q by velocity (vx, vy) into qn on an n*n grid. dt is in cells.\nfunction advect(q, qn, vx, vy, n, dt, decay = 0.995) {\n  const at = (x, y) => q[y * n + x];\n  for (let y = 0; y < n; y++) {\n    for (let x = 0; x < n; x++) {\n      const i = y * n + x;\n      let px = x - dt * vx[i], py = y - dt * vy[i];\n      px = Math.min(Math.max(px, 0), n - 1.001);\n      py = Math.min(Math.max(py, 0), n - 1.001);\n      const x0 = Math.floor(px), y0 = Math.floor(py);\n      const fx = px - x0, fy = py - y0;\n      const a = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx;\n      const b = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx;\n      qn[i] = (a * (1 - fy) + b * fy) * decay;\n    }\n  }\n}\n// Vortex velocity field: centres [{x, y, s}] from a seeded rng.\nfunction vortexField(vx, vy, n, centres) {\n  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {\n    let ux = 0, uy = 0;\n    for (const c of centres) {\n      const dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy + 20;\n      ux += -dy * c.s / r2; uy += dx * c.s / r2;\n    }\n    vx[y * n + x] = ux; vy[y * n + x] = uy;\n  }\n}"
+    }
+  ],
+  "threshold_recommendation": {
+    "previous": 72,
+    "median_30d": 64.5,
+    "computed": 72,
+    "applied": 72
+  },
+  "usage_alerts": []
+}
