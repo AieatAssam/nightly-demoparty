@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 14,
+    "craft": 14,
+    "distinctness": 15,
+    "polish": 7
+  },
+  "total": 66,
+  "evidence": {
+    "mechanism": "shot-08s: a bold teal path with glow runs out from the root dot, grey cut-loop ghosts sit beside it, and the ring clips it at about radius 200 px; by shot-20s the ring is about 260 px and the trail fills more cells.",
+    "ambition": "shot-08s: one cell-trail layer, a glowing path layer and a clipping ring, all driven by a live walk; by shot-20s the trail spans most of the frame, but only two or three rendering passes are visible.",
+    "craft": "shot-08s: monochrome teal on a dark teal ground with low contrast; the raw trail is blocky 96x54 pixel cells with no anti-aliasing while the bold path has smooth glowing edges; by shot-20s the palette stays one hue.",
+    "distinctness": "shot-02s: dark teal cell grid with a small root dot and a grey walk trail; no recent night uses a dark teal grid or a random-walk path, though the sand cellular-automaton night shares the cell-grid idea.",
+    "polish": "shot-02s: root dot and small ring sit centred but about 80 percent of the frame is empty; by shot-20s the ring fills the centre at about 260 px with the trail across the frame, so the piece resolves."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-12",
+  "pairwise_justification": "Head to head with the Lorenz median: tonight's shot-20s shows a grown glowing path inside a ring over a filled cell trail, while the median is thin cream line art that changes little between frames. Tonight wins.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-04",
+    "anchor-09",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Give the cut loops a lighter, separate tone from the bold path (for example pale grey-teal fading to the ground) so at shot-08s and shot-20s the eye reads cut loops apart from the surviving path.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 2,
+      "change": "Fade each loop's pixels over about half a second at the moment it closes, instead of leaving static grey ghosts, so the loop cut reads as an event on screen.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Render the grey walk trail as anti-aliased line segments instead of blocky 96x54 cells at shot-08s and shot-20s, so the trail's edges match the smooth glow of the bold path.",
+      "expected_gain": 2
+    }
+  ]
+}

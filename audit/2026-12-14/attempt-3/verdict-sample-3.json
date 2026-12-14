@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 17,
+    "ambition": 13,
+    "craft": 17,
+    "distinctness": 15,
+    "polish": 7
+  },
+  "total": 69,
+  "evidence": {
+    "mechanism": "shot-08s: a bold teal path with faint grey cut-loop outlines sits inside a thin ring of about r 220 px; by shot-20s the ring is near r 300 and pale loop ghosts plus a dense grid walk trail fill the frame.",
+    "ambition": "shot-08s: one flat 2D canvas of blocky grid cells, glowing line strokes and a ring; no depth, lighting or second rendering pass is visible at shot-20s, so the bytes buy a modest walk simulation.",
+    "craft": "shot-02s: dark teal ground with a cool teal ramp and a soft glow on the bold path, a clean palette; by shot-20s the grid cells read as coarse stair-stepped pixel squares at the trail edges.",
+    "distinctness": "shot-20s: teal-on-dark walk with a clipped ring; the 26 Nov night is also a grid simulation but in apricot and vermilion, so the palette and loop-erasure reading differ from it.",
+    "polish": "shot-02s: a small walk near centre with a ring at r about 80 px, composed; shot-20s: the ring reaches within about 20 px of the top and bottom frame edges, so the end state crowds the frame instead of resolving with margin."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-12",
+  "pairwise_justification": "shot-20s vs median: tonight's dense teal walk and bold path on a dark ground read more alive than the median's thin black Lorenz curves on beige with a small chart below; tonight wins the head-to-head.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-09", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Cap the ring at about r 260-280 px by shot-20s so it clears the top and bottom frame edges, leaving a visible margin in the 1280x720 frame.", "expected_gain": 2 },
+    { "rank": 2, "change": "Add a second rendering idea visible at shot-08s: give the cut-loop ghosts depth falloff and a soft shadow under the bold path, so the layers separate instead of sitting on one flat canvas.", "expected_gain": 4 },
+    { "rank": 3, "change": "Replace the hard-edged 96x54 cell trail at shot-20s with sub-cell anti-aliasing or per-cell tonal variation so the grey walk stops reading as coarse pixel squares.", "expected_gain": 2 }
+  ]
+}

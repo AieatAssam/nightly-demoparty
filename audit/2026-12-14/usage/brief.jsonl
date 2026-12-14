@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-14T17:35:26.192Z","date":"2026-12-14","run_id":"49348528541-1","stage":"brief","attempt":1,"model":"haiku","effort":null,"input_tokens":6,"output_tokens":11005,"cache_read_tokens":50674,"cache_creation_tokens":34321,"cost_usd":0.01480884,"duration_ms":52868,"num_turns":3}

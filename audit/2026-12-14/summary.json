@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-14",
+  "dry_run": false,
+  "compo": "simulation",
+  "domain": "loop-erased-random-walk",
+  "status": "b-side",
+  "reason": "B-side: best attempt 3 scored 68, below the publish threshold 72.",
+  "best_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion",
+        "development"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion",
+        "development",
+        "novelty_phash"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 68
+    }
+  ],
+  "llm_calls": 9,
+  "cost_usd": 0.578,
+  "tokens": 1328349,
+  "duration_s": 616
+}

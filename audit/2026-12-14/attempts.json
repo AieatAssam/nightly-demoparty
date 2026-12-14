@@ -1,0 +1,478 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-14/attempt-1/index.html",
+      "compo": "simulation",
+      "byte_size": 4724,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 19.2494,
+        "t8": 37.1482,
+        "t20": 139.5085,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.3095,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 2.141,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.3,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "8888888c8c868688",
+          "t8": "888c958585878686",
+          "t20": "8d85a7aba7a7968c"
+        },
+        "color_histogram": [
+          0,
+          0.968595,
+          0,
+          0,
+          0,
+          0.023762,
+          0.000654,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.001954,
+          0.000741,
+          0,
+          0,
+          0,
+          0.002781,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000576,
+          0.000205,
+          0,
+          0,
+          0,
+          0.000452,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.00028
+        ],
+        "min_hamming_distance": 22,
+        "min_histogram_distance": 0.961448,
+        "closest_date": "2026-12-03",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.5094,
+        "reduced_motion": 0.0259,
+        "ratio": 0.0509
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-14/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-14/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-14/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.31 is below 0.8: the piece looks static",
+          "measured": 0.3095,
+          "threshold": 0.8
+        },
+        {
+          "gate": "development",
+          "message": "t=2s vs t=20s difference 2.141 is below 2.5: the piece does not develop",
+          "measured": 2.141,
+          "threshold": 2.5
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-14/attempt-2/index.html",
+      "compo": "simulation",
+      "byte_size": 5166,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 60.1026,
+        "t8": 66.9458,
+        "t20": 123.1575,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.1726,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 1.5506,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.8,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f0f0f17170f0f0f",
+          "t8": "0f0f0f0f1713170f",
+          "t20": "0f0f0f0f1b190b0f"
+        },
+        "color_histogram": [
+          0,
+          0.000299,
+          0,
+          0,
+          0,
+          0.001562,
+          0.000193,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000064,
+          0.000056,
+          0,
+          0,
+          0,
+          0.001942,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000695,
+          0.000516,
+          0,
+          0,
+          0,
+          0.171014,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.823659
+        ],
+        "min_hamming_distance": 1,
+        "min_histogram_distance": 0.964022,
+        "closest_date": "2026-12-03",
+        "passed": false
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.4953,
+        "reduced_motion": 0.0538,
+        "ratio": 0.1085
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-14/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-14/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-14/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.173 is below 0.8: the piece looks static",
+          "measured": 0.1726,
+          "threshold": 0.8
+        },
+        {
+          "gate": "development",
+          "message": "t=2s vs t=20s difference 1.551 is below 2.5: the piece does not develop",
+          "measured": 1.5506,
+          "threshold": 2.5
+        },
+        {
+          "gate": "novelty_phash",
+          "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 1",
+          "measured": 1,
+          "threshold": 10
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-14/attempt-3/index.html",
+      "compo": "simulation",
+      "byte_size": 3851,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 43.3823,
+        "t8": 104.799,
+        "t20": 387.1184,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.9121,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 8.5519,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.8,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "d590908c8c848467",
+          "t8": "d78d958585878717",
+          "t20": "cd252735270f6f14"
+        },
+        "color_histogram": [
+          0,
+          0.87709,
+          0,
+          0,
+          0,
+          0.09972,
+          0.003478,
+          0,
+          0,
+          0,
+          0.000001,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.00235,
+          0.003274,
+          0,
+          0,
+          0,
+          0.010445,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.002609,
+          0.000243,
+          0,
+          0,
+          0,
+          0.000566,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000225
+        ],
+        "min_hamming_distance": 17,
+        "min_histogram_distance": 0.948877,
+        "closest_date": "2026-12-03",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 1.1257,
+        "reduced_motion": 0.0672,
+        "ratio": 0.0597
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-14/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-14/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-14/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 16,
+        "ambition": 13,
+        "craft": 17,
+        "distinctness": 15,
+        "polish": 7
+      },
+      "total": 68,
+      "evidence": {
+        "mechanism": "shot-02s: root dot left of centre with a short bold teal curl and grey loop outlines inside a thin ring; by shot-20s the cut loops are grey outlines and the bold survivor is clipped at the ring edge.",
+        "ambition": "shot-08s: two layers, a blocky raw walk of teal cells across the frame and a glowing bold survivor path, plus a clipped ring; by shot-20s the raw trail covers most of the frame.",
+        "craft": "shot-08s: clean anti-aliased glow lines on a single dark teal ground with no visible artefacts; raw walk cells are blocky and the palette is a narrow monochrome teal range that looks dim.",
+        "distinctness": "shot-08s: dark teal ground with a grid of blocky walk cells and outlined loop cuts; none of the last seven nights shows a random walk, and the palette differs from the apricot sand grid.",
+        "polish": "shot-02s: root sits left of centre with the ring and walk only partly drawn; by shot-20s the ring has grown and the walk spreads across the frame, but the bold survivor covers a small share of it."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-12",
+      "pairwise_justification": "shot-08s: a bold teal survivor and grey raw-walk cells fill the ring on dark teal, while the median Lorenz strip is tan line art with a small chart; tonight reads as a live simulation.",
+      "calibration_anchors_used": [
+        "anchor-03",
+        "anchor-04",
+        "anchor-09",
+        "anchor-11"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Brighten the bold teal survivor path and widen its glow at shot-08s, and lower the alpha of the grey raw-walk cells so the surviving path reads at thumbnail size beside the other pieces.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Fade each cut loop's outline out over about half a second when the walk closes it, so the cut shows as a visible event at shot-08s and shot-20s instead of a static grey outline.",
+          "expected_gain": 3
+        },
+        {
+          "rank": 3,
+          "change": "Add a colour ramp along the bold path from pale teal at the root to deeper teal at the tip, lifting the dim monochrome ground so shot-20s has more tonal range.",
+          "expected_gain": 2
+        }
+      ]
+    }
+  }
+]

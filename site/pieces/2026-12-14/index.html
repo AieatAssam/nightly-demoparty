@@ -1,0 +1,57 @@
+<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:">
+<html><head><meta charset="utf-8"><title>Chronological Loop Erasure</title>
+<style>html,body{margin:0;background:#143a46;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+#t{position:fixed;left:18px;top:14px;font:12px ui-monospace,Menlo,monospace;color:#8fc1cc;opacity:.7}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas><div id="t">loop-erased walk · 96×54</div>
+<script type="module">
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(20261214);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c=document.getElementById('c'),g=c.getContext('2d');
+const W=96,H=54,CS=12,OX=(1280-W*CS)/2,OY=(720-H*CS)/2;
+const cnt=new Uint16Array(W*H),onP=new Int32Array(W*H).fill(-1);
+const off=document.createElement('canvas');off.width=W;off.height=H;const og=off.getContext('2d');
+const img=og.createImageData(W,H);
+const G0=[20,58,70],G1=[59,125,140],G2=[143,193,204];
+for(let i=0;i<W*H;i++){img.data.set([G0[0],G0[1],G0[2],255],i*4)}
+function paint(i){const k=Math.min(1,cnt[i]/14),d=img.data,o=i*4;
+for(let j=0;j<3;j++)d[o+j]=k<.5?G0[j]+(G1[j]-G0[j])*k*2:G1[j]+(G2[j]-G1[j])*(k-.5)*1.1;}
+const rx=W>>1,ry=H>>1;let path=[ry*W+rx];onP[path[0]]=0;cnt[path[0]]=1;paint(path[0]);
+let ghosts=[],done=0,last=0;
+const DX=[1,-1,0,0],DY=[0,0,1,-1];
+function step(t){let p=path[path.length-1],x=p%W,y=(p/W)|0,d=(R()*4)|0,nx=x+DX[d],ny=y+DY[d];
+if(nx<0||ny<0||nx>=W||ny>=H)return;const q=ny*W+nx;cnt[q]++;paint(q);
+if(onP[q]>=0){const k=onP[q];const lp=path.slice(k);if(lp.length>3)ghosts.push({p:lp,t0:t});
+for(let i=k+1;i<path.length;i++)onP[path[i]]=-1;path.length=k+1;}
+else{onP[q]=path.length;path.push(q);}}
+function target(t){return t<5?t*220:t<15?1100+(t-5)*(t-5)*30+(t-5)*300:5100+3000+(t-15)*900}
+const sm=e=>e<0?0:e>1?1:e*e*(3-2*e);
+function ring(t){return t<5?80:t<10?80+180*sm((t-5)/5):t<15?260+80*sm((t-10)/5):340}
+const cx=i=>OX+(i%W+.5)*CS,cy=i=>OY+(((i/W)|0)+.5)*CS;
+function drawPath(p,w){g.beginPath();g.moveTo(cx(p[0]),cy(p[0]));for(let i=1;i<p.length;i++)g.lineTo(cx(p[i]),cy(p[i]));g.lineWidth=w;g.stroke();}
+const t0=performance.now();
+function frame(now){const T=(now-t0)/1000,t=red?T*.2:T;
+const tg=Math.floor(target(t));let n=0;while(done<tg&&n<6000){step(t);done++;n++}
+og.putImageData(img,0,0);
+const s=1-.17*sm((t-15)/5),rot=red?0:Math.sin(t*.15)*.03;
+g.setTransform(1,0,0,1,0,0);g.fillStyle='#143a46';g.fillRect(0,0,1280,720);
+g.setTransform(s*Math.cos(rot),s*Math.sin(rot),-s*Math.sin(rot),s*Math.cos(rot),640,360);g.translate(-cx(path[0]),-cy(path[0]));
+g.imageSmoothingEnabled=false;g.globalAlpha=.85;g.drawImage(off,OX,OY,W*CS,H*CS);g.globalAlpha=1;
+const r=ring(t)/s*1,X0=cx(path[0]),Y0=cy(path[0]);
+g.fillStyle='rgba(20,58,70,0.55)';g.beginPath();g.rect(OX-400,OY-400,W*CS+800,H*CS+800);g.arc(X0,Y0,r,0,7,true);g.fill();
+g.save();g.beginPath();g.arc(X0,Y0,r,0,7);g.clip();
+g.lineJoin=g.lineCap='round';
+ghosts=ghosts.filter(o=>t-o.t0<2.5);
+for(const o of ghosts){const a=1-(t-o.t0)/2.5;g.strokeStyle=`rgba(223,232,234,${(a*.5).toFixed(3)})`;drawPath(o.p,3+5*(1-a));}
+g.strokeStyle='rgba(143,193,204,0.22)';drawPath(path,16);
+g.strokeStyle='rgba(143,193,204,0.4)';drawPath(path,9);
+const L=path.length,seg=24;
+for(let k=0;k<L-1;k+=seg){const e=Math.min(L,k+seg+1),u=k/Math.max(1,L);
+g.strokeStyle=`rgb(${59+164*u|0},${125+107*u|0},${140+94*u|0})`;drawPath(path.slice(k,e),4.5);}
+g.restore();
+g.strokeStyle='rgba(223,232,234,0.6)';g.lineWidth=2;g.beginPath();g.arc(X0,Y0,r,0,7);g.stroke();
+g.fillStyle='#dfe8ea';g.beginPath();g.arc(X0,Y0,7,0,7);g.fill();
+const tp=path[L-1];g.fillStyle='#8fc1cc';g.beginPath();g.arc(cx(tp),cy(tp),5,0,7);g.fill();
+requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script></body></html>

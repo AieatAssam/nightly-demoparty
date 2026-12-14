@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 13,
+    "craft": 17,
+    "distinctness": 15,
+    "polish": 7
+  },
+  "total": 68,
+  "evidence": {
+    "mechanism": "shot-02s: root dot left of centre with a short bold teal curl and grey loop outlines inside a thin ring; by shot-20s the cut loops are grey outlines and the bold survivor is clipped at the ring edge.",
+    "ambition": "shot-08s: two layers, a blocky raw walk of teal cells across the frame and a glowing bold survivor path, plus a clipped ring; by shot-20s the raw trail covers most of the frame.",
+    "craft": "shot-08s: clean anti-aliased glow lines on a single dark teal ground with no visible artefacts; raw walk cells are blocky and the palette is a narrow monochrome teal range that looks dim.",
+    "distinctness": "shot-08s: dark teal ground with a grid of blocky walk cells and outlined loop cuts; none of the last seven nights shows a random walk, and the palette differs from the apricot sand grid.",
+    "polish": "shot-02s: root sits left of centre with the ring and walk only partly drawn; by shot-20s the ring has grown and the walk spreads across the frame, but the bold survivor covers a small share of it."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-12",
+  "pairwise_justification": "shot-08s: a bold teal survivor and grey raw-walk cells fill the ring on dark teal, while the median Lorenz strip is tan line art with a small chart; tonight reads as a live simulation.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-04",
+    "anchor-09",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Brighten the bold teal survivor path and widen its glow at shot-08s, and lower the alpha of the grey raw-walk cells so the surviving path reads at thumbnail size beside the other pieces.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Fade each cut loop's outline out over about half a second when the walk closes it, so the cut shows as a visible event at shot-08s and shot-20s instead of a static grey outline.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Add a colour ramp along the bold path from pale teal at the root to deeper teal at the tip, lifting the dim monochrome ground so shot-20s has more tonal range.",
+      "expected_gain": 2
+    }
+  ]
+}
