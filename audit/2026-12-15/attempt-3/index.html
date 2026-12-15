@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Flux-Share Veins</title>
+<style>html,body{margin:0;height:100%;background:#2b3a4a;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+#t{position:fixed;left:18px;top:14px;font:12px Georgia,serif;color:#e9a24a;opacity:.7;letter-spacing:.08em}</style></head>
+<body><canvas id="c"></canvas><div id="t">FLUX-SHARE VEINS</div>
+<script type="module">
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(20261215);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,SP=RM?0.2:1;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let W,H;function rs(){W=cv.width=1280;H=cv.height=720}rs();
+// world coords: x in [-1,1], y in [-.56,.56]
+const N=[];const A=[-0.5,0],B=[0.5,0];N.push(A,B);
+for(let i=0;i<90;i++){const x=(R()*2-1)*1.05,y=R()*0.6+0.02;N.push([x,y]);N.push([x,-y])}
+for(let i=0;i<16;i++){N.push([(R()*2-1)*1.05,0])}
+const n=N.length,E=[],has=new Set();
+for(let i=0;i<n;i++){const d=[];for(let j=0;j<n;j++)if(j!=i)d.push([Math.hypot(N[i][0]-N[j][0],N[i][1]-N[j][1]),j]);d.sort((a,b)=>a[0]-b[0]);
+for(let k=0;k<4;k++){const j=d[k][1],key=i<j?i*999+j:j*999+i;if(!has.has(key)){has.add(key);E.push({a:i,b:j,L:d[k][0]+.01,D:1,Q:0,w:1})}}}
+const m=E.length,P=new Float32Array(n),adj=[...Array(n)].map(()=>[]);E.forEach((e,k)=>{adj[e.a].push(k);adj[e.b].push(k)});
+function solve(){for(let it=0;it<30;it++)for(let i=1;i<n;i++){let s=0,c=0;for(const k of adj[i]){const e=E[k],o=e.a==i?e.b:e.a,q=e.D/e.L;s+=q*P[o];c+=q}P[i]=(s+(i==0?1:0)+(i==1?0:0))/(c+1e-9)}
+P[1]=0;for(let i=0;i<n;i++){if(i==1)continue}
+// source A injects 1 unit, sink B fixed 0
+for(let it=0;it<20;it++){for(let i=0;i<n;i++){if(i==1)continue;let s=0,c=0;for(const k of adj[i]){const e=E[k],o=e.a==i?e.b:e.a,q=e.D/e.L;s+=q*P[o];c+=q}P[i]=(s+(i==0?1:0))/(c+1e-9)}}
+for(const e of E)e.Q=e.D/e.L*(P[e.a]-P[e.b])}
+function step(dt){solve();let mx=0;for(const e of E){const f=Math.abs(e.Q);e.D+=dt*(Math.pow(f,1.25)*3-e.D*.9);if(e.D<1e-4)e.D=1e-4}}
+// dye grid
+const GW=128,GH=72,U=new Float32Array(GW*GH),V=new Float32Array(GW*GH);let Dy=new Float32Array(GW*GH),D2=new Float32Array(GW*GH);
+const oc=document.createElement('canvas');oc.width=GW;oc.height=GH;const og=oc.getContext('2d'),img=og.createImageData(GW,GH);
+const gx=x=>(x+1.15)/2.3*GW,gy=y=>(y+.65)/1.3*GH;
+function dye(dt){U.fill(0);V.fill(0);let mq=1e-6;for(const e of E)mq=Math.max(mq,Math.abs(e.Q));
+for(const e of E){const q=e.Q/mq;if(Math.abs(q)<.03)continue;const a=N[e.a],b=N[e.b],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
+for(let s=0;s<=8;s++){const x=gx(a[0]+dx*s/8)|0,y=gy(a[1]+dy*s/8)|0;if(x<0||y<0||x>=GW||y>=GH)continue;const I=y*GW+x;U[I]+=q*dx/l*30;V[I]+=q*dy/l*30*GH/GW*1.8;Dy[I]+=Math.abs(q)*dt*1.6}}
+for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const I=y*GW+x;let sx=x-U[I]*dt,sy=y-V[I]*dt;sx=Math.max(0,Math.min(GW-1.01,sx));sy=Math.max(0,Math.min(GH-1.01,sy));
+const x0=sx|0,y0=sy|0,fx=sx-x0,fy=sy-y0,J=y0*GW+x0;D2[I]=((Dy[J]*(1-fx)+Dy[J+1]*fx)*(1-fy)+(Dy[J+GW]*(1-fx)+Dy[J+GW+1]*fx)*fy)*(1-dt*.35)}
+const t=Dy;Dy=D2;D2=t;
+for(let I=0;I<GW*GH;I++){const v=Math.min(1,Dy[I]);img.data[I*4]=201;img.data[I*4+1]=106+v*56;img.data[I*4+2]=60;img.data[I*4+3]=v*170}og.putImageData(img,0,0)}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+let st=0,last=performance.now(),acc=0;
+function cam(t){return 1.02+0.42*ease(t/11)-0.5*ease((t-14)/5)}
+function frame(now){let dt=Math.min(.1,(now-last)/1000)*SP;last=now;st+=dt;acc+=dt;
+let k=0;while(acc>0.033&&k<4){step(0.033*(st<4?0.25:st<9?0.8:1.3));acc-=0.033;k++}
+dye(Math.min(dt*3,.3)*(RM?.3:1)+.02);
+const s=cam(st)*W/2.3,cx=W/2,cy=H/2;g.setTransform(1,0,0,1,0,0);
+const gr=g.createRadialGradient(cx,cy,50,cx,cy,W*.7);gr.addColorStop(0,'#3a4a55');gr.addColorStop(1,'#2b3a4a');g.fillStyle=gr;g.fillRect(0,0,W,H);
+g.setTransform(s,0,0,s,cx,cy);g.imageSmoothingEnabled=true;g.drawImage(oc,-1.15,-.65,2.3,1.3);
+let mx=1e-6;for(const e of E)mx=Math.max(mx,e.D);g.lineCap='round';
+const lift=1-ease((st-12)/6)*.6;
+for(let pass=0;pass<2;pass++)for(const e of E){const r=e.D/mx;e.w+=(r-e.w)*.15;const w=e.w,a=N[e.a],b=N[e.b];
+const lw=(pass?0.0015+w*0.03:0.004+w*0.042);if(!pass&&w<.08)continue;
+g.lineWidth=lw;g.strokeStyle=pass?(w>.25?'rgba(233,162,74,'+(.5+w*.5)+')':'rgba(86,102,42,'+Math.max(.06,(0.85-w)*lift*(w<.02?.5:1))+')'):'rgba(201,106,60,'+(w*.6)+')';
+g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+for(const p of N.slice(2)){g.fillStyle='rgba(86,102,42,.5)';g.fillRect(p[0]-.003,p[1]-.003,.006,.006)}
+for(const p of[A,B]){g.fillStyle='#e9a24a';g.beginPath();g.arc(p[0],p[1],.028,0,7);g.fill();g.strokeStyle='#c96a3c';g.lineWidth=.008;g.beginPath();g.arc(p[0],p[1],.045+.006*Math.sin(st*1.5),0,7);g.stroke()}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

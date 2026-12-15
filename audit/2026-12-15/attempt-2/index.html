@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Flux-Share Veins</title>
+<style>*{margin:0}html,body{height:100%;background:#2b3a4a;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// Flux-share vein swelling: a random tube mesh between two food markers.
+// Each step solves the pressure field on the mesh, then every tube's conductance relaxes
+// toward its share of the total flow (normalised over the web). Side tubes starve and thin.
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const SPS = 20, SWEEPS = 60, K = 0.35, NP = 420;
+let S = 0x2026;
+const R = () => { S = S + 0x6D2B79F5 | 0; let t = Math.imul(S ^ S >>> 15, 1 | S); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+
+// Mirrored node field. Markers are nodes 0 and 1, at the left and right thirds of the centre row.
+const A = [[1 / 3, .5], [2 / 3, .5]];
+for (let k = 0; k < 9000 && A.length < 140; k++) {
+  const q = [.05 + R() * .45, .1 + R() * .8], m = [1 - q[0], q[1]];
+  if (far(q, m) > .05 && A.every(p => far(p, q) > .05 && far(p, m) > .05)) A.push(q, m);
+}
+const N = A.length;
+
+// Tubes: each node joins its 3 nearest neighbours (deduplicated).
+const E = [], seen = new Set();
+A.forEach((p, i) => A.map((q, j) => [far(p, q), j]).filter(v => v[1] !== i).sort((a, b) => a[0] - b[0]).slice(0, 3).forEach(([d, j]) => {
+  const key = Math.min(i, j) * 1000 + Math.max(i, j);
+  if (!seen.has(key)) { seen.add(key); E.push([i, j, d]); }
+}));
+const ne = E.length, adj = A.map(() => []);
+E.forEach(([a, b], e) => { adj[a].push(e); adj[b].push(e); });
+
+const C = new Float64Array(ne).fill(1);   // conductance per tube
+const P = new Float64Array(N);            // pressure per node
+const F = new Float64Array(ne);           // |flow| per tube
+const G = new Float64Array(ne);           // flow direction per tube (+1 a to b)
+const U = new Float64Array(ne);           // normalised share 0..1, drives width and colour
+
+const solve = () => {
+  P[0] = 1; P[1] = 0;
+  for (let it = 0; it < SWEEPS; it++) for (let i = 2; i < N; i++) {
+    let s = 0, w = 0;
+    for (const e of adj[i]) { const [a, b, d] = E[e], j = a === i ? b : a, g = C[e] / d; s += g * P[j]; w += g; }
+    if (w > 1e-12) P[i] = s / w;
+  }
+};
+const flow = () => {
+  let s = 0;
+  for (let e = 0; e < ne; e++) { const [a, b, d] = E[e], q = C[e] / d * (P[a] - P[b]); F[e] = Math.abs(q); G[e] = q < 0 ? -1 : 1; s += F[e]; }
+  return s;
+};
+const shares = () => { for (let e = 0; e < ne; e++) U[e] = Math.min(1, 3 * Math.sqrt(C[e] / ne)); };
+const step = () => {
+  solve();
+  const tot = flow() + 1e-12;
+  for (let e = 0; e < ne; e++) {
+    const tgt = F[e] / tot * ne;           // share of flow, mean 1
+    C[e] = Math.min(400, Math.max(.002, C[e] + (tgt - C[e]) * K / SPS));
+  }
+  shares();
+};
+
+// Dye: particles stream along tubes in the flow direction, chosen where the share is high.
+const pe = new Int32Array(NP), pu = new Float64Array(NP);
+const spawn = i => {
+  for (let k = 0; k < 60; k++) { const e = R() * ne | 0; if (R() < U[e]) { pe[i] = e; break; } }
+  pu[i] = G[pe[i]] > 0 ? 0 : 1;
+};
+const dye = dt => {
+  for (let i = 0; i < NP; i++) {
+    const e = pe[i];
+    pu[i] += G[e] * (.12 + 1.2 * U[e]) * dt;
+    if (pu[i] < 0 || pu[i] > 1) spawn(i);
+  }
+};
+
+// Colours from the brief palette: olive hairlines, ochre veins, rust at peak share.
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const OL = hx('#56662a'), OC = hx('#e9a24a'), RU = hx('#c96a3c'), SL = '#2b3a4a';
+const mx = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const ord = [...Array(ne).keys()];
+
+let W = 0, H = 0, Z = 1.02, T = 0, last = -1, done = 0;
+const sm = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+// Camera: starts tight, drifts in, then pulls back to frame the full width.
+const zoom = t => 1.02 - .02 * Math.min(1, t / 5) - .13 * sm((t - 12) / 8);
+const sx = p => W / 2 + (p[0] - .5) * W * Z;
+const sy = p => H / 2 + (p[1] - .5) * H * Z;
+
+const draw = () => {
+  const g = x.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, W * .65);
+  g.addColorStop(0, SL); g.addColorStop(1, 'rgba(0,0,0,.45)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.lineCap = 'round';
+  ord.sort((a, b) => U[a] - U[b]);
+  for (const e of ord) {
+    const [a, b] = E[e], u = U[e];
+    const c = u < .85 ? mx(OL, OC, u / .85) : mx(OC, RU, (u - .85) / .15 * .6);
+    x.strokeStyle = `rgba(${c.map(v => v | 0)},${.1 + .9 * u})`;
+    x.lineWidth = .5 + 4 * u;
+    x.beginPath(); x.moveTo(sx(A[a]), sy(A[a])); x.lineTo(sx(A[b]), sy(A[b])); x.stroke();
+  }
+  x.fillStyle = '#e9a24a';
+  for (let i = 0; i < NP; i++) {
+    const [a, b] = E[pe[i]], f = pu[i];
+    const px = sx(A[a]) + (sx(A[b]) - sx(A[a])) * f, py = sy(A[a]) + (sy(A[b]) - sy(A[a])) * f;
+    x.fillRect(px - 1.5, py - 1.5, 3, 3);
+  }
+  for (const i of [0, 1]) {
+    const px = sx(A[i]), py = sy(A[i]);
+    x.fillStyle = 'rgba(233,162,74,.25)'; x.beginPath(); x.arc(px, py, 22 * Z, 0, 6.3); x.fill();
+    x.fillStyle = '#e9a24a'; x.beginPath(); x.arc(px, py, 7 * Z, 0, 6.3); x.fill();
+  }
+};
+
+const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+addEventListener('resize', size); size();
+
+// Initial state: equal tubes, flow solved, dye seeded, so frame 0 already has structure.
+solve(); flow(); shares();
+for (let i = 0; i < NP; i++) { spawn(i); pu[i] = R(); }
+
+const frame = ms => {
+  requestAnimationFrame(frame);
+  const dt = last < 0 ? 0 : Math.min(.5, (ms - last) / 1000); last = ms;
+  const k = RM.matches ? .2 : 1;
+  T += dt * k;
+  for (let n = 0; n < 8 && done < Math.floor(T * SPS); n++) { done++; step(); }
+  Z = zoom(T);
+  dye(dt * k);
+  draw();
+};
+requestAnimationFrame(frame);
+</script>
+</body></html>

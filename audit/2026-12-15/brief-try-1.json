@@ -1,0 +1,50 @@
+{
+  "title": "Physarum Corridor: Two Sources, One Surviving Tube",
+  "concept": "Two coral food markers sit on a dense mesh of hairline Physarum tubes, and each tube's conductivity follows its share of the flow until one corridor keeps all the width.",
+  "mechanism_embodied": {
+    "mechanism_name": "two-source corridor survivor",
+    "how_visualised": "Each tube is drawn as a segment whose width equals its conductivity. Each step the solver computes the flow through every tube, divides it by the network total, adds a decay term and updates the width. Side tubes starve and fade to hairlines while the corridor between the two markers swells. Viewers see the width competition itself, with no planned route."
+  },
+  "discarded_obvious_idea": "Obvious: a glowing node graph whose lines pulse outward from two sources on a timer. Rejected: pulsing nodes are generic, and a timer hides the flow normalisation that actually causes the thinning.",
+  "compo": "16k-demo",
+  "constraint_honoured": null,
+  "techniques": [
+    "flux-share conductivity update on a tube graph",
+    "Kirchhoff pressure-flow solve on a tube graph",
+    "Semi-Lagrangian dye advection on a velocity grid",
+    "Auto-fit framing with damped camera"
+  ],
+  "novel_technique": "Semi-Lagrangian dye advection on a velocity grid",
+  "technique_family": "simulation",
+  "palette": ["#4c1d3a", "#c45c4e", "#f08ab4"],
+  "motion_sound_plan": "High tempo: dense hairline web, six cuts (beat edges plus 2.5, 7.5 and 12.5 s), never faster than one per 0.34 s. Warm-consonant: wine ground, coral and pink, mirrored about the vertical centre line. Assertive: subject fills the frame, push-in then pull-back between beats. Experimental: flux solve and dye advection. No audio. No constraint.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Dark wine ground. Two coral markers sit on the centre line at the left and right thirds. A dense web of hairline pink tubes fills most of the frame, and by 2 s tube widths already shift under a slow push-in. The bottom 12 percent stays empty."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Side tubes lose conductivity and shrink to fading hairlines, while tubes between the markers swell into thick coral veins. The camera eases back. At 8 s coral veins run between the markers and the pink side tubes are faint, with the frame half empty."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Peak: the surviving corridor glows coral with dye pulses drifting along it. A tighter crop at 12.5 s, then back out. Remaining side stubs are dim pink and mirror-symmetric about the vertical centre line."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "The camera pulls back to full frame. One thick coral corridor runs between the two markers, with faint stubs fading to the empty wine ground. At 20 s the frame is sparse, unlike the dense web at 2 s."
+    }
+  ],
+  "memorable_moment": "A dense hairline web collapses until one thick coral corridor links the two markers, and the rest of the wine ground is left empty.",
+  "self_declared_risk": "The per-frame flow solve may not converge, so tube widths could flicker; dye advection may also cost too much on SwiftShader at high tube counts.",
+  "liner_note": "Bonifaci, Mehlhorn and Varma proved that a slime mould's mass eventually converges to the shortest path between two food sources, whatever the network and the starting mass distribution. Each tube's conductivity follows its own share of the flow across the whole network, plus a decay term, so one swelling tube starves its neighbours. On screen, two bright markers sit in a dense mesh of hairline tubes, the filled web the mould spreads first. Thick veins carry the traffic, and side tubes fade to hairlines one by one until a single corridor between the markers keeps all the width."
+}

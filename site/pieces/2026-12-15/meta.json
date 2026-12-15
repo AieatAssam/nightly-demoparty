@@ -1,0 +1,1037 @@
+{
+  "date": "2026-12-15",
+  "status": "shelved",
+  "reason": "No attempt passed the hard gates (attempt 1: motion, development, novelty_histogram; attempt 2: development, novelty_phash; attempt 3: novelty_phash).",
+  "publish_threshold": 72,
+  "best_attempt": 1,
+  "plan": {
+    "date": "2026-12-15",
+    "compo": "16k-demo",
+    "size_budget_bytes": 16384,
+    "constraint": null,
+    "domain": "slime-mold-network-growth",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "chronological loop cut-out on a square-grid walk record",
+        "radius-clipped expanding ring over a growing path",
+        "Anti-aliased SDF line segments with glow falloff",
+        "Timed act schedule that guarantees motion and development",
+        "Ivantsov paraboloid tip profile",
+        "discrete needle ladder selected by anisotropy term",
+        "fade-out selection of slow fat tips",
+        "anisotropy toggle that breaks the tip into a rounded front",
+        "age-faded needle shading",
+        "Lorenz ribbon trajectory with z-peak dots",
+        "z-peak return-map curve with dashed cut-off line",
+        "loop-count columns stacked per wing run",
+        "Chladni plate eigenmodes",
+        "thrust-line ring test",
+        "crown-rise steepening",
+        "Luminance slew limiter for event pulses",
+        "hinge dots at ring-edge contact",
+        "maze tube mesh with flux-gated stroke width",
+        "contraction band wave fronts swept along tubes",
+        "dead-end branch thinning to one route",
+        "Accumulation buffer for fading tube history",
+        "Karplus-Strong pluck on each wave front",
+        "side-count growth ledger tinting",
+        "curvature-centre boundary migration",
+        "neighbour-loss switch cascade",
+        "Layered stroke shading with age falloff",
+        "Gray-Scott reaction-diffusion",
+        "Dashed carbon packets steered by sink strength",
+        "Auto-fit framing with damped camera",
+        "Topological boids",
+        "SVG stroke-dash liquid strands",
+        "merge impulse ring flash",
+        "three-rail pitch partition with alternating lane ticks",
+        "shared middle-rail overlap bar",
+        "mirrored two-lane symmetry",
+        "SVG turbulence displacement on type",
+        "Voronoi cells seeded on a 17-slot ring",
+        "Voronoi F2-F1 cell edges",
+        "straggler halo over four neighbouring slots",
+        "brood marker advancing one slot per year",
+        "one-place bell hunt threads",
+        "seven-lead ring closure",
+        "place-notation swap lattice",
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer",
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars",
+        "signed-distance glyph edges",
+        "fixed-lag defect birth behind the tip",
+        "six-fold mirrored lattice arms",
+        "latency-controlled arm length"
+      ],
+      "domains": [
+        "loop-erased-random-walk",
+        "dendritic-solidification",
+        "lorenz-lobe-switching",
+        "gothic-rib-vault-thrust",
+        "slime mould tube-network adaptation",
+        "grain-growth-annealing",
+        "muqarnas-stalactite-cells",
+        "mycorrhizal-carbon-routing",
+        "ballistospore-launch",
+        "kotekan-interlock"
+      ],
+      "palette_hexes": [
+        "#dfe8ea",
+        "#3b7d8c",
+        "#8fc1cc",
+        "#143a46",
+        "#4a3a12",
+        "#d4a017",
+        "#8c9a2e",
+        "#ff9f1c",
+        "#d8c7a6",
+        "#7d4f36",
+        "#8a6fa8",
+        "#2a2f3a",
+        "#e2e9c6",
+        "#8fa06a",
+        "#a9865c",
+        "#3f4a2e",
+        "#f7e7a1",
+        "#22305a",
+        "#9acd32",
+        "#e8473a",
+        "#e6e1d3",
+        "#6f6a7d",
+        "#3d4a5c",
+        "#3fa393",
+        "#f2c230"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+        "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+        "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+        "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+        "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-12-15",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Physarum tubes thicken with the share of flow they carry and thin away elsewhere, so a web between two food sources collapses onto the shortest route",
+    "domain": "slime-mold-network-growth",
+    "wildcard_chosen": false,
+    "summary": "Physarum polycephalum has no brain or central planner. Each tube's width depends only on the flow through it, normalised against the whole network, with a decay term. Flow then concentrates in some tubes and starves the rest. Started from a dense web, the network thins out until one shortest corridor between two food sources remains. With several sources it settles into shared trunks close to a Steiner-type tree. The process is a visible, time-based fill-then-thin cycle.",
+    "facts": [
+      {
+        "claim": "Bonifaci, Mehlhorn and Varma proved that under a mathematical model of the Physarum feedback loop, the mold's mass eventually converges to the shortest s0-s1 path of the network it lies on, whatever the network's structure or initial mass distribution.",
+        "source_url": "https://arxiv.org/abs/1106.0423",
+        "source_title": "Physarum Can Compute Shortest Paths"
+      },
+      {
+        "claim": "In the adaptive Physarum model, the rate of change of the square root of each tube's conductivity depends on a function of that tube's flux, normalised over the whole network, plus a decay term.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/2309.10577",
+        "source_title": "Applications to Biological Networks of Adaptive Hagen-Poiseuille Flow on Graphs"
+      },
+      {
+        "claim": "The adaptive model is derived to conserve total fluid volume, so a local change in one tube must be followed by a global response across the whole network.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/2309.10577",
+        "source_title": "Applications to Biological Networks of Adaptive Hagen-Poiseuille Flow on Graphs"
+      },
+      {
+        "claim": "After a Tokyo-map experiment, the mould first filled the space with a densely packed web of plasmodia, then thinned its networks to focus on branches connecting the food sources.",
+        "source_url": "https://www.nationalgeographic.com/science/article/slime-mould-attacks-simulates-tokyo-rail-network",
+        "source_title": "Slime mould attacks simulates Tokyo rail network"
+      },
+      {
+        "claim": "Earlier Physarum models converged to networks with steady paths, sometimes close to Steiner tree-like networks or shortest-path solutions; the maze experiment showed Physarum finding the shortest path between two food sources.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/2309.10577",
+        "source_title": "Applications to Biological Networks of Adaptive Hagen-Poiseuille Flow on Graphs"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "flux-share vein swelling",
+        "description": "Each tube's conductivity grows when it carries more than its normalised share of the flow and decays when it carries little. Because the update is normalised over the whole network, one tube swelling starves its neighbours, so the flow pattern and the tube widths change together.",
+        "render_or_sonify_hint": "Draw each tube as a line whose width follows its flow. Thick bright veins carry the traffic; neighbouring tubes shrink to hairlines and fade. Widths keep changing frame to frame as flow shifts between tubes."
+      },
+      {
+        "name": "two-source corridor survivor",
+        "description": "With two food sources, flow drains out of side tubes until only the shortest connecting corridor keeps substantial conductivity. The proof shows this holds whatever the starting network and initial mass distribution.",
+        "render_or_sonify_hint": "Place two bright markers on a dense mesh of thin tubes with random extra links. Over 20 seconds, side tubes thin away one by one until a single corridor between the markers remains, carrying all the width."
+      },
+      {
+        "name": "fill-then-thin lifecycle",
+        "description": "The organism first spreads a dense web over all the space, then withdraws from most tubes, keeping the branches that link sources. The network therefore has a clear beginning (spread), middle (dense mesh) and end (sparse tree).",
+        "render_or_sonify_hint": "Start with a near-full web of hairline tubes in the first seconds, grow it to a dense mesh by mid-piece, then retract most tubes so the last frames show a sparse branching tree between the markers."
+      },
+      {
+        "name": "steiner-like trunk junctions",
+        "description": "With several food sources, tubes merge into shared trunks whose junctions make the total length small, the way a Steiner tree does. The trunk layout comes from the flow competition, not from a planner.",
+        "render_or_sonify_hint": "Scatter 4 to 6 food markers. Tubes merge at Y-shaped junctions into a few shared trunks rather than each marker having its own straight link. Trunk widths show which junctions carry the most flow."
+      }
+    ],
+    "open_questions": [
+      "Does the real organism reliably find the shortest path? One thesis (Schenz, Hokkaido University) reports that the idealised solver reaches the shortest route while real Physarum does not, forming rounded detours at corners. This was not verified against the full text.",
+      "What exact exponent and decay constant does the real organism use? The sources read give the update form, not fitted constants.",
+      "How quickly does convergence happen in a 20-second frame? The Bonifaci result says the mass will eventually converge, with no timescale given."
+    ],
+    "surprise": {
+      "score": 76,
+      "justification": "A well-read generalist expects a slime mould to plan routes or act like a small brain. In fact each tube only responds to its own flow, normalised over the network, and the proven result is that such local feedback alone settles onto the shortest path between two sources."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-15T21:46:42.245Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.776
+      },
+      {
+        "label": "joy",
+        "intensity": 0.764
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.387
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.045
+      }
+    ],
+    "pad": {
+      "pleasure": 0.447,
+      "arousal": 0.52,
+      "dominance": 0.348
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.935,
+      "cortisol": 0.297,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.776,
+      "boredom": 0.045,
+      "frustration": 0.074
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.69
+      },
+      {
+        "topic": "grammar",
+        "score": 0.624
+      },
+      {
+        "topic": "physics",
+        "score": 0.572
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.571
+      },
+      {
+        "topic": "simulation",
+        "score": 0.517
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.416
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.414
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.405
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.385
+      },
+      {
+        "topic": "discrete-needle-selection",
+        "score": 0.298
+      },
+      {
+        "topic": "maze",
+        "score": 0.297
+      },
+      {
+        "topic": "thrust-line",
+        "score": 0.295
+      },
+      {
+        "topic": "self-avoiding-path",
+        "score": 0.287
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.283
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.28
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.278
+      },
+      {
+        "topic": "shortest-route",
+        "score": 0.274
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.27
+      },
+      {
+        "topic": "flux-normalisation",
+        "score": 0.269
+      },
+      {
+        "topic": "wave-propagation",
+        "score": 0.267
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.264
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.26
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.26
+      },
+      {
+        "topic": "feedback-loop",
+        "score": 0.258
+      },
+      {
+        "topic": "signal-propagation",
+        "score": 0.258
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.257
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.256
+      },
+      {
+        "topic": "spanning-tree",
+        "score": 0.252
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.251
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.25
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.247
+      },
+      {
+        "topic": "tube-radius",
+        "score": 0.246
+      },
+      {
+        "topic": "crown-profile",
+        "score": 0.244
+      },
+      {
+        "topic": "fill-then-thin",
+        "score": 0.243
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.243
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.239
+      },
+      {
+        "topic": "local-thinning",
+        "score": 0.237
+      },
+      {
+        "topic": "root-carbon-status",
+        "score": 0.237
+      },
+      {
+        "topic": "shortest-path",
+        "score": 0.234
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.234
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.232
+      },
+      {
+        "topic": "tip-splitting",
+        "score": 0.232
+      },
+      {
+        "topic": "golden-ratio",
+        "score": 0.231
+      },
+      {
+        "topic": "local-coupling",
+        "score": 0.231
+      },
+      {
+        "topic": "slime-mold-network-growth",
+        "score": 0.23
+      },
+      {
+        "topic": "stagnant-interior",
+        "score": 0.226
+      },
+      {
+        "topic": "toppling-cascade",
+        "score": 0.226
+      },
+      {
+        "topic": "tip-speed-radius-lock",
+        "score": 0.225
+      },
+      {
+        "topic": "bjorklund-algorithm",
+        "score": 0.223
+      },
+      {
+        "topic": "contraction-timing",
+        "score": 0.223
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.253
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.192
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.191
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.124
+      },
+      {
+        "topic": "slime mould tube-network adaptation",
+        "score": -0.118
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.106
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.76,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.447,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "assertive",
+        "value": 0.348,
+        "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+      },
+      "technical_risk_budget": {
+        "level": "experimental",
+        "value": 0.776,
+        "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.074,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "Flux-Share Veins: A Physarum Web Thins to One Corridor",
+    "concept": "Each tube of a Physarum web swells with the share of flow it carries while the hairline tubes around it fade, until one corridor between two bright food markers keeps all the width.",
+    "mechanism_embodied": {
+      "mechanism_name": "flux-share vein swelling",
+      "how_visualised": "Roughly 300 tubes form a dense web between two bright food markers. Each tube is drawn with a width equal to its share of the flow, normalised over the whole web, so the tubes carrying most traffic swell into thick ochre veins while their neighbours shrink to hairlines and fade. Widths keep shifting frame to frame as flow moves between tubes."
+    },
+    "discarded_obvious_idea": "Obvious: a glowing node network where particles stream between two markers along straight links. Rejected: it is a generic graph with no flow-normalised width, so the thinning rule never shows on screen.",
+    "compo": "16k-demo",
+    "constraint_honoured": null,
+    "techniques": [
+      "flux-normalised tube conductance update on a random mesh",
+      "two-marker corridor competition with side-tube starvation",
+      "flow-proportional tube width along each edge",
+      "Semi-Lagrangian dye advection on a velocity grid"
+    ],
+    "novel_technique": "Semi-Lagrangian dye advection on a velocity grid",
+    "technique_family": "simulation",
+    "palette": [
+      "#c96a3c",
+      "#56662a",
+      "#e9a24a",
+      "#2b3a4a"
+    ],
+    "motion_sound_plan": "High tempo: about 300 dense tubes and four beats with a slow push-in. Warm-consonant palette with mirrored symmetry about the vertical axis through both markers. Assertive framing: the web fills the frame at 2 s. Experimental risk: dye advection on a 128 grid drives the tube widths. No audio and no constraint. Widths ease toward their flux share over several frames, with no flash.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "A near-full web of about 300 hairline tubes covers the frame, all at equal width. Two bright markers sit on the vertical centre line, one at the left third and one at the right third. Camera starts tight on the web and begins to drift inward."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Flow runs between the markers. Tubes in the central corridor swell into thick ochre veins with dye streaming along them, while side tubes shrink to hairlines and fade. Camera pushes in slowly, mirrored on both sides of the centre line."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "The web reaches peak density in the middle band, then retracts: most tubes fade to hairlines and the corridor between the markers thickens further. Dye ripples along the surviving veins, and the frame edges stay clear of the subject."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Camera pulls back to frame the full width. Only one thick ochre corridor links the two markers, with a sparse outline of thin tubes around it. The final frame shows a single trunk where the dense web was at 8 s."
+      }
+    ],
+    "memorable_moment": "Thick ochre veins in a dense mesh of hairlines shrink away until a single corridor between two markers carries all the width.",
+    "self_declared_risk": "Dye advection on a 128 grid may read as smoke rather than tubes, and noisy flux normalisation could make the tube widths shimmer instead of easing.",
+    "liner_note": "Bonifaci, Mehlhorn and Varma proved that a mathematical model of the Physarum feedback loop converges to the shortest path between two food sources, whatever the network's structure or initial mass distribution. Each tube's conductivity changes with its own flow, normalised over the whole network, plus a decay term. Here every tube is a line whose width follows its share of the flow. Thick ochre veins carry the traffic while neighbours shrink to hairlines and fade. Watch the dense web thin into one corridor between the two bright markers, as in the Tokyo map experiment where the mould filled the space before thinning its network."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-15/attempt-1/index.html",
+        "compo": "16k-demo",
+        "byte_size": 4105,
+        "size_budget_bytes": 16384,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 88.4038,
+          "t8": 84.0752,
+          "t20": 54.902,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.4653,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 1.8754,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "8855733333b61788",
+            "t8": "8855333333965588",
+            "t20": "8896131717175588"
+          },
+          "color_histogram": [
+            0,
+            0.979079,
+            0,
+            0,
+            0.001437,
+            0.006053,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000004,
+            0,
+            0,
+            0.005474,
+            0.001106,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000452,
+            0.000241,
+            0,
+            0,
+            0.000282,
+            0.000111,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000922,
+            0.000021,
+            0,
+            0,
+            0.000005,
+            0.004812,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 20,
+          "min_histogram_distance": 0.115751,
+          "closest_date": "2026-12-14",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 0.7206,
+          "reduced_motion": 0.2711,
+          "ratio": 0.3762
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-15/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-15/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-15/attempt-1/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.465 is below 0.8: the piece looks static",
+            "measured": 0.4653,
+            "threshold": 0.8
+          },
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 1.875 is below 2.5: the piece does not develop",
+            "measured": 1.8754,
+            "threshold": 2.5
+          },
+          {
+            "gate": "novelty_histogram",
+            "message": "colour histogram matches a recent piece (closest: 2026-12-14): distance 0.1158",
+            "measured": 0.1158,
+            "threshold": 0.18
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-15/attempt-2/index.html",
+        "compo": "16k-demo",
+        "byte_size": 5930,
+        "size_budget_bytes": 16384,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 247.2329,
+          "t8": 259.1029,
+          "t20": 251.7362,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.9984,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 1.9075,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f0f0f0f0f0f0f0f",
+            "t8": "0f0f0f07170f0f0f",
+            "t20": "0f0f0f1f170f0f0f"
+          },
+          "color_histogram": [
+            0.797605,
+            0.187925,
+            0,
+            0,
+            0.000909,
+            0.001641,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000119,
+            0,
+            0,
+            0,
+            0.001261,
+            0.004974,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000382,
+            0.000952,
+            0,
+            0,
+            0.000017,
+            0.000545,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000011,
+            0,
+            0,
+            0,
+            0.00366,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 2,
+          "min_histogram_distance": 0.794263,
+          "closest_date": "2026-12-03",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 1.1839,
+          "reduced_motion": 0.8748,
+          "ratio": 0.7389
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-15/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-15/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-15/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "development",
+            "message": "t=2s vs t=20s difference 1.908 is below 2.5: the piece does not develop",
+            "measured": 1.9075,
+            "threshold": 2.5
+          },
+          {
+            "gate": "novelty_phash",
+            "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 2",
+            "measured": 2,
+            "threshold": 10
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-15/attempt-3/index.html",
+        "compo": "16k-demo",
+        "byte_size": 4909,
+        "size_budget_bytes": 16384,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 1852.9507,
+          "t8": 439.1478,
+          "t20": 200.461,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 9.6534,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 31.6176,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "c796ca3a3aca96c7",
+            "t8": "0b152f595927150b",
+            "t20": "0f0f1f07071f0f0f"
+          },
+          "color_histogram": [
+            0,
+            0.101484,
+            0,
+            0,
+            0.000155,
+            0.699298,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.016359,
+            0.046704,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001893,
+            0.012503,
+            0,
+            0,
+            0.001025,
+            0.002755,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001807,
+            0.000258,
+            0,
+            0,
+            0.000005,
+            0.115754,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 3,
+          "min_histogram_distance": 0.796447,
+          "closest_date": "2026-12-03",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 17.5348,
+          "reduced_motion": 2.9262,
+          "ratio": 0.1669
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-15/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-15/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-15/attempt-3/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "novelty_phash",
+            "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 3",
+            "measured": 3,
+            "threshold": 10
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    }
+  ],
+  "liner_note": "Bonifaci, Mehlhorn and Varma proved that a mathematical model of the Physarum feedback loop converges to the shortest path between two food sources, whatever the network's structure or initial mass distribution. Each tube's conductivity changes with its own flow, normalised over the whole network, plus a decay term. Here every tube is a line whose width follows its share of the flow. Thick ochre veins carry the traffic while neighbours shrink to hairlines and fade. Watch the dense web thin into one corridor between the two bright markers, as in the Tokyo map experiment where the mould filled the space before thinning its network.",
+  "screenshots": null,
+  "piece_rel_path": null
+}

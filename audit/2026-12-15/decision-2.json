@@ -1,0 +1,35 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "Attempt 2: hard gates failed: development, novelty_phash. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "development",
+        "message": "t=2s vs t=20s difference 1.908 is below 2.5: the piece does not develop",
+        "measured": 1.9075,
+        "threshold": 2.5
+      },
+      {
+        "gate": "novelty_phash",
+        "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 2",
+        "measured": 2,
+        "threshold": 10
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "Attempt 1: hard gates failed: motion, development, novelty_histogram. Retrying (2/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "motion",
+        "message": "mean frame-to-frame difference 0.465 is below 0.8: the piece looks static",
+        "measured": 0.4653,
+        "threshold": 0.8
+      },
+      {
+        "gate": "development",
+        "message": "t=2s vs t=20s difference 1.875 is below 2.5: the piece does not develop",
+        "measured": 1.8754,
+        "threshold": 2.5
+      },
+      {
+        "gate": "novelty_histogram",
+        "message": "colour histogram matches a recent piece (closest: 2026-12-14): distance 0.1158",
+        "measured": 0.1158,
+        "threshold": 0.18
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}
