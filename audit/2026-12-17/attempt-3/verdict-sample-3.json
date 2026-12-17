@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 15,
+    "craft": 14,
+    "distinctness": 15,
+    "polish": 6
+  },
+  "total": 66,
+  "evidence": {
+    "mechanism": "shot-08s: the lead finger forks into two gold-tipped children with thin ring markers at the fork points; by shot-20s the branching tree fills the gap to the right edge, so the tip split is visible across frames.",
+    "ambition": "shot-20s: a live branching tree of dark crimson finger bodies with green tip caps, but each finger is one flat fill with only small highlight dots; no shading layers or second rendering pass are visible.",
+    "craft": "shot-02s: five flat green tips on dark-red finger bodies over a crimson gradient; edges are clean, but the finger shapes are single flat fills with no rear-edge shading at this frame.",
+    "distinctness": "shot-08s: crimson and sap-green branching fingers on a deep wine ground, unlike the apricot sand grid, grain network or ribbon loops of recent nights; palette and branching silhouette are distinct.",
+    "polish": "shot-02s: the five tongues sit in the left half with the right half empty crimson; by shot-20s the tree runs off the right edge and the left fingers are clipped at the frame edge, so framing is unbalanced."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Tonight's crimson-and-green branching tree at shot-20s reads as one clear silhouette, while the median's apricot sand grid is a diffuse square with a vermilion blob; tonight wins the head-to-head on distinct form.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-06", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Add a rear-edge shading gradient to every dark finger body so shot-08s and shot-20s show depth instead of single flat fills; keep the green tip caps as the highlight.", "expected_gain": 4 },
+    { "rank": 2, "change": "Re-centre the tongue root on the gap centreline and pull the left-edge fingers inside the frame, so shot-02s is not clipped on the left and the empty right half is reduced.", "expected_gain": 3 },
+    { "rank": 3, "change": "Make the child widths visibly settle to one shared band by shot-20s, so the half-width convergence reads on screen rather than only the fork.", "expected_gain": 3 }
+  ]
+}

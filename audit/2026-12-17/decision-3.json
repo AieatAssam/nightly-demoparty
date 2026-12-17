@@ -1,0 +1,22 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "shelve",
+  "best_attempt": 3,
+  "best_total": 59,
+  "reason": "Best attempt 3 scored 59, below the B-side floor of 60. Top critique: At shot-08s, draw the converging half-width band as a faint guide across the gap and shape the child arms so their edges visibly narrow toward it, so the selection rule reads on screen.",
+  "feedback": null
+}

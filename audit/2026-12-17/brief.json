@@ -1,0 +1,55 @@
+{
+  "title": "Saffman-Taylor Tip-Split Lineage",
+  "concept": "A pale green low-viscosity tongue pushes into a crimson viscous field in a Hele-Shaw gap, and each finger tip forks into child fingers that narrow toward one shared half-width band.",
+  "mechanism_embodied": {
+    "mechanism_name": "tip-split lineage",
+    "how_visualised": "Each finger is a tongue of pale green fluid whose tip advances into the crimson field one step per frame. When a tip reaches its fork time it divides into two child tips. Each child narrows or widens until its half-width sits inside the drawn band, and the tip count doubles at every split (1, 2, 4, 8) across the run."
+  },
+  "discarded_obvious_idea": "Obvious: a blobby liquid edge morphing with noise and a particle wake. Rejected: it has no finger width band and no tip splitting, so the Saffman-Taylor rule never shows and the piece reads as generic fluid.",
+  "compo": "simulation",
+  "constraint_honoured": null,
+  "techniques": [
+    "Level-set finger front from a pressure field",
+    "Tip fork after a fixed elastic frame count",
+    "Half-width convergence toward a shared band",
+    "Child-tip spawn with per-child width state"
+  ],
+  "novel_technique": "Level-set finger front from a pressure field",
+  "technique_family": "physics",
+  "palette": [
+    "#9e2a2b",
+    "#7fb069",
+    "#ffd166",
+    "#f2b5c4"
+  ],
+  "motion_sound_plan": "High tempo: dense field of finger tips that multiply, one slow pull-back camera move, no hard cuts. Warm-consonant palette: crimson ground, sap green fluid, gold newest tips, rose accent, with mirrored symmetry about the gap centreline. Measured framing, moderate contrast. Experimental risk: level-set front from a pressure field. No audio. Constraint null.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Five pale green tongues start at the left edge of a horizontal crimson gap, each a single rounded tip inside the centre 40 percent of frame height. By 2 s the leading tongues have advanced about 8 percent of frame width."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Fingers pull at different widths and converge toward a faint band across the gap. At 7 s the leading finger's tip forks into two arms; by 8 s two children are visible, one narrowing and one widening toward the band. Camera eases back slightly."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Climax: each child tip forks again, so four then eight tips spread across the gap. Newest tips are gold, older branches are darker crimson with shading on their rear edges. Fingers keep consistent gaps between them."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Camera pulls back to frame the full tree of eight tips across the gap. Their widths settle into the shared band, and the final composition is mirrored about the gap centreline with the rose accent on the newest splits."
+    }
+  ],
+  "memorable_moment": "A single pale green tongue forks at its tip into two arms that each narrow to a shared width.",
+  "self_declared_risk": "The level-set front from the pressure field may look blobby on SwiftShader, and the fork timing may not read clearly at the 8 s frame.",
+  "liner_note": "Saffman-Taylor fingers form when a less viscous fluid pushes into a more viscous one held between two glass plates set close together. A steadily moving finger settles to a half-width between 1 and 1/sqrt(5) of the half-gap, so fingers of different early widths converge toward one band. In a Boger, or elastic, fluid a finger moving at high velocity can split at its tip, while a Newtonian finger at the same speed stays stable. On screen a pale green tongue advances through a crimson field. Each tip forks in turn, and each child narrows toward the shared band until the tip count doubles."
+}

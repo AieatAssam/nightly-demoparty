@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 10,
+    "craft": 12,
+    "distinctness": 13,
+    "polish": 6
+  },
+  "total": 56,
+  "evidence": {
+    "mechanism": "shot-08s: a fork at the centre splits one green-tipped tongue into two arms, and by shot-20s eight tips fan across the gap, so the tip split reads on screen with no caption needed. The half-width band is not visible.",
+    "ambition": "shot-08s: one layer of flat crimson fills with green tip discs and faint rear-edge shading; the 6201 bytes of a 24576 budget buy a fork rule and a tree of tongues, with no visible second rendering pass.",
+    "craft": "shot-02s: clean maroon ground with five green-and-gold tips on soft-edged tongues; shot-08s shows thin hairline ring markers at the fork that look like placeholder marks rather than designed line work.",
+    "distinctness": "shot-08s: crimson ground with sap-green tongues and gold tips, a palette absent from the recent seven nights; the branching tree form differs from the apricot sand grid of 2026-11-26.",
+    "polish": "shot-02s: the subject hugs the left edge while the right three-quarters of the frame is empty; shot-20s resolves into a fan of eight tips across the gap, a clean end state with a small caption bottom-left."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-20s shows eight green-tipped tongues branching across the gap with clear structure, while the median's apricot grid ends as a single vermilion diamond with grain noise; tonight reads more clearly as a mechanism at party distance.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-06", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Draw a faint half-width band across the gap and have the child tongues visibly narrow or widen toward it at shot-08s, so the selection rule shows as well as the tip split.", "expected_gain": 4 },
+    { "rank": 2, "change": "Add a lighting pass with a highlight and falloff on the tongue fronts and gold tips so the fills stop reading as one flat layer at shot-08s and shot-20s.", "expected_gain": 4 },
+    { "rank": 3, "change": "Remove the bottom-left title caption and the hairline ring markers at the fork, and let the fingers fill more of the frame at shot-02s instead of hugging the left edge.", "expected_gain": 3 }
+  ]
+}

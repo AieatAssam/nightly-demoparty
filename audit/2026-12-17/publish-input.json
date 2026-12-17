@@ -1,0 +1,1073 @@
+{
+  "status": "shelved",
+  "reason": "Best attempt 3 scored 59, below the B-side floor of 60. Top critique: At shot-08s, draw the converging half-width band as a faint guide across the gap and shape the child arms so their edges visibly narrow toward it, so the selection rule reads on screen.",
+  "publishThreshold": 72,
+  "plan": {
+    "date": "2026-12-17",
+    "compo": "simulation",
+    "size_budget_bytes": 24576,
+    "constraint": null,
+    "domain": "wildcard",
+    "wildcard": true,
+    "banned": {
+      "techniques": [
+        "ten-complement carry cascade",
+        "five-bead complement swap on each rod",
+        "two-pass bead shading with under-shadow",
+        "flux-normalised tube conductance update on a random mesh",
+        "two-marker corridor competition with side-tube starvation",
+        "flow-proportional tube width along each edge",
+        "Semi-Lagrangian dye advection on a velocity grid",
+        "chronological loop cut-out on a square-grid walk record",
+        "radius-clipped expanding ring over a growing path",
+        "Anti-aliased SDF line segments with glow falloff",
+        "Timed act schedule that guarantees motion and development",
+        "Ivantsov paraboloid tip profile",
+        "discrete needle ladder selected by anisotropy term",
+        "fade-out selection of slow fat tips",
+        "anisotropy toggle that breaks the tip into a rounded front",
+        "age-faded needle shading",
+        "Lorenz ribbon trajectory with z-peak dots",
+        "z-peak return-map curve with dashed cut-off line",
+        "loop-count columns stacked per wing run",
+        "Chladni plate eigenmodes",
+        "thrust-line ring test",
+        "crown-rise steepening",
+        "Luminance slew limiter for event pulses",
+        "hinge dots at ring-edge contact",
+        "maze tube mesh with flux-gated stroke width",
+        "contraction band wave fronts swept along tubes",
+        "dead-end branch thinning to one route",
+        "Accumulation buffer for fading tube history",
+        "Karplus-Strong pluck on each wave front",
+        "side-count growth ledger tinting",
+        "curvature-centre boundary migration",
+        "neighbour-loss switch cascade",
+        "Layered stroke shading with age falloff",
+        "Gray-Scott reaction-diffusion",
+        "Dashed carbon packets steered by sink strength",
+        "Auto-fit framing with damped camera",
+        "Topological boids",
+        "SVG stroke-dash liquid strands",
+        "merge impulse ring flash",
+        "three-rail pitch partition with alternating lane ticks",
+        "shared middle-rail overlap bar",
+        "mirrored two-lane symmetry",
+        "SVG turbulence displacement on type",
+        "Voronoi cells seeded on a 17-slot ring",
+        "Voronoi F2-F1 cell edges",
+        "straggler halo over four neighbouring slots",
+        "brood marker advancing one slot per year",
+        "one-place bell hunt threads",
+        "seven-lead ring closure",
+        "place-notation swap lattice",
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer",
+        "tine point-force displacement field with no curl",
+        "advected nested colour rings",
+        "Relief lighting of a 2D field from its gradient",
+        "concentric locking arc with force-line rendering",
+        "slide-off impulse flash on slanted face",
+        "Verlet cloth with constraints",
+        "block-tooth escape wheel stepping",
+        "mirrored pivot pair symmetry",
+        "diagonal wrap-and-scrunch band field",
+        "two-pitch band spacing",
+        "domain warping of band coordinates",
+        "Stochastic L-system",
+        "shelter-count node occlusion",
+        "flow-threshold stagnant-core dimming",
+        "boundary-layer halo around branches",
+        "abelian toppling cascade on integer height grid",
+        "four-neighbour threshold relaxation per frame",
+        "ping-pong integer height buffers",
+        "flash-decay topple front rendering with umber scars"
+      ],
+      "domains": [
+        "soroban-bead-arithmetic",
+        "slime-mold-network-growth",
+        "loop-erased-random-walk",
+        "dendritic-solidification",
+        "lorenz-lobe-switching",
+        "gothic-rib-vault-thrust",
+        "slime mould tube-network adaptation",
+        "grain-growth-annealing",
+        "muqarnas-stalactite-cells",
+        "mycorrhizal-carbon-routing"
+      ],
+      "palette_hexes": [
+        "#4a1420",
+        "#b8472e",
+        "#f6efd8",
+        "#e9c46a",
+        "#c96a3c",
+        "#56662a",
+        "#e9a24a",
+        "#2b3a4a",
+        "#dfe8ea",
+        "#3b7d8c",
+        "#8fc1cc",
+        "#143a46",
+        "#4a3a12",
+        "#d4a017",
+        "#8c9a2e",
+        "#ff9f1c",
+        "#d8c7a6",
+        "#7d4f36",
+        "#8a6fa8",
+        "#2a2f3a",
+        "#e2e9c6",
+        "#8fa06a",
+        "#a9865c",
+        "#3f4a2e",
+        "#f7e7a1",
+        "#22305a",
+        "#9acd32",
+        "#e8473a"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+        "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+        "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+        "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+        "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-12-17",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Saffman-Taylor viscous fingers in a Hele-Shaw cell: a less viscous fluid pushing a more viscous one forms fingers whose half-width is selected and whose tips can split",
+    "domain": "hele-shaw viscous fingering",
+    "wildcard_chosen": true,
+    "summary": "When a thin gap between two glass plates is filled with a viscous fluid and a less viscous fluid is pushed in, the interface runs away into finger shapes. Fingers settle to a set width, and at high speed or in elastic fluids their tips can split. The reverse displacement stays flat, so the viscosity contrast sets the direction of the instability.",
+    "facts": [
+      {
+        "claim": "Saffman-Taylor instability occurs when a less viscous fluid is injected, displacing a more viscous fluid; with the more viscous fluid displacing the other, the interface is stable.",
+        "source_url": "https://en.wikipedia.org/wiki/Viscous_fingering",
+        "source_title": "Saffman-Taylor instability - Wikipedia"
+      },
+      {
+        "claim": "Hele-Shaw cells consist of two closely spaced, parallel sheets of glass, with the viscous fluid held between the plates.",
+        "source_url": "https://en.wikipedia.org/wiki/Viscous_fingering",
+        "source_title": "Saffman-Taylor instability - Wikipedia"
+      },
+      {
+        "claim": "The derived finger half-widths lie in the range 1 > lambda > 1/sqrt(5), in units of half the width of the Hele-Shaw cell, in accordance with observation.",
+        "source_url": "https://arxiv.org/abs/cond-mat/0408353",
+        "source_title": "A differential equation for the Saffman-Taylor finger"
+      },
+      {
+        "claim": "A formula has been derived describing the evolution of tip-splittings of Saffman-Taylor fingers in a Hele-Shaw cell.",
+        "source_url": "https://arxiv.org/abs/nlin/0404042",
+        "source_title": "Tip-splitting evolution in the idealized Saffman-Taylor problem"
+      },
+      {
+        "claim": "A viscous finger growing in a Boger (elastic) fluid was found unstable to tip splitting at high velocities, in a regime where a Newtonian viscous finger is stable.",
+        "source_url": "https://www.osti.gov/biblio/20216392",
+        "source_title": "Tip-splitting instabilities in the channel Saffman-Taylor flow of constant viscosity elastic fluids"
+      },
+      {
+        "claim": "The authors suggest viscoelastic stress could affect the finger dynamics and induce the tip-splitting instability; no fracture-like instabilities were observed.",
+        "source_url": "https://www.osti.gov/biblio/20216392",
+        "source_title": "Tip-splitting instabilities in the channel Saffman-Taylor flow of constant viscosity elastic fluids"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "viscosity-contrast finger advance",
+        "description": "A less viscous fluid pushes into a more viscous one; the interface bulges and a finger runs ahead, while the other displacement direction stays flat. Cause: the viscosity contrast.",
+        "render_or_sonify_hint": "A pale low-viscosity tongue advancing through a dark viscous field across a rectangular gap, with the flat interface kept on the opposite side for comparison."
+      },
+      {
+        "name": "half-width selection band",
+        "description": "A steadily moving finger settles to a half-width lambda between 1 and 1/sqrt(5) of the half-gap, so fingers of different early widths converge toward the same band.",
+        "render_or_sonify_hint": "Several fingers start at different widths and narrow or widen until each sits inside a shared band measured against the gap; draw the band as a faint guide."
+      },
+      {
+        "name": "high-speed tip split",
+        "description": "Above a velocity threshold, the tip of an elastic-fluid finger divides into two branches, while the Newtonian finger at the same speed keeps one tip.",
+        "render_or_sonify_hint": "Two parallel runs of the same finger: one keeps a single rounded tip, the other forks at the tip after a set number of frames, with the fork spreading into two arms."
+      },
+      {
+        "name": "tip-split lineage",
+        "description": "A split tip creates two child fingers; each child can narrow toward the selection band and split again, so the count of tips grows over time.",
+        "render_or_sonify_hint": "A growing tree of tips: counts of fingers rise from one to two to four across the run, each child keeping its own width."
+      }
+    ],
+    "open_questions": [
+      "Does the tip-split threshold depend on the elasticity of the fluid, and by how much?",
+      "Do Newtonian fingers in a thin gap ever split at the tip under the same conditions, or only shoulder?",
+      "How much does the half-gap aspect ratio change the selected finger width band?"
+    ],
+    "surprise": {
+      "score": 68,
+      "justification": "A generalist expects viscosity alone to set finger shape and that a Newtonian finger simply stays one piece. Instead the width converges to a band tied to cell gap, and tips split only when the fluid is elastic, while the Newtonian finger at the same speed stays stable."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-17T08:33:27.530Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.79
+      },
+      {
+        "label": "joy",
+        "intensity": 0.782
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.515
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.12
+      },
+      {
+        "label": "distress",
+        "intensity": 0.071
+      }
+    ],
+    "pad": {
+      "pleasure": 0.404,
+      "arousal": 0.496,
+      "dominance": 0.26
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 1,
+      "cortisol": 0.287,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.79,
+      "boredom": 0.12,
+      "frustration": 0.423
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.684
+      },
+      {
+        "topic": "grammar",
+        "score": 0.638
+      },
+      {
+        "topic": "physics",
+        "score": 0.604
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.565
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.443
+      },
+      {
+        "topic": "simulation",
+        "score": 0.424
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.41
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.399
+      },
+      {
+        "topic": "tip-splitting",
+        "score": 0.389
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.386
+      },
+      {
+        "topic": "flux-normalisation",
+        "score": 0.299
+      },
+      {
+        "topic": "data-form",
+        "score": 0.297
+      },
+      {
+        "topic": "discrete-needle-selection",
+        "score": 0.294
+      },
+      {
+        "topic": "maze",
+        "score": 0.292
+      },
+      {
+        "topic": "bead-complement",
+        "score": 0.29
+      },
+      {
+        "topic": "thrust-line",
+        "score": 0.29
+      },
+      {
+        "topic": "carry-cascade",
+        "score": 0.282
+      },
+      {
+        "topic": "self-avoiding-path",
+        "score": 0.282
+      },
+      {
+        "topic": "saffman-taylor",
+        "score": 0.28
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.279
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.276
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.274
+      },
+      {
+        "topic": "fill-then-thin",
+        "score": 0.273
+      },
+      {
+        "topic": "shortest-route",
+        "score": 0.27
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.266
+      },
+      {
+        "topic": "shortest-path",
+        "score": 0.264
+      },
+      {
+        "topic": "wave-propagation",
+        "score": 0.262
+      },
+      {
+        "topic": "finger-width-selection",
+        "score": 0.261
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.26
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.256
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.256
+      },
+      {
+        "topic": "elastic-fluid",
+        "score": 0.255
+      },
+      {
+        "topic": "hele-shaw-viscous-fingering",
+        "score": 0.255
+      },
+      {
+        "topic": "feedback-loop",
+        "score": 0.254
+      },
+      {
+        "topic": "signal-propagation",
+        "score": 0.254
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.253
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.252
+      },
+      {
+        "topic": "spanning-tree",
+        "score": 0.248
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.247
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.246
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.243
+      },
+      {
+        "topic": "tube-radius",
+        "score": 0.242
+      },
+      {
+        "topic": "crown-profile",
+        "score": 0.241
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.239
+      },
+      {
+        "topic": "rule-order",
+        "score": 0.237
+      },
+      {
+        "topic": "even-spacing",
+        "score": 0.235
+      },
+      {
+        "topic": "local-thinning",
+        "score": 0.233
+      },
+      {
+        "topic": "root-carbon-status",
+        "score": 0.233
+      },
+      {
+        "topic": "side-branch-defect",
+        "score": 0.23
+      },
+      {
+        "topic": "fluid-wake",
+        "score": 0.228
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.251
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.191
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.19
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.124
+      },
+      {
+        "topic": "4k-shader",
+        "score": -0.117
+      },
+      {
+        "topic": "slime mould tube-network adaptation",
+        "score": -0.117
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.105
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.748,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.404,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.26,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "experimental",
+        "value": 0.79,
+        "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.423,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "Saffman-Taylor Tip-Split Lineage",
+    "concept": "A pale green low-viscosity tongue pushes into a crimson viscous field in a Hele-Shaw gap, and each finger tip forks into child fingers that narrow toward one shared half-width band.",
+    "mechanism_embodied": {
+      "mechanism_name": "tip-split lineage",
+      "how_visualised": "Each finger is a tongue of pale green fluid whose tip advances into the crimson field one step per frame. When a tip reaches its fork time it divides into two child tips. Each child narrows or widens until its half-width sits inside the drawn band, and the tip count doubles at every split (1, 2, 4, 8) across the run."
+    },
+    "discarded_obvious_idea": "Obvious: a blobby liquid edge morphing with noise and a particle wake. Rejected: it has no finger width band and no tip splitting, so the Saffman-Taylor rule never shows and the piece reads as generic fluid.",
+    "compo": "simulation",
+    "constraint_honoured": null,
+    "techniques": [
+      "Level-set finger front from a pressure field",
+      "Tip fork after a fixed elastic frame count",
+      "Half-width convergence toward a shared band",
+      "Child-tip spawn with per-child width state"
+    ],
+    "novel_technique": "Level-set finger front from a pressure field",
+    "technique_family": "physics",
+    "palette": [
+      "#9e2a2b",
+      "#7fb069",
+      "#ffd166",
+      "#f2b5c4"
+    ],
+    "motion_sound_plan": "High tempo: dense field of finger tips that multiply, one slow pull-back camera move, no hard cuts. Warm-consonant palette: crimson ground, sap green fluid, gold newest tips, rose accent, with mirrored symmetry about the gap centreline. Measured framing, moderate contrast. Experimental risk: level-set front from a pressure field. No audio. Constraint null.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Five pale green tongues start at the left edge of a horizontal crimson gap, each a single rounded tip inside the centre 40 percent of frame height. By 2 s the leading tongues have advanced about 8 percent of frame width."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Fingers pull at different widths and converge toward a faint band across the gap. At 7 s the leading finger's tip forks into two arms; by 8 s two children are visible, one narrowing and one widening toward the band. Camera eases back slightly."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "Climax: each child tip forks again, so four then eight tips spread across the gap. Newest tips are gold, older branches are darker crimson with shading on their rear edges. Fingers keep consistent gaps between them."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Camera pulls back to frame the full tree of eight tips across the gap. Their widths settle into the shared band, and the final composition is mirrored about the gap centreline with the rose accent on the newest splits."
+      }
+    ],
+    "memorable_moment": "A single pale green tongue forks at its tip into two arms that each narrow to a shared width.",
+    "self_declared_risk": "The level-set front from the pressure field may look blobby on SwiftShader, and the fork timing may not read clearly at the 8 s frame.",
+    "liner_note": "Saffman-Taylor fingers form when a less viscous fluid pushes into a more viscous one held between two glass plates set close together. A steadily moving finger settles to a half-width between 1 and 1/sqrt(5) of the half-gap, so fingers of different early widths converge toward one band. In a Boger, or elastic, fluid a finger moving at high velocity can split at its tip, while a Newtonian finger at the same speed stays stable. On screen a pale green tongue advances through a crimson field. Each tip forks in turn, and each child narrows toward the shared band until the tip count doubles."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-17/attempt-1/index.html",
+        "compo": "simulation",
+        "byte_size": 6766,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 246.2289,
+          "t8": 938.8769,
+          "t20": 570.5339,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 7.6215,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 13.4948,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": false
+        },
+        "frame_time_ms": {
+          "median": 116.6,
+          "p90": 216.6,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f4f6f6fef6f4f0f",
+            "t8": "0f0f0f6fcf0f0f0f",
+            "t20": "07030737c7370307"
+          },
+          "color_histogram": [
+            0.019129,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.011472,
+            0,
+            0,
+            0,
+            0.022771,
+            0.055379,
+            0,
+            0,
+            0,
+            0.00813,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.830958,
+            0.000086,
+            0,
+            0,
+            0.009783,
+            0.002707,
+            0,
+            0,
+            0.000452,
+            0.02548,
+            0,
+            0,
+            0,
+            0.000403,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.003712,
+            0,
+            0,
+            0,
+            0.009538,
+            0,
+            0
+          ],
+          "min_hamming_distance": 7,
+          "min_histogram_distance": 0.948575,
+          "closest_date": "2026-12-03",
+          "passed": false
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 13.6393,
+          "reduced_motion": 0.615,
+          "ratio": 0.0451
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-17/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-17/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-17/attempt-1/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "strobe",
+            "message": "strobe check could not sample the piece densely enough (3.6 fps while the page ran at 7.7 fps, need 14 fps)",
+            "measured": 3.6,
+            "threshold": 14
+          },
+          {
+            "gate": "novelty_phash",
+            "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 7",
+            "measured": 7,
+            "threshold": 10
+          }
+        ]
+      },
+      "verdict": null
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-17/attempt-2/index.html",
+        "compo": "simulation",
+        "byte_size": 6399,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 746.5401,
+          "t8": 967.3827,
+          "t20": 1023.412,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 1.1798,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 16.5177,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": false
+        },
+        "frame_time_ms": {
+          "median": 49.9,
+          "p90": 66.7,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "ffff0bf7f70bffff",
+            "t8": "ffff03fff703ffff",
+            "t20": "0fff03e3e3f3ff0f"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0.014381,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.005544,
+            0,
+            0,
+            0,
+            0.014587,
+            0.011848,
+            0,
+            0,
+            0,
+            0.039464,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.845328,
+            0.000039,
+            0,
+            0,
+            0.005295,
+            0.004401,
+            0,
+            0,
+            0,
+            0.028784,
+            0.000033,
+            0,
+            0,
+            0.02826,
+            0.000009,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000153,
+            0.000073,
+            0,
+            0,
+            0.000153,
+            0.00157,
+            0,
+            0,
+            0.000076,
+            0,
+            0
+          ],
+          "min_hamming_distance": 19,
+          "min_histogram_distance": 0.976833,
+          "closest_date": "2026-11-25",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 1.9899,
+          "reduced_motion": 0.53,
+          "ratio": 0.2663
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-17/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-17/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-17/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "strobe",
+            "message": "strobe check could not sample the piece densely enough (10.4 fps while the page ran at 23.1 fps, need 14 fps)",
+            "measured": 10.4,
+            "threshold": 14
+          }
+        ]
+      },
+      "verdict": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-17/attempt-3/index.html",
+        "compo": "simulation",
+        "byte_size": 6201,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 710.1421,
+          "t8": 898.6645,
+          "t20": 430.9199,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 2.1622,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 22.9063,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 16.8,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "8833130603142e48",
+            "t8": "886d7b1b1a7b4d48",
+            "t20": "88885e72721f8848"
+          },
+          "color_histogram": [
+            0.439053,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.226974,
+            0.000052,
+            0,
+            0,
+            0.00037,
+            0.000448,
+            0,
+            0,
+            0,
+            0.012079,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.314063,
+            0,
+            0,
+            0,
+            0.000012,
+            0.003748,
+            0.000123,
+            0,
+            0,
+            0.001311,
+            0.000097,
+            0,
+            0,
+            0.000021,
+            0.000314,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000026,
+            0,
+            0,
+            0.001051,
+            0.000259,
+            0
+          ],
+          "min_hamming_distance": 22,
+          "min_histogram_distance": 0.568674,
+          "closest_date": "2026-12-03",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 5.8551,
+          "reduced_motion": 0.8934,
+          "ratio": 0.1526
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-17/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-17/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-17/attempt-3/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 15,
+          "ambition": 11,
+          "craft": 14,
+          "distinctness": 13,
+          "polish": 6
+        },
+        "total": 59,
+        "evidence": {
+          "mechanism": "shot-08s: one pale green tongue forks at its tip into two arms, and by shot-20s the tips have doubled into a tree of about eight across the gap; the tip-split runs on screen, but the shared half-width band is not drawn.",
+          "ambition": "shot-08s: flat dark fingers on a red gradient with green tips and gold highlights; several split generations are shown, but only one fluid layer with no real shading or simulation depth is visible.",
+          "craft": "shot-08s: hollow pink rings sit on the tips and the finger edges are flat dark fill; shot-20s: the stacked tree keeps consistent gaps, but there is no rear-edge shading or depth falloff.",
+          "distinctness": "shot-02s: crimson ground with sap green tongues and gold tips; the tip-fork tree shares no branch structure, palette or fluid look with the recent nights, including the apricot sand grid.",
+          "polish": "shot-02s: five tongues start inside the gap with the left edge clipping the fingers; shot-20s: the tree fills the frame and resolves, but the composition is left-weighted at shot-02s."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "Tonight's shot-20s shows the tip-split tree doubled to about eight tips across the gap, while the median's apricot grid with one vermilion star reads as a static warm fill with an earth-toned accent.",
+        "calibration_anchors_used": [
+          "anchor-03",
+          "anchor-04",
+          "anchor-06",
+          "anchor-11"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "At shot-08s, draw the converging half-width band as a faint guide across the gap and shape the child arms so their edges visibly narrow toward it, so the selection rule reads on screen.",
+            "expected_gain": 5
+          },
+          {
+            "rank": 2,
+            "change": "Add rear-edge shading and a darker depth falloff to the crimson fingers at shot-08s and shot-20s so they stop reading as one flat fill layer.",
+            "expected_gain": 4
+          },
+          {
+            "rank": 3,
+            "change": "Remove the hollow pink rings on the tips at shot-08s and anti-alias the finger edges; these artefacts are visible at full size and cost craft.",
+            "expected_gain": 3
+          }
+        ]
+      }
+    }
+  ],
+  "bestAttempt": 3,
+  "dryRun": false
+}
