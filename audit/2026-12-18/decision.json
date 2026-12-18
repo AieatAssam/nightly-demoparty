@@ -1,0 +1,22 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "shelve",
+  "best_attempt": 3,
+  "best_total": 43,
+  "reason": "Best attempt 3 scored 43, below the B-side floor of 60. Top critique: Remove the bottom legend line (fixed 260 kHz | sliding 257-260 kHz | beat 1000 Hz) and the top-right 3 kHz label, so the rails and gap alone carry the beat at shot-02s, shot-08s and shot-20s.",
+  "feedback": null
+}

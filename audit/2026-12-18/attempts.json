@@ -1,0 +1,481 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-18/attempt-1/index.html",
+      "compo": "audiovisual",
+      "byte_size": 8354,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 299.2275,
+        "t8": 423.949,
+        "t20": 241.508,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.3562,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 2.8447,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.073367,
+        "peak": 0.414747,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "d032333355555510",
+          "t8": "d032333333555510",
+          "t20": "d016161612121210"
+        },
+        "color_histogram": [
+          0.91171,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000124,
+          0,
+          0,
+          0,
+          0.019106,
+          0.007103,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.014622,
+          0.031786,
+          0,
+          0,
+          0,
+          0.000056,
+          0.003081,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.009796,
+          0,
+          0,
+          0,
+          0.002616,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 16,
+        "min_histogram_distance": 0.98859,
+        "closest_date": "2026-11-23",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 1.2538,
+        "reduced_motion": 0.5653,
+        "ratio": 0.4508
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-18/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-18/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-18/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.356 is below 0.8: the piece looks static",
+          "measured": 0.3562,
+          "threshold": 0.8
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-18/attempt-2/index.html",
+      "compo": "audiovisual",
+      "byte_size": 10761,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 224.6822,
+        "t8": 320.6337,
+        "t20": 189.321,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.5574,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 3.5759,
+        "development_floor": 2.5,
+        "passed": false
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.089838,
+        "peak": 0.472257,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "8f0f0f0f0f3333cc",
+          "t8": "8f0f0f332b2b33cc",
+          "t20": "8f0f0f0f0f3333cc"
+        },
+        "color_histogram": [
+          0.083283,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.789835,
+          0,
+          0,
+          0,
+          0.069663,
+          0.006341,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.006549,
+          0.031137,
+          0,
+          0,
+          0,
+          0.000482,
+          0.005313,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.002321,
+          0,
+          0,
+          0,
+          0.005077,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 16,
+        "min_histogram_distance": 0.987275,
+        "closest_date": "2026-12-03",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 0.8414,
+        "reduced_motion": 1.1456,
+        "ratio": 1.3616
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-18/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-18/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-18/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "motion",
+          "message": "mean frame-to-frame difference 0.557 is below 0.8: the piece looks static",
+          "measured": 0.5574,
+          "threshold": 0.8
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-18/attempt-3/index.html",
+      "compo": "audiovisual",
+      "byte_size": 7456,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 817.1909,
+        "t8": 1314.8246,
+        "t20": 910.6024,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.9183,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 12.1173,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.3,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.067752,
+        "peak": 0.383505,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "0a2a2113010a0a8e",
+          "t8": "0a21210901010a8e",
+          "t20": "0a0e0323030e0a8e"
+        },
+        "color_histogram": [
+          0.804753,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.048439,
+          0,
+          0,
+          0,
+          0.038114,
+          0.022746,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.005511,
+          0.029357,
+          0,
+          0,
+          0,
+          0.009247,
+          0.013102,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.006593,
+          0,
+          0,
+          0,
+          0.016539,
+          0.001842,
+          0,
+          0,
+          0,
+          0.001143,
+          0.002614
+        ],
+        "min_hamming_distance": 12,
+        "min_histogram_distance": 0.952264,
+        "closest_date": "2026-12-03",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 1.9334,
+        "reduced_motion": 1.4758,
+        "ratio": 0.7633
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-18/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-18/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-18/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 10,
+        "ambition": 7,
+        "craft": 13,
+        "distinctness": 8,
+        "polish": 5
+      },
+      "total": 43,
+      "evidence": {
+        "mechanism": "shot-02s: two thin grey rails with a dense tick comb in the gap and a coral flare on the right half; shot-08s: the coral envelope bulges to about 280 px tall; by shot-20s a flat coral block sits right of centre, with the rails at the same height as before.",
+        "ambition": "shot-08s: one flat coral envelope on a cocoa vertical gradient with stripe texture, plus a grey rail pair; by shot-20s the same single shape is wider, with no second layer, shading pass or simulation visible.",
+        "craft": "shot-02s: clean vertical gradient ground and crisp coral outline with fine rail ticks; shot-08s: the fill is vertical striping with no tonal modelling, and the legend line sits along the bottom edge.",
+        "distinctness": "shot-08s: warm cocoa ground with a coral envelope bar, a different idea from the recent simulations, but the cocoa and coral palette overlaps the warm umber family of recent nights.",
+        "polish": "shot-02s: subject sits right of centre with an empty left field and the flare at about x 860; by shot-20s the envelope spans about x 820 to 1060 and settles, but the 2s and 20s frames share the same rail set."
+      },
+      "pairwise_beats_median": false,
+      "pairwise_median_ref": "2026-11-26",
+      "pairwise_justification": "Median shows a live apricot sand grid with branching vermilion fronts and umber scars; tonight is one cocoa envelope bar between static rails plus a legend, so the median wins head to head.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-08",
+        "anchor-09",
+        "anchor-12"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Remove the bottom legend line (fixed 260 kHz | sliding 257-260 kHz | beat 1000 Hz) and the top-right 3 kHz label, so the rails and gap alone carry the beat at shot-02s, shot-08s and shot-20s.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Make the sliding rail visibly move: at shot-02s it should sit level with the fixed rail, and at shot-20s it should sit well apart, with the shaded gap drawn as the filled beat bar that is the subject.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 3,
+          "change": "Add a second render pass to the coral envelope (a highlight band and depth falloff toward the rails), and move the subject toward frame centre so shot-02s is composed instead of right-heavy.",
+          "expected_gain": 5
+        }
+      ]
+    }
+  }
+]

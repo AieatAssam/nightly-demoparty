@@ -1,0 +1,313 @@
+{
+  "timestamp": "2026-12-18T08:23:42.939Z",
+  "preset_override": null,
+  "dominant_emotions": [
+    {
+      "label": "interest",
+      "intensity": 0.798
+    },
+    {
+      "label": "joy",
+      "intensity": 0.686
+    },
+    {
+      "label": "surprise",
+      "intensity": 0.489
+    },
+    {
+      "label": "distress",
+      "intensity": 0.047
+    },
+    {
+      "label": "boredom",
+      "intensity": 0.02
+    }
+  ],
+  "pad": {
+    "pleasure": 0.385,
+    "arousal": 0.477,
+    "dominance": 0.264
+  },
+  "neurochemistry": {
+    "dopamine": 1,
+    "noradrenaline": 1,
+    "serotonin": 0.98,
+    "cortisol": 0.29,
+    "oxytocin": 0.425,
+    "opioids": 1
+  },
+  "drives": {
+    "novelty": 0,
+    "social": 1,
+    "fatigue": 0
+  },
+  "derived_signals": {
+    "interest": 0.798,
+    "boredom": 0.02,
+    "frustration": 0.584
+  },
+  "likes": [
+    {
+      "topic": "tiling-geometry",
+      "score": 0.68
+    },
+    {
+      "topic": "grammar",
+      "score": 0.634
+    },
+    {
+      "topic": "particle-system",
+      "score": 0.561
+    },
+    {
+      "topic": "physics",
+      "score": 0.513
+    },
+    {
+      "topic": "network-graph",
+      "score": 0.454
+    },
+    {
+      "topic": "tip-splitting",
+      "score": 0.414
+    },
+    {
+      "topic": "phase-locking",
+      "score": 0.413
+    },
+    {
+      "topic": "topological-neighbours",
+      "score": 0.406
+    },
+    {
+      "topic": "iterated-map",
+      "score": 0.396
+    },
+    {
+      "topic": "cellular-automaton",
+      "score": 0.383
+    },
+    {
+      "topic": "data-form",
+      "score": 0.349
+    },
+    {
+      "topic": "simulation",
+      "score": 0.346
+    },
+    {
+      "topic": "saffman-taylor",
+      "score": 0.311
+    },
+    {
+      "topic": "flux-normalisation",
+      "score": 0.296
+    },
+    {
+      "topic": "finger-width-selection",
+      "score": 0.292
+    },
+    {
+      "topic": "discrete-needle-selection",
+      "score": 0.291
+    },
+    {
+      "topic": "maze",
+      "score": 0.289
+    },
+    {
+      "topic": "bead-complement",
+      "score": 0.287
+    },
+    {
+      "topic": "thrust-line",
+      "score": 0.287
+    },
+    {
+      "topic": "elastic-fluid",
+      "score": 0.285
+    },
+    {
+      "topic": "self-avoiding-path",
+      "score": 0.28
+    },
+    {
+      "topic": "carry-cascade",
+      "score": 0.279
+    },
+    {
+      "topic": "asymmetry",
+      "score": 0.276
+    },
+    {
+      "topic": "launch-cone",
+      "score": 0.273
+    },
+    {
+      "topic": "strongest-sink",
+      "score": 0.271
+    },
+    {
+      "topic": "fill-then-thin",
+      "score": 0.27
+    },
+    {
+      "topic": "shortest-route",
+      "score": 0.267
+    },
+    {
+      "topic": "beat-frequency",
+      "score": 0.264
+    },
+    {
+      "topic": "shared-middle-pitch",
+      "score": 0.263
+    },
+    {
+      "topic": "shortest-path",
+      "score": 0.261
+    },
+    {
+      "topic": "wave-propagation",
+      "score": 0.26
+    },
+    {
+      "topic": "closed-loop",
+      "score": 0.258
+    },
+    {
+      "topic": "periodic-comb",
+      "score": 0.253
+    },
+    {
+      "topic": "distance-field",
+      "score": 0.252
+    },
+    {
+      "topic": "feedback-loop",
+      "score": 0.252
+    },
+    {
+      "topic": "signal-propagation",
+      "score": 0.252
+    },
+    {
+      "topic": "time-scaling",
+      "score": 0.251
+    },
+    {
+      "topic": "shared-fungi",
+      "score": 0.249
+    },
+    {
+      "topic": "hele-shaw-viscous-fingering",
+      "score": 0.246
+    },
+    {
+      "topic": "spanning-tree",
+      "score": 0.246
+    },
+    {
+      "topic": "flow-threshold",
+      "score": 0.245
+    },
+    {
+      "topic": "diagonal-bands",
+      "score": 0.243
+    },
+    {
+      "topic": "viscous-fingering",
+      "score": 0.243
+    },
+    {
+      "topic": "carbon-transfer",
+      "score": 0.241
+    },
+    {
+      "topic": "tube-radius",
+      "score": 0.239
+    },
+    {
+      "topic": "crown-profile",
+      "score": 0.238
+    },
+    {
+      "topic": "periodicity",
+      "score": 0.237
+    },
+    {
+      "topic": "rule-order",
+      "score": 0.235
+    },
+    {
+      "topic": "even-spacing",
+      "score": 0.233
+    },
+    {
+      "topic": "local-thinning",
+      "score": 0.231
+    }
+  ],
+  "dislikes": [
+    {
+      "topic": "interactive-toy",
+      "score": -0.25
+    },
+    {
+      "topic": "data-sculpture",
+      "score": -0.19
+    },
+    {
+      "topic": "muqarnas-stalactite-cells",
+      "score": -0.189
+    },
+    {
+      "topic": "constraint-night",
+      "score": -0.123
+    },
+    {
+      "topic": "hele-shaw viscous fingering",
+      "score": -0.122
+    },
+    {
+      "topic": "4k-shader",
+      "score": -0.117
+    },
+    {
+      "topic": "slime mould tube-network adaptation",
+      "score": -0.117
+    },
+    {
+      "topic": "kinetic-type",
+      "score": -0.104
+    }
+  ],
+  "creative_parameters": {
+    "tempo_density_cut_rate": {
+      "level": "high",
+      "value": 0.738,
+      "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+    },
+    "palette_warmth_consonance_symmetry": {
+      "level": "warm-consonant",
+      "value": 0.385,
+      "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+    },
+    "scale_contrast_camera": {
+      "level": "measured",
+      "value": 0.264,
+      "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+    },
+    "technical_risk_budget": {
+      "level": "experimental",
+      "value": 0.798,
+      "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+    },
+    "boredom_force_unused_30d": false,
+    "frustration_scope_polish_weight": {
+      "shrink_scope": true,
+      "polish_weight_boost": 0.584,
+      "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+    }
+  }
+}

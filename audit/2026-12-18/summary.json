@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-18",
+  "dry_run": false,
+  "compo": "audiovisual",
+  "domain": "theremin-heterodyne",
+  "status": "shelved",
+  "reason": "Best attempt 3 scored 43, below the B-side floor of 60. Top critique: Remove the bottom legend line (fixed 260 kHz | sliding 257-260 kHz | beat 1000 Hz) and the top-right 3 kHz label, so the rails and gap alone carry the beat at shot-02s, shot-08s and shot-20s.",
+  "best_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 43
+    }
+  ],
+  "llm_calls": 9,
+  "cost_usd": 0.7653,
+  "tokens": 1474819,
+  "duration_s": 682
+}

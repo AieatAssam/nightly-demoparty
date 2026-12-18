@@ -1,0 +1,354 @@
+{
+  "event": {
+    "event": "Tonight's audiovisual piece on theremin-heterodyne was shelved at 43.",
+    "event_id": "2026-12-18:verdict:shelved",
+    "topics": [
+      "theremin-heterodyne",
+      "audiovisual",
+      "audio-synthesis"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "thread": "night-2026-12-18",
+    "relevance": 0.9,
+    "congruence": -0.7,
+    "novelty": 0.2,
+    "praiseworthiness": -0.45,
+    "control": 0.5
+  },
+  "elicited": {
+    "distress": 0.313643784065239,
+    "shame": 0.31843673575328296,
+    "interest": 0.15719121903690694,
+    "boredom": 0.037905021521926534
+  },
+  "consolidated": {
+    "topic:physics": 0.029,
+    "topic:audiovisual": -0.076,
+    "topic:data-form": 0.069,
+    "topic:phase-locking": 0.188,
+    "topic:distance-field": 0.203,
+    "topic:theremin-heterodyne": 0.065,
+    "topic:audio-synthesis": 0.105,
+    "topic:beat-frequency": 0.298,
+    "topic:heterodyne-mixing": 0.247,
+    "thread:night-2026-12-18": 0.065,
+    "topic:frequency-range": 0.25,
+    "topic:capacitance-coupling": 0.204,
+    "topic:nonlinear-mapping": 0.223,
+    "topic:hyperbolic-geometry": 0.255
+  },
+  "mood": {
+    "timestamp": "2026-12-18T08:38:41.508Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.662
+      },
+      {
+        "label": "joy",
+        "intensity": 0.657
+      },
+      {
+        "label": "shame",
+        "intensity": 0.318
+      },
+      {
+        "label": "distress",
+        "intensity": 0.314
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.275
+      }
+    ],
+    "pad": {
+      "pleasure": 0.332,
+      "arousal": 0.477,
+      "dominance": 0.205
+    },
+    "neurochemistry": {
+      "dopamine": 0.722,
+      "noradrenaline": 0.994,
+      "serotonin": 0.938,
+      "cortisol": 0.279,
+      "oxytocin": 0.425,
+      "opioids": 0.921
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.662,
+      "boredom": 0.038,
+      "frustration": 0.648
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.68
+      },
+      {
+        "topic": "grammar",
+        "score": 0.634
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.561
+      },
+      {
+        "topic": "physics",
+        "score": 0.517
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.454
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.442
+      },
+      {
+        "topic": "tip-splitting",
+        "score": 0.414
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.406
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.396
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.383
+      },
+      {
+        "topic": "data-form",
+        "score": 0.363
+      },
+      {
+        "topic": "simulation",
+        "score": 0.346
+      },
+      {
+        "topic": "saffman-taylor",
+        "score": 0.311
+      },
+      {
+        "topic": "beat-frequency",
+        "score": 0.298
+      },
+      {
+        "topic": "flux-normalisation",
+        "score": 0.296
+      },
+      {
+        "topic": "finger-width-selection",
+        "score": 0.292
+      },
+      {
+        "topic": "discrete-needle-selection",
+        "score": 0.291
+      },
+      {
+        "topic": "maze",
+        "score": 0.289
+      },
+      {
+        "topic": "bead-complement",
+        "score": 0.287
+      },
+      {
+        "topic": "thrust-line",
+        "score": 0.287
+      },
+      {
+        "topic": "elastic-fluid",
+        "score": 0.285
+      },
+      {
+        "topic": "distance-field",
+        "score": 0.28
+      },
+      {
+        "topic": "carry-cascade",
+        "score": 0.279
+      },
+      {
+        "topic": "self-avoiding-path",
+        "score": 0.279
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.276
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.273
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.271
+      },
+      {
+        "topic": "fill-then-thin",
+        "score": 0.27
+      },
+      {
+        "topic": "shortest-route",
+        "score": 0.267
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.263
+      },
+      {
+        "topic": "shortest-path",
+        "score": 0.261
+      },
+      {
+        "topic": "wave-propagation",
+        "score": 0.26
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.258
+      },
+      {
+        "topic": "hyperbolic-geometry",
+        "score": 0.255
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.253
+      },
+      {
+        "topic": "feedback-loop",
+        "score": 0.252
+      },
+      {
+        "topic": "signal-propagation",
+        "score": 0.252
+      },
+      {
+        "topic": "time-scaling",
+        "score": 0.251
+      },
+      {
+        "topic": "frequency-range",
+        "score": 0.25
+      },
+      {
+        "topic": "shared-fungi",
+        "score": 0.249
+      },
+      {
+        "topic": "heterodyne-mixing",
+        "score": 0.247
+      },
+      {
+        "topic": "hele-shaw-viscous-fingering",
+        "score": 0.246
+      },
+      {
+        "topic": "spanning-tree",
+        "score": 0.246
+      },
+      {
+        "topic": "flow-threshold",
+        "score": 0.245
+      },
+      {
+        "topic": "diagonal-bands",
+        "score": 0.243
+      },
+      {
+        "topic": "viscous-fingering",
+        "score": 0.243
+      },
+      {
+        "topic": "carbon-transfer",
+        "score": 0.241
+      },
+      {
+        "topic": "tube-radius",
+        "score": 0.239
+      },
+      {
+        "topic": "crown-profile",
+        "score": 0.238
+      },
+      {
+        "topic": "periodicity",
+        "score": 0.237
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.25
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.19
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.189
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.123
+      },
+      {
+        "topic": "hele-shaw viscous fingering",
+        "score": -0.122
+      },
+      {
+        "topic": "4k-shader",
+        "score": -0.117
+      },
+      {
+        "topic": "slime mould tube-network adaptation",
+        "score": -0.117
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.104
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.738,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "balanced",
+        "value": 0.332,
+        "guidance": "Mixed warm and cool palette, partial symmetry and open, neutral harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.205,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "moderate",
+        "value": 0.662,
+        "guidance": "Moderate risk: add one unfamiliar technique on top of a safe base."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": true,
+        "polish_weight_boost": 0.648,
+        "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+      }
+    }
+  }
+}

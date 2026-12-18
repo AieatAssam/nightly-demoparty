@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hand-Detuned Beat</title>
+<style>*{margin:0}html,body{background:#3c2a24;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+const srng=e=>()=>{e=e+1831565813|0;let t=Math.imul(e^e>>>15,1|e);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296},mtof=e=>440*2**((e-69)/12);function synthBus(e,{delay:t=.3,feedback:n=.35,wet:l=.25}={}){const a=h=>{const p=e.createGain();return p.gain.value=h,p},i=a(1),o=a(1),u=a(l),c=a(n),r=e.createDelay(2),s=e.createDelay(2),f=e.createChannelMerger(2),d=e.createDynamicsCompressor(),A=e.createWaveShaper(),g=e.createAnalyser(),q=new Float32Array(1024);for(let h=0;h<1024;h++)q[h]=.9*Math.tanh(2*(h/511.5-1));A.curve=q,d.threshold.value=-18,d.ratio.value=4,d.attack.value=.003,d.release.value=.2,r.delayTime.value=s.delayTime.value=t,i.connect(o),i.connect(u).connect(r).connect(s).connect(c).connect(r),r.connect(f,0,0),s.connect(f,0,1),f.connect(o),o.connect(d).connect(A).connect(g).connect(e.destination),g.fftSize=1024;const w=new Uint8Array(g.frequencyBinCount),v=new Float32Array(g.fftSize),y={bass:0,mid:0,high:0,rms:0};let R=0;const M=(h,p)=>{const b=e.sampleRate/g.fftSize,m=Math.round(h/b),k=Math.max(m+1,Math.round(p/b));let B=0;for(let T=m;T<k;T++)B+=w[T];return B/(k-m)/255};return{input:i,analyser:g,bands:()=>{g.getByteFrequencyData(w),g.getFloatTimeDomainData(v);let h=0;for(const m of v)h+=m*m;const p={bass:M(20,250),mid:M(250,2e3),high:M(2e3,1e4),rms:Math.min(1,Math.sqrt(h/v.length)*2)},b=Math.max(0,e.currentTime-R);R=e.currentTime;for(const m in y)y[m]=p[m]+(y[m]-p[m])*Math.exp(-b/(p[m]>y[m]?.05:.25));return{...y}}}}const env=(e,t,n,l,a)=>{const i=e.createGain();return i.gain.setValueAtTime(0,t),i.gain.linearRampToValueAtTime(a,t+n),i.gain.exponentialRampToValueAtTime(1e-4,t+n+l),i};function fm(e,t,n,l,a=.4,{ratio:i=2,index:o=3,vol:u=.3}={}){const c=e.createOscillator(),r=e.createOscillator(),s=e.createGain(),f=env(e,n,.005,a,u);c.frequency.value=l,r.frequency.value=l*i,s.gain.setValueAtTime(l*o,n),s.gain.exponentialRampToValueAtTime(l*o*.05+.001,n+a),r.connect(s).connect(c.frequency),c.connect(f).connect(t);for(const d of[c,r])d.start(n),d.stop(n+a+.05)}function sub(e,t,n,l,a=.3,{cutoff:i=1800,q:o=6,vol:u=.25,type:c="sawtooth"}={}){const r=e.createOscillator(),s=e.createBiquadFilter(),f=env(e,n,.005,a,u);r.type=c,r.frequency.value=l,s.type="lowpass",s.Q.value=o,s.frequency.setValueAtTime(i,n),s.frequency.exponentialRampToValueAtTime(Math.max(60,l),n+a),r.connect(s).connect(f).connect(t),r.start(n),r.stop(n+a+.05)}const seq=({bpm:e=120,div:t=4,seed:n=1}={},l)=>(a,i,o,u,c=0)=>{const r=60/e/t;for(let s=Math.max(0,Math.ceil(o/r-1e-9));s*r<u;s++)l(a,i,c+s*r,s,srng(n^Math.imul(s+1,2654435761)))};function startSynth(e,{target:t=document,ahead:n=.2,bus:l}={}){const a={ctx:null,bus:null,bands:()=>({bass:0,mid:0,high:0,rms:0})},i=()=>{if(a.ctx)return void a.ctx.resume();const o=a.ctx=new AudioContext,u=a.bus=synthBus(o,l),c=o.currentTime+.05;let r=0;a.bands=u.bands;const s=()=>{const f=o.currentTime-c+n;f>r&&(e(o,u.input,r,f,c),r=f)};s(),setInterval(s,50)};for(const o of["pointerdown","keydown"])t.addEventListener(o,i);return a}const registerAudioProbe=(e,t)=>{window.__demopartyAudioProbe=async n=>e(n,synthBus(n,t).input,0,n.length/n.sampleRate,0)};
+
+const BG='#3c2a24',GR='#9a948c',CO='#f08a5d';
+const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+// beat frequency score (Hz): the hand closes in, peaks at 3 kHz, settles
+const F=t=>t<0?0:60+940*sm(0,1.6,t)+1000*sm(5,8,t)+1000*sm(10,13,t)-1450*sm(15,18,t)+90*sm(17,19,t)*Math.sin(t*1.3);
+const NOTES=[];for(let k=0;k<6;k++)for(const r of[1,1.5])NOTES.push(65.4*2**k*r);
+const snap=f=>{let b=NOTES[0];for(const n of NOTES)if(Math.abs(Math.log(n/f))<Math.abs(Math.log(b/f)))b=n;return b};
+const play=seq({bpm:120,div:1,seed:7},(ctx,out,t,i)=>{const f=snap(Math.max(65,F(t)));fm(ctx,out,t,f,.46,{ratio:1.5,index:2.5,vol:.2});if(i%4==0)sub(ctx,out,t,65.4,.9,{vol:.16,cutoff:600})});
+registerAudioProbe(play);
+let off=null;
+for(const e of['pointerdown','keydown'])document.addEventListener(e,()=>{if(off===null)off=T});
+startSynth((ctx,out,t0,t1,b)=>play(ctx,out,t0+off,t1+off,b-off));
+
+const cv=document.getElementById('c'),x=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+let T=0,last=-1;
+const W=1280,H=720,CY=318,HX=860,X0=110,X1=1150,PXS=37;
+const gap=f=>f/3000*262;
+function frame(m){
+ requestAnimationFrame(frame);
+ const rd=RM.matches;T+=last<0?0:Math.min((m-last)/1e3,.5)*(rd?.2:1);last=m;
+ if(cv.width!=W){cv.width=W;cv.height=H}
+ const t=T,f=F(t),z=1+.1*sm(9,13,t)-.28*sm(15,19,t),rip=1-.85*sm(15,19,t);
+ // ground with soft vertical falloff
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a1d19');g.addColorStop(.45,BG);g.addColorStop(1,'#1f1512');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();x.translate(640,CY);x.scale(z,z);x.translate(-640,-CY);
+ for(const s of[-1,1]){
+  const y0=CY+s*16;
+  // history: the gap over past story time, scrolling left
+  x.beginPath();x.moveTo(X0,y0);
+  for(let px=X0;px<=HX;px+=4)x.lineTo(px,y0+s*gap(F(t-(HX-px)/PXS)));
+  x.lineTo(X1,y0+s*gap(f));x.lineTo(X1,y0);x.closePath();
+  g=x.createLinearGradient(0,y0,0,y0+s*270);g.addColorStop(0,'rgba(240,138,93,.12)');g.addColorStop(1,'rgba(240,138,93,.55)');
+  x.fillStyle=g;x.fill();
+  // ripple comb inside history (beats per 0.5 s tick, sparse low, dense high)
+  x.save();x.clip();
+  for(let px=X0;px<HX;px+=6){const tt=t-(HX-px)/PXS;if(tt<0)continue;const a=.5+.5*Math.sin(tt*F(tt)*.02);x.fillStyle=`rgba(60,42,36,${(.28*a*rip).toFixed(3)})`;x.fillRect(px,y0,3,s*300)}
+  // live beat block: the gap now, with travelling ripple
+  const gp=gap(f),sp=Math.max(6,22000/Math.max(f,200)),ph=(t*70)%sp;
+  g=x.createLinearGradient(0,y0,0,y0+s*gp);g.addColorStop(0,'rgba(154,148,140,.25)');g.addColorStop(1,'rgba(240,138,93,.9)');
+  x.fillStyle=g;x.fillRect(HX,y0,X1-HX,s*gp);
+  for(let px=HX-sp+ph;px<X1;px+=sp){x.fillStyle=`rgba(255,214,190,${(.35*rip).toFixed(3)})`;x.fillRect(Math.max(HX,px),y0,Math.min(sp*.35,X1-px),s*gp)}
+  x.restore();
+  // sliding rail (6 px) along the top of history and live block
+  x.lineWidth=6;x.lineJoin='round';x.strokeStyle='#e8d2c2';x.beginPath();
+  for(let px=X0;px<=HX;px+=4){const yy=y0+s*gap(F(t-(HX-px)/PXS));px==X0?x.moveTo(px,yy):x.lineTo(px,yy)}
+  x.lineTo(X1,y0+s*gp);x.stroke();
+  x.lineWidth=2;x.strokeStyle=CO;x.stroke();
+  // fixed carrier rail
+  x.fillStyle=GR;x.fillRect(X0,y0-3,X1-X0,6);
+  // head marker
+  x.fillStyle='rgba(223,210,200,.6)';x.fillRect(HX-1,y0,2,s*(gp+14));
+ }
+ // grey sum band (~520 kHz, inaudible): fine fast stripes between the lanes
+ x.fillStyle='rgba(154,148,140,.22)';x.fillRect(X0,CY-12,X1-X0,24);
+ const so=(t*(rd?6:40))%8;x.fillStyle='rgba(154,148,140,.45)';
+ for(let px=X0+so;px<X1-2;px+=8)x.fillRect(px,CY-9,3,18);
+ // half-second ticks on the time axis
+ x.fillStyle='rgba(246,220,205,.5)';
+ for(let k=Math.ceil((t-(HX-X0)/PXS)*2);k<=t*2;k++){const px=HX-(t-k/2)*PXS;if(px>=X0)x.fillRect(px-1,CY-13,2,k%4?5:9)}
+ x.restore();
+ // margin labels
+ x.font='13px ui-monospace,Menlo,monospace';x.fillStyle=GR;
+ x.fillText('HAND-DETUNED BEAT',40,672);
+ x.fillText('fixed 260 kHz  |  sliding 257-260 kHz  |  beat '+Math.round(f)+' Hz',360,672);
+ x.fillStyle=CO;x.fillText('3 kHz',1185,40);
+}
+requestAnimationFrame(frame);
+</script></body></html>

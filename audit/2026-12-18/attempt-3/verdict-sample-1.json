@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 9,
+    "ambition": 7,
+    "craft": 13,
+    "distinctness": 8,
+    "polish": 5
+  },
+  "total": 42,
+  "evidence": {
+    "mechanism": "shot-02s: two thin grey rails with a dense tick comb in the gap and a coral flare on the right half; shot-08s: the coral envelope bulges to about 280 px tall; by shot-20s a flat coral block sits right of centre, with the rails at the same height as before.",
+    "ambition": "shot-08s: one flat coral envelope on a cocoa vertical gradient with stripe texture, plus a grey rail pair; by shot-20s the same single shape is wider, with no second layer, shading pass or simulation visible.",
+    "craft": "shot-02s: clean vertical gradient ground and crisp coral outline with fine rail ticks; shot-08s: the fill is vertical striping with no tonal modelling, and the legend line sits along the bottom edge.",
+    "distinctness": "shot-08s: warm cocoa ground with a coral envelope bar, a different idea from the recent simulations, but the cocoa and coral palette overlaps the warm umber family of recent nights.",
+    "polish": "shot-02s: subject sits right of centre with an empty left field and the flare at about x 860; by shot-20s the envelope spans about x 820 to 1060 and settles, but the 2s and 20s frames share the same rail set."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Median shows a live apricot sand grid with branching vermilion fronts and umber scars; tonight is one cocoa envelope bar between static rails plus a legend, so the median wins head to head.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Remove the bottom legend line (fixed 260 kHz | sliding 257-260 kHz | beat 1000 Hz) and the top-right 3 kHz label, so the rails and gap alone carry the beat at shot-02s, shot-08s and shot-20s.", "expected_gain": 4 },
+    { "rank": 2, "change": "Make the sliding rail visibly move: at shot-02s it should sit level with the fixed rail, and at shot-20s it should sit well apart, with the shaded gap drawn as the filled beat bar that is the subject.", "expected_gain": 6 },
+    { "rank": 3, "change": "Add a second render pass to the coral envelope (a highlight band and depth falloff toward the rails), and move the subject toward frame centre so shot-02s is composed instead of right-heavy.", "expected_gain": 5 }
+  ]
+}

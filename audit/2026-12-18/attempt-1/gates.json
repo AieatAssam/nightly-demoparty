@@ -1,0 +1,142 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-12-18/attempt-1/index.html",
+  "compo": "audiovisual",
+  "byte_size": 8354,
+  "size_budget_bytes": 24576,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 299.2275,
+    "t8": 423.949,
+    "t20": 241.508,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 0.3562,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 2.8447,
+    "development_floor": 2.5,
+    "passed": false
+  },
+  "strobe": {
+    "max_flashes_per_sec": 0,
+    "limit": 3,
+    "passed": true
+  },
+  "frame_time_ms": {
+    "median": 16.7,
+    "p90": 16.7,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": {
+    "required": true,
+    "autoplayed": false,
+    "rms": 0.073367,
+    "peak": 0.414747,
+    "clipped_ratio": 0,
+    "passed": true
+  },
+  "novelty_b": {
+    "phashes": {
+      "t2": "d032333355555510",
+      "t8": "d032333333555510",
+      "t20": "d016161612121210"
+    },
+    "color_histogram": [
+      0.91171,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000124,
+      0,
+      0,
+      0,
+      0.019106,
+      0.007103,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.014622,
+      0.031786,
+      0,
+      0,
+      0,
+      0.000056,
+      0.003081,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.009796,
+      0,
+      0,
+      0,
+      0.002616,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "min_hamming_distance": 16,
+    "min_histogram_distance": 0.98859,
+    "closest_date": "2026-11-23",
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 1.2538,
+    "reduced_motion": 0.5653,
+    "ratio": 0.4508
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-18/attempt-1/shot-02s.png",
+    "t8": "audit/2026-12-18/attempt-1/shot-08s.png",
+    "t20": "audit/2026-12-18/attempt-1/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "motion",
+      "message": "mean frame-to-frame difference 0.356 is below 0.8: the piece looks static",
+      "measured": 0.3562,
+      "threshold": 0.8
+    }
+  ]
+}

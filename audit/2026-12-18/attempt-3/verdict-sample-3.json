@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 7,
+    "craft": 13,
+    "distinctness": 12,
+    "polish": 6
+  },
+  "total": 52,
+  "evidence": {
+    "mechanism": "shot-02s: two horizontal rails with ticks and a 1000 Hz legend; by shot-08s the coral bar fills a wider gap between the rails and the 20s outline is a bell, so the gap drives the shape.",
+    "ambition": "shot-08s: one flat outlined bell fill with vertical stripe shading plus two rails; no simulation, depth or second render pass is visible, and by shot-20s the same single layer has only widened.",
+    "craft": "shot-02s: crisp sans legend and a clean coral edge on a cocoa ground, but the bar is a flat stripe fill with no highlight, and the rails start at the left margin with the upper half left empty.",
+    "distinctness": "shot-08s: horizontal rail diagram with a coral bell outline, unlike the orbit, hex or sand-grid frames of the last nights; the cocoa and coral palette sits close to the umber and apricot recent nights.",
+    "polish": "shot-20s: the bell settles into a flat block beside the rail and resolves cleanly, but shot-02s is right-weighted with the bar at the right third, so the opening frame is only partly composed."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Median's dense apricot sand grid with vermilion fronts and umber scars is richer in texture than tonight's two sparse coral rails and flat bar; tonight loses on material and fill.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Replace the flat stripe fill of the beat bar at shot-08s with a shaded tube or lit ribbon, adding a highlight pass and depth falloff so the bar reads as material rather than a single flat fill.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Add a second layer that develops by shot-20s, such as the grey sum band above the fixed rail, so the final frame changes in structure rather than only in bell width.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Remove the bottom legend line at shot-02s and let the rail gap and tick ripple carry the 1 kHz to 3 kHz reading, since the labels explain the mechanism that the picture should show on its own.",
+      "expected_gain": 4
+    }
+  ]
+}
