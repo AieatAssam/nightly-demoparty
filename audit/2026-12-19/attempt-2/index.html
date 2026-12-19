@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DROP</title>
+<style>*{margin:0}html,body{background:#b87333;overflow:hidden;height:100%}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Anchor escapement. A 30-tooth wheel steps one tooth per 0.5 s beat: a tooth drops
+// from one pallet onto the other, the pallet's contact streak lengthens while the tooth
+// slides and shortens at release, and the wheel steps forward then recoils back.
+// A Poincare disk fan of tiles gains radial sectors from 5 s onward.
+const C = document.getElementById('c'), g = C.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const CU = '#b87333', VE = '#5fa38f', DK = '#1f3b36', WH = '#f0c27b';
+const N = 30, STEP = 2 * Math.PI / N, BT = 0.5, T0 = 0.6, RING = 12, FAN0 = 5;
+const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+let T = 0, last = -1;
+
+function draw(w, h) {
+  const s = Math.min(w / 1280, h / 720);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1;
+  g.fillStyle = CU; g.fillRect(0, 0, w, h);
+  const vg = g.createRadialGradient(w * .45, h * .5, h * .2, w * .5, h * .5, Math.max(w, h) * .75);
+  vg.addColorStop(0, 'rgba(31,59,54,0)'); vg.addColorStop(1, 'rgba(31,59,54,0.6)');
+  g.fillStyle = vg; g.fillRect(0, 0, w, h);
+
+  // beat state: n = completed drops, f = progress through the current beat
+  const q = Math.max((T - T0) / BT, 0), n = Math.floor(q), f = q - n;
+  const a = n + sm(f) - 0.2 * Math.sin(Math.PI * f); // forward step with a recoil dip
+  const swing = (n % 2 ? -1 : 1) * 0.07 * Math.sin(Math.PI * f); // about 4 deg anchor swing
+
+  // Poincare disk fan: rays through the centre, hyperbolic circles as rings
+  const cam = 1 - 0.15 * sm((T - 10) / 10);
+  const cx = w * .33, cy = h * .5, R = h * .44 * cam;
+  g.strokeStyle = WH; g.lineWidth = Math.max(1, s * 1.2);
+  for (let sct = 0; sct < N; sct++) {
+    const al = sm((T - FAN0 - 0.25 * sct) / 0.5);
+    if (al <= 0) continue;
+    const a0 = sct * STEP, a1 = a0 + STEP;
+    for (let k = 1; k <= RING; k++) {
+      const ro = R * Math.tanh(k * .22), ri = R * Math.tanh((k - 1) * .22);
+      g.globalAlpha = al * (0.8 + 0.2 * Math.sin(T * .5 + k * .6 + sct * .3));
+      g.fillStyle = ((k + sct) & 1) ? DK : VE;
+      g.beginPath(); g.arc(cx, cy, ro, a0, a1); g.arc(cx, cy, ri, a1, a0, true); g.closePath();
+      g.fill();
+      g.globalAlpha = al * .35; g.stroke();
+    }
+  }
+
+  // escape wheel, right third
+  const wx = w * .8, wy = h * .4, rw = h * .16;
+  g.globalAlpha = 1;
+  g.strokeStyle = DK; g.lineWidth = Math.max(4, rw * .1);
+  g.beginPath(); g.arc(wx, wy, rw, 0, 2 * Math.PI); g.stroke();
+  g.strokeStyle = WH; g.lineWidth = Math.max(2, rw * .05); g.beginPath();
+  for (let i = 0; i < N; i++) {
+    const th = i * STEP + a * STEP, c = Math.cos(th), sn = Math.sin(th);
+    g.moveTo(wx + c * rw * .88, wy + sn * rw * .88);
+    g.lineTo(wx + c * rw * 1.15, wy + sn * rw * 1.15);
+  }
+  g.stroke();
+  g.strokeStyle = DK; g.lineWidth = Math.max(3, rw * .08); g.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const th = i * Math.PI / 3 + a * STEP;
+    g.moveTo(wx, wy); g.lineTo(wx + Math.cos(th) * rw * .85, wy + Math.sin(th) * rw * .85);
+  }
+  g.stroke();
+  g.fillStyle = DK; g.beginPath(); g.arc(wx, wy, rw * .12, 0, 2 * Math.PI); g.fill();
+
+  // anchor: two heavy pallet arms on a pivot left of the wheel, rocking by the swing
+  const px = wx - rw * 1.9, py = wy, ca = Math.cos(swing), sa = Math.sin(swing);
+  const rot = (x, y) => { const dx = x - px, dy = y - py; return [px + dx * ca - dy * sa, py + dx * sa + dy * ca]; };
+  const A = rot(wx - rw * 1.02, wy - rw * .3), B = rot(wx - rw * 1.02, wy + rw * .3);
+  g.strokeStyle = DK; g.lineWidth = rw * .16; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(px, py); g.lineTo(A[0], A[1]); g.moveTo(px, py); g.lineTo(B[0], B[1]); g.stroke();
+  g.fillStyle = DK; g.beginPath(); g.arc(px, py, rw * .13, 0, 2 * Math.PI); g.fill();
+
+  // the tooth drops from the outgoing pallet to the incoming one; contact streak on the outgoing face
+  const out = n % 2 ? B : A, inn = n % 2 ? A : B;
+  const L = rw * .6 * Math.sin(Math.PI * f);
+  const dx = px - out[0], dy = py - out[1], dl = Math.hypot(dx, dy) || 1;
+  g.strokeStyle = VE; g.lineWidth = rw * .08;
+  g.beginPath(); g.moveTo(out[0], out[1]); g.lineTo(out[0] + dx / dl * L, out[1] + dy / dl * L); g.stroke();
+  const e = sm(f), bulge = rw * .2 * Math.sin(Math.PI * f);
+  g.fillStyle = WH; g.beginPath();
+  g.arc(out[0] + (inn[0] - out[0]) * e - bulge, out[1] + (inn[1] - out[1]) * e, rw * .09, 0, 2 * Math.PI);
+  g.fill();
+
+  // title word, set as form in the top-left margin
+  g.fillStyle = DK; g.textBaseline = 'top';
+  g.font = `900 ${Math.round(64 * s)}px system-ui,sans-serif`;
+  g.fillText('DROP', 30 * s, 24 * s);
+}
+
+function frame(ms) {
+  if (last >= 0) T += Math.min((ms - last) / 1000, .5) * (RM.matches ? .2 : 1);
+  last = ms;
+  if (C.width !== innerWidth || C.height !== innerHeight) { C.width = innerWidth; C.height = innerHeight; }
+  draw(C.width, C.height);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

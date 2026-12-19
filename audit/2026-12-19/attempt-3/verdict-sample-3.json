@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 15,
+    "craft": 15,
+    "distinctness": 16,
+    "polish": 7
+  },
+  "total": 68,
+  "evidence": {
+    "mechanism": "shot-08s: a 30-tooth copper gear at right with a TOOTH 18/30 counter and a V-shaped pallet lever, but no verdigris contact streak or tooth drop is visible; by shot-20s the counter reads 30/30 and only the fan has grown.",
+    "ambition": "shot-08s: about 30 radial tile sectors in copper and verdigris fill a half-disc beside a shaded gear and pendulum arm; the fills are flat with a single radial glow, so the bytes buy layout more than rendering.",
+    "craft": "shot-02s: flat vector fills with a soft radial glow on the gear; the DROP pallet letters are dim and near-illegible, and the RECOIL and TOOTH labels are plain serif HUD text in the corners.",
+    "distinctness": "shot-20s: a full disc of 30 copper and verdigris tile sectors tapering toward the rim; no grain mosaic, cell field, sand or weave appears in the last 7 nights, so the layout is new.",
+    "polish": "shot-02s: a narrow fan sector sits top-centre beside the gear; by shot-20s the disc is centred with margin and the counter reads 30/30, so the loop resolves cleanly."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s shows a copper and verdigris tile fan beside a moving gear, while the median is one umber-scarred apricot square with a flat vermilion blob; tonight gives visible step-by-step development across the three frames.",
+  "calibration_anchors_used": ["anchor-01", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Draw the escapement action: at shot-08s add a verdigris contact streak on the pallet face and a wheat tooth falling from one pallet to the other, so the drop and slide are seen, not only the counter.", "expected_gain": 4 },
+    { "rank": 2, "change": "Raise the DROP letters' contrast against the dark green ground, or set them as solid copper strokes so they read as pallet arms at shot-02s and shot-08s.", "expected_gain": 2 },
+    { "rank": 3, "change": "Add a depth falloff or a second shading pass to the tile fan at shot-08s and shot-20s, so the flat sector fills gain tonal depth instead of one flat fill per tile.", "expected_gain": 3 }
+  ]
+}

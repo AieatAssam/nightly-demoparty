@@ -1,0 +1,30 @@
+{
+  "title": "Anchor escapement: one tooth drops per beat, then the wheel recoils",
+  "concept": "A 30-tooth escape wheel steps one tooth per beat as two pallets catch, push and release a pendulum held to a 4 to 6 degree swing, and a Poincare disk fan of tiles records each recoil.",
+  "mechanism_embodied": {
+    "mechanism_name": "pallet-drop-recoil cycle",
+    "how_visualised": "Each beat one of 30 teeth drops from one pallet face onto the other; the pallet's contact streak lengthens while the tooth slides and shortens on release; the wheel steps forward one tooth, then recoils backward, and each recoil step adds one radial sector to the tile fan."
+  },
+  "discarded_obvious_idea": "Obvious: a pendulum swinging beside a gear with a tick on each beat. Rejected: a generic clock-face metronome hides the drop, the slide and the recoil, which are the three things the picture has to show.",
+  "compo": "kinetic-type",
+  "constraint_honoured": null,
+  "techniques": [
+    "Poincare disk tiling",
+    "thirty-tooth beat ladder step",
+    "pallet-face friction contact streak",
+    "heavy glyph strokes as pallet arms"
+  ],
+  "novel_technique": "Poincare disk tiling",
+  "technique_family": "hyperbolic-geometry",
+  "palette": ["#b87333", "#5fa38f", "#1f3b36", "#f0c27b"],
+  "motion_sound_plan": "Mood applied: high tempo (one tooth step per 0.5 s beat, inside 110 to 140 BPM), warm-consonant palette (copper ground, verdigris mid, wheat highlight) with radial symmetry of the wheel, measured framing with one slow camera pull-back. Experimental risk on the disk fan. Shrunk scope: one rendering idea, four techniques, polish on eased start and end. Silent piece; the beat is visual only. No constraint.",
+  "storyboard": [
+    { "beat": 1, "t_start_s": 0, "t_end_s": 5, "description": "Copper ground. A 30-tooth wheel sits in the right third at about 40 percent frame height, teeth as small wheat ticks. Two pallet arms at its left are heavy letterforms spelling DROP. By 2 s one tooth has dropped, leaving a verdigris streak on a pallet." },
+    { "beat": 2, "t_start_s": 5, "t_end_s": 10, "description": "Each 0.5 s beat one tooth drops from one pallet to the other. The verdigris streak lengthens while the tooth slides and shortens on release, and the wheel steps forward then recoils back one tooth. A Poincare disk fan of tiles grows one radial sector per beat." },
+    { "beat": 3, "t_start_s": 10, "t_end_s": 15, "description": "Peak: the tile fan fills the left two thirds, with 30 radial sectors carrying tiles and streaks on both pallets. Each recoil step leaves a wheat tick on the rim. The wheel stays in the right third, and nothing sits over the bottom margin band." },
+    { "beat": 4, "t_start_s": 15, "t_end_s": 20, "description": "Camera settles to frame the whole tile fan with a 12 percent margin. The wheel holds one wheat tooth at the last drop, its streak fading, while the fan keeps the beat 3 result." }
+  ],
+  "memorable_moment": "A single wheat tooth dropping from one pallet to the other, while the copper tile fan behind it keeps every recoil step.",
+  "self_declared_risk": "The Poincare disk fan may read as abstract rather than as an escapement; the palette may land under the 18 Lab average distance from banned hexes; the 30-sector wheel may trip the centre-ring slop rule if it is not clearly off centre.",
+  "liner_note": "The anchor escapement cut a pendulum's swing from around 100 degrees in verge clocks to only 4 to 6 degrees, according to the Wikipedia entry on the mechanism. Each beat a tooth drops off one pallet onto the other and pushes the pendulum through an impulse of 3 to 4 degrees, then the wheel recoils backward before the next drop. On screen a 30-tooth wheel sits off to one side. Each pallet shows a bright contact streak that lengthens while its tooth slides across the face and shortens at release, and one tooth steps back on every beat. The tile fan builds beat by beat."
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Anchor escapement</title>
+<style>html,body{margin:0;height:100%;background:#1f3b36;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+const c=document.getElementById('c'),x=c.getContext('2d');
+const W=1280,H=720;c.width=W;c.height=H;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CU='#b87333',VE='#5fa38f',DK='#1f3b36',WH='#f0c27b';
+const t0=performance.now();
+const ease=v=>v<0?0:v>1?1:v*v*(3-2*v);
+function hyp(cx,cy,R,a0,a1,depth,k,alpha){
+ // binary hyperbolic tiling in a Poincare disk sector: rings equally spaced in hyperbolic distance, angular cells double outward
+ for(let j=0;j<depth;j++){
+  const r0=Math.tanh(j*.32)*R,r1=Math.tanh((j+1)*.32)*R,m=1<<Math.min(j,5);
+  for(let i=0;i<m;i++){
+   const b0=a0+(a1-a0)*i/m,b1=a0+(a1-a0)*(i+1)/m;
+   x.beginPath();x.arc(cx,cy,r1,b0,b1);x.arc(cx,cy,r0,b1,b0,true);x.closePath();
+   const s=(i+j+k)&1,f=1-j/depth;
+   x.fillStyle=s?VE:CU;x.globalAlpha=alpha*(.35+.6*f);x.fill();
+   x.globalAlpha=alpha*.8*f;x.strokeStyle=DK;x.lineWidth=2.2*f+.4;x.stroke();
+  }
+ }
+ x.globalAlpha=1;
+}
+function frame(){
+ let t=(performance.now()-t0)/1000;if(RM)t*=.2;
+ t+=1.2; // pre-seed beat 1
+ const B=.5,n=Math.floor(t/B),p=t/B-n;
+ // wheel motion: locked slide, drop forward 1.2 tooth, recoil -0.2
+ const step=n+ease((p-.35)/.12)*1.2-ease((p-.5)/.25)*.2;
+ const wa=step*Math.PI/15;
+ const pend=5*Math.PI/180*Math.sin(Math.PI*t/B);
+ const streak=p<.35?p/.35:1-ease((p-.35)/.2);
+ const zoom=1.12-.2*ease((t-15)/5);
+ x.setTransform(1,0,0,1,0,0);
+ const g=x.createRadialGradient(440,360,40,560,360,900);g.addColorStop(0,'#2d5048');g.addColorStop(1,DK);
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.setTransform(zoom,0,0,zoom,640*(1-zoom),330*(1-zoom));
+ // Poincare fan, one sector per beat
+ const fx=430,fy=360,FR=300,S=Math.min(30,n);
+ x.globalAlpha=.25;x.strokeStyle=WH;x.lineWidth=1.5;x.beginPath();x.arc(fx,fy,FR,0,7);x.stroke();x.globalAlpha=1;
+ for(let k=0;k<S;k++){
+  const a0=-Math.PI/2+k*Math.PI/15,a=k===S-1&&n<=30?ease(p*2):1;
+  hyp(fx,fy,FR,a0,a0+Math.PI/15,7,k,a);
+  // recoil tick on rim
+  x.strokeStyle=WH;x.globalAlpha=a;x.lineWidth=4;x.beginPath();
+  x.moveTo(fx+Math.cos(a0)*(FR+4),fy+Math.sin(a0)*(FR+4));x.lineTo(fx+Math.cos(a0)*(FR+18),fy+Math.sin(a0)*(FR+18));x.stroke();x.globalAlpha=1;
+ }
+ // escape wheel
+ const wx=1010,wy=420,wr=150;
+ x.save();x.translate(wx,wy);x.rotate(wa);
+ x.beginPath();
+ for(let i=0;i<30;i++){const a=i*Math.PI/15;
+  x.lineTo(Math.cos(a)*wr*.86,Math.sin(a)*wr*.86);x.lineTo(Math.cos(a+.06)*wr,Math.sin(a+.06)*wr);x.lineTo(Math.cos(a+.2)*wr*.86,Math.sin(a+.2)*wr*.86);}
+ x.closePath();const wg=x.createRadialGradient(-40,-40,10,0,0,wr);wg.addColorStop(0,WH);wg.addColorStop(.5,CU);wg.addColorStop(1,'#6e4320');
+ x.fillStyle=wg;x.fill();x.strokeStyle=DK;x.lineWidth=2;x.stroke();
+ x.fillStyle=DK;for(let i=0;i<5;i++){x.beginPath();x.arc(0,0,wr*.7,i*1.2566+.2,i*1.2566+1.05);x.arc(0,0,wr*.25,i*1.2566+1.05,i*1.2566+.2,true);x.fill();}
+ // brightened counted teeth
+ for(let i=0;i<Math.min(30,n);i++){const a=-i*Math.PI/15+.06-Math.PI/2;x.fillStyle=VE;x.beginPath();x.arc(Math.cos(a)*wr*.93,Math.sin(a)*wr*.93,4,0,7);x.fill();}
+ x.restore();
+ // anchor + pallets above wheel
+ const ax=wx,ay=wy-wr-110;
+ x.save();x.translate(ax,ay);x.rotate(pend);
+ x.strokeStyle=DK;x.lineWidth=10;x.beginPath();x.moveTo(0,-260);x.lineTo(0,0);x.stroke();
+ x.lineCap='round';x.strokeStyle=WH;x.lineWidth=26;
+ x.beginPath();x.moveTo(-120,85);x.lineTo(0,0);x.lineTo(120,85);x.stroke();
+ x.strokeStyle=CU;x.lineWidth=14;x.stroke();
+ // contact streaks on pallets (alternate per beat)
+ const side=n&1?1:-1;
+ x.strokeStyle=VE;x.lineWidth=9;
+ x.beginPath();x.moveTo(side*120,85);x.lineTo(side*(120-70*streak),85-50*streak);x.stroke();
+ x.globalAlpha=.4;x.beginPath();x.moveTo(-side*120,85);x.lineTo(-side*(120-70*(1-streak)*.5),85-25*(1-streak));x.stroke();x.globalAlpha=1;
+ x.fillStyle=DK;x.beginPath();x.arc(0,0,12,0,7);x.fill();
+ // DROP glyphs on arms
+ x.font='900 44px Georgia,serif';x.textAlign='center';x.fillStyle=DK;
+ 'DROP'.split('').forEach((ch,i)=>{const u=(i-1.5)/1.5;x.fillText(ch,u*95,Math.abs(u)*70+52);});
+ x.restore();
+ // pendulum arc hint
+ x.strokeStyle=WH;x.globalAlpha=.5;x.lineWidth=3;x.beginPath();x.arc(ax,ay,250,-Math.PI/2-.09+Math.PI,-Math.PI/2+.09+Math.PI,false);x.stroke();x.globalAlpha=1;
+ // margin type
+ x.setTransform(1,0,0,1,0,0);
+ x.font='900 30px Georgia,serif';x.fillStyle=WH;x.textAlign='left';
+ x.fillText(p<.5?'DROP':'RECOIL',40,60);
+ x.font='16px ui-monospace,monospace';x.fillText('TOOTH '+String(Math.min(30,n)).padStart(2,'0')+' / 30',40,690);
+ requestAnimationFrame(frame);
+}
+frame();
+</script></body></html>

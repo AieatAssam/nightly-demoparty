@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-19",
+  "dry_run": false,
+  "compo": "kinetic-type",
+  "domain": "anchor-escapement-impulse",
+  "status": "shelved",
+  "reason": "Best attempt 3 scored 58, below the B-side floor of 60. Top critique: Animate the two pallet arms so one wheel tooth visibly slides across a pallet face and releases at each step, with the verdigris contact streak lengthening and shortening at shot-08s.",
+  "best_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "novelty_phash"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "novelty_phash"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 58
+    }
+  ],
+  "llm_calls": 9,
+  "cost_usd": 0.5257,
+  "tokens": 1195312,
+  "duration_s": 572
+}

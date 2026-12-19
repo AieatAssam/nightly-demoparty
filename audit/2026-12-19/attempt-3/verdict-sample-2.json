@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 10,
+    "ambition": 10,
+    "craft": 14,
+    "distinctness": 12,
+    "polish": 7
+  },
+  "total": 53,
+  "evidence": {
+    "mechanism": "shot-08s: a 30-sector copper and verdigris fan grows from the left pivot beside a gear that barely changes; the pallet arms are faint DROP letters, so the drop and recoil are never seen moving, only counted by TOOTH 18 / 30.",
+    "ambition": "shot-20s: a full 30-sector disk fills the left with flat fills and thin outlines, plus a radial-gradient copper gear with teal rim dots; only about two layers with no shading on the fan, and 4.7 KB of 12 KB used.",
+    "craft": "shot-20s: clean copper, verdigris and wheat palette with crisp gear teeth and even margins, but the outer rim of the disk is dense hairline strokes that shimmer into moire at full size.",
+    "distinctness": "shot-08s: radial wedge fan of alternating copper and teal sectors beside a gear, with no sand grid, coral or Lorenz motif from the last seven nights; by shot-20s the fan closes into a ring with evenly spaced ticks.",
+    "polish": "shot-02s: the gear sits in the right third and the fan starts from the left pivot with clear margins; by shot-20s the fan resolves into a full disk, but the gear is nearly unchanged from shot-08s, so the end state adds little."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Median sandpile at shot-08s shows vermilion fronts branching across a full apricot square; tonight's shot-08s is a copper fan beside a static gear, which reads less alive head to head.",
+  "calibration_anchors_used": ["anchor-01", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Make the pallet drop visible: replace the faint DROP letter arms with heavy copper pallets that catch a wheel tooth at shot-08s and show a verdigris contact streak that lengthens while the tooth slides and shortens on release.", "expected_gain": 6 },
+    { "rank": 2, "change": "Shade the fan sectors with a depth falloff and a highlight on the copper faces, and add a second rendering pass for the gear, so the piece uses more than flat fills at shot-08s and shot-20s.", "expected_gain": 4 },
+    { "rank": 3, "change": "Thin or anti-alias the dense outer-rim hairlines of the disk at shot-20s to stop the moire, and break the even spacing of the tick ring so the fan does not read as a ring of slots.", "expected_gain": 2 }
+  ]
+}

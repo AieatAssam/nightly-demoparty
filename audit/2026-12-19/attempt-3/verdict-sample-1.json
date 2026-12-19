@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 12,
+    "ambition": 10,
+    "craft": 14,
+    "distinctness": 15,
+    "polish": 7
+  },
+  "total": 58,
+  "evidence": {
+    "mechanism": "shot-08s: half-disk fan of about 30 copper and verdigris wedges beside a static gear with two pallet arms and a row of teal dots; no drop or slide streak is visible on the pallets, and by shot-20s the arms never move.",
+    "ambition": "shot-02s: one procedural wedge fan, one shaded copper gear, a hanging pendulum line and a counter; about three rendering elements in 4764 of 12288 bytes, and the gear is the only object with radial shading.",
+    "craft": "shot-08s: coherent copper, verdigris and wheat palette on dark teal, with radial shading on the gear; at shot-20s the outer fan rim is dense hairline wedges that shimmer and alias.",
+    "distinctness": "shot-20s: copper and verdigris concentric wedge disk on dark teal, unlike the apricot sand grid, the tan Lorenz plot or the blue weave; none of the last seven nights shows a polar wedge fan.",
+    "polish": "shot-02s: fan apex sits left of centre with the gear pushed to the right, leaving a dark empty band; by shot-20s the disk is centred and symmetric and the counter reads TOOTH 30 / 30, so the loop resolves."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s: tonight's copper and verdigris wedge fan beside a gear on dark teal beats the median's apricot sand grid with umber scars, because its radial composition reads as a finished image at a glance.",
+  "calibration_anchors_used": ["anchor-01", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Animate the two pallet arms so one wheel tooth visibly slides across a pallet face and releases at each step, with the verdigris contact streak lengthening and shortening at shot-08s.", "expected_gain": 4 },
+    { "rank": 2, "change": "Give the fan sectors a second rendering pass, such as a radial depth falloff or a highlight on each wedge, so the tile fan is not one flat fill with outlines at shot-08s and shot-20s.", "expected_gain": 3 },
+    { "rank": 3, "change": "Anti-alias the outer fan rim at shot-20s and thin its hairline sectors, which shimmer and stair-step there, and raise the DROP letters' contrast so they are legible against the teal ground.", "expected_gain": 2 }
+  ]
+}
