@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset=utf-8><title>Buller's drop</title><style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style></head><body><canvas id=c></canvas><script type="module">
+const F=`#version 300 es
+precision highp float;uniform vec4 U;out vec4 o;
+float E(vec2 p,vec2 r){return(length(p/r)-1.)*min(r.x,r.y);}
+float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+float S(float a,float b,float x){return smoothstep(a,b,x);}
+const float L=10.5;
+float W(vec2 l,float t){float g=S(0.,10.,t),m=S(L,L+.1,t);
+vec2 dc=vec2(0.,-.115);float dd=length(l-dc)-(.026+.009*g);
+float dl=E(l-mix(vec2(.064,-.02*g),dc+vec2(.03,.02),m*.6),vec2(.011+.01*m,.03+.045*g));
+return sm(dd,dl,mix(.002,.05,m));}
+void main(){float t=U.x,u=max(t-L,0.);
+vec2 q=(gl_FragCoord.xy-.5*U.yz)/U.z;
+float z=1.+.6*S(5.,10.,t)-.75*S(13.,19.,t);
+vec2 S0=vec2(-.3,-.12),cam=mix(vec2(-.05,0.),S0+vec2(.03,.05),S(5.,10.,t));cam=mix(cam,vec2(.08,.08),S(13.,19.,t));
+vec2 p=q/z+cam;
+float th=.26*S(4.,10.,t);
+vec2 dir=R(-th)*normalize(vec2(.5,1.));
+float s=.9*(1.-exp(-2.2*u));vec2 off=dir*s-vec2(0,.06)*s*s;
+vec3 G=vec3(.78,.83,.42),P=vec3(.56,.23,.36),K=vec3(.29,.16,.31);
+vec3 c=G*(1.08-.3*length(q*vec2(.7,1.)))+.04*q.y;
+float ax=abs(p.x),bf=fract(ax/.11),e=-.28-.25*(ax-.5)+.03*sin(ax*40.);
+float bm=S(.49,.5,ax)*S(.3,.24,abs(bf-.5))*S(e,e+.01,p.y);
+c=mix(c,mix(K,P,bf)*(.8+.4*S(e,e+.3,p.y)),bm*.9);
+c=mix(c,K,.25*S(.49,.5,ax)*S(e+.01,e-.05,p.y)*(1.-bm));
+float sx=S0.x-.02*(p.y-S0.y),sd=abs(p.x-sx)-.012-.03*S(-.2,-.6,p.y);
+float sa=S(.004,-.004,sd)*S(S0.y-.07,S0.y-.1,p.y);
+c=mix(c,mix(K,P,.5+.5*(p.x-sx)/.04),sa);
+float ld=abs(dot(p-S0,vec2(-dir.y,dir.x)))-.002;float lf=S(.003,0.,ld)*step(0.,dot(p-S0,dir))*S(6.,9.,t)*.35*S(0.,.1,1.-s/.9);
+c=mix(c,K,lf*step(.5,fract(dot(p-S0,dir)*40.)));
+vec2 r=vec2(.055,.09);
+for(int i=0;i<12;i++){float tg=L+.14*float(i+1);if(t<tg)break;float sg=.9*(1.-exp(-2.2*(tg-L)));
+vec2 l=R(th)*(p-S0-dir*sg+vec2(0,.06)*sg*sg);float d=E(l,r*.8);
+c=mix(c,mix(P,G,.5),S(.003,-.003,d)*(.55-.03*float(i)));}
+vec2 l=R(th+u*.4*(1.-s/.95))*(p-S0-off);
+float wd=W(l,t),w=fwidth(wd)+1e-4;
+if(u>0.)wd=max(wd,-1.);
+vec2 gn=vec2(W(l+vec2(.002,0),t)-wd,W(l+vec2(0,.002),t)-wd)/.002;
+float wa=S(w,-w,wd);vec3 wn=vec3(-gn*.8,.6);wn/=max(length(wn),1e-3);
+vec3 wc=mix(G*1.12,vec3(.97,.98,.86),.25+.3*wn.x)+pow(max(dot(wn,normalize(vec3(-.5,.6,.6))),0.),24.);
+c=mix(c*(1.-.15*S(.02,0.,wd)),wc,wa*.85);
+c=mix(c,K,S(w,0.,abs(wd))*.5);
+float d=E(l,r);vec2 v=l/r;vec3 n=vec3(v,sqrt(max(1.-dot(v,v),0.)));
+float lm=max(dot(n,normalize(vec3(-.5,.6,.7))),0.);
+vec3 sc=mix(K,P*1.3,lm)+.5*pow(lm,30.)*vec3(.95,.95,.8);
+c=mix(c*(1.-.2*S(.03,0.,d)),sc,S(fwidth(d),-fwidth(d),d));
+float gr=fract(sin(dot(gl_FragCoord.xy+floor(t*8.)*(1.-U.w),vec2(12.9898,78.233)))*43758.5);
+o=vec4(c+.02*(gr-.5),1);}`;
+const c=document.getElementById('c'),g=c.getContext('webgl2'),R=matchMedia('(prefers-reduced-motion: reduce)'),P=g.createProgram();
+[[35633,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[35632,F]].forEach(([k,s])=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(P,h)});
+g.linkProgram(P);g.useProgram(P);const L=g.getUniformLocation(P,'U');let T=0,M=-1;
+const f=m=>{requestAnimationFrame(f);const w=c.clientWidth>>1,h=c.clientHeight>>1;if(c.width!=w||c.height!=h){c.width=w;c.height=h}T+=M<0?0:Math.min((m-M)/1e3,.5)*(R.matches?.1:1);M=m;g.viewport(0,0,w,h);g.uniform4f(L,T,w,h,R.matches?1:0);g.drawArrays(4,0,3)};
+requestAnimationFrame(f);
+</script></body></html>

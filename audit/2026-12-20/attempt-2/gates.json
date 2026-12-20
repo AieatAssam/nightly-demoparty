@@ -1,0 +1,135 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-12-20/attempt-2/index.html",
+  "compo": "4k-shader",
+  "byte_size": 2907,
+  "size_budget_bytes": 4096,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 780.8309,
+    "t8": 938.4456,
+    "t20": 937.9845,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 1.8927,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 11.1239,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 0,
+    "limit": 3,
+    "passed": true
+  },
+  "frame_time_ms": {
+    "median": 33.2,
+    "p90": 49.9,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "0f0f0f171717270f",
+      "t8": "0f0f1717175f4b0f",
+      "t20": "0d1d1337071b1b1b"
+    },
+    "color_histogram": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.024728,
+      0,
+      0,
+      0.028993,
+      0.015802,
+      0,
+      0,
+      0,
+      0.046059,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.004372,
+      0,
+      0,
+      0,
+      0.012008,
+      0,
+      0,
+      0,
+      0.577061,
+      0,
+      0,
+      0,
+      0.182331,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000001,
+      0,
+      0,
+      0,
+      0.108645,
+      0,
+      0
+    ],
+    "min_hamming_distance": 5,
+    "min_histogram_distance": 0.976473,
+    "closest_date": "2026-12-03",
+    "passed": false
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 7.4111,
+    "reduced_motion": 0.0015,
+    "ratio": 0.0002
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-20/attempt-2/shot-02s.png",
+    "t8": "audit/2026-12-20/attempt-2/shot-08s.png",
+    "t20": "audit/2026-12-20/attempt-2/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "novelty_phash",
+      "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 5",
+      "measured": 5,
+      "threshold": 10
+    }
+  ]
+}
