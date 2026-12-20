@@ -576,3 +576,127 @@ techniques:
           vx[y * n + x] = ux; vy[y * n + x] = uy;
         }
       }
+  - id: ordered-dither-halftone
+    name: Ordered Bayer dither and halftone dots as the final pass
+    family: print-halftone
+    how_to: "Render your scene to a tone value in [0, 1] per pixel, then quantise it
+      with a 4x4 Bayer threshold so the image becomes a two- or three-ink print.
+      For larger areas switch to rotated halftone dots: rotate gl_FragCoord by
+      15 to 45 degrees, take a cell of 6 to 10 px, and fill a disc whose radius
+      grows with sqrt(1 - tone). Use two inks from the palette plus the paper
+      colour, and give each ink its own screen angle (15 and 75 degrees) to get
+      rosettes. This changes the image texture strongly, which helps the novelty
+      hash and histogram gates. Keep cell size fixed in screen space so dots do
+      not crawl. Cost is a few flops per pixel, fine on SwiftShader."
+    snippet: >-
+      #version 300 es
+
+      precision highp float;
+
+      uniform sampler2D uTone;
+
+      uniform vec2 uRes;
+
+      uniform vec3 uPaper;
+
+      uniform vec3 uInkA;
+
+      uniform vec3 uInkB;
+
+      out vec4 outColor;
+
+      float bayer4(vec2 p) {
+        ivec2 q = ivec2(mod(p, 4.0));
+        int i = q.x + q.y * 4;
+        int m[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
+        return (float(m[i]) + 0.5) / 16.0;
+      }
+
+      float dots(vec2 frag, float tone, float ang, float cell) {
+        float c = cos(ang), s = sin(ang);
+        vec2 r = mat2(c, -s, s, c) * frag / cell;
+        vec2 f = fract(r) - 0.5;
+        float rad = 0.7 * sqrt(clamp(1.0 - tone, 0.0, 1.0));
+        float d = length(f) - rad;
+        return 1.0 - smoothstep(-0.06, 0.06, d);
+      }
+
+      void main() {
+        vec2 frag = gl_FragCoord.xy;
+        float tone = texture(uTone, frag / uRes).r;
+        float a = dots(frag, tone, 0.2618, 8.0);
+        float b = step(bayer4(frag), 1.0 - tone) * 0.5;
+        vec3 col = mix(uPaper, uInkA, a * 0.85);
+        col = mix(col, uInkB, b * (1.0 - a));
+        outColor = vec4(col, 1.0);
+      }
+  - id: critically-damped-spring-follow
+    name: Critically damped springs for secondary motion of mechanism parts
+    family: procedural-animation
+    how_to: "Give every named moving part (pallet arm, rail, bead, drop) a spring
+      state {x, v} that chases a target from your act schedule or simulation.
+      Use the critically damped closed form so it never oscillates wildly or
+      explodes at large dt: omega 6 to 14 rad/s for snappy parts, 2 to 4 for
+      heavy ones. Add a small overshoot by using damping ratio 0.6 to 0.8 for
+      impacts. Drive the visible geometry from x, not from the target, so each
+      catch or release reads as a motion over 0.2 to 0.5 s instead of a jump or
+      flash. Under reduced motion, halve omega. Cost is a few flops per part per
+      frame."
+    snippet: >-
+      // Damped spring toward target. s = {x, v}. zeta 1 = critical, <1
+      overshoots.
+
+      function springStep(s, target, dt, omega = 10, zeta = 1) {
+        const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+        const h = dt / steps;
+        for (let i = 0; i < steps; i++) {
+          const a = -2 * zeta * omega * s.v - omega * omega * (s.x - target);
+          s.v += a * h;
+          s.x += s.v * h;
+        }
+        return s.x;
+      }
+
+      // Usage: const arm = {x: 0, v: 0};
+
+      // const angle = springStep(arm, engaged ? 0.12 : -0.12, dt, reduced ? 5 :
+      10, 0.7);
+
+      // drawPallet(ctx, angle);
+  - id: oblique-extrusion-stack
+    name: Oblique extrusion stack for depth on flat 2D shapes
+    family: projection-depth
+    how_to: Turn any flat Path2D (fan sector, finger, bead, tube) into a solid by
+      drawing it 6 to 14 times, each copy offset by (dx, dy) = (0.7, 1.0) px
+      times the layer index, from the back layer forward. Colour back layers
+      with the darkest palette tone and ramp toward the base colour, then draw
+      the top face in the base colour and a 1 px highlight edge offset up-left.
+      Vary depth per shape (for example by age or flux) so the stack height
+      itself carries data. Sort shapes back to front by y. Keep the total under
+      about 3000 path fills per frame on SwiftShader by reducing layers for
+      small shapes.
+    snippet: >-
+      // Draw a Path2D as an extruded solid. colours are [r, g, b] in 0..255.
+
+      function extrude(ctx, path, depth, dark, base, light, dx = 0.7, dy = 1.0)
+      {
+        const n = Math.max(1, Math.min(14, Math.round(depth)));
+        const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+        for (let i = n; i >= 1; i--) {
+          const c = mixc(dark, base, (1 - i / n) * 0.6);
+          ctx.save();
+          ctx.translate(dx * i, dy * i);
+          ctx.fillStyle = 'rgb(' + c.join(',') + ')';
+          ctx.fill(path);
+          ctx.restore();
+        }
+        ctx.fillStyle = 'rgb(' + base.join(',') + ')';
+        ctx.fill(path);
+        ctx.save();
+        ctx.translate(-0.5, -0.5);
+        ctx.globalAlpha = 0.6;
+        ctx.strokeStyle = 'rgb(' + light.join(',') + ')';
+        ctx.lineWidth = 1;
+        ctx.stroke(path);
+        ctx.restore();
+      }

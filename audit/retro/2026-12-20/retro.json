@@ -1,0 +1,61 @@
+{
+  "week_ending": "2026-12-20",
+  "nights_reviewed": 7,
+  "summary": "Seven nights: 0 published, 1 B-side and 6 shelved. The best night was 2026-12-14 (loop-erased random walk, 68) and the worst scored night was 2026-12-18 (theremin heterodyne, 43). Three nights never passed the hard gates. The novelty_phash gate failed on six of seven nights, strobe on three and motion on three. The main habit is restaging recent domains (ballistospore, escapement, slime mould) as thin line networks or flat rail diagrams on dark or teal grounds, so frames hash close to earlier nights. Jurors also flagged flat single-layer fills and mechanism parts that never visibly move. The new techniques add ordered-dither halftone rendering for a different image texture, spring-damped secondary motion so mechanism parts move, and oblique extrusion stacks to give flat subjects depth.",
+  "slop_additions": [
+    {
+      "id": "thin-line-network-on-dark-ground",
+      "pattern_type": "visual",
+      "pattern": "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+      "rationale": "2026-12-10, 2026-12-14, 2026-12-15 and 2026-12-17 all drew line or tube networks on dark grounds. 2026-12-15 failed novelty_phash on two attempts and 2026-12-14 was told the path does not read at thumbnail size."
+    },
+    {
+      "id": "teal-monochrome-ground",
+      "pattern_type": "visual",
+      "pattern": "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+      "rationale": "2026-12-14 used only teals (#143a46 to #dfe8ea) and the jury asked for more tonal range. 2026-12-19 put its fan on a teal ground (#1f3b36, #5fa38f) where letters lost contrast."
+    },
+    {
+      "id": "mechanism-parts-drawn-static",
+      "pattern_type": "visual",
+      "pattern": "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+      "rationale": "2026-12-19 critique: pallet arms never visibly catch a tooth. 2026-12-18 critique: the sliding rail does not move. 2026-11-29 repeated the escapement with the same issue; both scored under 60."
+    },
+    {
+      "id": "repeat-domain-within-three-weeks",
+      "pattern_type": "visual",
+      "pattern": "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights.",
+      "rationale": "Ballistospore ran on 2026-12-06 and 2026-12-20, escapement on 2026-11-29 and 2026-12-19, slime mould on 2026-12-10 and 2026-12-15. Repeats failed novelty_phash or scored below 60."
+    }
+  ],
+  "curriculum_additions": [
+    {
+      "id": "ordered-dither-halftone",
+      "name": "Ordered Bayer dither and halftone dots as the final pass",
+      "family": "print-halftone",
+      "how_to": "Render your scene to a tone value in [0, 1] per pixel, then quantise it with a 4x4 Bayer threshold so the image becomes a two- or three-ink print. For larger areas switch to rotated halftone dots: rotate gl_FragCoord by 15 to 45 degrees, take a cell of 6 to 10 px, and fill a disc whose radius grows with sqrt(1 - tone). Use two inks from the palette plus the paper colour, and give each ink its own screen angle (15 and 75 degrees) to get rosettes. This changes the image texture strongly, which helps the novelty hash and histogram gates. Keep cell size fixed in screen space so dots do not crawl. Cost is a few flops per pixel, fine on SwiftShader.",
+      "snippet": "#version 300 es\nprecision highp float;\nuniform sampler2D uTone;\nuniform vec2 uRes;\nuniform vec3 uPaper;\nuniform vec3 uInkA;\nuniform vec3 uInkB;\nout vec4 outColor;\nfloat bayer4(vec2 p) {\n  ivec2 q = ivec2(mod(p, 4.0));\n  int i = q.x + q.y * 4;\n  int m[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);\n  return (float(m[i]) + 0.5) / 16.0;\n}\nfloat dots(vec2 frag, float tone, float ang, float cell) {\n  float c = cos(ang), s = sin(ang);\n  vec2 r = mat2(c, -s, s, c) * frag / cell;\n  vec2 f = fract(r) - 0.5;\n  float rad = 0.7 * sqrt(clamp(1.0 - tone, 0.0, 1.0));\n  float d = length(f) - rad;\n  return 1.0 - smoothstep(-0.06, 0.06, d);\n}\nvoid main() {\n  vec2 frag = gl_FragCoord.xy;\n  float tone = texture(uTone, frag / uRes).r;\n  float a = dots(frag, tone, 0.2618, 8.0);\n  float b = step(bayer4(frag), 1.0 - tone) * 0.5;\n  vec3 col = mix(uPaper, uInkA, a * 0.85);\n  col = mix(col, uInkB, b * (1.0 - a));\n  outColor = vec4(col, 1.0);\n}"
+    },
+    {
+      "id": "critically-damped-spring-follow",
+      "name": "Critically damped springs for secondary motion of mechanism parts",
+      "family": "procedural-animation",
+      "how_to": "Give every named moving part (pallet arm, rail, bead, drop) a spring state {x, v} that chases a target from your act schedule or simulation. Use the critically damped closed form so it never oscillates wildly or explodes at large dt: omega 6 to 14 rad/s for snappy parts, 2 to 4 for heavy ones. Add a small overshoot by using damping ratio 0.6 to 0.8 for impacts. Drive the visible geometry from x, not from the target, so each catch or release reads as a motion over 0.2 to 0.5 s instead of a jump or flash. Under reduced motion, halve omega. Cost is a few flops per part per frame.",
+      "snippet": "// Damped spring toward target. s = {x, v}. zeta 1 = critical, <1 overshoots.\nfunction springStep(s, target, dt, omega = 10, zeta = 1) {\n  const steps = Math.max(1, Math.ceil(dt / (1 / 240)));\n  const h = dt / steps;\n  for (let i = 0; i < steps; i++) {\n    const a = -2 * zeta * omega * s.v - omega * omega * (s.x - target);\n    s.v += a * h;\n    s.x += s.v * h;\n  }\n  return s.x;\n}\n// Usage: const arm = {x: 0, v: 0};\n// const angle = springStep(arm, engaged ? 0.12 : -0.12, dt, reduced ? 5 : 10, 0.7);\n// drawPallet(ctx, angle);"
+    },
+    {
+      "id": "oblique-extrusion-stack",
+      "name": "Oblique extrusion stack for depth on flat 2D shapes",
+      "family": "projection-depth",
+      "how_to": "Turn any flat Path2D (fan sector, finger, bead, tube) into a solid by drawing it 6 to 14 times, each copy offset by (dx, dy) = (0.7, 1.0) px times the layer index, from the back layer forward. Colour back layers with the darkest palette tone and ramp toward the base colour, then draw the top face in the base colour and a 1 px highlight edge offset up-left. Vary depth per shape (for example by age or flux) so the stack height itself carries data. Sort shapes back to front by y. Keep the total under about 3000 path fills per frame on SwiftShader by reducing layers for small shapes.",
+      "snippet": "// Draw a Path2D as an extruded solid. colours are [r, g, b] in 0..255.\nfunction extrude(ctx, path, depth, dark, base, light, dx = 0.7, dy = 1.0) {\n  const n = Math.max(1, Math.min(14, Math.round(depth)));\n  const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));\n  for (let i = n; i >= 1; i--) {\n    const c = mixc(dark, base, (1 - i / n) * 0.6);\n    ctx.save();\n    ctx.translate(dx * i, dy * i);\n    ctx.fillStyle = 'rgb(' + c.join(',') + ')';\n    ctx.fill(path);\n    ctx.restore();\n  }\n  ctx.fillStyle = 'rgb(' + base.join(',') + ')';\n  ctx.fill(path);\n  ctx.save();\n  ctx.translate(-0.5, -0.5);\n  ctx.globalAlpha = 0.6;\n  ctx.strokeStyle = 'rgb(' + light.join(',') + ')';\n  ctx.lineWidth = 1;\n  ctx.stroke(path);\n  ctx.restore();\n}"
+    }
+  ],
+  "threshold_recommendation": {
+    "previous": 72,
+    "median_30d": 65,
+    "computed": 72,
+    "applied": 72
+  },
+  "usage_alerts": []
+}

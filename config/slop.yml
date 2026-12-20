@@ -94,3 +94,19 @@ visual_slop:
     description: The frame restages a subject from the last 30 nights, such as
       branching dendrite needles, a reaction-diffusion blob or a polygon grain
       mosaic, in a similar layout and tone.
+  - id: thin-line-network-on-dark-ground
+    description: The subject is a web, tree or maze of thin one-colour lines or
+      tubes spread across a dark or near-black ground, with no filled masses,
+      shading or depth between the lines at shot-08s or shot-20s.
+  - id: teal-monochrome-ground
+    description: The frame is dominated by a dark teal or blue-green ground with the
+      subject drawn in lighter teals of the same hue, so almost the whole image
+      sits in one hue family.
+  - id: mechanism-parts-drawn-static
+    description: The piece names a moving mechanism (pallets, rails, beads, drops),
+      but between shot-02s and shot-20s those named parts stay in the same place
+      and only a label, count or side figure changes.
+  - id: repeat-domain-within-three-weeks
+    description: The frame shows a spore on a stalk with a merging drop, an escape
+      wheel with pallets, or a slime-mould tube web between food markers, all
+      subjects already built in the previous 21 nights.
