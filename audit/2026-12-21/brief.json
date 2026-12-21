@@ -1,0 +1,53 @@
+{
+  "title": "Polos and sangsih: the kotekan beat split",
+  "concept": "A row of eight extruded keys splits into vermilion polos keys that sit on the beat and green sangsih keys that fall between them, so each gangsa lane shows only the gaps the other lane fills.",
+  "mechanism_embodied": {
+    "mechanism_name": "polos sangsih beat split",
+    "how_visualised": "Each of eight extruded keys is one beat slot. Polos keys (vermilion) rise on the beat ticks and sangsih keys (green) fall into the gaps between them, so each lane shows only part of the row and the other lane fills the rest. Each key is a spring whose height chases its lane target, so every switch reads as a 0.2 to 0.5 s catch. Speed steps from four keys per beat to eight by doubling the row into a dense comb."
+  },
+  "discarded_obvious_idea": "Obvious: two players trading one melody as alternating coloured notes on a staff. Rejected: a staff shows notes in a sequence, not the fact that neither part plays a full melody alone, and it hides the gap structure.",
+  "compo": "16k-demo",
+  "constraint_honoured": null,
+  "techniques": [
+    "Polos and sangsih lanes alternating on an eight-slot beat grid",
+    "Critically damped springs for secondary motion of mechanism parts",
+    "Oblique extrusion stack for depth on flat 2D shapes"
+  ],
+  "novel_technique": "Critically damped springs for secondary motion of mechanism parts",
+  "technique_family": "wave-modal",
+  "palette": [
+    "#e0a526",
+    "#2d6a4f",
+    "#e4572e"
+  ],
+  "motion_sound_plan": "Mood: high tempo (visual 120 BPM pulse, no sound), dense comb of keys, four beat-aligned changes eased rather than cut; warm-consonant palette with mirror symmetry; measured framing with one camera pull-back at beat 4; experimental risk from springs and extrusion. Shrink scope: three techniques, polish first. No audio, no constraint. Keys step on each beat tick and spring to target heights. Keep the piece under 16384 bytes.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Eight extruded keys in one centred horizontal row, mirrored left to right on a saffron ground. Vermilion polos keys stand tall on the beat ticks; green sangsih keys sit lower between them. At 2 s the two lanes already read as one row."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "On each beat the polos keys rise and the sangsih keys drop on springs, so the single row splits into two staggered lanes with gaps where one lane is low and the other high. Depth stacks sit behind each key. At 8 s the lanes form two stepped rows."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Speed steps from four keys per beat to eight: the rows double into a dense comb of tall and short extruded keys filling most of the frame. Where both lanes share a beat slot, their keys join into one bar. The camera holds steady."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "The camera eases back over the final five seconds until the comb sits in a centred mirrored block. Keys hold their last heights with lanes still interlocked and gaps visible. The bottom 12 percent stays clear. At 20 s the comb is smaller in frame."
+    }
+  ],
+  "memorable_moment": "A green key drops into the gap beside a rising vermilion key, and the pair reads as one row.",
+  "self_declared_risk": "Spring and extrusion code may exceed the 16384-byte budget or run slowly on SwiftShader, and the keys may read as flat blocks if the depth offset is too small.",
+  "liner_note": "Tenzer's analysis in Music Theory Online reports that the composite kotekan line of Balinese music moves at 4, or sometimes 8, tones per beat, against one tone per beat in the neliti part. The polos and sangsih parts each fill the gaps of the other, so neither is a full melody alone. Here each gangsa key stands on a beat slot: polos keys in vermilion take the on-beat slots, and sangsih keys in green fall between them. At ten seconds the row speeds up and interlocks into a comb, filling each lane's gaps with the other's keys. Springs make every key settle with a visible catch."
+}

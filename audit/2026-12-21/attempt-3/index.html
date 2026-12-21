@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Polos and sangsih</title>
+<style>html,body{margin:0;height:100%;background:#e0a526;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+#t{position:fixed;left:3%;top:4%;font:600 15px Georgia,serif;color:#1d3a2c;letter-spacing:.06em}</style></head>
+<body><canvas id="c"></canvas><div id="t">POLOS / SANGSIH &middot; kotekan</div>
+<script type="module">
+const c=document.getElementById('c'),x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)');
+const S=[0xe0,0xa5,0x26],G=[0x2d,0x6a,0x4f],V=[0xe4,0x57,0x2e],D=[0x1a,0x33,0x28];
+const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=a=>`rgb(${a[0]|0},${a[1]|0},${a[2]|0})`;
+const cl=v=>v<0?0:v>1?1:v,ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+// kotekan unit: 8 tones over two beats, parts coincide at 1,4,7
+const P=[1,0,1,1,1,0,1,0],Q=[1,1,0,1,0,1,1,1];
+const K=[];for(let i=0;i<32;i++)K.push({h:0,v:0,s:0,sv:0,y:0,yv:0,last:-1});
+let T=0,M=-1,W=0,H=0;
+function spring(o,k,tg,w,dt){const a=w*w*(tg-o[k])-2*w*o[k+'v'];o[k+'v']+=a*dt;o[k]+=o[k+'v']*dt}
+function box(X,Y,w,h,d,col,lit){const dx=d*.8,dy=-d*.6;
+x.fillStyle=rgb(mix(col,[20,24,18],.55));x.beginPath();x.moveTo(X+w,Y);x.lineTo(X+w+dx,Y+dy);x.lineTo(X+w+dx,Y+h+dy);x.lineTo(X+w,Y+h);x.fill();
+x.fillStyle=rgb(mix(col,[255,240,200],.25+lit*.3));x.beginPath();x.moveTo(X,Y);x.lineTo(X+dx,Y+dy);x.lineTo(X+w+dx,Y+dy);x.lineTo(X+w,Y);x.fill();
+const g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,rgb(mix(col,[255,235,190],.12+lit*.25)));g.addColorStop(1,rgb(mix(col,[20,24,18],.3)));
+x.fillStyle=g;x.fillRect(X,Y,w,h)}
+function f(m){requestAnimationFrame(f);
+const w=innerWidth,h=innerHeight;if(W!=w||H!=h){W=c.width=w;H=c.height=h}
+let dt=M<0?0:Math.min((m-M)/1e3,.25);M=m;const r=R.matches;dt*=r?.2:1;
+T+=dt;const t=T;
+const sp=ss(9.5,11.5,t),pull=ss(15,20,t),split=ss(4.5,8,t);
+const N=t<10.5?8:16;
+const rate=r?2:(t<10.5?8:16),ph=t*rate,cur=Math.floor(ph);
+// ground: saffron sky, floor deepening to green as the interlock speeds up
+const fy=h*(.62-.06*pull);
+let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,rgb(mix(S,[246,214,140],.5)));g.addColorStop(.6,rgb(S));g.addColorStop(1,rgb(mix(S,V,.25)));
+x.fillStyle=g;x.fillRect(0,0,w,h);
+const fl=x.createLinearGradient(0,fy,0,h);fl.addColorStop(0,rgb(mix(mix(S,G,.35),D,split*.6)));fl.addColorStop(1,rgb(mix(G,D,.4+sp*.5)));
+x.fillStyle=fl;x.fillRect(0,fy,w,h*.88-fy);
+x.fillStyle=rgb(mix(S,D,.15));x.fillRect(0,h*.88,w,h*.12);
+const sc=(1-.32*pull)*Math.min(w/1280,h/720);
+const span=980*sc,kw=span/N,gap=kw*(.18+.1*sp),cx=w/2;
+const dep=(28-10*sp)*sc;
+const baseP=fy+30*sc-split*70*sc,baseQ=fy+30*sc+split*60*sc;
+// beat pulse rail (neliti, one tone per beat)
+for(let lane=0;lane<2;lane++){const L=lane?Q:P,base=lane?baseQ:baseP,col=lane?G:V;
+for(let i=0;i<N;i++){const k=K[i+lane*16],slot=i%8,on=L[slot];
+// strike when tone pointer reaches this slot
+if(on&&k.last<cur){for(let n=Math.max(k.last+1,cur-N+1);n<=cur;n++)if(n%N===i){k.v+=r?60:260;break}k.last=cur}
+const both=P[slot]&&Q[slot];
+const tall=lane?(70+40*split*(1-on)):(150+30*split);
+const tg=on?(lane?95-15*split:tall)*sc*(1+.35*sp):18*sc;
+for(let s=dt;s>0;s-=1/60)spring(k,'h',tg/sc,r?6:14,Math.min(s,1/60));
+const hh=Math.max(4,k.h)*sc;
+const X=cx-span/2+i*kw+gap/2,ww=kw-gap;
+const off=lane?0:0;
+const Y=base-hh-(both&&lane?0:0);
+// shadow
+x.fillStyle='rgba(20,40,30,.22)';x.fillRect(X+dep*.9,base-dep*.2,ww,dep*.5);
+const lit=cl((k.h-tg/sc)/60);
+box(X+off,Y,ww,hh,dep,on?col:mix(col,S,.6),lit);
+}}
+// joined bars where both lanes share a slot: a saffron tie between the rows
+for(let i=0;i<N;i++){const s=i%8;if(P[s]&&Q[s]){const X=cx-span/2+i*kw+kw/2;x.fillStyle=rgb(mix(S,[255,240,200],.35));x.globalAlpha=.5+.5*split;x.fillRect(X-2*sc,baseP,4*sc,Math.max(0,baseQ-K[i+16].h*sc-baseP));x.globalAlpha=1}}
+// tone pointer underline
+const pi=cur%N,PX=cx-span/2+((ph%N))*kw;
+x.fillStyle=rgb(D);x.fillRect(PX,baseQ+dep*.4+12*sc,kw*.8,5*sc);
+for(let i=0;i<N;i+=N/4){x.fillStyle=rgb(mix(S,D,.4));x.fillRect(cx-span/2+i*kw+kw/2-3*sc,baseQ+dep*.4+24*sc,6*sc,6*sc)}
+}
+requestAnimationFrame(f);
+</script></body></html>

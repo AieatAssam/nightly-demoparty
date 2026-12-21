@@ -1,0 +1,35 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": null,
+  "reason": "Attempt 2: hard gates failed: strobe, novelty_phash. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "strobe",
+        "message": "strobe check could not sample the piece densely enough (4.1 fps while the page ran at 8.7 fps, need 14 fps)",
+        "measured": 4.1,
+        "threshold": 14
+      },
+      {
+        "gate": "novelty_phash",
+        "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 5",
+        "measured": 5,
+        "threshold": 10
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}
