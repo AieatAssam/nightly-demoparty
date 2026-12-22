@@ -1,0 +1,1084 @@
+{
+  "date": "2026-12-22",
+  "status": "b-side",
+  "reason": "B-side: best attempt 3 scored 67, below the publish threshold 72.",
+  "publish_threshold": 72,
+  "best_attempt": 3,
+  "plan": {
+    "date": "2026-12-22",
+    "compo": "simulation",
+    "size_budget_bytes": 24576,
+    "constraint": null,
+    "domain": "ferrofluid-rosensweig-spikes",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "Polos and sangsih lanes alternating on an eight-slot beat grid",
+        "Critically damped springs for secondary motion of mechanism parts",
+        "Oblique extrusion stack for depth on flat 2D shapes",
+        "metaball smooth-union of two condensed drops",
+        "plane-locked ballistic arc with decaying speed",
+        "mirrored gill-blade lattice at half-diameter drop spacing",
+        "Poincare disk tiling",
+        "thirty-tooth beat ladder step",
+        "pallet-face friction contact streak",
+        "heavy glyph strokes as pallet arms",
+        "Hand-detuned beat lane with two sliding rails",
+        "Sum-and-difference mixer split into grey sum and coral beat",
+        "Two-operator FM voice with decaying modulation index",
+        "Level-set finger front from a pressure field",
+        "Tip fork after a fixed elastic frame count",
+        "Half-width convergence toward a shared band",
+        "Child-tip spawn with per-child width state",
+        "ten-complement carry cascade",
+        "five-bead complement swap on each rod",
+        "two-pass bead shading with under-shadow",
+        "flux-normalised tube conductance update on a random mesh",
+        "two-marker corridor competition with side-tube starvation",
+        "flow-proportional tube width along each edge",
+        "Semi-Lagrangian dye advection on a velocity grid",
+        "chronological loop cut-out on a square-grid walk record",
+        "radius-clipped expanding ring over a growing path",
+        "Anti-aliased SDF line segments with glow falloff",
+        "Timed act schedule that guarantees motion and development",
+        "Ivantsov paraboloid tip profile",
+        "discrete needle ladder selected by anisotropy term",
+        "fade-out selection of slow fat tips",
+        "anisotropy toggle that breaks the tip into a rounded front",
+        "age-faded needle shading",
+        "Lorenz ribbon trajectory with z-peak dots",
+        "z-peak return-map curve with dashed cut-off line",
+        "loop-count columns stacked per wing run",
+        "Chladni plate eigenmodes",
+        "thrust-line ring test",
+        "crown-rise steepening",
+        "Luminance slew limiter for event pulses",
+        "hinge dots at ring-edge contact",
+        "maze tube mesh with flux-gated stroke width",
+        "contraction band wave fronts swept along tubes",
+        "dead-end branch thinning to one route",
+        "Accumulation buffer for fading tube history",
+        "Karplus-Strong pluck on each wave front",
+        "side-count growth ledger tinting",
+        "curvature-centre boundary migration",
+        "neighbour-loss switch cascade",
+        "Layered stroke shading with age falloff",
+        "Gray-Scott reaction-diffusion",
+        "Dashed carbon packets steered by sink strength",
+        "Auto-fit framing with damped camera",
+        "Topological boids",
+        "SVG stroke-dash liquid strands",
+        "merge impulse ring flash",
+        "three-rail pitch partition with alternating lane ticks",
+        "shared middle-rail overlap bar",
+        "mirrored two-lane symmetry",
+        "SVG turbulence displacement on type",
+        "Voronoi cells seeded on a 17-slot ring",
+        "Voronoi F2-F1 cell edges",
+        "straggler halo over four neighbouring slots",
+        "brood marker advancing one slot per year",
+        "one-place bell hunt threads",
+        "seven-lead ring closure",
+        "place-notation swap lattice",
+        "evenness polygon chord graph",
+        "Bjorklund column-transfer onset placement",
+        "Tonal cross-hatching as a second rendering layer"
+      ],
+      "domains": [
+        "kotekan-interlock",
+        "ballistospore-launch",
+        "anchor-escapement-impulse",
+        "theremin-heterodyne",
+        "hele-shaw viscous fingering",
+        "soroban-bead-arithmetic",
+        "slime-mold-network-growth",
+        "loop-erased-random-walk",
+        "dendritic-solidification",
+        "lorenz-lobe-switching"
+      ],
+      "palette_hexes": [
+        "#e0a526",
+        "#2d6a4f",
+        "#e4572e",
+        "#c7d36b",
+        "#8e3b5c",
+        "#4b2a4f",
+        "#b87333",
+        "#5fa38f",
+        "#1f3b36",
+        "#f0c27b",
+        "#3c2a24",
+        "#9a948c",
+        "#f08a5d",
+        "#9e2a2b",
+        "#7fb069",
+        "#ffd166",
+        "#f2b5c4",
+        "#4a1420",
+        "#b8472e",
+        "#f6efd8",
+        "#e9c46a",
+        "#c96a3c",
+        "#56662a",
+        "#e9a24a",
+        "#2b3a4a"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+        "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+        "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+        "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+        "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+        "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+        "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+        "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+        "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2026-12-22",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Rosensweig spike lattice: capillary-set spacing, hexagon patches that coexist with the flat surface, and a hysteretic hexagon-to-square switch",
+    "domain": "ferrofluid-rosensweig-spikes",
+    "wildcard_chosen": false,
+    "summary": "A ferrofluid pool in a vertical magnetic field stays flat until a critical field, then a hexagonal array of peaks appears. The peak spacing is set by the capillary length from gravity and surface tension, so the field mainly raises the peaks. Near onset, hexagonal patches can exist on a flat surface over a range of fields. At a second, higher threshold the hexagons give way to a square pattern, and the transition shows hysteresis when the field is varied.",
+    "facts": [
+      {
+        "claim": "Lloyd et al. report localised patches of cellular hexagons on the surface of a magnetic fluid in a vertical field. The patches form near the unstable branch of the domain-covering hexagon pattern and coexist over a range of field strengths.",
+        "source_url": "https://www.cambridge.org/core/product/identifier/S0022112015005650/type/journal_article",
+        "source_title": "Homoclinic snaking near the surface instability of a polarisable fluid"
+      },
+      {
+        "claim": "In Gollwitzer, Rehberg and Richter's experiments, the ferrofluid surface stays flat up to a critical induction, and then a hexagonal array of peaks appears.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/nlin/0607059",
+        "source_title": "Via Hexagons to Squares in Ferrofluids: Experiments on Hysteretic Surface Transformations under Variation of the Normal Magnetic Field"
+      },
+      {
+        "claim": "In the same experiments, increasing the normal field past a second threshold makes the whole container eventually covered by a square pattern, replacing the hexagons.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/nlin/0607059",
+        "source_title": "Via Hexagons to Squares in Ferrofluids: Experiments on Hysteretic Surface Transformations under Variation of the Normal Magnetic Field"
+      },
+      {
+        "claim": "The capillary wavenumber k_c = sqrt(rho g / sigma) is the reference for the pattern, given as 0.63 per mm in the paper's fluid, which fixes the characteristic peak spacing.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/nlin/0607059",
+        "source_title": "Via Hexagons to Squares in Ferrofluids: Experiments on Hysteretic Surface Transformations under Variation of the Normal Magnetic Field"
+      },
+      {
+        "claim": "Abou, Neron de Surgy and Wesfreid find that the critical magnetic field and the critical wavenumber of the normal-field instability depend on the thickness of the ferrofluid layer, so the infinite-depth values are a limiting case.",
+        "source_url": "https://ar5iv.labs.arxiv.org/html/physics/9706005",
+        "source_title": "Dispersion Relation in a Ferrofluid Layer of Any Thickness and Viscosity in a Normal Magnetic Field; Asymptotic Regimes"
+      },
+      {
+        "claim": "Vieu and Walter describe the critical wavelength lambda_c between peaks of the normal-field instability in a uniform field, and state that by their analysis the peaks should get closer as the field increases.",
+        "source_url": "https://ar5iv.arxiv.org/html/1711.09942",
+        "source_title": "Shape and fission instabilities of ferrofluids in non-uniform magnetic fields"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "capillary-spacing hexagon lattice",
+        "description": "Peaks grow out of a flat surface at a critical field. Their spacing is set by the capillary wavelength from gravity and surface tension, so the field mainly sets peak height and sharpness rather than the cell size.",
+        "render_or_sonify_hint": "A hexagonal grid of spikes with fixed cell spacing; over the ramp the spike heights and tips grow while the centre-to-centre distance stays constant."
+      },
+      {
+        "name": "hexagon patch snaking",
+        "description": "Near onset, a patch of hexagonal cells can sit on a flat surface. Over a range of fields the patch and the flat surface coexist, and the patch edge advances or retreats by adding or removing a row of cells.",
+        "render_or_sonify_hint": "A disc-shaped hexagon island on a flat ground; the island edge gains and loses rows of spikes as the field ramps up and down."
+      },
+      {
+        "name": "hexagon-to-square switch",
+        "description": "Above a second threshold the six-neighbour hexagonal lattice is replaced by a four-neighbour square lattice. The change spreads across the container and does not reverse at the same field on the way down, so the transition is hysteretic.",
+        "render_or_sonify_hint": "Hexagonal spike rows rearrange into square columns, with a visible front sweeping across the pool; the ramp back shows the square pattern persisting at a lower field."
+      },
+      {
+        "name": "thickness-shifted onset",
+        "description": "Pool depth changes the critical field and the critical wavenumber, so a shallow pool shows a different threshold and spacing than a deep one at the same fluid properties.",
+        "render_or_sonify_hint": "Two pools side by side at different depths: the shallow one flips to spikes at a different field and shows a different spike spacing."
+      }
+    ],
+    "open_questions": [
+      "How wide is the field range where hexagon patches coexist with the flat surface, and how does it depend on pool depth?",
+      "Does the square pattern appear at a single threshold or spread over a band in the experiments of Gollwitzer et al.?",
+      "What spacing and critical field values hold for a fluid other than the one measured in the cited papers?"
+    ],
+    "surprise": {
+      "score": 62,
+      "justification": "A generalist expects spikes to get denser and taller as the field grows, and the whole surface to turn hexagonal at once. The sources instead report a fixed capillary spacing, hexagonal patches that coexist with the flat surface, and a hysteretic switch to squares at a second threshold."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2026-12-22T09:00:42.011Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.826
+      },
+      {
+        "label": "joy",
+        "intensity": 0.728
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.555
+      },
+      {
+        "label": "distress",
+        "intensity": 0.047
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.018
+      }
+    ],
+    "pad": {
+      "pleasure": 0.338,
+      "arousal": 0.444,
+      "dominance": 0.182
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.883,
+      "cortisol": 0.293,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.826,
+      "boredom": 0.018,
+      "frustration": 0.585
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.664
+      },
+      {
+        "topic": "grammar",
+        "score": 0.613
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.545
+      },
+      {
+        "topic": "physics",
+        "score": 0.462
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.441
+      },
+      {
+        "topic": "data-form",
+        "score": 0.437
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.425
+      },
+      {
+        "topic": "tip-splitting",
+        "score": 0.398
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.391
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.382
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.371
+      },
+      {
+        "topic": "simulation",
+        "score": 0.362
+      },
+      {
+        "topic": "audio-synthesis",
+        "score": 0.317
+      },
+      {
+        "topic": "shared-pitch-overlap",
+        "score": 0.303
+      },
+      {
+        "topic": "capillary-coalescence",
+        "score": 0.301
+      },
+      {
+        "topic": "dead-face-friction",
+        "score": 0.301
+      },
+      {
+        "topic": "saffman-taylor",
+        "score": 0.298
+      },
+      {
+        "topic": "beat-frequency",
+        "score": 0.285
+      },
+      {
+        "topic": "flux-normalisation",
+        "score": 0.283
+      },
+      {
+        "topic": "finger-width-selection",
+        "score": 0.28
+      },
+      {
+        "topic": "discrete-needle-selection",
+        "score": 0.279
+      },
+      {
+        "topic": "ferrofluid-rosensweig-spikes",
+        "score": 0.278
+      },
+      {
+        "topic": "hexagon-to-square",
+        "score": 0.278
+      },
+      {
+        "topic": "maze",
+        "score": 0.277
+      },
+      {
+        "topic": "bead-complement",
+        "score": 0.275
+      },
+      {
+        "topic": "thrust-line",
+        "score": 0.275
+      },
+      {
+        "topic": "elastic-fluid",
+        "score": 0.274
+      },
+      {
+        "topic": "distance-field",
+        "score": 0.27
+      },
+      {
+        "topic": "hexagon-lattice",
+        "score": 0.27
+      },
+      {
+        "topic": "self-avoiding-path",
+        "score": 0.268
+      },
+      {
+        "topic": "carry-cascade",
+        "score": 0.267
+      },
+      {
+        "topic": "asymmetry",
+        "score": 0.265
+      },
+      {
+        "topic": "launch-cone",
+        "score": 0.262
+      },
+      {
+        "topic": "strongest-sink",
+        "score": 0.26
+      },
+      {
+        "topic": "fill-then-thin",
+        "score": 0.259
+      },
+      {
+        "topic": "frictional-drive",
+        "score": 0.257
+      },
+      {
+        "topic": "shortest-route",
+        "score": 0.256
+      },
+      {
+        "topic": "escape-wheel",
+        "score": 0.255
+      },
+      {
+        "topic": "recoil",
+        "score": 0.254
+      },
+      {
+        "topic": "shared-middle-pitch",
+        "score": 0.252
+      },
+      {
+        "topic": "shortest-path",
+        "score": 0.251
+      },
+      {
+        "topic": "wave-propagation",
+        "score": 0.249
+      },
+      {
+        "topic": "closed-loop",
+        "score": 0.247
+      },
+      {
+        "topic": "buller-drop",
+        "score": 0.244
+      },
+      {
+        "topic": "interlocking-parts",
+        "score": 0.243
+      },
+      {
+        "topic": "pallet-drop",
+        "score": 0.243
+      },
+      {
+        "topic": "periodic-comb",
+        "score": 0.243
+      },
+      {
+        "topic": "capillary-spacing",
+        "score": 0.242
+      },
+      {
+        "topic": "tempo-contrast",
+        "score": 0.242
+      },
+      {
+        "topic": "feedback-loop",
+        "score": 0.241
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "interactive-toy",
+        "score": -0.245
+      },
+      {
+        "topic": "data-sculpture",
+        "score": -0.187
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.185
+      },
+      {
+        "topic": "4k-shader",
+        "score": -0.175
+      },
+      {
+        "topic": "kinetic-type",
+        "score": -0.168
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.12
+      },
+      {
+        "topic": "hele-shaw viscous fingering",
+        "score": -0.12
+      },
+      {
+        "topic": "slime mould tube-network adaptation",
+        "score": -0.114
+      },
+      {
+        "topic": "16k-demo",
+        "score": -0.11
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.722,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.338,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "measured",
+        "value": 0.182,
+        "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+      },
+      "technical_risk_budget": {
+        "level": "experimental",
+        "value": 0.826,
+        "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": true,
+        "polish_weight_boost": 0.585,
+        "guidance": "Shrink scope: one rendering idea and at most 4 techniques; spend the saved effort on clean, refined polish."
+      }
+    }
+  },
+  "brief": {
+    "title": "Rosensweig spikes at fixed capillary spacing",
+    "concept": "A ferrofluid pool under a rising normal field grows a hexagonal lattice of Rosensweig spikes whose spacing stays fixed while the peaks rise taller.",
+    "mechanism_embodied": {
+      "mechanism_name": "capillary-spacing hexagon lattice",
+      "how_visualised": "A raymarched heightfield of about 120 spikes on a hexagonal grid. Each spike keeps its grid position; as the field ramps, only each spike's height and tip sharpness grow, so the centre-to-centre distance never changes. A hexagon island appears on the flat pool first, and the whole field fills in later."
+    },
+    "discarded_obvious_idea": "Obvious: spikes that grow denser and taller with the field until the whole surface turns hexagonal at once, rendered as a glossy single shader blob. Rejected: the sources give a fixed spacing and patch-wise growth, and a glossy blob is on the slop list.",
+    "compo": "simulation",
+    "constraint_honoured": null,
+    "techniques": [
+      "Raymarched heightfield of a hexagonal spike grid",
+      "Hexagon island grown on a flat pool surface",
+      "Capillary-spacing spikes that grow in height only",
+      "Ordered Bayer dither and halftone dots as the final pass"
+    ],
+    "novel_technique": "Ordered Bayer dither and halftone dots as the final pass",
+    "technique_family": "raymarching",
+    "palette": [
+      "#a9b5a2",
+      "#6e7f8c",
+      "#d98a3d",
+      "#c9d2dc"
+    ],
+    "motion_sound_plan": "Mood applied: high tempo with a dense spike field and a scene change about every 5 s; warm-consonant palette with an amber accent and mirrored hexagon symmetry; measured framing with one push-in then one pull-back; experimental raymarching technique. Shrink scope: 4 techniques, one spike-lattice idea. No sound (requires_audio false). Constraint null.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Flat steel-grey pool on a sage ground. A hexagon island of about 19 low spikes sits left of centre; the rest of the pool is flat. Camera frames the pool with a clear bottom margin."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "The island edge gains a row of spikes as the field ramps; spikes lengthen into steel cones with amber tips at the same spacing. Camera pushes in so the island fills about half the frame by 8 s."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "The island merges into a full hexagonal lattice of about 120 spikes covering the pool, tallest at the centre. Camera pulls back to show the whole field with margin, and spikes cast relief shading."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Field holds and the lattice settles at full height; spike tips stay in place while the camera drifts slightly so the grid sits centred with the bottom 12 percent clear."
+      }
+    ],
+    "memorable_moment": "A hexagonal field of steel spikes in amber-tipped halftone dots, every spike the same distance from its neighbours as it grows taller.",
+    "self_declared_risk": "Raymarching a heightfield at 1280x720 on SwiftShader may exceed the frame budget; the halftone pass may read as noise rather than shading; the hexagon island may not read as distinct from the flat pool.",
+    "liner_note": "Gollwitzer, Rehberg and Richter report that a ferrofluid surface stays flat until a critical induction, then a hexagonal array of peaks appears. Peak spacing follows the capillary wavenumber, given as 0.63 per mm for their fluid, so the field mainly raises the peaks rather than tightening the cells. On screen, a flat pool sits under a rising normal field, and spikes push up in a hexagonal grid. Each spike keeps its distance from its six neighbours while its height and tip sharpness grow. Halftone dots in two inks give the spikes their shading. By twenty seconds the lattice is full and the spacing is unchanged."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-22/attempt-1/index.html",
+        "compo": "simulation",
+        "byte_size": 3686,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 350.8335,
+          "t8": 431.3997,
+          "t20": 251.7171,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 0.3134,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 4.0838,
+          "development_floor": 2.5,
+          "passed": false
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 50,
+          "p90": 83.32,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "c5f1f1f8e4d8e0f1",
+            "t8": "c5f9f4f8e4f9e4f8",
+            "t20": "c5f5f1f1e1f1f1f1"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000002,
+            0,
+            0,
+            0,
+            0.112813,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000958,
+            0.719405,
+            0.042292,
+            0,
+            0,
+            0.074271,
+            0.049402,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000833,
+            0.000025,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "min_hamming_distance": 18,
+          "min_histogram_distance": 0.320953,
+          "closest_date": "2026-12-09",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 1.2106,
+          "reduced_motion": 0,
+          "ratio": 0
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-22/attempt-1/shot-02s.png",
+          "t8": "audit/2026-12-22/attempt-1/shot-08s.png",
+          "t20": "audit/2026-12-22/attempt-1/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "motion",
+            "message": "mean frame-to-frame difference 0.313 is below 0.8: the piece looks static",
+            "measured": 0.3134,
+            "threshold": 0.8
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2026-12-22/attempt-2/index.html",
+        "compo": "simulation",
+        "byte_size": 6955,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 1961.1271,
+          "t8": 2216.8002,
+          "t20": 1426.552,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 3.2209,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 13.6988,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": false
+        },
+        "frame_time_ms": {
+          "median": 66.7,
+          "p90": 133.3,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "8888b470e0e4a4b8",
+            "t8": "8888f0f0e4aea636",
+            "t20": "888890f0e0e8fcf8"
+          },
+          "color_histogram": [
+            0,
+            0.044527,
+            0,
+            0,
+            0,
+            0.04159,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.173912,
+            0.007928,
+            0,
+            0,
+            0.000057,
+            0.010651,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.001192,
+            0.002635,
+            0,
+            0,
+            0,
+            0.001415,
+            0.653172,
+            0.01188,
+            0,
+            0,
+            0.000204,
+            0.004713,
+            0,
+            0,
+            0,
+            0,
+            0.000092,
+            0,
+            0,
+            0,
+            0.007321,
+            0.006888,
+            0.003733,
+            0,
+            0,
+            0,
+            0.000398,
+            0.027691
+          ],
+          "min_hamming_distance": 15,
+          "min_histogram_distance": 0.391017,
+          "closest_date": "2026-12-12",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 7.7551,
+          "reduced_motion": 0.1474,
+          "ratio": 0.019
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-22/attempt-2/shot-02s.png",
+          "t8": "audit/2026-12-22/attempt-2/shot-08s.png",
+          "t20": "audit/2026-12-22/attempt-2/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "strobe",
+            "message": "strobe check could not sample the piece densely enough (6.3 fps while the page ran at 13.6 fps, need 14 fps)",
+            "measured": 6.3,
+            "threshold": 14
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2026-12-22/attempt-3/index.html",
+        "compo": "simulation",
+        "byte_size": 5439,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 2253.7512,
+          "t8": 3374.6307,
+          "t20": 2311.6464,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 2.2122,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 11.9308,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 2,
+          "limit": 3,
+          "passed": true
+        },
+        "frame_time_ms": {
+          "median": 16.7,
+          "p90": 33.3,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "170d0f9f9f9f8e5d",
+            "t8": "4f1f1f0f274b270b",
+            "t20": "0f791a8f874f564d"
+          },
+          "color_histogram": [
+            0,
+            0.000013,
+            0,
+            0,
+            0,
+            0.054214,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.00377,
+            0.264715,
+            0.000379,
+            0,
+            0,
+            0.000975,
+            0.000493,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000688,
+            0.000635,
+            0,
+            0,
+            0,
+            0.000063,
+            0.271863,
+            0.035003,
+            0,
+            0,
+            0,
+            0.09957,
+            0,
+            0,
+            0,
+            0,
+            0.00005,
+            0,
+            0,
+            0,
+            0.00179,
+            0.003188,
+            0.003734,
+            0.000003,
+            0,
+            0,
+            0.000595,
+            0.25826
+          ],
+          "min_hamming_distance": 11,
+          "min_histogram_distance": 0.658468,
+          "closest_date": "2026-12-03",
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 2.04,
+          "reduced_motion": 0,
+          "ratio": 0
+        },
+        "screenshots": {
+          "t2": "audit/2026-12-22/attempt-3/shot-02s.png",
+          "t8": "audit/2026-12-22/attempt-3/shot-08s.png",
+          "t20": "audit/2026-12-22/attempt-3/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 17,
+          "ambition": 15,
+          "craft": 14,
+          "distinctness": 15,
+          "polish": 6
+        },
+        "total": 67,
+        "evidence": {
+          "mechanism": "shot-02s: about 19 amber-tipped spikes form a hexagon island left of centre on a flat grey pool; by shot-20s the same grid fills the pool with taller spikes and unchanged spacing.",
+          "ambition": "shot-08s: about 30 dithered cone spikes cast shadows across a halftone-shaded pool on a sage ground; by shot-20s the lattice covers the whole pool with a shadow pass and a dither pass layered together.",
+          "craft": "shot-08s: the pool edge runs off the top-left frame edge and the dense dither moires; shot-20s has clean amber tips and grey shading, but a small caption strip sits along the bottom-left edge.",
+          "distinctness": "shot-02s: steel-grey dithered pool on a sage ground with amber tips, unlike the apricot, umber and vermilion grids of the last seven nights; by shot-20s the hexagon spike lattice is a subject none of them show.",
+          "polish": "shot-02s: a centred island with clear margin; shot-08s: the pool crops at the top-left edge; shot-20s: the lattice holds full height, so 2 s to 20 s is a clear development loop with a crop flaw."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2026-11-26",
+        "pairwise_justification": "Head-to-head, tonight's amber-tipped steel lattice at shot-20s beats the median's apricot sand grid: its spikes read as a field with depth, while the median's scars are flat umber on a cream square.",
+        "calibration_anchors_used": [
+          "anchor-03",
+          "anchor-05",
+          "anchor-06",
+          "anchor-10"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Replace the single flat Bayer dither on the pool at shot-08s with a thinner dither and add a soft contact shadow where each spike meets the pool, so the spike shading reads as depth rather than moire.",
+            "expected_gain": 4
+          },
+          {
+            "rank": 2,
+            "change": "Recentre the camera so the pool ellipse stays inside the 1280x720 frame at shot-08s and shot-20s; the top-left edge currently crops the lattice.",
+            "expected_gain": 3
+          },
+          {
+            "rank": 3,
+            "change": "Remove the bottom-left caption strip (ROSENSWEIG SPIKES, k 0.63/mm, spacing fixed) so the evenly spaced lattice carries the rule on its own.",
+            "expected_gain": 2
+          }
+        ]
+      },
+      "outcome": "below_threshold"
+    }
+  ],
+  "liner_note": "Gollwitzer, Rehberg and Richter report that a ferrofluid surface stays flat until a critical induction, then a hexagonal array of peaks appears. Peak spacing follows the capillary wavenumber, given as 0.63 per mm for their fluid, so the field mainly raises the peaks rather than tightening the cells. On screen, a flat pool sits under a rising normal field, and spikes push up in a hexagonal grid. Each spike keeps its distance from its six neighbours while its height and tip sharpness grow. Halftone dots in two inks give the spikes their shading. By twenty seconds the lattice is full and the spacing is unchanged.",
+  "screenshots": {
+    "t2": "shot-02s.png",
+    "t8": "shot-08s.png",
+    "t20": "shot-20s.png"
+  },
+  "piece_rel_path": "pieces/2026-12-22/index.html"
+}

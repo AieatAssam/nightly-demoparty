@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 15,
+    "craft": 13,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 64,
+  "evidence": {
+    "mechanism": "shot-02s: about 20 amber-tipped cones form a hexagonal island left of centre on a flat steel ellipse; by shot-08s roughly 40 spikes fill the frame at even spacing and by shot-20s the full lattice of about 120 spikes is visible.",
+    "ambition": "shot-08s: raymarched steel cones with cast shadows and a dithered halftone pass over a sage ground; by shot-20s one dither material and one rim carry the whole frame, so the layer count stays low.",
+    "craft": "shot-20s: a uniform dither pattern covers both the pool and the spikes so the surface reads as mesh, the rim is cropped at the top edge, and a small caption sits bottom-left.",
+    "distinctness": "shot-08s: steel grey and sage with amber tips on a dithered heightfield, unlike the apricot sand grid and reaction-diffusion dishes of the recent nights; by shot-20s the lattice is the only subject.",
+    "polish": "shot-02s: the pool sits roughly centred with a bottom margin; shot-08s and shot-20s clip the ellipse at the top and left edges, so the lattice is never framed whole."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Tonight's shot-20s shows about 120 steel cones with cast shadows and depth, while the median's apricot sand grid is a flat square with umber fronts; tonight reads as more three-dimensional head to head.",
+  "calibration_anchors_used": ["anchor-03", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Pull the camera back at shot-20s so the rim and the top row of spikes sit fully inside the 1280x720 frame with a clear bottom margin, instead of clipping the ellipse at the top and left edges.", "expected_gain": 3 },
+    { "rank": 2, "change": "Vary halftone density with spike height so the tall cones get darker, sparser shading than the flat pool; the uniform Bayer dither at shot-20s currently reads as mesh rather than lit steel.", "expected_gain": 3 },
+    { "rank": 3, "change": "Remove the bottom-left caption ('k_c 0.63/mm - spacing fixed') so the lattice itself carries the spacing message that the text states at shot-02s and shot-20s.", "expected_gain": 2 }
+  ]
+}

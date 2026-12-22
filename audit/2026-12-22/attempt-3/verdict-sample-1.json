@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 17,
+    "ambition": 16,
+    "craft": 14,
+    "distinctness": 16,
+    "polish": 7
+  },
+  "total": 70,
+  "evidence": {
+    "mechanism": "shot-02s: flat steel-grey ellipse pool with about 19 low amber-tipped spikes in a hex island left of centre; by shot-08s the spikes are tall cones at even spacing, and by shot-20s a full lattice of about 120 spikes fills the pool.",
+    "ambition": "shot-08s: dithered halftone shading and cast shadows across raised cones give relief on the steel pool; shot-20s the full grid adds depth, but the piece rests on one heightfield plus a dither pass.",
+    "craft": "shot-08s: amber cone tips are clean and the dither shading reads as relief, but the dot texture moires across the steel surface and the spike bases blur into it by shot-20s.",
+    "distinctness": "shot-08s: steel-grey and sage ground with amber spike tips in dither; none of the last 7 nights shows a spike lattice, ring, cell mosaic or sand grid, so the subject and palette are new to the archive.",
+    "polish": "shot-02s: pool is composed left of centre with clear margin; by shot-08s the push-in crops the pool rim, and by shot-20s the lattice sits low in the frame with little bottom margin."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "shot-08s shows a lit amber-tipped spike lattice with dither relief, while the median strip is apricot sand cells with umber scars and flat vermilion fronts; tonight reads more clearly as a developing scene.",
+  "calibration_anchors_used": ["anchor-03", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "At shot-20s, cut the dither density on the flat steel pool so the moire stops shimmering; keep the halftone dots only on the spike flanks and amber tips.", "expected_gain": 3 },
+    { "rank": 2, "change": "Add a specular steel highlight on each spike cone at shot-08s and shot-20s, a second rendering idea beyond the dither shading, so the lattice reads as material.", "expected_gain": 2 },
+    { "rank": 3, "change": "Keep the pool rim inside the frame at the 8 s push-in, hold a 12 percent clear band at the bottom at 20 s, and remove the small bottom-left caption line.", "expected_gain": 2 }
+  ]
+}

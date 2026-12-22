@@ -1,0 +1,30 @@
+{
+  "title": "Rosensweig spikes at fixed capillary spacing",
+  "concept": "A ferrofluid pool under a rising normal field grows a hexagonal lattice of Rosensweig spikes whose spacing stays fixed while the peaks rise taller.",
+  "mechanism_embodied": {
+    "mechanism_name": "capillary-spacing hexagon lattice",
+    "how_visualised": "A raymarched heightfield of about 120 spikes on a hexagonal grid. Each spike keeps its grid position; as the field ramps, only each spike's height and tip sharpness grow, so the centre-to-centre distance never changes. A hexagon island appears on the flat pool first, and the whole field fills in later."
+  },
+  "discarded_obvious_idea": "Obvious: spikes that grow denser and taller with the field until the whole surface turns hexagonal at once, rendered as a glossy single shader blob. Rejected: the sources give a fixed spacing and patch-wise growth, and a glossy blob is on the slop list.",
+  "compo": "simulation",
+  "constraint_honoured": null,
+  "techniques": [
+    "Raymarched heightfield of a hexagonal spike grid",
+    "Hexagon island grown on a flat pool surface",
+    "Capillary-spacing spikes that grow in height only",
+    "Ordered Bayer dither and halftone dots as the final pass"
+  ],
+  "novel_technique": "Ordered Bayer dither and halftone dots as the final pass",
+  "technique_family": "raymarching",
+  "palette": ["#a9b5a2", "#6e7f8c", "#d98a3d", "#c9d2dc"],
+  "motion_sound_plan": "Mood applied: high tempo with a dense spike field and a scene change about every 5 s; warm-consonant palette with an amber accent and mirrored hexagon symmetry; measured framing with one push-in then one pull-back; experimental raymarching technique. Shrink scope: 4 techniques, one spike-lattice idea. No sound (requires_audio false). Constraint null.",
+  "storyboard": [
+    { "beat": 1, "t_start_s": 0, "t_end_s": 5, "description": "Flat steel-grey pool on a sage ground. A hexagon island of about 19 low spikes sits left of centre; the rest of the pool is flat. Camera frames the pool with a clear bottom margin." },
+    { "beat": 2, "t_start_s": 5, "t_end_s": 10, "description": "The island edge gains a row of spikes as the field ramps; spikes lengthen into steel cones with amber tips at the same spacing. Camera pushes in so the island fills about half the frame by 8 s." },
+    { "beat": 3, "t_start_s": 10, "t_end_s": 15, "description": "The island merges into a full hexagonal lattice of about 120 spikes covering the pool, tallest at the centre. Camera pulls back to show the whole field with margin, and spikes cast relief shading." },
+    { "beat": 4, "t_start_s": 15, "t_end_s": 20, "description": "Field holds and the lattice settles at full height; spike tips stay in place while the camera drifts slightly so the grid sits centred with the bottom 12 percent clear." }
+  ],
+  "memorable_moment": "A hexagonal field of steel spikes in amber-tipped halftone dots, every spike the same distance from its neighbours as it grows taller.",
+  "self_declared_risk": "Raymarching a heightfield at 1280x720 on SwiftShader may exceed the frame budget; the halftone pass may read as noise rather than shading; the hexagon island may not read as distinct from the flat pool.",
+  "liner_note": "Gollwitzer, Rehberg and Richter report that a ferrofluid surface stays flat until a critical induction, then a hexagonal array of peaks appears. Peak spacing follows the capillary wavenumber, given as 0.63 per mm for their fluid, so the field mainly raises the peaks rather than tightening the cells. On screen, a flat pool sits under a rising normal field, and spikes push up in a hexagonal grid. Each spike keeps its distance from its six neighbours while its height and tip sharpness grow. Halftone dots in two inks give the spikes their shading. By twenty seconds the lattice is full and the spacing is unchanged."
+}

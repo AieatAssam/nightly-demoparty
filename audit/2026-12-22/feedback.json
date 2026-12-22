@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-22",
+  "status": "b-side",
+  "score": "67",
+  "compo": "simulation",
+  "domain": "ferrofluid-rosensweig-spikes",
+  "technique_family": "raymarching"
+}

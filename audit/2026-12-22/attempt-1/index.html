@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Rosensweig spikes at fixed capillary spacing</title>
+<style>*{margin:0}body{background:#a9b5a2;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const F=`#version 300 es
+precision highp float;
+precision highp int;
+uniform vec4 U;
+out vec4 o;
+const vec3 SAGE=vec3(.663,.71,.635),STEEL=vec3(.431,.498,.549),AMBER=vec3(.851,.541,.239),LIGHT=vec3(.788,.824,.863);
+vec2 hexC(vec2 p){
+vec2 r=vec2(1.,1.7320508);
+vec2 h=r*.5;
+vec2 a=mod(p,r)-h;
+vec2 b=mod(p-h,r)-h;
+return dot(a,a)<dot(b,b)?p-a:p-b;
+}
+float hgt(vec2 p,float Fi,float isl){
+vec2 c=hexC(p);
+if(length(c)>6.4)return 0.;
+float act=1.-smoothstep(isl-.7,isl,length(c-vec2(-3.,0.)));
+float fade=1.-smoothstep(5.6,6.4,length(c));
+float env=.75+.25*exp(-dot(c,c)*.04);
+float Hm=mix(.1,.55,Fi)*env*act*fade;
+float q=max(0.,1.-length(p-c)/.46);
+return Hm*pow(q,mix(1.4,4.5,Fi));
+}
+float b2(vec2 a){a=floor(a);return fract(a.x*.5+a.y*a.y*.75);}
+float b4(vec2 a){return b2(.5*a)*.25+b2(a);}
+float ht2(vec2 fc,float v){
+vec2 f=fract(mat2(.7071,-.7071,.7071,.7071)*fc/5.)-.5;
+float r=sqrt(clamp(v,0.,1.))*.62;
+return 1.-smoothstep(r-.05,r+.05,length(f));
+}
+void main(){
+vec2 fc=gl_FragCoord.xy;
+vec2 res=U.yz;
+float t=U.x;
+float Fi=.15+.85*smoothstep(4.,15.,t);
+float isl=mix(2.2,12.,smoothstep(5.,14.,t));
+float dd=mix(9.5,7.4,smoothstep(4.,9.,t));
+dd=mix(dd,12.5,smoothstep(9.,14.,t));
+dd=mix(dd,11.5,smoothstep(14.,19.,t));
+float tx=-2.2*smoothstep(4.,9.,t)+2.2*smoothstep(9.,14.,t)-.3*smoothstep(14.,19.,t);
+vec3 tg=vec3(tx,0.,1.);
+vec3 eye=tg+vec3(0.,dd*.7,dd*.72);
+vec3 fw=normalize(tg-eye);
+vec3 rt=normalize(cross(fw,vec3(0.,1.,0.)));
+vec3 up=cross(rt,fw);
+vec2 uv=(fc*2.-res)/res.y;
+vec3 rd=normalize(fw*1.7+uv.x*rt+uv.y*up);
+vec3 col=SAGE;
+if(rd.y<-1e-3){
+float tEnd=-eye.y/rd.y;
+float tt=max((.6-eye.y)/rd.y,0.);
+float ta=tt;
+for(int i=0;i<72;i++){
+vec3 p=eye+rd*tt;
+float h=hgt(p.xz,Fi,isl);
+if(p.y<h)break;
+ta=tt;
+tt+=max(.025,(p.y-h)*.45);
+if(tt>tEnd)break;
+}
+tt=min(tt,tEnd);
+for(int k=0;k<5;k++){
+float tm=.5*(ta+tt);
+vec3 p=eye+rd*tm;
+if(p.y<hgt(p.xz,Fi,isl))tt=tm;else ta=tm;
+}
+vec3 p=eye+rd*tt;
+float e=.015;
+float dx=hgt(p.xz+vec2(e,0.),Fi,isl)-hgt(p.xz-vec2(e,0.),Fi,isl);
+float dz=hgt(p.xz+vec2(0.,e),Fi,isl)-hgt(p.xz-vec2(0.,e),Fi,isl);
+vec3 n=normalize(vec3(-dx,2.*e,-dz));
+vec3 L=normalize(vec3(-.5,1.,.35));
+float ao=mix(.55,1.,smoothstep(0.,.3,p.y));
+float dif=max(dot(n,L),0.)*ao;
+float rim=pow(1.-max(dot(n,normalize(eye-p)),0.),3.);
+float sh=clamp(dif*.45+rim*.3,0.,.85);
+float inP=1.-smoothstep(5.9,6.3,length(p.xz));
+float amb=smoothstep(.2,.3,p.y)*inP;
+vec3 shade=mix(STEEL,LIGHT,sh);
+float Lm=dot(shade,vec3(.299,.587,.114));
+vec3 ink=mix(LIGHT,STEEL,ht2(fc,1.-Lm));
+ink=mix(ink,AMBER,ht2(fc+3.5,amb));
+vec3 ground=mix(SAGE,LIGHT,step(b4(fc),.3)*.6);
+col=mix(ground,mix(shade,ink,.75),inP);
+}
+o=vec4(col,1.);
+}`;
+const c=document.getElementById('c'),g=c.getContext('webgl2'),R=matchMedia('(prefers-reduced-motion: reduce)'),P=g.createProgram();
+[[35633,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[35632,F]].forEach(([k,s])=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(P,h)});
+g.linkProgram(P);g.useProgram(P);const L=g.getUniformLocation(P,'U');let T=0,M=-1;
+const f=m=>{requestAnimationFrame(f);const w=c.clientWidth>>1,h=c.clientHeight>>1;if(c.width!=w||c.height!=h){c.width=w;c.height=h}T+=M<0?0:Math.min((m-M)/1e3,.5)*(R.matches?.1:1);M=m;g.viewport(0,0,w,h);g.uniform4f(L,T,w,h,R.matches?1:0);g.drawArrays(4,0,3)};
+requestAnimationFrame(f);
+</script>
+</body>
+</html>

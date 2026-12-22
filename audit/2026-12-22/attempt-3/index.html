@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rosensweig spikes at fixed capillary spacing</title>
+<style>*{margin:0}body{background:#a9b5a2;overflow:hidden}canvas{width:100vw;height:100vh;display:block;image-rendering:pixelated}
+#t{position:fixed;left:24px;bottom:18px;font:12px ui-monospace,Menlo,monospace;color:#3d4a52;letter-spacing:.08em}</style></head>
+<body><canvas id="c"></canvas><div id="t">ROSENSWEIG SPIKES &middot; k<sub>c</sub> 0.63/mm &middot; spacing fixed</div>
+<script type="module">
+const GL_HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform float u_time,u_reduced;uniform vec2 u_res,u_mouse;uniform vec4 u_audio;out vec4 o;
+`,GL_VS=`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`;function glProgram(e,n,u=GL_VS){const i=e.createProgram();for(const[a,o]of[[e.VERTEX_SHADER,u],[e.FRAGMENT_SHADER,n]]){const t=e.createShader(a);if(e.shaderSource(t,o),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS))throw Error("GLSL compile failed: "+e.getShaderInfoLog(t));e.attachShader(i,t)}if(e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS))throw Error("GLSL link failed: "+e.getProgramInfoLog(i));return i}function glSetter(e,n){const u={[e.FLOAT]:"uniform1fv",[e.FLOAT_VEC2]:"uniform2fv",[e.FLOAT_VEC3]:"uniform3fv",[e.FLOAT_VEC4]:"uniform4fv",[e.INT]:"uniform1iv",[e.SAMPLER_2D]:"uniform1iv"},i={};for(let a=e.getProgramParameter(n,e.ACTIVE_UNIFORMS);a--;){const o=e.getActiveUniform(n,a);i[o.name.replace("[0]","")]=[e.getUniformLocation(n,o.name),u[o.type]]}return(a,o)=>{const t=i[a];t&&t[1]&&e[t[1]](t[0],typeof o=="number"?[o]:o)}}const glDraw=(e,n=null,u=e.drawingBufferWidth,i=e.drawingBufferHeight)=>{e.bindFramebuffer(e.FRAMEBUFFER,n),e.viewport(0,0,u,i),e.drawArrays(e.TRIANGLES,0,3)};function glStart(e,n,{scale:u=1,dprMax:i=1,reduce:a=.2,frame:o}={}){const t=e.getContext("webgl2",{antialias:!1});if(!t)throw Error("WebGL2 unavailable");const m=glProgram(t,n.startsWith("#version")?n:GL_HEAD+n),s=matchMedia("(prefers-reduced-motion: reduce)"),r={kind:"webgl2",gl:t,prog:m,set:glSetter(t,m),time:0,reduced:!1,mouse:[.5,.5],audio:[0,0,0,0],raf:0};e.addEventListener("pointermove",c=>{const f=e.getBoundingClientRect();r.mouse=[(c.clientX-f.left)/f.width,1-(c.clientY-f.top)/f.height]});let E=-1;const _=c=>{r.raf=requestAnimationFrame(_);const f=Math.min(devicePixelRatio,i)*u,d=Math.max(1,e.clientWidth*f|0),T=Math.max(1,e.clientHeight*f|0);(e.width!==d||e.height!==T)&&(e.width=d,e.height=T),r.reduced=s.matches,r.time+=E<0?0:Math.min((c-E)/1e3,.5)*(r.reduced?a:1),E=c,o&&o(r),t.useProgram(m),r.set("u_time",r.time),r.set("u_reduced",r.reduced?1:0),r.set("u_res",[d,T]),r.set("u_mouse",r.mouse),r.set("u_audio",r.audio),glDraw(t)};return r.raf=requestAnimationFrame(_),r.stop=()=>cancelAnimationFrame(r.raf),r}
+
+const FS=`
+const vec3 SAGE=vec3(.663,.710,.635),STEEL=vec3(.431,.498,.549),AMB=vec3(.851,.541,.239),PAPER=vec3(.788,.824,.863);
+const vec2 C0=vec2(-2.,.577);
+float T,R,H,SH;
+float bayer(vec2 f){ivec2 p=ivec2(mod(f,4.));int i=(p.x&1)*2+(p.y&1)*1;int j=((p.x>>1)&1)*2+((p.y>>1)&1);
+ float a=float((i==0?0:i==1?2:i==2?3:1)),b=float((j==0?0:j==1?2:j==2?3:1));return (a*4.+b+.5)/16.;}
+vec2 cellOf(vec2 p){vec2 s=vec2(1.,1.732);vec2 a=mod(p,s)-s*.5,b=mod(p-s*.5,s)-s*.5;return p-(dot(a,a)<dot(b,b)?a:b);}
+float amp(vec2 c){if(length(c)>6.)return 0.;float d=length(c-C0);
+ float g=smoothstep(R+.35,R-.35,d);return g*H*(1.-.035*length(c));}
+float hf(vec2 p,out float a){vec2 c=cellOf(p);a=amp(c);float d=length(p-c)/.5;
+ return a*pow(max(0.,1.-d),SH);}
+void main(){
+ T=u_time;float r1=smoothstep(4.5,9.,T),r2=smoothstep(10.,14.5,T);
+ R=2.05+1.05*r1+6.*r2;H=.35+.6*smoothstep(4.,9.,T)+.75*r2;SH=1.2+1.8*smoothstep(3.,14.,T);
+ vec2 uv=(gl_FragCoord.xy-.5*u_res)/u_res.y;
+ float k=smoothstep(4.,8.,T)*(1.-smoothstep(10.5,14.5,T));
+ float ang=-.25+.03*max(0.,T-14.)*(1.-u_reduced*.5)+.25*smoothstep(10.,15.,T);
+ vec3 ta=mix(vec3(-.3,0,.6),vec3(C0.x,.3,C0.y),k);
+ float D=mix(15.5,8.,k);
+ vec3 ro=ta+D*vec3(sin(ang)*.82,.62,cos(ang)*.82);
+ vec3 f=normalize(ta-ro),s=normalize(cross(f,vec3(0,1,0))),u=cross(s,f);
+ vec3 rd=normalize(f*1.7+s*uv.x+u*(uv.y-.04));
+ float top=2.2,t=(ro.y-top)/max(-rd.y,1e-3),a=0.;vec3 p;float hit=0.;
+ for(int i=0;i<40;i++){p=ro+rd*t;float h=hf(p.xz,a);float dy=p.y-h;if(dy<.004){hit=1.;break;}if(p.y<0.)break;t+=max(.012,dy*.45);}
+ float ep=.02,a2;float h0=hf(p.xz,a);
+ vec3 n=normalize(vec3(h0-hf(p.xz+vec2(ep,0),a2),ep,h0-hf(p.xz+vec2(0,ep),a2)));
+ if(p.y<0.){p=ro+rd*(ro.y/max(-rd.y,1e-3));n=vec3(0,1,0);h0=0.;a=0.;}
+ vec3 L=normalize(vec3(-.5,.8,.35));
+ float lam=clamp(dot(n,L),0.,1.);
+ float sp=pow(clamp(dot(reflect(rd,n),L),0.,1.),18.);
+ float rp=length(p.xz);float inPool=smoothstep(6.55,6.45,rp);
+ float tone=.25+.7*lam+.5*sp;
+ tone*= .78+.22*smoothstep(0.,.25,h0);
+ float tip=a>0.?smoothstep(.62,.9,h0/max(a,1e-3))*smoothstep(.15,.45,a):0.;
+ float th=bayer(gl_FragCoord.xy);
+ vec3 ink=STEEL*.62;vec3 pool=mix(PAPER,ink,step(th,1.-tone));
+ pool=mix(pool,mix(AMB,AMB*.6,step(th,.9-tone)),tip);
+ float gt=.82+.18*smoothstep(9.,4.,rp)-.25*smoothstep(6.5,7.2,rp)*smoothstep(7.8,6.5,rp);
+ vec3 gr=mix(SAGE,SAGE*.72,step(th,1.-gt));
+ vec3 col=mix(gr,pool,inPool);
+ col=mix(col,STEEL*.55,smoothstep(.09,0.,abs(rp-6.5))*.8);
+ col*=1.-.18*dot(uv,uv);
+ o=vec4(col,1);}`;
+glStart(document.getElementById('c'),FS,{scale:.34,reduce:.12});
+</script></body></html>

@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 17,
+    "ambition": 15,
+    "craft": 14,
+    "distinctness": 15,
+    "polish": 6
+  },
+  "total": 67,
+  "evidence": {
+    "mechanism": "shot-02s: about 19 amber-tipped spikes form a hexagon island left of centre on a flat grey pool; by shot-20s the same grid fills the pool with taller spikes and unchanged spacing.",
+    "ambition": "shot-08s: about 30 dithered cone spikes cast shadows across a halftone-shaded pool on a sage ground; by shot-20s the lattice covers the whole pool with a shadow pass and a dither pass layered together.",
+    "craft": "shot-08s: the pool edge runs off the top-left frame edge and the dense dither moires; shot-20s has clean amber tips and grey shading, but a small caption strip sits along the bottom-left edge.",
+    "distinctness": "shot-02s: steel-grey dithered pool on a sage ground with amber tips, unlike the apricot, umber and vermilion grids of the last seven nights; by shot-20s the hexagon spike lattice is a subject none of them show.",
+    "polish": "shot-02s: a centred island with clear margin; shot-08s: the pool crops at the top-left edge; shot-20s: the lattice holds full height, so 2 s to 20 s is a clear development loop with a crop flaw."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-11-26",
+  "pairwise_justification": "Head-to-head, tonight's amber-tipped steel lattice at shot-20s beats the median's apricot sand grid: its spikes read as a field with depth, while the median's scars are flat umber on a cream square.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-05",
+    "anchor-06",
+    "anchor-10"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Replace the single flat Bayer dither on the pool at shot-08s with a thinner dither and add a soft contact shadow where each spike meets the pool, so the spike shading reads as depth rather than moire.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Recentre the camera so the pool ellipse stays inside the 1280x720 frame at shot-08s and shot-20s; the top-left edge currently crops the lattice.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Remove the bottom-left caption strip (ROSENSWEIG SPIKES, k 0.63/mm, spacing fixed) so the evenly spaced lattice carries the rule on its own.",
+      "expected_gain": 2
+    }
+  ]
+}

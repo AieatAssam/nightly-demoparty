@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rosensweig spikes at fixed capillary spacing</title>
+<style>*{margin:0}html,body{height:100%;background:#a9b5a2;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+const GL_HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform float u_time,u_reduced;uniform vec2 u_res,u_mouse;uniform vec4 u_audio;out vec4 o;
+`,GL_VS=`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`;function glProgram(e,n,u=GL_VS){const i=e.createProgram();for(const[a,o]of[[e.VERTEX_SHADER,u],[e.FRAGMENT_SHADER,n]]){const t=e.createShader(a);if(e.shaderSource(t,o),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS))throw Error("GLSL compile failed: "+e.getShaderInfoLog(t));e.attachShader(i,t)}if(e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS))throw Error("GLSL link failed: "+e.getProgramInfoLog(i));return i}function glSetter(e,n){const u={[e.FLOAT]:"uniform1fv",[e.FLOAT_VEC2]:"uniform2fv",[e.FLOAT_VEC3]:"uniform3fv",[e.FLOAT_VEC4]:"uniform4fv",[e.INT]:"uniform1iv",[e.SAMPLER_2D]:"uniform1iv"},i={};for(let a=e.getProgramParameter(n,e.ACTIVE_UNIFORMS);a--;){const o=e.getActiveUniform(n,a);i[o.name.replace("[0]","")]=[e.getUniformLocation(n,o.name),u[o.type]]}return(a,o)=>{const t=i[a];t&&t[1]&&e[t[1]](t[0],typeof o=="number"?[o]:o)}}const glDraw=(e,n=null,u=e.drawingBufferWidth,i=e.drawingBufferHeight)=>{e.bindFramebuffer(e.FRAMEBUFFER,n),e.viewport(0,0,u,i),e.drawArrays(e.TRIANGLES,0,3)};function glStart(e,n,{scale:u=1,dprMax:i=1,reduce:a=.2,frame:o}={}){const t=e.getContext("webgl2",{antialias:!1});if(!t)throw Error("WebGL2 unavailable");const m=glProgram(t,n.startsWith("#version")?n:GL_HEAD+n),s=matchMedia("(prefers-reduced-motion: reduce)"),r={kind:"webgl2",gl:t,prog:m,set:glSetter(t,m),time:0,reduced:!1,mouse:[.5,.5],audio:[0,0,0,0],raf:0};e.addEventListener("pointermove",c=>{const f=e.getBoundingClientRect();r.mouse=[(c.clientX-f.left)/f.width,1-(c.clientY-f.top)/f.height]});let E=-1;const _=c=>{r.raf=requestAnimationFrame(_);const f=Math.min(devicePixelRatio,i)*u,d=Math.max(1,e.clientWidth*f|0),T=Math.max(1,e.clientHeight*f|0);(e.width!==d||e.height!==T)&&(e.width=d,e.height=T),r.reduced=s.matches,r.time+=E<0?0:Math.min((c-E)/1e3,.5)*(r.reduced?a:1),E=c,o&&o(r),t.useProgram(m),r.set("u_time",r.time),r.set("u_reduced",r.reduced?1:0),r.set("u_res",[d,T]),r.set("u_mouse",r.mouse),r.set("u_audio",r.audio),glDraw(t)};return r.raf=requestAnimationFrame(_),r.stop=()=>cancelAnimationFrame(r.raf),r}function createPingPong(e,n,u){const i=!!e.getExtension("EXT_color_buffer_float"),a=()=>{const t=e.createTexture(),m=e.createFramebuffer();e.bindTexture(e.TEXTURE_2D,t),e.texImage2D(e.TEXTURE_2D,0,i?e.RGBA16F:e.RGBA8,n,u,0,e.RGBA,i?e.HALF_FLOAT:e.UNSIGNED_BYTE,null);for(const[s,r]of[[e.TEXTURE_MIN_FILTER,e.LINEAR],[e.TEXTURE_MAG_FILTER,e.LINEAR],[e.TEXTURE_WRAP_S,e.REPEAT],[e.TEXTURE_WRAP_T,e.REPEAT]])e.texParameteri(e.TEXTURE_2D,s,r);return e.bindFramebuffer(e.FRAMEBUFFER,m),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,t,0),{tex:t,fb:m}},o={w:n,h:u,float:i,a:a(),b:a(),swap:()=>{[o.a,o.b]=[o.b,o.a]}};return e.bindFramebuffer(e.FRAMEBUFFER,null),o}
+const clamp01=t=>t<0?0:t>1?1:t,lerp=(t,n,c)=>t+(n-t)*c,smooth=t=>(t=clamp01(t),t*t*(3-2*t)),quintic=t=>(t=clamp01(t),t*t*t*(t*(t*6-15)+10)),cubicInOut=t=>(t=clamp01(t),t<.5?4*t*t*t:1-(-2*t+2)**3/2),expoOut=t=>(t=clamp01(t),t===1?1:1-2**(-10*t)),backOut=(t,n=1.70158)=>(t=clamp01(t)-1,1+t*t*((n+1)*t+n)),elasticOut=t=>(t=clamp01(t),t===0||t===1?t:2**(-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1),beat=(t,n,c,e=smooth)=>n===c?t>=c?1:0:e((t-n)/(c-n)),CUTS=[0,5,10,15,20],act=(t,n=CUTS)=>{let c=0;for(;c<n.length-2&&t>=n[c+1];)c++;return{i:c,p:clamp01((t-n[c])/(n[c+1]-n[c]))}},acts=(t,n=CUTS,c=1)=>{const e=o=>o===0?1:o===n.length-1?0:smooth((t-n[o])/c+.5);return n.slice(0,-1).map((o,s)=>e(s)-e(s+1))},storyClock=({reduce:t=.2,cuts:n=CUTS}={})=>{const c=matchMedia("(prefers-reduced-motion: reduce)");let e=0,o=-1;return s=>{const r=c.matches;return e+=o<0?0:Math.min((s-o)/1e3,.5)*(r?t:1),o=s,{t:e,reduced:r,...act(e,n)}}};export{clamp01,lerp,smooth,quintic,cubicInOut,expoOut,backOut,elasticOut,beat,CUTS,act,acts,storyClock};
+
+// Scene: hexagonal Rosensweig spike lattice. Spacing is fixed at 1 cell unit;
+// only the spike height (uH), tip sharpness (uE) and the island mask (uR) change.
+const F=`#version 300 es
+precision highp float;precision highp int;
+uniform vec2 u_res;uniform float uR,uH,uE,uF,uD,uTx;out vec4 o;
+float hx(vec2 p,out vec2 c){
+float j=p.y/.8660254,i=p.x-.5*j;vec2 b=floor(vec2(i,j));float bd=1e9;
+for(int k=0;k<4;k++){vec2 q=b+vec2(float(k&1),float(k>>1));vec2 cc=vec2(q.x+.5*q.y,.8660254*q.y);float d=length(p-cc);if(d<bd){bd=d;c=cc;}}
+return bd;}
+float H(vec2 p){
+vec2 c;float d=hx(p,c);float r=length(c-vec2(-2.2,0.));
+float m=1.-smoothstep(uR-.5,uR+.5,r);
+float pool=1.-smoothstep(8.8,9.2,length(p));
+float q=max(1.-d/.5,1e-4);
+float cf=1.+.35*uF*(1.-clamp(r/9.,0.,1.));
+return uH*cf*m*pool*pow(q,uE);}
+float bay(vec2 p){
+int x=int(mod(p.x,4.)),y=int(mod(p.y,4.));
+float m[16]=float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
+return(m[x+4*y]+.5)/16.;}
+void main(){
+vec2 fc=gl_FragCoord.xy;vec2 uv=(fc*2.-u_res)/u_res.y;uv.y+=.3;
+vec3 tg=vec3(uTx,0.,0.);vec3 ro=tg+vec3(0.,uD*.72,-uD*.69);
+vec3 fw=normalize(tg-ro);vec3 rt=normalize(cross(fw,vec3(0.,1.,0.)));vec3 up=cross(rt,fw);
+vec3 rd=normalize(fw*1.5+rt*uv.x+up*uv.y);
+vec3 sage=vec3(.663,.710,.635),steel=vec3(.431,.498,.549),light=vec3(.788,.824,.863),amber=vec3(.851,.541,.239);
+vec3 col=sage;
+if(rd.y<-1e-3){
+float t=(1.6-ro.y)/rd.y;bool hit=false;vec3 p=ro;
+for(int i=0;i<40;i++){
+p=ro+rd*t;float dh=p.y-H(p.xz);
+if(dh<.003){hit=true;break;}
+t+=max(dh*.6,.005);if(t>80.)break;}
+if(hit){
+vec2 q=p.xz;float e=.02;float hh=H(q);
+vec3 n=normalize(vec3(H(q-vec2(e,0.))-H(q+vec2(e,0.)),2.*e,H(q-vec2(0.,e))-H(q+vec2(0.,e))));
+vec3 L=normalize(vec3(-.5,.9,-.35));float s=dot(n,L);
+float inP=1.-smoothstep(8.8,9.2,length(q));
+float dif=clamp((s-.7)*2.5,0.,1.);
+vec3 surf=mix(steel*.7,light,dif);
+float tip=smoothstep(.3,.5,hh);
+float Lm=dot(surf,vec3(.3,.59,.11));
+vec2 cu=fract(fc/4.)-.5;
+float rad=sqrt(clamp(1.-Lm,0.,1.))*.6+(bay(fc)-.5)*.1;
+float dm=(1.-smoothstep(rad-.04,rad+.04,length(cu)))*inP;
+vec3 ink=mix(steel*.5,amber,tip);
+col=mix(sage,mix(light,ink,dm),inP);
+}}
+o=vec4(col,1.);}`;
+
+const cv=document.getElementById('c');
+glStart(cv,F,{scale:.5,reduce:.1,frame(s){
+const T=s.time;
+s.set('uR',lerp(lerp(2.3,3.4,beat(T,4.5,9.5)),9.6,beat(T,9,14)));
+s.set('uH',lerp(lerp(.16,.55,beat(T,4,10)),1.05,beat(T,10,15)));
+s.set('uE',1+1.2*beat(T,5,15));
+s.set('uF',beat(T,9,14));
+s.set('uD',lerp(lerp(11,8.2,beat(T,4,9)),13,beat(T,9.5,14)));
+s.set('uTx',-.8+.35*Math.sin(T*.25));
+}});
+</script>
+</body>
+</html>

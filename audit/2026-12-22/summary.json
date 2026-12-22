@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-22",
+  "dry_run": false,
+  "compo": "simulation",
+  "domain": "ferrofluid-rosensweig-spikes",
+  "status": "b-side",
+  "reason": "B-side: best attempt 3 scored 67, below the publish threshold 72.",
+  "best_attempt": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 2,
+      "model": "haiku",
+      "effort": null,
+      "gates_passed": false,
+      "gate_failures": [
+        "strobe"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 67
+    }
+  ],
+  "llm_calls": 9,
+  "cost_usd": 0.7097,
+  "tokens": 1486469,
+  "duration_s": 570
+}
