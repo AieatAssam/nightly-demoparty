@@ -1,0 +1,516 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-23/attempt-1/index.html",
+      "compo": "audiovisual",
+      "byte_size": 9355,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 167.5668,
+        "t8": 186.0918,
+        "t20": 192.2153,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.6625,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 2.7888,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 35.05,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.069624,
+        "peak": 0.514947,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f0f274747660e0f",
+          "t8": "0f0f67575766060f",
+          "t20": "0f0f67575766060f"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000069,
+          0,
+          0,
+          0,
+          0.001147,
+          0.003556,
+          0,
+          0,
+          0,
+          0.000483,
+          0.000053,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.052255,
+          0,
+          0,
+          0,
+          0.51643,
+          0.353691,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.072315,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_hamming_distance": 8,
+        "min_histogram_distance": 0.63424,
+        "closest_date": "2026-12-03",
+        "passed": false
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 2.7118,
+        "reduced_motion": 0.8817,
+        "ratio": 0.3251
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-23/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-23/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-23/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "novelty_phash",
+          "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 8",
+          "measured": 8,
+          "threshold": 10
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-23/attempt-2/index.html",
+      "compo": "audiovisual",
+      "byte_size": 9357,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 570.153,
+        "t8": 625.0816,
+        "t20": 512.9815,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 1.1758,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 5.3356,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.08623,
+        "peak": 0.436443,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "1f0f277777260e1f",
+          "t8": "1f0f27777726261f",
+          "t20": "1f1f27373726371f"
+        },
+        "color_histogram": [
+          0.008927,
+          0,
+          0,
+          0,
+          0.005,
+          0.028476,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000016,
+          0.062872,
+          0.008921,
+          0,
+          0,
+          0.000593,
+          0.200509,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.013196,
+          0,
+          0,
+          0,
+          0.001826,
+          0.663978,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000006,
+          0.005616,
+          0,
+          0,
+          0.000065,
+          0,
+          0
+        ],
+        "min_hamming_distance": 13,
+        "min_histogram_distance": 0.252366,
+        "closest_date": "2026-12-03",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 3.6554,
+        "reduced_motion": 0.4973,
+        "ratio": 0.136
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-23/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-23/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-23/attempt-2/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 15,
+        "ambition": 13,
+        "craft": 16,
+        "distinctness": 13,
+        "polish": 7
+      },
+      "total": 64,
+      "evidence": {
+        "mechanism": "shot-08s: a bright pin bead sits at the end of a dark radial slot on the left disc, with the verdigris pointer running from the right axle to it; by shot-20s the pin has moved along the slot and the pointer has swung to a new angle.",
+        "ambition": "shot-08s: shaded dark-teal sphere with a soft highlight, a thin green uniform ghost ring, a brass lead-lag trace and a tick-ringed tooth wheel at lower right; by shot-20s the brass trace has built into several nested loops.",
+        "craft": "shot-02s: tan-to-slate radial gradient ground with a soft-shaded sphere; the pin and pointer are small and thin for a 1280x720 frame, and the tooth ring at lower right is tiny, so the mechanism detail reads weakly.",
+        "distinctness": "shot-08s: none of the last seven nights uses gears, a pointer or a fixed-ratio train; the nearest is the Stedman ring, which uses thin orange chain lines on plum, while tonight's brass loops on a tan ground differ in palette and form.",
+        "polish": "shot-20s: the brass trace grows from a single arc at shot-02s into layered loops, so the piece develops; the pin and pointer sit left of centre with the tooth wheel balancing the right, though the large sphere fills much of the frame."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-03",
+      "pairwise_justification": "shot-08s versus median: tonight shows a shaded dark sphere with a pin, pointer and layered brass loops; the median is thin orange chain rings on flat plum with a numeric counter. Tonight reads more as a running mechanism.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-04",
+        "anchor-07",
+        "anchor-11"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Cut a clearly dark radial groove into the left disc from the axle to its rim, and make the pin bead larger and brighter so the pin visibly slides in and out of the slot at shot-08s and shot-20s.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Render the left and right discs as flat-faced gears with a visible tooth rim and a shaded face ring, instead of one large sphere, so the pair reads as two offset gears rather than a sphere on a gradient.",
+          "expected_gain": 3
+        },
+        {
+          "rank": 3,
+          "change": "Enlarge the 223-tooth wheel and thicken the brass lead-lag trace so the lead and lag gap is legible at thumbnail size at shot-20s, rather than a thin line and a tiny tick ring.",
+          "expected_gain": 2
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-23/attempt-3/index.html",
+      "compo": "audiovisual",
+      "byte_size": 10367,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 1867.7381,
+        "t8": 2182.5011,
+        "t20": 2089.8904,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 4.4833,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 11.1086,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": true,
+        "autoplayed": false,
+        "rms": 0.082402,
+        "peak": 0.503955,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "1f6773535277672e",
+          "t8": "0f63d3d3d2d36776",
+          "t20": "1f6753d3d2d3676a"
+        },
+        "color_histogram": [
+          0.017026,
+          0.000502,
+          0,
+          0,
+          0.012116,
+          0.068973,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.010335,
+          0,
+          0,
+          0,
+          0.011965,
+          0.115169,
+          0.001281,
+          0,
+          0,
+          0.017253,
+          0.000181,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000334,
+          0,
+          0,
+          0,
+          0.000498,
+          0.026826,
+          0,
+          0,
+          0.000086,
+          0.082589,
+          0.04041,
+          0,
+          0,
+          0,
+          0.000006,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.007509,
+          0.44109,
+          0,
+          0,
+          0.00045,
+          0.145176,
+          0.000223
+        ],
+        "min_hamming_distance": 20,
+        "min_histogram_distance": 0.706461,
+        "closest_date": "2026-11-28",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 7.7251,
+        "reduced_motion": 2.9976,
+        "ratio": 0.388
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-23/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-23/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-23/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 16,
+        "ambition": 13,
+        "craft": 17,
+        "distinctness": 12,
+        "polish": 6
+      },
+      "total": 64,
+      "evidence": {
+        "mechanism": "shot-02s: pointer runs from the right axle to a bright pin at the teal gear's left rim; by shot-20s the brass lead-lag arcs have fanned out against the uniform ghost ring, so the speed change is visible on screen.",
+        "ambition": "shot-08s: one radially shaded teal gear, a second brown spoked dial, a dashed pin-path arc and a fanning brass trace on a flat tan ground; the only motion is the pointer swing and the trace, with no further rendering layers.",
+        "craft": "shot-20s: brass lead-lag arcs run off the bottom frame edge and the top-left title and legend sit over the artwork; gear teeth and disc shading are clean, the tan ground is even and the palette is restrained.",
+        "distinctness": "shot-08s: a teal-and-brass gear pair on a tan ground is a generic gear motif, but none of the last seven nights shows a gear or pointer subject, so it is distinct in subject though not in visual idea.",
+        "polish": "shot-02s: pin and pointer already sit composed near frame centre-left; by shot-20s the trace has widened and the pair has shifted, so the loop develops, though the arcs crop at the bottom edge."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-03",
+      "pairwise_justification": "Shot-08s shows a shaded teal gear with a swinging brass pointer and a growing lead-lag trace; the median's Stedman ring on maroon is a numbered ring of small slots with a caption line, and tonight's moving mechanism reads more clearly head to head.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-04",
+        "anchor-07",
+        "anchor-11"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Add a visible depth or shadow pass to the pin slot on the teal gear so the pin reads as sliding in and out of the slot at shot-08s, not just sitting over the disc.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Remove the top-left title and legend line from shot-02s and let the pin, slot and brass trace carry the mechanism without caption help.",
+          "expected_gain": 3
+        },
+        {
+          "rank": 3,
+          "change": "Scale or reposition the pair so the brass lead-lag arcs stay inside the 1280x720 frame at shot-20s instead of cropping at the bottom edge.",
+          "expected_gain": 2
+        }
+      ]
+    }
+  }
+]

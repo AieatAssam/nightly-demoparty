@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 13,
+    "ambition": 11,
+    "craft": 16,
+    "distinctness": 11,
+    "polish": 6
+  },
+  "total": 57,
+  "evidence": {
+    "mechanism": "shot-08s: the pin sits in a dark radial slot on the left slate disc and the thin pointer runs up-left from the axle; a second brass arc sits just outside the first. by shot-20s the brass arcs have spiralled into four or five loops around the disc.",
+    "ambition": "shot-08s: two shaded slate discs with radial highlights, a green ghost ring, brass lead-lag arcs and a tick wheel in the lower-right; by shot-20s the brass arcs stack into several layers, a modest set of layers for the budget.",
+    "craft": "shot-02s: smooth blue-to-tan radial gradient and a shaded slate sphere with clean edges; the brass arc is a single thin stroke and the pin is a small dot, so the two read well but detail is sparse at full size.",
+    "distinctness": "shot-08s: dark slate disc with brass loop arcs on a blue-to-tan ground, not the maroon lattice, coral or ferrofluid tiles in the last seven nights; by shot-20s the loops fill the upper-left, a shape no recent night uses.",
+    "polish": "shot-20s: the brass loops have accumulated and the pointer has swung to the lower-right, so the piece develops; but the tick wheel sits small in the lower-right corner and the top-right quadrant stays empty in all three shots."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "shot-08s shows a brass lead-lag arc beside the pointer on a slate disc; the 2026-12-03 Stedman strip holds one centred maroon lattice ring whose outline barely changes across its three frames.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-04",
+    "anchor-07",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Enlarge the dark radial slot and the bright pin at shot-08s so the pin visibly sliding in and out reads at thumbnail size; currently it is a small dot at the disc edge.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "Centre the gear pair and pull the tick wheel out of the lower-right corner so the frame balances at shot-02s and fills the empty top-right at shot-20s.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Replace the one-pixel brass arcs with a filled, shaded lead-lag band between the true pointer and the ghost ring so the growing gap has material and depth by shot-20s.",
+      "expected_gain": 4
+    }
+  ]
+}

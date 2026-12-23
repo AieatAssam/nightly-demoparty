@@ -1,0 +1,80 @@
+{
+  "topic": "Antikythera lunar anomaly: a pin-and-slot coupling between two offset-axis gears makes the Moon pointer move at a non-uniform speed",
+  "domain": "antikythera-gear-trains",
+  "wildcard_chosen": false,
+  "summary": "The Antikythera mechanism shows the Moon's uneven motion with a gear pair whose axes are slightly apart. One gear carries a pin on its face that sits in a slot in the other gear. As the gears turn, the pin must slide back and forth in the slot, so the distance between the pin and the driven axle changes, and the driven gear's speed rises and falls. This is a mechanical stand-in for the Moon's elliptical orbit, built from ordinary toothed gears plus one non-gear coupling.",
+  "facts": [
+    {
+      "claim": "One of the two epicyclic gears has a pin on its face that engages with a slot on the other gear.",
+      "source_url": "https://www.scientificamerican.com/article/decoding-an-ancient-computer/",
+      "source_title": "Decoding an Ancient Computer: Greek Technology Tracked the Heavens"
+    },
+    {
+      "claim": "The gears turn on different axes separated by just over a millimeter, as noticed by Michael Wright when studying the mechanism.",
+      "source_url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets",
+      "source_title": "An Ancient Greek Astronomical Calculation Machine Reveals New Secrets"
+    },
+    {
+      "claim": "The Antikythera pin sits on a gear whose axis is offset; the pin must move back and forth in the slot because the two gears have different centres of rotation.",
+      "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "source_title": "Antikythera mechanism - Wikipedia"
+    },
+    {
+      "claim": "The lunar pin-and-slot arrangement approximated the acceleration and deceleration of the Moon's elliptical orbit.",
+      "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+      "source_title": "Antikythera mechanism - Wikipedia"
+    },
+    {
+      "claim": "The Moon was mechanized using an epicyclic theory similar to the one used for the mechanism's other astronomical models, according to Freeth and colleagues (2021).",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085",
+      "source_title": "A Model of the Cosmos in the ancient Greek Antikythera Mechanism"
+    },
+    {
+      "claim": "The Moon's variable motion is calculated by the surviving epicyclic system at the back of the mechanism, with the lunar position carried on the central arbor.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085",
+      "source_title": "A Model of the Cosmos in the ancient Greek Antikythera Mechanism"
+    },
+    {
+      "claim": "A 38-tooth gear drives, through other gears, a 127-tooth gear; 38 was chosen because a 19-tooth gear would be a bit too small.",
+      "source_url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets",
+      "source_title": "An Ancient Greek Astronomical Calculation Machine Reveals New Secrets"
+    },
+    {
+      "claim": "A large 223-tooth gear at the rear of the mechanism rotates very slowly, while the lunar train is driven faster.",
+      "source_url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets",
+      "source_title": "An Ancient Greek Astronomical Calculation Machine Reveals New Secrets"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "offset-axis pin-slot lunar coupling",
+      "description": "A pin on the face of gear k1 sits in a radial slot of gear k2. The two axles are about a millimetre apart, so the pin cannot stay at one radius: it slides in and out and back. The driven gear's rate follows the pin's lever arm, so the output is not a fixed gear ratio.",
+      "render_or_sonify_hint": "Draw two discs side by side with a small offset between centres. Show a bright pin on one disc riding inside a dark slot on the other, with a thin pointer from the driven axle to the pin. Keep the pin path visible as a faint arc."
+    },
+    {
+      "name": "anomaly speed swell",
+      "description": "Because the pin's distance to the driven axle changes, the driven pointer's angular speed swells and slackens over each cycle. Over many cycles the pointer's angle drifts away from a uniform sweep by a growing amount.",
+      "render_or_sonify_hint": "Plot a second thin arc or tick ring showing the pointer's lead or lag against a uniform reference ring. Let the gap between the true pointer and the uniform ghost grow over the 20 s, then fold back."
+    },
+    {
+      "name": "223-tooth slow wheel",
+      "description": "The large 223-tooth gear at the back of the mechanism turns very slowly, so it sets the long timescale while the lunar coupling runs quickly on the front.",
+      "render_or_sonify_hint": "Show a big slow gear with 223 small teeth turning at a steady creep behind the faster lunar pair. Use the big gear's teeth as a clock: each tooth passing a fixed mark is one tick."
+    },
+    {
+      "name": "38-to-127 double reduction",
+      "description": "A 38-tooth gear drives a 127-tooth gear through intermediate gears, so the fast pinion's turns are counted at a set ratio that repeats over the Metonic cycle.",
+      "render_or_sonify_hint": "Draw an interlocking pair of gears with 38 and 127 teeth connected by a small idler. Count teeth as they pass and let a tick sound each time a tooth meets the marker."
+    }
+  ],
+  "open_questions": [
+    "Is the exact axle offset and pin radius in the lunar coupling the same across published reconstructions, or does the 1.1 millimetre figure come from one analysis only?",
+    "Did the pin-and-slot design come from Hipparchan lunar theory, or was it a separate builder choice?",
+    "Which tooth counts in the lunar anomaly train are certain, and which come from reconstruction?"
+  ],
+  "surprise": {
+    "score": 72,
+    "justification": "A generalist expects gears to turn at fixed ratios. The Moon pointer instead used an offset pin-in-slot coupling that makes the speed rise and fall to match the Moon's elliptical orbit, a non-uniform motion built from a gearbox."
+  },
+  "dataset": null
+}

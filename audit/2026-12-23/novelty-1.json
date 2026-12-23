@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "brief_errors": [
+    "/storyboard/1/description must NOT have more than 300 characters {\"limit\":300}",
+    "/storyboard/2/description must NOT have more than 300 characters {\"limit\":300}",
+    "/storyboard/3/description must NOT have more than 300 characters {\"limit\":300}"
+  ],
+  "collisions": []
+}

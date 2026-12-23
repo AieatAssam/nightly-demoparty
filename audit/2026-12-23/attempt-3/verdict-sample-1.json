@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 17,
+    "ambition": 12,
+    "craft": 16,
+    "distinctness": 11,
+    "polish": 7
+  },
+  "total": 63,
+  "evidence": {
+    "mechanism": "shot-02s: pointer runs from the right axle to a bright pin at the teal gear's left rim; by shot-20s the brass lead-lag arcs have fanned out against the uniform ghost ring, so the speed change is visible on screen.",
+    "ambition": "shot-08s: one radially shaded teal gear, a second brown spoked dial, a dashed pin-path arc and a fanning brass trace on a flat tan ground; the only motion is the pointer swing and the trace, with no further rendering layers.",
+    "craft": "shot-20s: brass lead-lag arcs run off the bottom frame edge and the top-left title and legend sit over the artwork; gear teeth and disc shading are clean, the tan ground is even and the palette is restrained.",
+    "distinctness": "shot-08s: a teal-and-brass gear pair on a tan ground is a generic gear motif, but none of the last seven nights shows a gear or pointer subject, so it is distinct in subject though not in visual idea.",
+    "polish": "shot-02s: pin and pointer already sit composed near frame centre-left; by shot-20s the trace has widened and the pair has shifted, so the loop develops, though the arcs crop at the bottom edge."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Shot-08s shows a shaded teal gear with a swinging brass pointer and a growing lead-lag trace; the median's Stedman ring on maroon is a numbered ring of small slots with a caption line, and tonight's moving mechanism reads more clearly head to head.",
+  "calibration_anchors_used": ["anchor-02", "anchor-04", "anchor-07", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Add a visible depth or shadow pass to the pin slot on the teal gear so the pin reads as sliding in and out of the slot at shot-08s, not just sitting over the disc.", "expected_gain": 4 },
+    { "rank": 2, "change": "Remove the top-left title and legend line from shot-02s and let the pin, slot and brass trace carry the mechanism without caption help.", "expected_gain": 3 },
+    { "rank": 3, "change": "Scale or reposition the pair so the brass lead-lag arcs stay inside the 1280x720 frame at shot-20s instead of cropping at the bottom edge.", "expected_gain": 2 }
+  ]
+}

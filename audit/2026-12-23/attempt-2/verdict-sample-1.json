@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 13,
+    "craft": 16,
+    "distinctness": 13,
+    "polish": 7
+  },
+  "total": 64,
+  "evidence": {
+    "mechanism": "shot-08s: a bright pin bead sits at the end of a dark radial slot on the left disc, with the verdigris pointer running from the right axle to it; by shot-20s the pin has moved along the slot and the pointer has swung to a new angle.",
+    "ambition": "shot-08s: shaded dark-teal sphere with a soft highlight, a thin green uniform ghost ring, a brass lead-lag trace and a tick-ringed tooth wheel at lower right; by shot-20s the brass trace has built into several nested loops.",
+    "craft": "shot-02s: tan-to-slate radial gradient ground with a soft-shaded sphere; the pin and pointer are small and thin for a 1280x720 frame, and the tooth ring at lower right is tiny, so the mechanism detail reads weakly.",
+    "distinctness": "shot-08s: none of the last seven nights uses gears, a pointer or a fixed-ratio train; the nearest is the Stedman ring, which uses thin orange chain lines on plum, while tonight's brass loops on a tan ground differ in palette and form.",
+    "polish": "shot-20s: the brass trace grows from a single arc at shot-02s into layered loops, so the piece develops; the pin and pointer sit left of centre with the tooth wheel balancing the right, though the large sphere fills much of the frame."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "shot-08s versus median: tonight shows a shaded dark sphere with a pin, pointer and layered brass loops; the median is thin orange chain rings on flat plum with a numeric counter. Tonight reads more as a running mechanism.",
+  "calibration_anchors_used": ["anchor-02", "anchor-04", "anchor-07", "anchor-11"],
+  "critique": [
+    { "rank": 1, "change": "Cut a clearly dark radial groove into the left disc from the axle to its rim, and make the pin bead larger and brighter so the pin visibly slides in and out of the slot at shot-08s and shot-20s.", "expected_gain": 4 },
+    { "rank": 2, "change": "Render the left and right discs as flat-faced gears with a visible tooth rim and a shaded face ring, instead of one large sphere, so the pair reads as two offset gears rather than a sphere on a gradient.", "expected_gain": 3 },
+    { "rank": 3, "change": "Enlarge the 223-tooth wheel and thicken the brass lead-lag trace so the lead and lag gap is legible at thumbnail size at shot-20s, rather than a thin line and a tiny tick ring.", "expected_gain": 2 }
+  ]
+}

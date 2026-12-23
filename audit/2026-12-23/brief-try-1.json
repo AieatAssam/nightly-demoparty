@@ -1,0 +1,50 @@
+{
+  "title": "Antikythera Lunar Pin in Slot",
+  "concept": "A bright pin sliding in and out of a dark radial slot between two offset-axis gear discs makes a lunar pointer run ahead of and behind a uniform ghost ring.",
+  "mechanism_embodied": {
+    "mechanism_name": "offset-axis pin-slot lunar coupling",
+    "how_visualised": "Each frame the pin's radius from the left axle is computed from the offset between the two axles, so the pin visibly slides in and out of the slot. The right pointer's angle advances by that changing lever arm, so its speed visibly swells and slackens against a uniform ghost ring drawn at the mean rate."
+  },
+  "discarded_obvious_idea": "Obvious: two meshed gears with a sine-wave speed plot beneath them. Rejected: a plotted graph reports the speed but hides the pin-in-slot coupling that causes it.",
+  "compo": "audiovisual",
+  "constraint_honoured": null,
+  "techniques": [
+    "Pin-in-slot kinematic solve with radial lever arm",
+    "Pointer lag ghost arc against a uniform reference ring",
+    "Pin-path arcs accumulated across cycles",
+    "Offset-axle gear disc pair in mirrored placement"
+  ],
+  "novel_technique": "Pin-in-slot kinematic solve with radial lever arm",
+  "technique_family": "physics",
+  "palette": ["#b3a58f", "#7d5a3c", "#3e5c76", "#2b2d42"],
+  "motion_sound_plan": "High tempo, warm-consonant palette with mirrored discs, measured camera: one push-in at beat 2 and one pull-back at beat 4, experimental pin-slot solve as the main technique. Four acts, one per beat, each changing camera scale or arc density, no faster than one cut per 0.34 s. Sound starts after a click: a 120 BPM pulse, one tick per pin passage, and the ghost-ring tone sits a major third above the pointer tone, which rises with pointer speed. Under reduced motion halve the camera moves.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Two discs side by side, mirrored, centred in the upper 85 percent of a warm stone ground. Left disc has a dark radial slot and a bright pin riding inside it with a faint pin-path arc. Right disc carries a pointer lying on a faint uniform ghost ring. Pin has already moved a clear distance by 2 s."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Camera pushes in slightly. The pin travels toward its outer radius and the right pointer runs ahead of the ghost ring, leaving a widening pale arc gap between them. A short tick mark appears at each pin passage. Discs are shaded with a soft highlight on the upper-left rim. Shot at 8 s shows a much larger pointer lead than at 2 s."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Peak lead: the pointer is a quarter turn ahead of the ghost ring. The pin reaches the inner end of the slot, which deepens to the darkest palette ink as a filled shadow. Accumulated pin-path arcs build into a dense bowl of crossing curves on the left disc. The gap between pointer and ghost is a filled slate crescent."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Camera pulls back to frame both discs with margin. The pointer folds back toward the ghost ring, so the crescent thins to a sliver. Accumulated pin-path arcs stay on the left disc as history. Final composition keeps the beat 3 arc density and the pin resting at its outer radius, so the frame at 20 s differs from 2 s."
+    }
+  ],
+  "memorable_moment": "A bright pin sliding in and out of a dark slot while the pointer pulls ahead of a faint uniform ghost ring.",
+  "self_declared_risk": "The pin-in-slot solve may read as a plain wobble if the lever arm change is too small, and the pointer-ghost gap may be too faint at 8 s on SwiftShader.",
+  "liner_note": "Michael Wright noticed two gears of the Antikythera mechanism turn on axes just over a millimetre apart. A pin on one gear's face slides back and forth in a slot in the other, so its distance to the driven axle changes and the pointer speeds up and slows down. That approximates the acceleration and deceleration of the Moon's elliptical orbit. On screen, a bright pin rides inside a dark slot on the left disc, and a thin pointer on the right swings ahead of and behind a faint uniform ghost ring. Over twenty seconds the gap opens, then folds back. Each pin passage sounds one tick."
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Antikythera lunar pin-and-slot coupling",
+  "concept": "A pin riding a radial slot between two gear discs set a millimetre apart makes the Moon pointer's speed swell and slacken, shown as a growing lead and lag against a uniform ghost ring.",
+  "mechanism_embodied": {
+    "mechanism_name": "offset-axis pin-slot lunar coupling",
+    "how_visualised": "Two discs sit side by side with a small offset between centres. A bright pin on the left disc rides inside a dark radial slot on the right disc, so its distance to the driven axle changes each turn. A thin pointer from the driven axle follows the pin, and its angular speed visibly swells and slackens. A faint arc traces the pin path, and a brass lead-lag gap against a uniform ghost ring grows over 20 s."
+  },
+  "discarded_obvious_idea": "Obvious: a sweeping clock hand over a rotating gear train with glowing teeth. Rejected: it is a generic gear animation and hides the offset pin-slot that causes the speed swell.",
+  "compo": "audiovisual",
+  "constraint_honoured": null,
+  "techniques": [
+    "Offset-axis pin-slot radial kinematic solve",
+    "Lever-arm angular-speed phase map",
+    "Ghost uniform-reference ring against true pointer",
+    "Radial tooth-count tick train on a 223-tooth wheel"
+  ],
+  "novel_technique": "Lever-arm angular-speed phase map",
+  "technique_family": "kinematic-linkage",
+  "palette": [
+    "#c9b79c",
+    "#7b8f9e",
+    "#4e6b5c",
+    "#8c6d46"
+  ],
+  "motion_sound_plan": "Mood: high tempo (dense tooth ticks, 4 changes, 120 BPM), warm-consonant palette with mirrored symmetry about the centre line, measured framing with one slow pull-back, experimental risk (pin-slot solve). Motion: the pin slides radially in its slot each step, and the pointer angle follows the lever arm; a ghost ring turns at uniform speed and a lead-lag trace accumulates. Sound: starts only after a click; a major-third tone pair at 120 BPM, one tick per tooth passing the marker, and a soft pitch swell tied to pointer speed. Constraint: none.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Two discs sit side by side, centres a small offset apart, on a tan ground. A bright slate pin rides a dark radial slot on the left disc; a verdigris pointer runs from the right axle to the pin. A faint pin-path arc is visible."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "The pin slides in and out of its slot as the pointer speeds up and slows. A brass lead-lag trace begins to rise beside a uniform ghost ring. The camera pushes in slightly so the pair fills more of the frame."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Peak: a brass arc of lead and lag grows between the true pointer and the uniform ghost ring. A short arc of the 223-tooth wheel sits fully inside the lower-right margin, ticking as each tooth passes a fixed mark."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "The camera pulls back slightly. The pin keeps sliding, the brass lead-lag gap stays open against the ghost ring, then folds back as the pin returns. The final frame keeps the trace at its widest."
+    }
+  ],
+  "memorable_moment": "A bright pin sliding in and out of its dark slot while the brass lead-lag gap opens against the uniform ghost ring.",
+  "self_declared_risk": "The pin-slot pair may read as a generic gear pair, and the thin lead-lag trace may be too faint to read at 20 s under SwiftShader.",
+  "liner_note": "Michael Wright noticed that the two gears of the Antikythera mechanism turn on axes just over a millimetre apart. A pin on one gear sits in a slot on the other, so it must slide in and out, and the driven gear's speed rises and falls. The coupling approximated the acceleration and deceleration of the Moon's elliptical orbit. On screen, two discs sit side by side with a bright pin riding a dark slot, and a pointer from the driven axle follows it. A ghost ring at uniform speed shows the lead and lag growing over twenty seconds, and each tooth of the 223-tooth wheel clicks."
+}

@@ -1,0 +1,38 @@
+{
+  "publish_threshold": 72,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 2,
+  "best_total": 64,
+  "reason": "Attempt 2: scored 64, below 72. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [],
+    "critique": [
+      {
+        "rank": 1,
+        "change": "Cut a clearly dark radial groove into the left disc from the axle to its rim, and make the pin bead larger and brighter so the pin visibly slides in and out of the slot at shot-08s and shot-20s.",
+        "expected_gain": 4
+      },
+      {
+        "rank": 2,
+        "change": "Render the left and right discs as flat-faced gears with a visible tooth rim and a shaded face ring, instead of one large sphere, so the pair reads as two offset gears rather than a sphere on a gradient.",
+        "expected_gain": 3
+      },
+      {
+        "rank": 3,
+        "change": "Enlarge the 223-tooth wheel and thicken the brass lead-lag trace so the lead and lag gap is legible at thumbnail size at shot-20s, rather than a thin line and a tiny tick ring.",
+        "expected_gain": 2
+      }
+    ],
+    "build_failed": false
+  }
+}

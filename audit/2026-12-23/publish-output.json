@@ -1,0 +1,1274 @@
+{
+  "meta": {
+    "date": "2026-12-23",
+    "status": "b-side",
+    "reason": "B-side: best attempt 2 scored 64, below the publish threshold 72.",
+    "publish_threshold": 72,
+    "best_attempt": 2,
+    "plan": {
+      "date": "2026-12-23",
+      "compo": "audiovisual",
+      "size_budget_bytes": 24576,
+      "constraint": null,
+      "domain": "antikythera-gear-trains",
+      "wildcard": false,
+      "banned": {
+        "techniques": [
+          "Raymarched heightfield of a hexagonal spike grid",
+          "Hexagon island grown on a flat pool surface",
+          "Capillary-spacing spikes that grow in height only",
+          "Ordered Bayer dither and halftone dots as the final pass",
+          "Polos and sangsih lanes alternating on an eight-slot beat grid",
+          "Critically damped springs for secondary motion of mechanism parts",
+          "Oblique extrusion stack for depth on flat 2D shapes",
+          "metaball smooth-union of two condensed drops",
+          "plane-locked ballistic arc with decaying speed",
+          "mirrored gill-blade lattice at half-diameter drop spacing",
+          "Poincare disk tiling",
+          "thirty-tooth beat ladder step",
+          "pallet-face friction contact streak",
+          "heavy glyph strokes as pallet arms",
+          "Hand-detuned beat lane with two sliding rails",
+          "Sum-and-difference mixer split into grey sum and coral beat",
+          "Two-operator FM voice with decaying modulation index",
+          "Level-set finger front from a pressure field",
+          "Tip fork after a fixed elastic frame count",
+          "Half-width convergence toward a shared band",
+          "Child-tip spawn with per-child width state",
+          "ten-complement carry cascade",
+          "five-bead complement swap on each rod",
+          "two-pass bead shading with under-shadow",
+          "flux-normalised tube conductance update on a random mesh",
+          "two-marker corridor competition with side-tube starvation",
+          "flow-proportional tube width along each edge",
+          "Semi-Lagrangian dye advection on a velocity grid",
+          "chronological loop cut-out on a square-grid walk record",
+          "radius-clipped expanding ring over a growing path",
+          "Anti-aliased SDF line segments with glow falloff",
+          "Timed act schedule that guarantees motion and development",
+          "Ivantsov paraboloid tip profile",
+          "discrete needle ladder selected by anisotropy term",
+          "fade-out selection of slow fat tips",
+          "anisotropy toggle that breaks the tip into a rounded front",
+          "age-faded needle shading",
+          "Lorenz ribbon trajectory with z-peak dots",
+          "z-peak return-map curve with dashed cut-off line",
+          "loop-count columns stacked per wing run",
+          "Chladni plate eigenmodes",
+          "thrust-line ring test",
+          "crown-rise steepening",
+          "Luminance slew limiter for event pulses",
+          "hinge dots at ring-edge contact",
+          "maze tube mesh with flux-gated stroke width",
+          "contraction band wave fronts swept along tubes",
+          "dead-end branch thinning to one route",
+          "Accumulation buffer for fading tube history",
+          "Karplus-Strong pluck on each wave front",
+          "side-count growth ledger tinting",
+          "curvature-centre boundary migration",
+          "neighbour-loss switch cascade",
+          "Layered stroke shading with age falloff",
+          "Gray-Scott reaction-diffusion",
+          "Dashed carbon packets steered by sink strength",
+          "Auto-fit framing with damped camera",
+          "Topological boids",
+          "SVG stroke-dash liquid strands",
+          "merge impulse ring flash",
+          "three-rail pitch partition with alternating lane ticks",
+          "shared middle-rail overlap bar",
+          "mirrored two-lane symmetry",
+          "SVG turbulence displacement on type",
+          "Voronoi cells seeded on a 17-slot ring",
+          "Voronoi F2-F1 cell edges",
+          "straggler halo over four neighbouring slots",
+          "brood marker advancing one slot per year",
+          "one-place bell hunt threads",
+          "seven-lead ring closure",
+          "place-notation swap lattice"
+        ],
+        "domains": [
+          "ferrofluid-rosensweig-spikes",
+          "kotekan-interlock",
+          "ballistospore-launch",
+          "anchor-escapement-impulse",
+          "theremin-heterodyne",
+          "hele-shaw viscous fingering",
+          "soroban-bead-arithmetic",
+          "slime-mold-network-growth",
+          "loop-erased-random-walk",
+          "dendritic-solidification"
+        ],
+        "palette_hexes": [
+          "#a9b5a2",
+          "#6e7f8c",
+          "#d98a3d",
+          "#c9d2dc",
+          "#e0a526",
+          "#2d6a4f",
+          "#e4572e",
+          "#c7d36b",
+          "#8e3b5c",
+          "#4b2a4f",
+          "#b87333",
+          "#5fa38f",
+          "#1f3b36",
+          "#f0c27b",
+          "#3c2a24",
+          "#9a948c",
+          "#f08a5d",
+          "#9e2a2b",
+          "#7fb069",
+          "#ffd166",
+          "#f2b5c4",
+          "#4a1420",
+          "#b8472e",
+          "#f6efd8",
+          "#e9c46a"
+        ],
+        "slop_patterns": [
+          "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+          "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+          "Matrix rain is on the permanent slop list.",
+          "Four-sine plasma boilerplate. Build a field with development instead.",
+          "Plain plasma: sine sums as the whole picture.",
+          "Plain starfield: points drifting toward the camera with no structure behind them.",
+          "Plain tunnel: concentric rings flying past with nothing else happening.",
+          "Matrix rain: falling glyph columns.",
+          "Mouse-following particles with no system behind them.",
+          "A single raymarched sphere or torus on a gradient.",
+          "Untouched Mandelbrot or Julia zoom.",
+          "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+          "Bloom or chromatic aberration used to hide an empty scene.",
+          "Math.random() noise as the main visual idea.",
+          "A loop with no development: the 20 s frame looks like the 2 s frame.",
+          "Title cards or captions doing the work the visuals should do.",
+          "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+          "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+          "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+          "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+          "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+          "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+          "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+          "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+          "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+          "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+          "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+          "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+          "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+          "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+          "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+          "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+          "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights."
+        ]
+      },
+      "boredom_override": false,
+      "requires_audio": true,
+      "seed": "2026-12-23",
+      "dry_run": false,
+      "overrides": {
+        "domain": null,
+        "compo": null,
+        "mood_preset": null
+      }
+    },
+    "dossier": {
+      "topic": "Antikythera lunar anomaly: a pin-and-slot coupling between two offset-axis gears makes the Moon pointer move at a non-uniform speed",
+      "domain": "antikythera-gear-trains",
+      "wildcard_chosen": false,
+      "summary": "The Antikythera mechanism shows the Moon's uneven motion with a gear pair whose axes are slightly apart. One gear carries a pin on its face that sits in a slot in the other gear. As the gears turn, the pin must slide back and forth in the slot, so the distance between the pin and the driven axle changes, and the driven gear's speed rises and falls. This is a mechanical stand-in for the Moon's elliptical orbit, built from ordinary toothed gears plus one non-gear coupling.",
+      "facts": [
+        {
+          "claim": "One of the two epicyclic gears has a pin on its face that engages with a slot on the other gear.",
+          "source_url": "https://www.scientificamerican.com/article/decoding-an-ancient-computer/",
+          "source_title": "Decoding an Ancient Computer: Greek Technology Tracked the Heavens"
+        },
+        {
+          "claim": "The gears turn on different axes separated by just over a millimeter, as noticed by Michael Wright when studying the mechanism.",
+          "source_url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets",
+          "source_title": "An Ancient Greek Astronomical Calculation Machine Reveals New Secrets"
+        },
+        {
+          "claim": "The Antikythera pin sits on a gear whose axis is offset; the pin must move back and forth in the slot because the two gears have different centres of rotation.",
+          "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+          "source_title": "Antikythera mechanism - Wikipedia"
+        },
+        {
+          "claim": "The lunar pin-and-slot arrangement approximated the acceleration and deceleration of the Moon's elliptical orbit.",
+          "source_url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+          "source_title": "Antikythera mechanism - Wikipedia"
+        },
+        {
+          "claim": "The Moon was mechanized using an epicyclic theory similar to the one used for the mechanism's other astronomical models, according to Freeth and colleagues (2021).",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085",
+          "source_title": "A Model of the Cosmos in the ancient Greek Antikythera Mechanism"
+        },
+        {
+          "claim": "The Moon's variable motion is calculated by the surviving epicyclic system at the back of the mechanism, with the lunar position carried on the central arbor.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085",
+          "source_title": "A Model of the Cosmos in the ancient Greek Antikythera Mechanism"
+        },
+        {
+          "claim": "A 38-tooth gear drives, through other gears, a 127-tooth gear; 38 was chosen because a 19-tooth gear would be a bit too small.",
+          "source_url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets",
+          "source_title": "An Ancient Greek Astronomical Calculation Machine Reveals New Secrets"
+        },
+        {
+          "claim": "A large 223-tooth gear at the rear of the mechanism rotates very slowly, while the lunar train is driven faster.",
+          "source_url": "https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets",
+          "source_title": "An Ancient Greek Astronomical Calculation Machine Reveals New Secrets"
+        }
+      ],
+      "visualisable_mechanisms": [
+        {
+          "name": "offset-axis pin-slot lunar coupling",
+          "description": "A pin on the face of gear k1 sits in a radial slot of gear k2. The two axles are about a millimetre apart, so the pin cannot stay at one radius: it slides in and out and back. The driven gear's rate follows the pin's lever arm, so the output is not a fixed gear ratio.",
+          "render_or_sonify_hint": "Draw two discs side by side with a small offset between centres. Show a bright pin on one disc riding inside a dark slot on the other, with a thin pointer from the driven axle to the pin. Keep the pin path visible as a faint arc."
+        },
+        {
+          "name": "anomaly speed swell",
+          "description": "Because the pin's distance to the driven axle changes, the driven pointer's angular speed swells and slackens over each cycle. Over many cycles the pointer's angle drifts away from a uniform sweep by a growing amount.",
+          "render_or_sonify_hint": "Plot a second thin arc or tick ring showing the pointer's lead or lag against a uniform reference ring. Let the gap between the true pointer and the uniform ghost grow over the 20 s, then fold back."
+        },
+        {
+          "name": "223-tooth slow wheel",
+          "description": "The large 223-tooth gear at the back of the mechanism turns very slowly, so it sets the long timescale while the lunar coupling runs quickly on the front.",
+          "render_or_sonify_hint": "Show a big slow gear with 223 small teeth turning at a steady creep behind the faster lunar pair. Use the big gear's teeth as a clock: each tooth passing a fixed mark is one tick."
+        },
+        {
+          "name": "38-to-127 double reduction",
+          "description": "A 38-tooth gear drives a 127-tooth gear through intermediate gears, so the fast pinion's turns are counted at a set ratio that repeats over the Metonic cycle.",
+          "render_or_sonify_hint": "Draw an interlocking pair of gears with 38 and 127 teeth connected by a small idler. Count teeth as they pass and let a tick sound each time a tooth meets the marker."
+        }
+      ],
+      "open_questions": [
+        "Is the exact axle offset and pin radius in the lunar coupling the same across published reconstructions, or does the 1.1 millimetre figure come from one analysis only?",
+        "Did the pin-and-slot design come from Hipparchan lunar theory, or was it a separate builder choice?",
+        "Which tooth counts in the lunar anomaly train are certain, and which come from reconstruction?"
+      ],
+      "surprise": {
+        "score": 72,
+        "justification": "A generalist expects gears to turn at fixed ratios. The Moon pointer instead used an offset pin-in-slot coupling that makes the speed rise and fall to match the Moon's elliptical orbit, a non-uniform motion built from a gearbox."
+      },
+      "dataset": null
+    },
+    "mood": {
+      "timestamp": "2026-12-23T08:52:59.154Z",
+      "preset_override": null,
+      "dominant_emotions": [
+        {
+          "label": "interest",
+          "intensity": 0.8
+        },
+        {
+          "label": "joy",
+          "intensity": 0.738
+        },
+        {
+          "label": "surprise",
+          "intensity": 0.537
+        },
+        {
+          "label": "boredom",
+          "intensity": 0.038
+        }
+      ],
+      "pad": {
+        "pleasure": 0.445,
+        "arousal": 0.541,
+        "dominance": 0.332
+      },
+      "neurochemistry": {
+        "dopamine": 1,
+        "noradrenaline": 1,
+        "serotonin": 0.969,
+        "cortisol": 0.293,
+        "oxytocin": 0.425,
+        "opioids": 1
+      },
+      "drives": {
+        "novelty": 0,
+        "social": 1,
+        "fatigue": 0
+      },
+      "derived_signals": {
+        "interest": 0.8,
+        "boredom": 0.038,
+        "frustration": 0.073
+      },
+      "likes": [
+        {
+          "topic": "tiling-geometry",
+          "score": 0.661
+        },
+        {
+          "topic": "grammar",
+          "score": 0.61
+        },
+        {
+          "topic": "particle-system",
+          "score": 0.541
+        },
+        {
+          "topic": "physics",
+          "score": 0.5
+        },
+        {
+          "topic": "data-form",
+          "score": 0.444
+        },
+        {
+          "topic": "network-graph",
+          "score": 0.438
+        },
+        {
+          "topic": "phase-locking",
+          "score": 0.421
+        },
+        {
+          "topic": "tip-splitting",
+          "score": 0.395
+        },
+        {
+          "topic": "simulation",
+          "score": 0.391
+        },
+        {
+          "topic": "topological-neighbours",
+          "score": 0.387
+        },
+        {
+          "topic": "iterated-map",
+          "score": 0.379
+        },
+        {
+          "topic": "cellular-automaton",
+          "score": 0.367
+        },
+        {
+          "topic": "audio-synthesis",
+          "score": 0.314
+        },
+        {
+          "topic": "hexagon-to-square",
+          "score": 0.308
+        },
+        {
+          "topic": "hexagon-lattice",
+          "score": 0.3
+        },
+        {
+          "topic": "shared-pitch-overlap",
+          "score": 0.3
+        },
+        {
+          "topic": "capillary-coalescence",
+          "score": 0.298
+        },
+        {
+          "topic": "dead-face-friction",
+          "score": 0.298
+        },
+        {
+          "topic": "saffman-taylor",
+          "score": 0.295
+        },
+        {
+          "topic": "beat-frequency",
+          "score": 0.282
+        },
+        {
+          "topic": "flux-normalisation",
+          "score": 0.28
+        },
+        {
+          "topic": "finger-width-selection",
+          "score": 0.277
+        },
+        {
+          "topic": "discrete-needle-selection",
+          "score": 0.276
+        },
+        {
+          "topic": "maze",
+          "score": 0.274
+        },
+        {
+          "topic": "capillary-spacing",
+          "score": 0.273
+        },
+        {
+          "topic": "bead-complement",
+          "score": 0.272
+        },
+        {
+          "topic": "thrust-line",
+          "score": 0.272
+        },
+        {
+          "topic": "elastic-fluid",
+          "score": 0.271
+        },
+        {
+          "topic": "distance-field",
+          "score": 0.267
+        },
+        {
+          "topic": "carry-cascade",
+          "score": 0.265
+        },
+        {
+          "topic": "self-avoiding-path",
+          "score": 0.265
+        },
+        {
+          "topic": "pin-slot-coupling",
+          "score": 0.264
+        },
+        {
+          "topic": "asymmetry",
+          "score": 0.262
+        },
+        {
+          "topic": "launch-cone",
+          "score": 0.259
+        },
+        {
+          "topic": "strongest-sink",
+          "score": 0.257
+        },
+        {
+          "topic": "fill-then-thin",
+          "score": 0.256
+        },
+        {
+          "topic": "frictional-drive",
+          "score": 0.254
+        },
+        {
+          "topic": "shortest-route",
+          "score": 0.254
+        },
+        {
+          "topic": "escape-wheel",
+          "score": 0.253
+        },
+        {
+          "topic": "recoil",
+          "score": 0.252
+        },
+        {
+          "topic": "shared-middle-pitch",
+          "score": 0.25
+        },
+        {
+          "topic": "shortest-path",
+          "score": 0.248
+        },
+        {
+          "topic": "wave-propagation",
+          "score": 0.246
+        },
+        {
+          "topic": "closed-loop",
+          "score": 0.244
+        },
+        {
+          "topic": "buller-drop",
+          "score": 0.241
+        },
+        {
+          "topic": "interlocking-parts",
+          "score": 0.24
+        },
+        {
+          "topic": "pallet-drop",
+          "score": 0.24
+        },
+        {
+          "topic": "periodic-comb",
+          "score": 0.24
+        },
+        {
+          "topic": "feedback-loop",
+          "score": 0.239
+        },
+        {
+          "topic": "signal-propagation",
+          "score": 0.239
+        }
+      ],
+      "dislikes": [
+        {
+          "topic": "interactive-toy",
+          "score": -0.244
+        },
+        {
+          "topic": "data-sculpture",
+          "score": -0.186
+        },
+        {
+          "topic": "muqarnas-stalactite-cells",
+          "score": -0.184
+        },
+        {
+          "topic": "4k-shader",
+          "score": -0.175
+        },
+        {
+          "topic": "kinetic-type",
+          "score": -0.167
+        },
+        {
+          "topic": "constraint-night",
+          "score": -0.12
+        },
+        {
+          "topic": "hele-shaw viscous fingering",
+          "score": -0.119
+        },
+        {
+          "topic": "slime mould tube-network adaptation",
+          "score": -0.114
+        },
+        {
+          "topic": "16k-demo",
+          "score": -0.11
+        }
+      ],
+      "creative_parameters": {
+        "tempo_density_cut_rate": {
+          "level": "high",
+          "value": 0.771,
+          "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+        },
+        "palette_warmth_consonance_symmetry": {
+          "level": "warm-consonant",
+          "value": 0.445,
+          "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+        },
+        "scale_contrast_camera": {
+          "level": "measured",
+          "value": 0.332,
+          "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+        },
+        "technical_risk_budget": {
+          "level": "experimental",
+          "value": 0.8,
+          "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+        },
+        "boredom_force_unused_30d": false,
+        "frustration_scope_polish_weight": {
+          "shrink_scope": false,
+          "polish_weight_boost": 0.073,
+          "guidance": "Normal scope: polish weight follows the usual rubric."
+        }
+      }
+    },
+    "brief": {
+      "title": "Antikythera lunar pin-and-slot coupling",
+      "concept": "A pin riding a radial slot between two gear discs set a millimetre apart makes the Moon pointer's speed swell and slacken, shown as a growing lead and lag against a uniform ghost ring.",
+      "mechanism_embodied": {
+        "mechanism_name": "offset-axis pin-slot lunar coupling",
+        "how_visualised": "Two discs sit side by side with a small offset between centres. A bright pin on the left disc rides inside a dark radial slot on the right disc, so its distance to the driven axle changes each turn. A thin pointer from the driven axle follows the pin, and its angular speed visibly swells and slackens. A faint arc traces the pin path, and a brass lead-lag gap against a uniform ghost ring grows over 20 s."
+      },
+      "discarded_obvious_idea": "Obvious: a sweeping clock hand over a rotating gear train with glowing teeth. Rejected: it is a generic gear animation and hides the offset pin-slot that causes the speed swell.",
+      "compo": "audiovisual",
+      "constraint_honoured": null,
+      "techniques": [
+        "Offset-axis pin-slot radial kinematic solve",
+        "Lever-arm angular-speed phase map",
+        "Ghost uniform-reference ring against true pointer",
+        "Radial tooth-count tick train on a 223-tooth wheel"
+      ],
+      "novel_technique": "Lever-arm angular-speed phase map",
+      "technique_family": "kinematic-linkage",
+      "palette": [
+        "#c9b79c",
+        "#7b8f9e",
+        "#4e6b5c",
+        "#8c6d46"
+      ],
+      "motion_sound_plan": "Mood: high tempo (dense tooth ticks, 4 changes, 120 BPM), warm-consonant palette with mirrored symmetry about the centre line, measured framing with one slow pull-back, experimental risk (pin-slot solve). Motion: the pin slides radially in its slot each step, and the pointer angle follows the lever arm; a ghost ring turns at uniform speed and a lead-lag trace accumulates. Sound: starts only after a click; a major-third tone pair at 120 BPM, one tick per tooth passing the marker, and a soft pitch swell tied to pointer speed. Constraint: none.",
+      "storyboard": [
+        {
+          "beat": 1,
+          "t_start_s": 0,
+          "t_end_s": 5,
+          "description": "Two discs sit side by side, centres a small offset apart, on a tan ground. A bright slate pin rides a dark radial slot on the left disc; a verdigris pointer runs from the right axle to the pin. A faint pin-path arc is visible."
+        },
+        {
+          "beat": 2,
+          "t_start_s": 5,
+          "t_end_s": 10,
+          "description": "The pin slides in and out of its slot as the pointer speeds up and slows. A brass lead-lag trace begins to rise beside a uniform ghost ring. The camera pushes in slightly so the pair fills more of the frame."
+        },
+        {
+          "beat": 3,
+          "t_start_s": 10,
+          "t_end_s": 15,
+          "description": "Peak: a brass arc of lead and lag grows between the true pointer and the uniform ghost ring. A short arc of the 223-tooth wheel sits fully inside the lower-right margin, ticking as each tooth passes a fixed mark."
+        },
+        {
+          "beat": 4,
+          "t_start_s": 15,
+          "t_end_s": 20,
+          "description": "The camera pulls back slightly. The pin keeps sliding, the brass lead-lag gap stays open against the ghost ring, then folds back as the pin returns. The final frame keeps the trace at its widest."
+        }
+      ],
+      "memorable_moment": "A bright pin sliding in and out of its dark slot while the brass lead-lag gap opens against the uniform ghost ring.",
+      "self_declared_risk": "The pin-slot pair may read as a generic gear pair, and the thin lead-lag trace may be too faint to read at 20 s under SwiftShader.",
+      "liner_note": "Michael Wright noticed that the two gears of the Antikythera mechanism turn on axes just over a millimetre apart. A pin on one gear sits in a slot on the other, so it must slide in and out, and the driven gear's speed rises and falls. The coupling approximated the acceleration and deceleration of the Moon's elliptical orbit. On screen, two discs sit side by side with a bright pin riding a dark slot, and a pointer from the driven axle follows it. A ghost ring at uniform speed shows the lead and lag growing over twenty seconds, and each tooth of the 223-tooth wheel clicks."
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-23/attempt-1/index.html",
+          "compo": "audiovisual",
+          "byte_size": 9355,
+          "size_budget_bytes": 24576,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 167.5668,
+            "t8": 186.0918,
+            "t20": 192.2153,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 1.6625,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 2.7888,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 0,
+            "limit": 3,
+            "passed": true
+          },
+          "frame_time_ms": {
+            "median": 16.7,
+            "p90": 35.05,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": {
+            "required": true,
+            "autoplayed": false,
+            "rms": 0.069624,
+            "peak": 0.514947,
+            "clipped_ratio": 0,
+            "passed": true
+          },
+          "novelty_b": {
+            "phashes": {
+              "t2": "0f0f274747660e0f",
+              "t8": "0f0f67575766060f",
+              "t20": "0f0f67575766060f"
+            },
+            "color_histogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000069,
+              0,
+              0,
+              0,
+              0.001147,
+              0.003556,
+              0,
+              0,
+              0,
+              0.000483,
+              0.000053,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.052255,
+              0,
+              0,
+              0,
+              0.51643,
+              0.353691,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.072315,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min_hamming_distance": 8,
+            "min_histogram_distance": 0.63424,
+            "closest_date": "2026-12-03",
+            "passed": false
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 2.7118,
+            "reduced_motion": 0.8817,
+            "ratio": 0.3251
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-23/attempt-1/shot-02s.png",
+            "t8": "audit/2026-12-23/attempt-1/shot-08s.png",
+            "t20": "audit/2026-12-23/attempt-1/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "novelty_phash",
+              "message": "screenshots look like an archived piece (closest: 2026-12-03): hamming distance 8",
+              "measured": 8,
+              "threshold": 10
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 2,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": true,
+          "piece_path": "audit/2026-12-23/attempt-2/index.html",
+          "compo": "audiovisual",
+          "byte_size": 9357,
+          "size_budget_bytes": 24576,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 570.153,
+            "t8": 625.0816,
+            "t20": 512.9815,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 1.1758,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 5.3356,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 0,
+            "limit": 3,
+            "passed": true
+          },
+          "frame_time_ms": {
+            "median": 16.7,
+            "p90": 33.4,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": {
+            "required": true,
+            "autoplayed": false,
+            "rms": 0.08623,
+            "peak": 0.436443,
+            "clipped_ratio": 0,
+            "passed": true
+          },
+          "novelty_b": {
+            "phashes": {
+              "t2": "1f0f277777260e1f",
+              "t8": "1f0f27777726261f",
+              "t20": "1f1f27373726371f"
+            },
+            "color_histogram": [
+              0.008927,
+              0,
+              0,
+              0,
+              0.005,
+              0.028476,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000016,
+              0.062872,
+              0.008921,
+              0,
+              0,
+              0.000593,
+              0.200509,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.013196,
+              0,
+              0,
+              0,
+              0.001826,
+              0.663978,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000006,
+              0.005616,
+              0,
+              0,
+              0.000065,
+              0,
+              0
+            ],
+            "min_hamming_distance": 13,
+            "min_histogram_distance": 0.252366,
+            "closest_date": "2026-12-03",
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 3.6554,
+            "reduced_motion": 0.4973,
+            "ratio": 0.136
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-23/attempt-2/shot-02s.png",
+            "t8": "audit/2026-12-23/attempt-2/shot-08s.png",
+            "t20": "audit/2026-12-23/attempt-2/shot-20s.png"
+          },
+          "failures": []
+        },
+        "verdict": {
+          "scores": {
+            "mechanism": 15,
+            "ambition": 13,
+            "craft": 16,
+            "distinctness": 13,
+            "polish": 7
+          },
+          "total": 64,
+          "evidence": {
+            "mechanism": "shot-08s: a bright pin bead sits at the end of a dark radial slot on the left disc, with the verdigris pointer running from the right axle to it; by shot-20s the pin has moved along the slot and the pointer has swung to a new angle.",
+            "ambition": "shot-08s: shaded dark-teal sphere with a soft highlight, a thin green uniform ghost ring, a brass lead-lag trace and a tick-ringed tooth wheel at lower right; by shot-20s the brass trace has built into several nested loops.",
+            "craft": "shot-02s: tan-to-slate radial gradient ground with a soft-shaded sphere; the pin and pointer are small and thin for a 1280x720 frame, and the tooth ring at lower right is tiny, so the mechanism detail reads weakly.",
+            "distinctness": "shot-08s: none of the last seven nights uses gears, a pointer or a fixed-ratio train; the nearest is the Stedman ring, which uses thin orange chain lines on plum, while tonight's brass loops on a tan ground differ in palette and form.",
+            "polish": "shot-20s: the brass trace grows from a single arc at shot-02s into layered loops, so the piece develops; the pin and pointer sit left of centre with the tooth wheel balancing the right, though the large sphere fills much of the frame."
+          },
+          "pairwise_beats_median": true,
+          "pairwise_median_ref": "2026-12-03",
+          "pairwise_justification": "shot-08s versus median: tonight shows a shaded dark sphere with a pin, pointer and layered brass loops; the median is thin orange chain rings on flat plum with a numeric counter. Tonight reads more as a running mechanism.",
+          "calibration_anchors_used": [
+            "anchor-02",
+            "anchor-04",
+            "anchor-07",
+            "anchor-11"
+          ],
+          "critique": [
+            {
+              "rank": 1,
+              "change": "Cut a clearly dark radial groove into the left disc from the axle to its rim, and make the pin bead larger and brighter so the pin visibly slides in and out of the slot at shot-08s and shot-20s.",
+              "expected_gain": 4
+            },
+            {
+              "rank": 2,
+              "change": "Render the left and right discs as flat-faced gears with a visible tooth rim and a shaded face ring, instead of one large sphere, so the pair reads as two offset gears rather than a sphere on a gradient.",
+              "expected_gain": 3
+            },
+            {
+              "rank": 3,
+              "change": "Enlarge the 223-tooth wheel and thicken the brass lead-lag trace so the lead and lag gap is legible at thumbnail size at shot-20s, rather than a thin line and a tiny tick ring.",
+              "expected_gain": 2
+            }
+          ]
+        },
+        "outcome": "below_threshold"
+      },
+      {
+        "attempt": 3,
+        "model": "opus",
+        "effort": "low",
+        "gates": {
+          "passed": true,
+          "piece_path": "audit/2026-12-23/attempt-3/index.html",
+          "compo": "audiovisual",
+          "byte_size": 10367,
+          "size_budget_bytes": 24576,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 1867.7381,
+            "t8": 2182.5011,
+            "t20": 2089.8904,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 4.4833,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 11.1086,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 1,
+            "limit": 3,
+            "passed": true
+          },
+          "frame_time_ms": {
+            "median": 16.7,
+            "p90": 33.4,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": {
+            "required": true,
+            "autoplayed": false,
+            "rms": 0.082402,
+            "peak": 0.503955,
+            "clipped_ratio": 0,
+            "passed": true
+          },
+          "novelty_b": {
+            "phashes": {
+              "t2": "1f6773535277672e",
+              "t8": "0f63d3d3d2d36776",
+              "t20": "1f6753d3d2d3676a"
+            },
+            "color_histogram": [
+              0.017026,
+              0.000502,
+              0,
+              0,
+              0.012116,
+              0.068973,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.010335,
+              0,
+              0,
+              0,
+              0.011965,
+              0.115169,
+              0.001281,
+              0,
+              0,
+              0.017253,
+              0.000181,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000334,
+              0,
+              0,
+              0,
+              0.000498,
+              0.026826,
+              0,
+              0,
+              0.000086,
+              0.082589,
+              0.04041,
+              0,
+              0,
+              0,
+              0.000006,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.007509,
+              0.44109,
+              0,
+              0,
+              0.00045,
+              0.145176,
+              0.000223
+            ],
+            "min_hamming_distance": 20,
+            "min_histogram_distance": 0.706461,
+            "closest_date": "2026-11-28",
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 7.7251,
+            "reduced_motion": 2.9976,
+            "ratio": 0.388
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-23/attempt-3/shot-02s.png",
+            "t8": "audit/2026-12-23/attempt-3/shot-08s.png",
+            "t20": "audit/2026-12-23/attempt-3/shot-20s.png"
+          },
+          "failures": []
+        },
+        "verdict": {
+          "scores": {
+            "mechanism": 16,
+            "ambition": 13,
+            "craft": 17,
+            "distinctness": 12,
+            "polish": 6
+          },
+          "total": 64,
+          "evidence": {
+            "mechanism": "shot-02s: pointer runs from the right axle to a bright pin at the teal gear's left rim; by shot-20s the brass lead-lag arcs have fanned out against the uniform ghost ring, so the speed change is visible on screen.",
+            "ambition": "shot-08s: one radially shaded teal gear, a second brown spoked dial, a dashed pin-path arc and a fanning brass trace on a flat tan ground; the only motion is the pointer swing and the trace, with no further rendering layers.",
+            "craft": "shot-20s: brass lead-lag arcs run off the bottom frame edge and the top-left title and legend sit over the artwork; gear teeth and disc shading are clean, the tan ground is even and the palette is restrained.",
+            "distinctness": "shot-08s: a teal-and-brass gear pair on a tan ground is a generic gear motif, but none of the last seven nights shows a gear or pointer subject, so it is distinct in subject though not in visual idea.",
+            "polish": "shot-02s: pin and pointer already sit composed near frame centre-left; by shot-20s the trace has widened and the pair has shifted, so the loop develops, though the arcs crop at the bottom edge."
+          },
+          "pairwise_beats_median": true,
+          "pairwise_median_ref": "2026-12-03",
+          "pairwise_justification": "Shot-08s shows a shaded teal gear with a swinging brass pointer and a growing lead-lag trace; the median's Stedman ring on maroon is a numbered ring of small slots with a caption line, and tonight's moving mechanism reads more clearly head to head.",
+          "calibration_anchors_used": [
+            "anchor-02",
+            "anchor-04",
+            "anchor-07",
+            "anchor-11"
+          ],
+          "critique": [
+            {
+              "rank": 1,
+              "change": "Add a visible depth or shadow pass to the pin slot on the teal gear so the pin reads as sliding in and out of the slot at shot-08s, not just sitting over the disc.",
+              "expected_gain": 4
+            },
+            {
+              "rank": 2,
+              "change": "Remove the top-left title and legend line from shot-02s and let the pin, slot and brass trace carry the mechanism without caption help.",
+              "expected_gain": 3
+            },
+            {
+              "rank": 3,
+              "change": "Scale or reposition the pair so the brass lead-lag arcs stay inside the 1280x720 frame at shot-20s instead of cropping at the bottom edge.",
+              "expected_gain": 2
+            }
+          ]
+        },
+        "outcome": "below_threshold"
+      }
+    ],
+    "liner_note": "Michael Wright noticed that the two gears of the Antikythera mechanism turn on axes just over a millimetre apart. A pin on one gear sits in a slot on the other, so it must slide in and out, and the driven gear's speed rises and falls. The coupling approximated the acceleration and deceleration of the Moon's elliptical orbit. On screen, two discs sit side by side with a bright pin riding a dark slot, and a pointer from the driven axle follows it. A ghost ring at uniform speed shows the lead and lag growing over twenty seconds, and each tooth of the 223-tooth wheel clicks.",
+    "screenshots": {
+      "t2": "shot-02s.png",
+      "t8": "shot-08s.png",
+      "t20": "shot-20s.png"
+    },
+    "piece_rel_path": "pieces/2026-12-23/index.html"
+  },
+  "ledgerEntry": {
+    "date": "2026-12-23",
+    "status": "b-side",
+    "compo": "audiovisual",
+    "domain": "antikythera-gear-trains",
+    "topic": "Antikythera lunar anomaly: a pin-and-slot coupling between two offset-axis gears makes the Moon pointer move at a non-uniform speed",
+    "concept": "A pin riding a radial slot between two gear discs set a millimetre apart makes the Moon pointer's speed swell and slacken, shown as a growing lead and lag against a uniform ghost ring.",
+    "techniques": [
+      "Offset-axis pin-slot radial kinematic solve",
+      "Lever-arm angular-speed phase map",
+      "Ghost uniform-reference ring against true pointer",
+      "Radial tooth-count tick train on a 223-tooth wheel"
+    ],
+    "technique_family": "kinematic-linkage",
+    "palette": [
+      "#c9b79c",
+      "#7b8f9e",
+      "#4e6b5c",
+      "#8c6d46"
+    ],
+    "phashes": {
+      "t2": "1f0f277777260e1f",
+      "t8": "1f0f27777726261f",
+      "t20": "1f1f27373726371f"
+    },
+    "color_histogram": [
+      0.008927,
+      0,
+      0,
+      0,
+      0.005,
+      0.028476,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000016,
+      0.062872,
+      0.008921,
+      0,
+      0,
+      0.000593,
+      0.200509,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.013196,
+      0,
+      0,
+      0,
+      0.001826,
+      0.663978,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000006,
+      0.005616,
+      0,
+      0,
+      0.000065,
+      0,
+      0
+    ],
+    "score": 64,
+    "attempts": 3,
+    "mood_pad": {
+      "pleasure": 0.445,
+      "arousal": 0.541,
+      "dominance": 0.332
+    },
+    "dominant_emotion": "interest"
+  },
+  "emotionEvent": {
+    "event": "'Antikythera lunar pin-and-slot coupling' only made the B-sides with a score of 64.",
+    "relevance": 0.6,
+    "congruence": -0.3,
+    "novelty": 0.2,
+    "praiseworthiness": 0.1,
+    "control": 0.6,
+    "event_id": "verdict-2026-12-23",
+    "topics": [
+      "kinematic-linkage",
+      "audiovisual"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "source": "verdict",
+    "thread": "2026-12-23"
+  },
+  "written": [
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-23/index.html",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-23/shot-02s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-23/shot-08s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-23/shot-20s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-23/meta.json",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/ledger/ledger.jsonl"
+  ]
+}
