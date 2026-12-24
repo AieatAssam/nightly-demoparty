@@ -73,7 +73,7 @@ export const STEPPED_CLOCK_SCRIPT = `(() => {
     for (const s of document.querySelectorAll('svg')) if (s.setCurrentTime) { s.pauseAnimations(); s.setCurrentTime(now / 1000); }
   };
   // Runs inside a real animation frame, so canvas and WebGL drawing is presented like any other frame.
-  w.__demopartyStep = (ms) => new Promise((done) => realRaf(() => { step(ms); done(); }));
+  w.__demopartyStep = (ms) => new Promise((done) => realRaf(() => { step(ms); done(now); }));
 })();`;
 
 export interface SteppedSample {
@@ -99,8 +99,10 @@ export async function sampleStepped(page: Page, fromMs: number, untilMs: number,
   let t = 0;
   while (t < untilMs && Date.now() < deadline) {
     const ms = steps.next().value;
-    await within(cdp.send('Runtime.evaluate', { expression: `__demopartyStep(${ms})`, awaitPromise: true }));
+    const r = await within(cdp.send('Runtime.evaluate', { expression: `__demopartyStep(${ms})`, awaitPromise: true, returnByValue: true }));
     t += ms;
+    // An evaluation error does not reject. Without this, a page that never got the clock would be sampled in real time and pass.
+    if (r.exceptionDetails || r.result.value !== t) throw new Error(`the page clock did not follow (at ${t} ms)`);
     if (t < fromMs) continue;
     const { data } = await within(cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, clip: { x: 0, y: 0, width: 1280, height: 720, scale: 0.1 } }));
     grids.push(flashGrid(decodePng(Buffer.from(data, 'base64')), t));

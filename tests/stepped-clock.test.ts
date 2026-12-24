@@ -14,7 +14,9 @@ afterAll(() => browser?.close());
 async function sample(html: string, untilMs = 3000) {
   const page = await browser.newPage({ viewport: VIEWPORT });
   await page.addInitScript({ content: STEPPED_CLOCK_SCRIPT });
-  await page.setContent(html);
+  // A real navigation: init scripts do not run for setContent on the first about:blank.
+  await page.route('http://piece.test/', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+  await page.goto('http://piece.test/');
   const s = await sampleStepped(page, 500, untilMs, 60_000);
   await page.close();
   return { ...s, flashes: maxFlashesPerSecondFromGrids(s.grids) };
@@ -44,6 +46,12 @@ describe('stepped-clock flash sampling', () => {
 
   it('a piece that ignores the page clock is not "animated", so it cannot be cleared', async () => {
     expect((await sample('<body style="background:#345">still')).animated).toBe(false);
+  }, 90_000);
+
+  it('throws when the page never got the clock, instead of sampling it in real time', async () => {
+    const page = await browser.newPage({ viewport: VIEWPORT });
+    await expect(sampleStepped(page, 500, 1000, 10_000)).rejects.toThrow(/page clock/);
+    await page.close();
   }, 90_000);
 
   it('a loop that waits for a time budget still ends', async () => {
