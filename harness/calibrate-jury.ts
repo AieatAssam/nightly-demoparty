@@ -1,5 +1,5 @@
 // Milestone 4 jury calibration: leave-one-out over the 12 anchors on a local `claude` CLI.
-// Usage: tsx harness/calibrate-jury.ts [--model haiku] [--effort high] [--samples 3] [--label iter1] [--anchors anchor-01,anchor-02] [--concurrency 4]
+// Usage: tsx harness/calibrate-jury.ts [--model claude-sonnet-5-6] [--effort high] [--samples 3] [--label iter1] [--anchors anchor-01,anchor-02] [--concurrency 4]
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -215,7 +215,7 @@ export type SampleResult = Omit<CaseResult, "anchor" | "agreed" | "error" | "cal
 
 export async function calibrate(opts: {
   model: string;
-  /** `claude --effort` level; Stage 7 runs Haiku at `high` (DECISIONS.md). */
+  /** `claude --effort` level; Stage 7 runs Sonnet at `high` (DECISIONS.md). */
   effort?: string;
   anchors?: string[];
   concurrency: number;
@@ -366,7 +366,7 @@ async function main(argv: string[]): Promise<void> {
     return i >= 0 ? argv[i + 1] : undefined;
   };
   const summary = await calibrate({
-    model: arg("model") ?? "haiku",
+    model: arg("model") ?? "claude-sonnet-5-6",
     effort: arg("effort") ?? "high",
     label: arg("label") ?? "run",
     concurrency: Number(arg("concurrency") ?? 4),

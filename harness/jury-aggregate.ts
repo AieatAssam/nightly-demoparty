@@ -1,4 +1,4 @@
-// Stage 7 jury aggregation: N independent Haiku verdicts (3 in production) into one verdict.
+// Stage 7 jury aggregation: N independent verdicts (3 in production) into one verdict.
 import { validateVerdictStrict } from "./schema.js";
 import type { VerdictStrictOptions } from "./schema.js";
 import type { Verdict } from "./types.js";

@@ -60,7 +60,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["previous", "median_30d", "computed", "applied"],
-      "description": "Ratchet: computed = min(85, max(72, median_30d - 3)). applied is what goes into config/thresholds.yml.",
+      "description": "Ratchet: computed = min(85, max(64, median_30d - 3)). applied is what goes into config/thresholds.yml.",
       "properties": {
         "previous": { "type": "integer", "minimum": 0, "maximum": 100 },
         "median_30d": { "type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "Null when there are no scored nights in the window." },

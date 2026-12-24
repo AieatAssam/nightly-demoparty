@@ -43,7 +43,7 @@ export const STAGES = {
   appraise: { model: "haiku", effort: null, maxTurns: 3, tools: "Write" },
   brief: { model: SONNET, effort: "low", maxTurns: 6, tools: "Read,Write" },
   build: { model: SONNET, effort: "medium", maxTurns: 30, tools: "Read,Write,Edit,Bash(npm run gate:*)" },
-  jury: { model: "haiku", effort: "high", maxTurns: 4, tools: "Read,Write" },
+  jury: { model: SONNET, effort: "high", maxTurns: 4, tools: "Read,Write" },
   retro: { model: "opus", effort: "low", maxTurns: 8, tools: "Read,Write" },
 } as const;
 /** Stage 5: Sonnet twice, then Opus at low effort. Never more than 3. */

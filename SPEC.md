@@ -27,7 +27,7 @@ One workflow, `nightly.yml`, sequential jobs. Each LLM stage is a separate Claud
 | 4 | Novelty gate A | script | pass, or back to 3 (max 2) |
 | 5 | Build | Sonnet at medium effort (Opus at low effort on final retry) | `piece/index.html` |
 | 6 | Hard gates | script (Playwright) | `gates.json`, screenshots, audio probe |
-| 7 | Jury | Haiku, vision (3-sample median) | `verdict.json` |
+| 7 | Jury | Sonnet at high effort, vision (3-sample median) | `verdict.json` |
 | 8 | Decide | script | publish, retry from 5 with critique, or shelve |
 | 9 | Publish | script | Pages deploy, ledger update, emotion feedback |
 
@@ -112,7 +112,7 @@ Gate failures go back to stage 5 with the exact failing measurements. They count
 
 ### Stage 7: Jury
 
-Three Haiku vision calls aggregated by per-criterion median and majority pairwise vote (one call uses three screenshots plus the brief, the dossier summary, code size, and thumbnails of the last 7 pieces).
+Three Sonnet vision calls aggregated by per-criterion median and majority pairwise vote (one call uses three screenshots plus the brief, the dossier summary, code size, and thumbnails of the last 7 pieces).
 
 Rubric (0 to 100):
 
@@ -134,11 +134,11 @@ Keeping a cheap judge honest:
 
 ### Stage 8: Decide
 
-- Score 72 or above and pairwise pass: publish.
+- Score 64 or above and pairwise pass: publish.
 - Otherwise retry from stage 5 with the critique, up to the attempt cap. Keep the best attempt.
-- If the best attempt scores 60 to 71: publish to the "B-sides" shelf, clearly labelled, not on the front page.
+- If the best attempt scores 60 to 63: publish to the "B-sides" shelf, clearly labelled, not on the front page.
 - Below 60: shelve. The front page shows an honest "no release tonight" card with the reason. Never publish filler to keep a streak.
-- The publish threshold ratchets: weekly it is set to max(72, 30-night median minus 3), capped at 85.
+- The publish threshold ratchets: weekly it is set to max(64, 30-night median minus 3), capped at 85.
 
 ### Stage 9: Publish
 
@@ -168,8 +168,8 @@ Keeping a cheap judge honest:
 
 ## 5. Cost controls
 
-- Haiku for research, appraisal and jury. Sonnet for the brief and the first two build attempts. Opus at low effort only for the third build attempt and the weekly retrospective.
-- Worst-case nightly LLM calls: research 2, appraisal 1, brief 3, build 3, jury 9 (3 per judged attempt across 3 attempts, or up to 12 with evidence retries). Typical: 8, of which 3 are jury calls. The Stage 7 jury runs Haiku at `--effort high`.
+- Haiku for research and appraisal. Sonnet for the brief, the first two build attempts and the jury. Opus at low effort only for the third build attempt and the weekly retrospective.
+- Worst-case nightly LLM calls: research 2, appraisal 1, brief 3, build 3, jury 9 (3 per judged attempt across 3 attempts, or up to 12 with evidence retries). Typical: 8, of which 3 are jury calls. The Stage 7 jury runs Sonnet at `--effort high`.
 - `--max-turns` per stage: research 15, appraisal 3, brief 6, build 30, jury 4.
 - Deterministic gates always run before the jury.
 - Per-job timeouts summing to 79 minutes worst-case (45 minutes for build and judge; median nightly run under 25 minutes), `concurrency: nightly` with cancel-in-progress off.
@@ -264,7 +264,7 @@ Review and calibration:
 - A fresh Opus thread with no access to the author's reasoning reviews every component.
 - Nightly prompts, workflows, and the jury rubric also get one short Codex CLI consultation.
 - Agreed anchor scores come from two independent Opus ratings plus one Codex CLI consultation; gaps over 15 points are reconciled by discussion, not averaging.
-- Tune the jury prompt and rubric against the 12 anchors until Haiku's rank correlation reaches 0.8 or better.
+- Tune the jury prompt and rubric against the 12 anchors until its rank correlation reaches 0.8 or better.
 
 ### Milestones
 

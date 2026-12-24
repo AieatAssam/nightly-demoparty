@@ -521,7 +521,7 @@ describe("retro-apply", () => {
       { id: "spectral-bands", name: "Spectral bands", family: "optics-light", how_to: "Map wavelength to colour.", snippet: "#version 300 es\nprecision highp float;\nout vec4 o;\nvoid main() { o = vec4(0.5); }" },
       { id: "ring-buffer-trails", name: "Ring buffer trails", family: "data-form", how_to: "Keep the last N positions.", snippet: "const buf = new Float32Array(256);\nlet head = 0;\nexport function push(x) { buf[head] = x; head = (head + 1) & 255; }" },
     ],
-    threshold_recommendation: { previous: 72, median_30d: null, computed: 72, applied: 60 },
+    threshold_recommendation: { previous: 64, median_30d: null, computed: 64, applied: 60 },
     usage_alerts: [],
   });
   const configCopy = (name: string): string => {
@@ -549,7 +549,7 @@ describe("retro-apply", () => {
       slop_static: ["hsl-rainbow-cycle"],
       slop_visual: ["centred-disc-opening"],
       curriculum: ["integer-hash-scatter", "spectral-bands", "ring-buffer-trails"],
-      publish_min: { from: 72, to: 85 },
+      publish_min: { from: 64, to: 85 },
     });
     expect(r.threshold.model_applied).toBe(60);
     const slop = loadSlop(dir);
@@ -589,7 +589,7 @@ describe("retro-apply", () => {
   test("the retro prompt renders with the recomputed ratchet and usage report", () => {
     const text = renderRetroPrompt({ weekEnding: "2026-11-22", outputPath: join(tmp, "retro.json"), ledger: [], usagePath: join(tmp, "no-usage.jsonl") });
     expect(text).not.toMatch(/\{\{[A-Z_]+\}\}/);
-    expect(text).toContain('{"current_publish_min":72,"median_30d":null,"publish_min":72}');
+    expect(text).toContain('{"current_publish_min":64,"median_30d":null,"publish_min":64}');
     expect(text).toContain(join(tmp, "retro.json"));
   });
 

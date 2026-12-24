@@ -13,7 +13,7 @@ import type { GatesResult, LedgerEntry, Verdict } from '../harness/types.js';
 
 const DATE = '2026-11-22';
 const offset = (n: number): string => new Date(Date.parse(`${DATE}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10);
-const TH = { publish_min: 72, ratchet_cap: 85, ratchet_median_offset: 3 };
+const TH = { publish_min: 64, ratchet_cap: 85, ratchet_median_offset: 3 };
 
 const gates = (passed: boolean, failures: string[] = []): GatesResult =>
   ({ passed, failures: failures.map((g) => ({ gate: g, message: g, measured: 0, threshold: 0 })) }) as unknown as GatesResult;
@@ -51,7 +51,7 @@ describe('median30d window', () => {
 });
 
 describe('ratchet', () => {
-  it('uses the fixed SPEC floor of 72, not the current publish_min, so the threshold can come down', () => {
+  it('uses the fixed SPEC floor of 64, not the current publish_min, so the threshold can come down', () => {
     const raised = { ...TH, publish_min: 85 }; // last week's ratchet result
     expect(computeRatchetedThreshold([entry(1, 76)], raised, DATE)).toBe(73);
   });
@@ -64,13 +64,13 @@ describe('ratchet', () => {
   });
 
   it('falls back to publish_min when no night is scored', () => {
-    expect(computeRatchetedThreshold([], TH, DATE)).toBe(72);
+    expect(computeRatchetedThreshold([], TH, DATE)).toBe(64);
   });
 
   it('is min(cap, max(publish_min, floor(median - 3)))', () => {
     expect(computeRatchetedThreshold([entry(1, 95)], TH, DATE)).toBe(85);
     expect(computeRatchetedThreshold([entry(1, 80)], TH, DATE)).toBe(77);
-    expect(computeRatchetedThreshold([entry(1, 70)], TH, DATE)).toBe(72);
+    expect(computeRatchetedThreshold([entry(1, 65)], TH, DATE)).toBe(64);
   });
 });
 

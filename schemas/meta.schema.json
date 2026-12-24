@@ -28,7 +28,7 @@
       "maxLength": 400,
       "description": "Why the night is a b-side or shelved, shown on the 'no release tonight' card. Required non-null for b-side and shelved, null for published."
     },
-    "publish_threshold": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Publish threshold in force tonight (72 to 85 under the ratchet rule)." },
+    "publish_threshold": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Publish threshold in force tonight (64 to 85 under the ratchet rule)." },
     "best_attempt": {
       "type": ["integer", "null"],
       "minimum": 1,

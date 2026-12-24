@@ -4,8 +4,8 @@ import { dayNumber } from "./novelty.js";
 import type { AttemptOutcome, CritiqueItem, GateFailure, GatesResult, LedgerEntry, ThresholdsConfig, Verdict } from "./types.js";
 
 export const DEFAULT_RATCHET_WINDOW_NIGHTS = 30;
-/** SPEC stage 8: the ratchet is max(72, median - 3). Fixed, so a weaker month can bring publish_min back down. */
-export const RATCHET_FLOOR = 72;
+/** SPEC stage 8: the ratchet is max(64, median - 3). Fixed, so a weaker month can bring publish_min back down. */
+export const RATCHET_FLOOR = 64;
 
 export function median(xs: number[]): number | null {
   if (!xs.length) return null;
