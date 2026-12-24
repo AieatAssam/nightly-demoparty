@@ -31,7 +31,7 @@ describe('stepped-clock flash sampling', () => {
     ['a 17.5 Hz strobe, the period of the mean step', flip('Math.floor(performance.now()/28.5)%2', 'requestAnimationFrame(d)')],
     ['a 25 Hz strobe', flip('Math.floor(performance.now()/20)%2', 'requestAnimationFrame(d)')],
   ])('catches %s', async (_name, html) => {
-    const s = await sample(html);
+    const s = await sample(html, 10_000);
     expect(s.complete).toBe(true);
     expect(s.flashes).toBeGreaterThan(3);
   }, 90_000);
