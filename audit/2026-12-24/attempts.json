@@ -1,0 +1,460 @@
+[
+  {
+    "attempt": 1,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-24/attempt-1/index.html",
+      "compo": "16k-demo",
+      "byte_size": 5932,
+      "size_budget_bytes": 16384,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 60.613,
+        "t8": 1492.5439,
+        "t20": 2458.5437,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 3.3766,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 17.1623,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.3,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "9292929292929292",
+          "t8": "1010303030301010",
+          "t20": "1030306868303010"
+        },
+        "color_histogram": [
+          0.021793,
+          0.007871,
+          0,
+          0,
+          0,
+          0.000248,
+          0.001482,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.001422,
+          0.003866,
+          0,
+          0,
+          0,
+          0.005498,
+          0.00083,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000008,
+          0,
+          0,
+          0,
+          0.000107,
+          0.000003,
+          0,
+          0,
+          0.000004,
+          0.001769,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000023,
+          0,
+          0,
+          0,
+          0.002424,
+          0.000003,
+          0,
+          0,
+          0.008717,
+          0.943932
+        ],
+        "min_hamming_distance": 7,
+        "min_histogram_distance": 0.730701,
+        "closest_date": "2026-11-23",
+        "passed": false
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 2.6363,
+        "reduced_motion": 0.048,
+        "ratio": 0.0182
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-24/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-24/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-24/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "novelty_phash",
+          "message": "screenshots look like an archived piece (closest: 2026-11-23): hamming distance 7",
+          "measured": 7,
+          "threshold": 10
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "haiku",
+    "effort": null,
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-24/attempt-2/index.html",
+      "compo": "16k-demo",
+      "byte_size": 3729,
+      "size_budget_bytes": 16384,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 7056.701,
+        "t8": 6927.7126,
+        "t20": 7024.9698,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 4.7975,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 26.9694,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 2,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 33.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "1f1f1f17171f1f1f",
+          "t8": "1b1b133333331b1b",
+          "t20": "2f33332b2b3b332f"
+        },
+        "color_histogram": [
+          0.431419,
+          0.000409,
+          0,
+          0,
+          0,
+          0.000353,
+          0.000382,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.001311,
+          0.003245,
+          0,
+          0,
+          0,
+          0.004746,
+          0.000223,
+          0,
+          0,
+          0,
+          0.000049,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.015695,
+          0,
+          0,
+          0,
+          0.004524,
+          0.000964,
+          0,
+          0,
+          0.000279,
+          0.186867,
+          0.000002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.00001,
+          0,
+          0,
+          0,
+          0.000962,
+          0.000365,
+          0,
+          0,
+          0,
+          0.035141,
+          0,
+          0,
+          0,
+          0.072735,
+          0.240319
+        ],
+        "min_hamming_distance": 5,
+        "min_histogram_distance": 0.562402,
+        "closest_date": "2026-11-26",
+        "passed": false
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 4.2654,
+        "reduced_motion": 0.2564,
+        "ratio": 0.0601
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-24/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-24/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-24/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "novelty_phash",
+          "message": "screenshots look like an archived piece (closest: 2026-11-26): hamming distance 5",
+          "measured": 5,
+          "threshold": 10
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-24/attempt-3/index.html",
+      "compo": "16k-demo",
+      "byte_size": 4017,
+      "size_budget_bytes": 16384,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 1812.6376,
+        "t8": 3092.8666,
+        "t20": 4134.8126,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 13.4139,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 51.9835,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 3,
+        "limit": 3,
+        "passed": true
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 66.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "4646727272724646",
+          "t8": "2cb0f0e8e8f0b0ac",
+          "t20": "70f0f0e8e8f0f0f0"
+        },
+        "color_histogram": [
+          0.007287,
+          0.000549,
+          0,
+          0,
+          0,
+          0.002317,
+          0.001499,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.001919,
+          0.011477,
+          0,
+          0,
+          0,
+          0.052555,
+          0.00186,
+          0,
+          0,
+          0,
+          0.000077,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.007499,
+          0,
+          0,
+          0,
+          0.05105,
+          0.01999,
+          0,
+          0,
+          0.000134,
+          0.291583,
+          0.000023,
+          0,
+          0,
+          0,
+          0.000002,
+          0,
+          0.018706,
+          0,
+          0,
+          0,
+          0.002154,
+          0.020238,
+          0,
+          0,
+          0,
+          0.001652,
+          0.000314,
+          0,
+          0,
+          0.000521,
+          0.506593
+        ],
+        "min_hamming_distance": 14,
+        "min_histogram_distance": 0.411637,
+        "closest_date": "2026-12-12",
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 15.4482,
+        "reduced_motion": 2.8231,
+        "ratio": 0.1827
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-24/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-24/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-24/attempt-3/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 16,
+        "ambition": 17,
+        "craft": 14,
+        "distinctness": 16,
+        "polish": 7
+      },
+      "total": 70,
+      "evidence": {
+        "mechanism": "shot-02s: small raspberry and indigo diamond of count cells at centre; by shot-20s the same count rule has built a nested fractal pile of roughly 29,000 grains.",
+        "ambition": "shot-08s: about 4,400 grains of counts 0-3 in ivory, indigo, raspberry and graphite on a 161-cell grid; by shot-20s contour bands and relief add a second rendering layer on top of the simulation.",
+        "craft": "shot-20s: contour edges break into speckled glyph-like fragments, and the shot-08s pile is noisy pink-grey speckle; the grid lines on cream read as texture rather than finish.",
+        "distinctness": "shot-02s: ivory grid with a centred count pile and no spiral, orrery or thread ring, so it does not restage the last 7 nights; the sandpile subject is new in this set.",
+        "polish": "shot-02s: small centred diamond with clear margin; by shot-20s the pile fills only the central part of the frame, so growth reads across the timeline but the end state leaves wide dead ground."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-03",
+      "pairwise_justification": "shot-20s: a dense fractal pile of count bands fills the centre of a cream grid, while the median's dark maroon ground holds one orange thread ring with lots of empty space; tonight wins the vote.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-08",
+        "anchor-09",
+        "anchor-12"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Clean up the shot-20s contour pass: replace the speckled glyph-like fragments with continuous 2 to 3 px band edges so the nested fractal boundaries read as clean lines at full size.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Make the darker lower-right relief visible at shot-08s and shot-20s by drawing a true 2 px shadow per cell, so the pile gains depth instead of flat tinted counts on cream.",
+          "expected_gain": 3
+        },
+        {
+          "rank": 3,
+          "change": "Tighten the shot-20s framing so the pile fills more of the 1280x720 frame, using the empty cream margin to show the resolved end state instead of a centred pile with wide dead ground.",
+          "expected_gain": 2
+        }
+      ]
+    }
+  }
+]

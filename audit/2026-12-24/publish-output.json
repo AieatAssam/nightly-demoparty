@@ -1,0 +1,1219 @@
+{
+  "meta": {
+    "date": "2026-12-24",
+    "status": "b-side",
+    "reason": "B-side: best attempt 3 scored 70, below the publish threshold 72.",
+    "publish_threshold": 72,
+    "best_attempt": 3,
+    "plan": {
+      "date": "2026-12-24",
+      "compo": "16k-demo",
+      "size_budget_bytes": 16384,
+      "constraint": null,
+      "domain": "wildcard",
+      "wildcard": true,
+      "banned": {
+        "techniques": [
+          "Offset-axis pin-slot radial kinematic solve",
+          "Lever-arm angular-speed phase map",
+          "Ghost uniform-reference ring against true pointer",
+          "Radial tooth-count tick train on a 223-tooth wheel",
+          "Raymarched heightfield of a hexagonal spike grid",
+          "Hexagon island grown on a flat pool surface",
+          "Capillary-spacing spikes that grow in height only",
+          "Ordered Bayer dither and halftone dots as the final pass",
+          "Polos and sangsih lanes alternating on an eight-slot beat grid",
+          "Critically damped springs for secondary motion of mechanism parts",
+          "Oblique extrusion stack for depth on flat 2D shapes",
+          "metaball smooth-union of two condensed drops",
+          "plane-locked ballistic arc with decaying speed",
+          "mirrored gill-blade lattice at half-diameter drop spacing",
+          "Poincare disk tiling",
+          "thirty-tooth beat ladder step",
+          "pallet-face friction contact streak",
+          "heavy glyph strokes as pallet arms",
+          "Hand-detuned beat lane with two sliding rails",
+          "Sum-and-difference mixer split into grey sum and coral beat",
+          "Two-operator FM voice with decaying modulation index",
+          "Level-set finger front from a pressure field",
+          "Tip fork after a fixed elastic frame count",
+          "Half-width convergence toward a shared band",
+          "Child-tip spawn with per-child width state",
+          "ten-complement carry cascade",
+          "five-bead complement swap on each rod",
+          "two-pass bead shading with under-shadow",
+          "flux-normalised tube conductance update on a random mesh",
+          "two-marker corridor competition with side-tube starvation",
+          "flow-proportional tube width along each edge",
+          "Semi-Lagrangian dye advection on a velocity grid",
+          "chronological loop cut-out on a square-grid walk record",
+          "radius-clipped expanding ring over a growing path",
+          "Anti-aliased SDF line segments with glow falloff",
+          "Timed act schedule that guarantees motion and development",
+          "Ivantsov paraboloid tip profile",
+          "discrete needle ladder selected by anisotropy term",
+          "fade-out selection of slow fat tips",
+          "anisotropy toggle that breaks the tip into a rounded front",
+          "age-faded needle shading",
+          "Lorenz ribbon trajectory with z-peak dots",
+          "z-peak return-map curve with dashed cut-off line",
+          "loop-count columns stacked per wing run",
+          "Chladni plate eigenmodes",
+          "thrust-line ring test",
+          "crown-rise steepening",
+          "Luminance slew limiter for event pulses",
+          "hinge dots at ring-edge contact",
+          "maze tube mesh with flux-gated stroke width",
+          "contraction band wave fronts swept along tubes",
+          "dead-end branch thinning to one route",
+          "Accumulation buffer for fading tube history",
+          "Karplus-Strong pluck on each wave front",
+          "side-count growth ledger tinting",
+          "curvature-centre boundary migration",
+          "neighbour-loss switch cascade",
+          "Layered stroke shading with age falloff",
+          "Gray-Scott reaction-diffusion",
+          "Dashed carbon packets steered by sink strength",
+          "Auto-fit framing with damped camera",
+          "Topological boids",
+          "SVG stroke-dash liquid strands",
+          "merge impulse ring flash",
+          "three-rail pitch partition with alternating lane ticks",
+          "shared middle-rail overlap bar",
+          "mirrored two-lane symmetry",
+          "SVG turbulence displacement on type",
+          "Voronoi cells seeded on a 17-slot ring",
+          "Voronoi F2-F1 cell edges",
+          "straggler halo over four neighbouring slots",
+          "brood marker advancing one slot per year",
+          "one-place bell hunt threads",
+          "seven-lead ring closure",
+          "place-notation swap lattice"
+        ],
+        "domains": [
+          "antikythera-gear-trains",
+          "ferrofluid-rosensweig-spikes",
+          "kotekan-interlock",
+          "ballistospore-launch",
+          "anchor-escapement-impulse",
+          "theremin-heterodyne",
+          "hele-shaw viscous fingering",
+          "soroban-bead-arithmetic",
+          "slime-mold-network-growth",
+          "loop-erased-random-walk"
+        ],
+        "palette_hexes": [
+          "#c9b79c",
+          "#7b8f9e",
+          "#4e6b5c",
+          "#8c6d46",
+          "#a9b5a2",
+          "#6e7f8c",
+          "#d98a3d",
+          "#c9d2dc",
+          "#e0a526",
+          "#2d6a4f",
+          "#e4572e",
+          "#c7d36b",
+          "#8e3b5c",
+          "#4b2a4f",
+          "#b87333",
+          "#5fa38f",
+          "#1f3b36",
+          "#f0c27b",
+          "#3c2a24",
+          "#9a948c",
+          "#f08a5d",
+          "#9e2a2b",
+          "#7fb069",
+          "#ffd166",
+          "#f2b5c4"
+        ],
+        "slop_patterns": [
+          "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+          "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+          "Matrix rain is on the permanent slop list.",
+          "Four-sine plasma boilerplate. Build a field with development instead.",
+          "Plain plasma: sine sums as the whole picture.",
+          "Plain starfield: points drifting toward the camera with no structure behind them.",
+          "Plain tunnel: concentric rings flying past with nothing else happening.",
+          "Matrix rain: falling glyph columns.",
+          "Mouse-following particles with no system behind them.",
+          "A single raymarched sphere or torus on a gradient.",
+          "Untouched Mandelbrot or Julia zoom.",
+          "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+          "Bloom or chromatic aberration used to hide an empty scene.",
+          "Math.random() noise as the main visual idea.",
+          "A loop with no development: the 20 s frame looks like the 2 s frame.",
+          "Title cards or captions doing the work the visuals should do.",
+          "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+          "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+          "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+          "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+          "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+          "A merge, step, impact or onset event is marked by a bright flash, ring burst or fill pulse that jumps a large part of the frame from dark to light within a few frames.",
+          "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+          "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+          "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+          "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+          "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+          "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+          "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+          "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+          "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+          "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+          "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights."
+        ]
+      },
+      "boredom_override": false,
+      "requires_audio": false,
+      "seed": "2026-12-24",
+      "dry_run": false,
+      "overrides": {
+        "domain": null,
+        "compo": null,
+        "mood_preset": null
+      }
+    },
+    "dossier": {
+      "topic": "Abelian sandpile: a square grid where any cell holding 4 or more grains sends one grain to each of its 4 neighbours, and the final pile does not depend on toppling order",
+      "domain": "sandpile self-organised criticality",
+      "wildcard_chosen": true,
+      "summary": "Grains are added to cells of a grid. Any cell with 4 or more grains topples: it gives one grain to each of its four neighbours. Neighbours can then topple too, so one added grain can set off an avalanche. The rule is deterministic and local, yet a large pile dropped at one point relaxes into a fractal pattern, and the final stable state is the same whatever order the topplings happen in.",
+      "facts": [
+        {
+          "claim": "The sandpile process topples any vertex with at least 4 chips, distributing one of its chips to each of its 4 neighbors.",
+          "source_url": "https://arxiv.org/abs/1208.4839",
+          "source_title": "Apollonian structure in the Abelian sandpile"
+        },
+        {
+          "claim": "When begun from a large stack of chips, the terminal state of the sandpile has a curious fractal structure which has remained unexplained (Levine, Pegden, Smart).",
+          "source_url": "https://arxiv.org/abs/1208.4839",
+          "source_title": "Apollonian structure in the Abelian sandpile"
+        },
+        {
+          "claim": "Whenever four or more grains of sand are at the same dot, four grains topple off, one in each compass direction.",
+          "source_url": "https://nautil.us/the-amazing-autotuning-sandpile-235361",
+          "source_title": "the amazing autotuning sandpile"
+        },
+        {
+          "claim": "An average of exactly 2.125 grains per dot is described as the critical threshold, the dividing line between quiet and chaos.",
+          "source_url": "https://nautil.us/the-amazing-autotuning-sandpile-235361",
+          "source_title": "the amazing autotuning sandpile"
+        },
+        {
+          "claim": "After one grain is dropped, a massive avalanche begins and does not cease until the density goes back down to 2.125 grains per dot.",
+          "source_url": "https://nautil.us/the-amazing-autotuning-sandpile-235361",
+          "source_title": "the amazing autotuning sandpile"
+        },
+        {
+          "claim": "The final stable configuration of the rectangular-grid model does not depend on the chosen order of toppling.",
+          "source_url": "https://en.wikipedia.org/wiki/Abelian_sandpile_model",
+          "source_title": "Abelian sandpile model"
+        },
+        {
+          "claim": "If the origin carries a huge number of grains of sand, the configuration after relaxation forms fractal patterns.",
+          "source_url": "https://en.wikipedia.org/wiki/Abelian_sandpile_model",
+          "source_title": "Abelian sandpile model"
+        }
+      ],
+      "visualisable_mechanisms": [
+        {
+          "name": "four-neighbour topple cascade",
+          "description": "A cell at 4 or more grains loses 4 grains, one to each neighbour. Each neighbour that reaches 4 then topples in turn, so a single added grain can spread a chain of topplings outward, cause by cause.",
+          "render_or_sonify_hint": "Square grid of cells coloured by grain count 0 to 3. A toppling cell shows a brief outline, and its four neighbours step up one shade each. The active region spreads as an irregular front that thins and stops."
+        },
+        {
+          "name": "order-blind relaxation",
+          "description": "Two runs of the same pile are relaxed with different toppling orders, such as random order against row-by-row sweeps. Both end in the identical stable configuration, so the outcome depends only on the pile, not on the path.",
+          "render_or_sonify_hint": "Split screen with the same starting pile. Left uses random topple order, right uses raster sweeps. Each side shows a different churn, and both settle into one shared pattern in the final frame."
+        },
+        {
+          "name": "central-pile fractal bands",
+          "description": "Grains are dropped one at a time on the origin cell. The growing pile relaxes into nested bands of grain counts, and the band boundaries form a fractal structure that is not present in a smooth heap.",
+          "render_or_sonify_hint": "Grid grows from a centre point. Each new batch of grains adds a ring of toppling activity, and the coloured bands reveal fractal boundaries as the pile widens. Keep the grid inside the frame with a clear margin."
+        },
+        {
+          "name": "single-grain avalanche pulse",
+          "description": "A single grain dropped on a random cell in a stable pile triggers a topple cascade whose size changes from drop to drop. Each drop briefly disturbs the pile, and then the pile returns to stable.",
+          "render_or_sonify_hint": "Random drops arrive one by one. Each cascade shows as a soft colour wave that spreads and fades over several frames, with no bright flash. Over the piece, the stable pattern stays fixed while the cascades change in size."
+        }
+      ],
+      "open_questions": [
+        "Is the fractal structure of the central-pile terminal state fully explained by the sandpile PDE solutions, or only partly?",
+        "What are the two-dimensional avalanche-size exponents, and are they known exactly or only numerically?",
+        "How does the average density of 2.125 grains per site relate to the per-site toppling threshold of 4?"
+      ],
+      "surprise": {
+        "score": 72,
+        "justification": "A generalist expects a pile of sand to settle into a smooth heap, with a simple rule giving a simple shape. Instead a deterministic local rule of four grains gives a fractal final pattern from a central pile, and the final state does not depend on toppling order."
+      },
+      "dataset": null
+    },
+    "mood": {
+      "timestamp": "2026-12-24T08:56:52.541Z",
+      "preset_override": null,
+      "dominant_emotions": [
+        {
+          "label": "interest",
+          "intensity": 0.799
+        },
+        {
+          "label": "joy",
+          "intensity": 0.71
+        },
+        {
+          "label": "surprise",
+          "intensity": 0.538
+        },
+        {
+          "label": "boredom",
+          "intensity": 0.093
+        }
+      ],
+      "pad": {
+        "pleasure": 0.467,
+        "arousal": 0.582,
+        "dominance": 0.375
+      },
+      "neurochemistry": {
+        "dopamine": 1,
+        "noradrenaline": 1,
+        "serotonin": 1,
+        "cortisol": 0.289,
+        "oxytocin": 0.425,
+        "opioids": 1
+      },
+      "drives": {
+        "novelty": 0,
+        "social": 1,
+        "fatigue": 0
+      },
+      "derived_signals": {
+        "interest": 0.799,
+        "boredom": 0.093,
+        "frustration": 0.072
+      },
+      "likes": [
+        {
+          "topic": "tiling-geometry",
+          "score": 0.657
+        },
+        {
+          "topic": "grammar",
+          "score": 0.606
+        },
+        {
+          "topic": "particle-system",
+          "score": 0.537
+        },
+        {
+          "topic": "physics",
+          "score": 0.523
+        },
+        {
+          "topic": "data-form",
+          "score": 0.451
+        },
+        {
+          "topic": "cellular-automaton",
+          "score": 0.44
+        },
+        {
+          "topic": "network-graph",
+          "score": 0.435
+        },
+        {
+          "topic": "phase-locking",
+          "score": 0.417
+        },
+        {
+          "topic": "simulation",
+          "score": 0.391
+        },
+        {
+          "topic": "tip-splitting",
+          "score": 0.391
+        },
+        {
+          "topic": "topological-neighbours",
+          "score": 0.383
+        },
+        {
+          "topic": "iterated-map",
+          "score": 0.375
+        },
+        {
+          "topic": "fractal-pattern",
+          "score": 0.358
+        },
+        {
+          "topic": "audio-synthesis",
+          "score": 0.311
+        },
+        {
+          "topic": "hexagon-to-square",
+          "score": 0.305
+        },
+        {
+          "topic": "hexagon-lattice",
+          "score": 0.297
+        },
+        {
+          "topic": "shared-pitch-overlap",
+          "score": 0.296
+        },
+        {
+          "topic": "capillary-coalescence",
+          "score": 0.295
+        },
+        {
+          "topic": "dead-face-friction",
+          "score": 0.295
+        },
+        {
+          "topic": "pin-slot-coupling",
+          "score": 0.295
+        },
+        {
+          "topic": "saffman-taylor",
+          "score": 0.292
+        },
+        {
+          "topic": "beat-frequency",
+          "score": 0.279
+        },
+        {
+          "topic": "flux-normalisation",
+          "score": 0.278
+        },
+        {
+          "topic": "finger-width-selection",
+          "score": 0.274
+        },
+        {
+          "topic": "discrete-needle-selection",
+          "score": 0.273
+        },
+        {
+          "topic": "maze",
+          "score": 0.271
+        },
+        {
+          "topic": "bead-complement",
+          "score": 0.27
+        },
+        {
+          "topic": "capillary-spacing",
+          "score": 0.27
+        },
+        {
+          "topic": "thrust-line",
+          "score": 0.27
+        },
+        {
+          "topic": "elastic-fluid",
+          "score": 0.268
+        },
+        {
+          "topic": "distance-field",
+          "score": 0.265
+        },
+        {
+          "topic": "carry-cascade",
+          "score": 0.262
+        },
+        {
+          "topic": "self-avoiding-path",
+          "score": 0.262
+        },
+        {
+          "topic": "speed-anomaly",
+          "score": 0.262
+        },
+        {
+          "topic": "asymmetry",
+          "score": 0.259
+        },
+        {
+          "topic": "launch-cone",
+          "score": 0.256
+        },
+        {
+          "topic": "axle-offset",
+          "score": 0.255
+        },
+        {
+          "topic": "fill-then-thin",
+          "score": 0.254
+        },
+        {
+          "topic": "strongest-sink",
+          "score": 0.254
+        },
+        {
+          "topic": "frictional-drive",
+          "score": 0.251
+        },
+        {
+          "topic": "shortest-route",
+          "score": 0.251
+        },
+        {
+          "topic": "escape-wheel",
+          "score": 0.25
+        },
+        {
+          "topic": "recoil",
+          "score": 0.249
+        },
+        {
+          "topic": "shared-middle-pitch",
+          "score": 0.247
+        },
+        {
+          "topic": "toppling-order",
+          "score": 0.247
+        },
+        {
+          "topic": "shortest-path",
+          "score": 0.245
+        },
+        {
+          "topic": "wave-propagation",
+          "score": 0.244
+        },
+        {
+          "topic": "closed-loop",
+          "score": 0.242
+        },
+        {
+          "topic": "buller-drop",
+          "score": 0.239
+        },
+        {
+          "topic": "interlocking-parts",
+          "score": 0.238
+        }
+      ],
+      "dislikes": [
+        {
+          "topic": "interactive-toy",
+          "score": -0.242
+        },
+        {
+          "topic": "data-sculpture",
+          "score": -0.185
+        },
+        {
+          "topic": "muqarnas-stalactite-cells",
+          "score": -0.183
+        },
+        {
+          "topic": "4k-shader",
+          "score": -0.174
+        },
+        {
+          "topic": "kinetic-type",
+          "score": -0.166
+        },
+        {
+          "topic": "constraint-night",
+          "score": -0.119
+        },
+        {
+          "topic": "hele-shaw viscous fingering",
+          "score": -0.119
+        },
+        {
+          "topic": "slime mould tube-network adaptation",
+          "score": -0.113
+        },
+        {
+          "topic": "16k-demo",
+          "score": -0.109
+        }
+      ],
+      "creative_parameters": {
+        "tempo_density_cut_rate": {
+          "level": "high",
+          "value": 0.791,
+          "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+        },
+        "palette_warmth_consonance_symmetry": {
+          "level": "warm-consonant",
+          "value": 0.467,
+          "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+        },
+        "scale_contrast_camera": {
+          "level": "assertive",
+          "value": 0.375,
+          "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+        },
+        "technical_risk_budget": {
+          "level": "experimental",
+          "value": 0.799,
+          "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+        },
+        "boredom_force_unused_30d": false,
+        "frustration_scope_polish_weight": {
+          "shrink_scope": false,
+          "polish_weight_boost": 0.072,
+          "guidance": "Normal scope: polish weight follows the usual rubric."
+        }
+      }
+    },
+    "brief": {
+      "title": "Central Pile: Four-Neighbour Sandpile Bands",
+      "concept": "Grains dropped one at a time on a square grid of integer counts topple outward in four-neighbour cascades until the centre pile settles into fractal bands.",
+      "mechanism_embodied": {
+        "mechanism_name": "four-neighbour topple cascade",
+        "how_visualised": "Each square cell shows its integer grain count from 0 to 3 as a tone of ivory, indigo, raspberry or graphite. A cell that reaches 4 loses four grains, one to each neighbour, so a raspberry wavefront spreads outward from every drop and stops once no cell holds 4. The centre pile is the count pattern that this rule produces, so its nested band edges are visible as contour lines of the grain count."
+      },
+      "discarded_obvious_idea": "Obvious: a smooth brown sand heap with falling particles and a dune gradient. Rejected: a heap shows no toppling rule, and brown gradients are on the slop list.",
+      "compo": "16k-demo",
+      "constraint_honoured": null,
+      "techniques": [
+        "integer grain-count relaxation on a square grid, run to stability",
+        "central-pile nested band contours",
+        "marching-squares contours of integer height bands",
+        "soft wavefront tint for topple cascades",
+        "single-grain drop cascade with fading wave"
+      ],
+      "novel_technique": "marching-squares contours of integer height bands",
+      "technique_family": "cellular-automaton",
+      "palette": [
+        "#f1e9d6",
+        "#3f5a9a",
+        "#d6336c",
+        "#24262e"
+      ],
+      "motion_sound_plan": "High tempo: about 26000 dense cells and four scene changes, one at each beat boundary, at least 0.34 s apart. Warm-consonant: ivory ground, raspberry and indigo accents, four-fold mirrored symmetry from the centre drop. Assertive: the pile fills the frame with a damped push-in and pull-back. Experimental: integer relaxation run to stability each frame, with marching-squares band edges. Each cell gets a 2 px darker lower-right edge as a second pass. Wavefront tints ease in with a slew limit, so there is no bright flash. No audio, no constraint.",
+      "storyboard": [
+        {
+          "beat": 1,
+          "t_start_s": 0,
+          "t_end_s": 5,
+          "description": "Empty ivory square grid of 161 by 161 cells, centred. Grains drop on the centre cell. By 2 s a small indigo and raspberry diamond about 9 cells across sits in the middle, 4-fold symmetric, with one raspberry front moving outward."
+        },
+        {
+          "beat": 2,
+          "t_start_s": 5,
+          "t_end_s": 10,
+          "description": "The pile widens. Cascades spread as soft raspberry waves that thin and stop, leaving graphite cells at count 3 inside. At 8 s the diamond is about 50 cells across and fills the centre third of the frame, with active fronts on its rim and darker relief edges on every cell."
+        },
+        {
+          "beat": 3,
+          "t_start_s": 10,
+          "t_end_s": 15,
+          "description": "Climax: nested band contours of counts 0 to 3 form fractal boundaries drawn 3 px thick with a darker under-edge. The pile reaches about 100 cells across and the camera pushes in with damping so the band edges fill the frame. Fronts run across the band interiors."
+        },
+        {
+          "beat": 4,
+          "t_start_s": 15,
+          "t_end_s": 20,
+          "description": "Resolution: the camera eases back so the whole pile sits in frame with a 10 percent margin, about 130 cells across. A single grain on a random cell far from the centre launches a small fading wave over a few cells. At 20 s the bands are larger and more nested than at 8 s."
+        }
+      ],
+      "memorable_moment": "One grain on the centre cell opens a raspberry wave that stops, and the indigo and graphite bands it leaves grow into a fractal diamond around the pile.",
+      "self_declared_risk": "Relaxation may stall or run too long per frame on SwiftShader, so cap the topple steps per frame. The contour pass may read as thin strokes if the 3 px edge is lost.",
+      "liner_note": "Any cell holding four or more grains sends one grain to each of its four neighbours, and the final pile does not depend on the order of those topplings. Levine, Pegden and Smart describe a fractal structure, still unexplained, that forms when a large stack of grains is dropped on one point. On screen each cell is shaded by its grain count from 0 to 3. Each grain dropped on the centre cell can start a raspberry wavefront that spreads outward and stops. As the pile widens, nested indigo and graphite bands form, and their edges are the fractal boundaries."
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-24/attempt-1/index.html",
+          "compo": "16k-demo",
+          "byte_size": 5932,
+          "size_budget_bytes": 16384,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 60.613,
+            "t8": 1492.5439,
+            "t20": 2458.5437,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 3.3766,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 17.1623,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 1,
+            "limit": 3,
+            "passed": true
+          },
+          "frame_time_ms": {
+            "median": 16.7,
+            "p90": 33.3,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "9292929292929292",
+              "t8": "1010303030301010",
+              "t20": "1030306868303010"
+            },
+            "color_histogram": [
+              0.021793,
+              0.007871,
+              0,
+              0,
+              0,
+              0.000248,
+              0.001482,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.001422,
+              0.003866,
+              0,
+              0,
+              0,
+              0.005498,
+              0.00083,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000008,
+              0,
+              0,
+              0,
+              0.000107,
+              0.000003,
+              0,
+              0,
+              0.000004,
+              0.001769,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000023,
+              0,
+              0,
+              0,
+              0.002424,
+              0.000003,
+              0,
+              0,
+              0.008717,
+              0.943932
+            ],
+            "min_hamming_distance": 7,
+            "min_histogram_distance": 0.730701,
+            "closest_date": "2026-11-23",
+            "passed": false
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 2.6363,
+            "reduced_motion": 0.048,
+            "ratio": 0.0182
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-24/attempt-1/shot-02s.png",
+            "t8": "audit/2026-12-24/attempt-1/shot-08s.png",
+            "t20": "audit/2026-12-24/attempt-1/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "novelty_phash",
+              "message": "screenshots look like an archived piece (closest: 2026-11-23): hamming distance 7",
+              "measured": 7,
+              "threshold": 10
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 2,
+        "model": "haiku",
+        "effort": null,
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-24/attempt-2/index.html",
+          "compo": "16k-demo",
+          "byte_size": 3729,
+          "size_budget_bytes": 16384,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 7056.701,
+            "t8": 6927.7126,
+            "t20": 7024.9698,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 4.7975,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 26.9694,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 2,
+            "limit": 3,
+            "passed": true
+          },
+          "frame_time_ms": {
+            "median": 16.7,
+            "p90": 33.4,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "1f1f1f17171f1f1f",
+              "t8": "1b1b133333331b1b",
+              "t20": "2f33332b2b3b332f"
+            },
+            "color_histogram": [
+              0.431419,
+              0.000409,
+              0,
+              0,
+              0,
+              0.000353,
+              0.000382,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.001311,
+              0.003245,
+              0,
+              0,
+              0,
+              0.004746,
+              0.000223,
+              0,
+              0,
+              0,
+              0.000049,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.015695,
+              0,
+              0,
+              0,
+              0.004524,
+              0.000964,
+              0,
+              0,
+              0.000279,
+              0.186867,
+              0.000002,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.00001,
+              0,
+              0,
+              0,
+              0.000962,
+              0.000365,
+              0,
+              0,
+              0,
+              0.035141,
+              0,
+              0,
+              0,
+              0.072735,
+              0.240319
+            ],
+            "min_hamming_distance": 5,
+            "min_histogram_distance": 0.562402,
+            "closest_date": "2026-11-26",
+            "passed": false
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 4.2654,
+            "reduced_motion": 0.2564,
+            "ratio": 0.0601
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-24/attempt-2/shot-02s.png",
+            "t8": "audit/2026-12-24/attempt-2/shot-08s.png",
+            "t20": "audit/2026-12-24/attempt-2/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "novelty_phash",
+              "message": "screenshots look like an archived piece (closest: 2026-11-26): hamming distance 5",
+              "measured": 5,
+              "threshold": 10
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 3,
+        "model": "opus",
+        "effort": "low",
+        "gates": {
+          "passed": true,
+          "piece_path": "audit/2026-12-24/attempt-3/index.html",
+          "compo": "16k-demo",
+          "byte_size": 4017,
+          "size_budget_bytes": 16384,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 1812.6376,
+            "t8": 3092.8666,
+            "t20": 4134.8126,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 13.4139,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 51.9835,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 3,
+            "limit": 3,
+            "passed": true
+          },
+          "frame_time_ms": {
+            "median": 16.7,
+            "p90": 66.7,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "4646727272724646",
+              "t8": "2cb0f0e8e8f0b0ac",
+              "t20": "70f0f0e8e8f0f0f0"
+            },
+            "color_histogram": [
+              0.007287,
+              0.000549,
+              0,
+              0,
+              0,
+              0.002317,
+              0.001499,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.001919,
+              0.011477,
+              0,
+              0,
+              0,
+              0.052555,
+              0.00186,
+              0,
+              0,
+              0,
+              0.000077,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.007499,
+              0,
+              0,
+              0,
+              0.05105,
+              0.01999,
+              0,
+              0,
+              0.000134,
+              0.291583,
+              0.000023,
+              0,
+              0,
+              0,
+              0.000002,
+              0,
+              0.018706,
+              0,
+              0,
+              0,
+              0.002154,
+              0.020238,
+              0,
+              0,
+              0,
+              0.001652,
+              0.000314,
+              0,
+              0,
+              0.000521,
+              0.506593
+            ],
+            "min_hamming_distance": 14,
+            "min_histogram_distance": 0.411637,
+            "closest_date": "2026-12-12",
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 15.4482,
+            "reduced_motion": 2.8231,
+            "ratio": 0.1827
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-24/attempt-3/shot-02s.png",
+            "t8": "audit/2026-12-24/attempt-3/shot-08s.png",
+            "t20": "audit/2026-12-24/attempt-3/shot-20s.png"
+          },
+          "failures": []
+        },
+        "verdict": {
+          "scores": {
+            "mechanism": 16,
+            "ambition": 17,
+            "craft": 14,
+            "distinctness": 16,
+            "polish": 7
+          },
+          "total": 70,
+          "evidence": {
+            "mechanism": "shot-02s: small raspberry and indigo diamond of count cells at centre; by shot-20s the same count rule has built a nested fractal pile of roughly 29,000 grains.",
+            "ambition": "shot-08s: about 4,400 grains of counts 0-3 in ivory, indigo, raspberry and graphite on a 161-cell grid; by shot-20s contour bands and relief add a second rendering layer on top of the simulation.",
+            "craft": "shot-20s: contour edges break into speckled glyph-like fragments, and the shot-08s pile is noisy pink-grey speckle; the grid lines on cream read as texture rather than finish.",
+            "distinctness": "shot-02s: ivory grid with a centred count pile and no spiral, orrery or thread ring, so it does not restage the last 7 nights; the sandpile subject is new in this set.",
+            "polish": "shot-02s: small centred diamond with clear margin; by shot-20s the pile fills only the central part of the frame, so growth reads across the timeline but the end state leaves wide dead ground."
+          },
+          "pairwise_beats_median": true,
+          "pairwise_median_ref": "2026-12-03",
+          "pairwise_justification": "shot-20s: a dense fractal pile of count bands fills the centre of a cream grid, while the median's dark maroon ground holds one orange thread ring with lots of empty space; tonight wins the vote.",
+          "calibration_anchors_used": [
+            "anchor-02",
+            "anchor-08",
+            "anchor-09",
+            "anchor-12"
+          ],
+          "critique": [
+            {
+              "rank": 1,
+              "change": "Clean up the shot-20s contour pass: replace the speckled glyph-like fragments with continuous 2 to 3 px band edges so the nested fractal boundaries read as clean lines at full size.",
+              "expected_gain": 4
+            },
+            {
+              "rank": 2,
+              "change": "Make the darker lower-right relief visible at shot-08s and shot-20s by drawing a true 2 px shadow per cell, so the pile gains depth instead of flat tinted counts on cream.",
+              "expected_gain": 3
+            },
+            {
+              "rank": 3,
+              "change": "Tighten the shot-20s framing so the pile fills more of the 1280x720 frame, using the empty cream margin to show the resolved end state instead of a centred pile with wide dead ground.",
+              "expected_gain": 2
+            }
+          ]
+        },
+        "outcome": "below_threshold"
+      }
+    ],
+    "liner_note": "Any cell holding four or more grains sends one grain to each of its four neighbours, and the final pile does not depend on the order of those topplings. Levine, Pegden and Smart describe a fractal structure, still unexplained, that forms when a large stack of grains is dropped on one point. On screen each cell is shaded by its grain count from 0 to 3. Each grain dropped on the centre cell can start a raspberry wavefront that spreads outward and stops. As the pile widens, nested indigo and graphite bands form, and their edges are the fractal boundaries.",
+    "screenshots": {
+      "t2": "shot-02s.png",
+      "t8": "shot-08s.png",
+      "t20": "shot-20s.png"
+    },
+    "piece_rel_path": "pieces/2026-12-24/index.html"
+  },
+  "ledgerEntry": {
+    "date": "2026-12-24",
+    "status": "b-side",
+    "compo": "16k-demo",
+    "domain": "sandpile self-organised criticality",
+    "topic": "Abelian sandpile: a square grid where any cell holding 4 or more grains sends one grain to each of its 4 neighbours, and the final pile does not depend on toppling order",
+    "concept": "Grains dropped one at a time on a square grid of integer counts topple outward in four-neighbour cascades until the centre pile settles into fractal bands.",
+    "techniques": [
+      "integer grain-count relaxation on a square grid, run to stability",
+      "central-pile nested band contours",
+      "marching-squares contours of integer height bands",
+      "soft wavefront tint for topple cascades",
+      "single-grain drop cascade with fading wave"
+    ],
+    "technique_family": "cellular-automaton",
+    "palette": [
+      "#f1e9d6",
+      "#3f5a9a",
+      "#d6336c",
+      "#24262e"
+    ],
+    "phashes": {
+      "t2": "4646727272724646",
+      "t8": "2cb0f0e8e8f0b0ac",
+      "t20": "70f0f0e8e8f0f0f0"
+    },
+    "color_histogram": [
+      0.007287,
+      0.000549,
+      0,
+      0,
+      0,
+      0.002317,
+      0.001499,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.001919,
+      0.011477,
+      0,
+      0,
+      0,
+      0.052555,
+      0.00186,
+      0,
+      0,
+      0,
+      0.000077,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.007499,
+      0,
+      0,
+      0,
+      0.05105,
+      0.01999,
+      0,
+      0,
+      0.000134,
+      0.291583,
+      0.000023,
+      0,
+      0,
+      0,
+      0.000002,
+      0,
+      0.018706,
+      0,
+      0,
+      0,
+      0.002154,
+      0.020238,
+      0,
+      0,
+      0,
+      0.001652,
+      0.000314,
+      0,
+      0,
+      0.000521,
+      0.506593
+    ],
+    "score": 70,
+    "attempts": 3,
+    "mood_pad": {
+      "pleasure": 0.467,
+      "arousal": 0.582,
+      "dominance": 0.375
+    },
+    "dominant_emotion": "interest"
+  },
+  "emotionEvent": {
+    "event": "'Central Pile: Four-Neighbour Sandpile Bands' only made the B-sides with a score of 70.",
+    "relevance": 0.6,
+    "congruence": -0.3,
+    "novelty": 0.2,
+    "praiseworthiness": 0.1,
+    "control": 0.6,
+    "event_id": "verdict-2026-12-24",
+    "topics": [
+      "cellular-automaton",
+      "16k-demo"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "source": "verdict",
+    "thread": "2026-12-24"
+  },
+  "written": [
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-24/index.html",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-24/shot-02s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-24/shot-08s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-24/shot-20s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-24/meta.json",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/ledger/ledger.jsonl"
+  ]
+}

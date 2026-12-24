@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Central Pile</title>
+<style>*{margin:0}body{background:#24262e;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style>
+</head><body><canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const N=161,P=163,S=6,CS=N*S,CEN=81*P+81;
+const h=new Int32Array(P*P),H=new Float32Array(P*P),TN=new Float32Array(P*P),inS=new Uint8Array(P*P),stk=new Int32Array(P*P);
+let sp=0,added=0,drops=0,T=0,M=-1;
+// border cells are sinks: flagged as already queued so they never topple
+for(let i=0;i<P;i++){inS[i]=1;inS[(P-1)*P+i]=1;inS[i*P]=1;inS[i*P+P-1]=1;}
+const pu=c=>{if(!inS[c]){inS[c]=1;stk[sp++]=c}};
+const ad=c=>{if(++h[c]>3)pu(c)};
+// four-neighbour topple cascade; the final stable pile does not depend on order
+function relax(b){let o=0;while(sp>0&&o<b){const c=stk[--sp];inS[c]=0;if(h[c]<4)continue;h[c]-=4;o++;H[c]=1;ad(c-1);ad(c+1);ad(c-P);ad(c+P);if(h[c]>3)pu(c)}return o}
+const hs=n=>{n=(n^61)^(n>>>16);n=(n+(n<<3))|0;n^=n>>>4;n=Math.imul(n,0x27d4eb2d);n^=n>>>15;return(n>>>0)/4294967296};
+// pre-seed: a relaxed diamond exists at frame 0
+for(let i=0;i<150;i++)ad(CEN);relax(1e9);added=150;
+const bt=(t,a,b)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)};
+const camCs=t=>4.472+0.33*bt(t,5,8)+1.7*bt(t,10,13.5)-2.07*bt(t,15,18);
+function tick(t,dt){
+  const tc=Math.min(t,20);
+  const target=150+Math.floor(60*tc+60*tc*tc);
+  const k=Math.max(0,Math.min(target-added,8000));
+  for(let i=0;i<k;i++)ad(CEN);
+  added+=k;
+  while(t>=16+2.4*drops){
+    const x=80+((hs(drops*2+1)*91)|0)-45,y=80+((hs(drops*2+2)*91)|0)-45;
+    ad((y+1)*P+x+1);drops++;
+  }
+  relax(30000);
+  const f=Math.exp(-1.5*dt),e=Math.min(1,dt*5);
+  for(let i=0;i<P*P;i++){H[i]*=f;TN[i]+=(H[i]-TN[i])*e}
+}
+const oc=document.createElement('canvas');oc.width=oc.height=CS;const og=oc.getContext('2d');
+const img=og.createImageData(CS,CS),U=new Uint32Array(img.data.buffer);
+const pk=(r,g,b)=>(0xff000000|(b<<16)|(g<<8)|r)>>>0;
+const CL=[[241,233,214],[63,90,154],[152,161,184],[36,38,46]],RS=[214,51,108];
+function paint(){
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const q=(y+1)*P+x+1,v=h[q];
+    const m=v>3?1:TN[q]*.85,b=CL[v>3?3:v];
+    const r=b[0]+(RS[0]-b[0])*m,g=b[1]+(RS[1]-b[1])*m,bl=b[2]+(RS[2]-b[2])*m;
+    const c=pk(r,g,bl),d=pk(r*.78,g*.78,bl*.78);
+    for(let py=0;py<S;py++){const row=(y*S+py)*CS+x*S;for(let p=0;p<S;p++)U[row+p]=(p>=S-2||py>=S-2)?d:c}
+  }
+}
+// marching squares: corners TL,TR,BR,BL; edges top,right,bottom,left
+const TB=[[],[3,2],[2,1],[3,1],[0,1],[3,0,1,2],[0,2],[3,0],[0,3],[0,2],[0,1,2,3],[0,1],[1,3],[1,2],[2,3],[]];
+const DX=[.5,1,.5,0],DY=[0,.5,1,.5];
+function cont(L,o,X,Y,cs,col){
+  ctx.beginPath();
+  for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){
+    const q=(j+1)*P+i+1;
+    const k=(h[q]>=L)*8+(h[q+1]>=L)*4+(h[q+P+1]>=L)*2+(h[q+P]>=L);
+    const E=TB[k];
+    for(let p=0;p<E.length;p+=2){
+      const a=E[p],b=E[p+1];
+      ctx.moveTo(X+(i+.5+DX[a])*cs+o,Y+(j+.5+DY[a])*cs+o);
+      ctx.lineTo(X+(i+.5+DX[b])*cs+o,Y+(j+.5+DY[b])*cs+o);
+    }
+  }
+  ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke();
+}
+function draw(t){
+  paint();og.putImageData(img,0,0);
+  const cs=camCs(t),gs=N*cs,X=640-gs/2,Y=360-gs/2;
+  ctx.fillStyle='#24262e';ctx.fillRect(0,0,1280,720);
+  ctx.drawImage(oc,X,Y,gs,gs);
+  for(const L of [2,3]){cont(L,1,X,Y,cs,'#24262e');cont(L,0,X,Y,cs,'#f1e9d6')}
+}
+function frame(ms){
+  requestAnimationFrame(frame);
+  const dt=M<0?0:Math.min((ms-M)/1000,.5)*(RM.matches?.2:1);
+  M=ms;T+=dt;
+  tick(T,dt);draw(T);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

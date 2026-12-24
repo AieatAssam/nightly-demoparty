@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Central Pile</title>
+<style>
+*{margin:0}
+html,body{background:#f1e9d6;overflow:hidden;height:100%}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Four-neighbour abelian sandpile on a 256 x 256 grid. Grains are dropped on the
+// centre cell; any cell with 4 or more grains sends one grain to each neighbour.
+// Relaxation runs under a per-frame topple budget, so unstable cells persist
+// between frames (order-independent final state, as the rule requires).
+const N = 256, NN = N * N, CI = 128 * N + 128;
+const cnt = new Int32Array(NN), inq = new Uint8Array(NN), stk = new Int32Array(NN);
+const heat = new Float32Array(NN), mark = new Uint8Array(NN);
+let sp = 0, seed = 2026;
+// mulberry32, seeded
+const rnd = () => {
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const push = i => { if (!inq[i]) { inq[i] = 1; stk[sp++] = i; } };
+const give = (i, q) => { cnt[i] += q; if (cnt[i] > 3) push(i); };
+function relax(budget) {
+  let n = 0;
+  while (sp && n < budget) {
+    const i = stk[--sp];
+    inq[i] = 0;
+    const q = cnt[i] >> 2;
+    if (!q) continue;
+    cnt[i] -= q * 4; n += q; mark[i] = 1;
+    const x = i % N, y = (i - x) / N;
+    if (x > 0) give(i - 1, q);
+    if (x < N - 1) give(i + 1, q);
+    if (y > 0) give(i - N, q);
+    if (y < N - 1) give(i + N, q);
+  }
+}
+// Story-time schedules (grains per story second, camera zoom in px per cell)
+const bt = (t, a, b) => { let x = (t - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); };
+const rate = T => 40 + 520 * bt(T, 2, 8) + 900 * bt(T, 9.5, 12) - 1100 * bt(T, 16, 18.5);
+const zoom = T => 4.6 + 2.6 * bt(T, 4, 8) + 1.2 * bt(T, 10, 13) - 3.4 * bt(T, 14.5, 19);
+
+// Pre-seed: a small stable diamond exists at frame 0.
+give(CI, 60); relax(1e9);
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const oc = document.createElement('canvas'); oc.width = oc.height = N;
+const octx = oc.getContext('2d');
+const im = octx.createImageData(N, N), D = im.data;
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
+resize(); addEventListener('resize', resize);
+
+// Palette: ivory ground, indigo, graphite, raspberry (topple wavefront, unrelaxed cells)
+const PAL = [241, 233, 214, 63, 90, 154, 49, 64, 100, 36, 38, 46], RS = [214, 51, 108];
+const IV = '#f1e9d6', IN = '#3f5a9a', GR = '#24262e';
+
+// Marching squares over the binary fields (count >= k), k = 1..3
+const SEG = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]],
+  [[0, 3]], [[0, 2]], [[0, 1], [2, 3]], [[0, 1]], [[3, 1]], [[1, 2]], [[2, 3]], []];
+const EX = [1, 1.5, 1, .5], EY = [.5, 1, 1.5, 1];
+let cPath = null;
+function contours() {
+  const p = new Path2D();
+  for (let k = 1; k < 4; k++)
+    for (let y = 0; y < N - 1; y++)
+      for (let x = 0; x < N - 1; x++) {
+        const i = y * N + x;
+        const id = (cnt[i] >= k) * 8 + (cnt[i + 1] >= k) * 4 + (cnt[i + N + 1] >= k) * 2 + (cnt[i + N] >= k);
+        for (const [a, b] of SEG[id]) { p.moveTo(x + EX[a], y + EY[a]); p.lineTo(x + EX[b], y + EY[b]); }
+      }
+  return p;
+}
+
+let T = 0, last = -1, acc = 0, nextEv = 15.5, fr = 0;
+function frame(ms) {
+  requestAnimationFrame(frame);
+  const dt = last < 0 ? 0 : Math.min((ms - last) / 1000, 0.5);
+  last = ms;
+  const ds = dt * (RM.matches ? 0.2 : 1);
+  T += ds;
+  // grain drops at the centre cell, batched (abelian: batching does not change the result)
+  acc += rate(T) * ds;
+  const gn = acc | 0; acc -= gn;
+  if (gn) give(CI, gn);
+  // beat 4: single grains on random cells in the outer annulus
+  while (T >= nextEv && nextEv < 20) {
+    const th = rnd() * 6.2832, r = 25 + rnd() * 20;
+    const ex = 128 + Math.round(Math.cos(th) * r), ey = 128 + Math.round(Math.sin(th) * r);
+    give(ey * N + ex, 1);
+    nextEv += 1.1;
+  }
+  relax(60000);
+  // wavefront tint: eases toward 1 on toppling, decays otherwise (slew limited)
+  const k = 1 - Math.exp(-6 * ds);
+  for (let i = 0; i < NN; i++) { heat[i] += ((mark[i] ? 1 : 0) - heat[i]) * k; mark[i] = 0; }
+  // render the cell grid to a small buffer
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x, c = cnt[i];
+      let r, g, b;
+      if (c > 3) { r = RS[0]; g = RS[1]; b = RS[2]; }
+      else {
+        const q = c * 3, m = heat[i] * 0.6;
+        r = PAL[q] + (RS[0] - PAL[q]) * m;
+        g = PAL[q + 1] + (RS[1] - PAL[q + 1]) * m;
+        b = PAL[q + 2] + (RS[2] - PAL[q + 2]) * m;
+      }
+      if ((x < N - 1 && cnt[i + 1] !== c) || (y < N - 1 && cnt[i + N] !== c)) { r *= 0.86; g *= 0.86; b *= 0.86; }
+      const o = i * 4; D[o] = r; D[o + 1] = g; D[o + 2] = b; D[o + 3] = 255;
+    }
+  octx.putImageData(im, 0, 0);
+  const W = cv.width, H = cv.height, z = zoom(T);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = IV; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(z, 0, 0, z, W / 2 - 128.5 * z, H / 2 - 128.5 * z);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(oc, 0, 0);
+  // beat 1 board outline (161 x 161 cells), fades out
+  const a1 = 1 - bt(T, 3, 6);
+  if (a1 > 0.01) { ctx.globalAlpha = a1 * 0.5; ctx.strokeStyle = IN; ctx.lineWidth = 1.5 / z; ctx.strokeRect(48, 48, 161, 161); }
+  // band contours: graphite under-edge, ivory 3 px line
+  const a2 = bt(T, 9, 11);
+  if (a2 > 0.01) {
+    if (!cPath || fr % 8 === 0) cPath = contours();
+    ctx.globalAlpha = a2 * 0.9; ctx.lineWidth = 3 / z;
+    ctx.strokeStyle = GR; ctx.save(); ctx.translate(1.5 / z, 1.5 / z); ctx.stroke(cPath); ctx.restore();
+    ctx.strokeStyle = IV; ctx.stroke(cPath);
+  }
+  ctx.globalAlpha = 1;
+  fr++;
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

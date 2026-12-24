@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 12,
+    "ambition": 15,
+    "craft": 14,
+    "distinctness": 15,
+    "polish": 6
+  },
+  "total": 62,
+  "evidence": {
+    "mechanism": "shot-08s: about 4482 grains form a noisy raspberry and indigo disc with count-shaded cells, so the pile shape is visibly the rule's output; by shot-20s the count reaches 29205 but no single toppling wavefront is legible.",
+    "ambition": "shot-20s: a live cell simulation at about 29205 grains with cell-count tones, a darker edge pass and a marching-squares contour layer; one palette family and no lighting or second material.",
+    "craft": "shot-20s: contours are one-pixel stair-stepped strokes overplotted on a muddy raspberry mass over a cream grid; shot-08s is speckled, but the ivory, indigo and raspberry palette stays coherent and the HUD sits clear in the corner.",
+    "distinctness": "shot-02s: small indigo and raspberry diamond of about 298 grains on an ivory grid, a sandpile subject absent from the last 7 nights; by shot-20s the fractal contours differ from the recent ring and lattice subjects.",
+    "polish": "shot-02s: the diamond is centred but small in a large empty ivory field; by shot-20s the pile fills the frame, yet the grid panel stops short at both sides and leaves cream dead zones at the edges."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "shot-20s dense four-fold raspberry and indigo contour mass beats the median's pale orange thread arcs on maroon, which read thinner and sparser in its shot-08s frame.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Make the topple cascade visible: at shot-08s draw a short fading raspberry wave ring on each cell that topples this frame, so the four-neighbour rule is seen moving and not only inferred from the final counts.", "expected_gain": 6 },
+    { "rank": 2, "change": "Clean the shot-20s contour pass: thicken the 3 px band edges with a darker under-edge and anti-alias the one-pixel strokes, so the overplotted raspberry mass reads as distinct nested bands instead of muddy noise.", "expected_gain": 4 },
+    { "rank": 3, "change": "Fill the 1280x720 frame with the grid edge to edge and start the 2s shot with the diamond at a larger scale, so the cream dead zones at both sides are gone and the opening is composed.", "expected_gain": 3 }
+  ]
+}

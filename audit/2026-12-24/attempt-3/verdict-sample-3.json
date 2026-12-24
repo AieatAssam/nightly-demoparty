@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 17,
+    "ambition": 17,
+    "craft": 17,
+    "distinctness": 17,
+    "polish": 7
+  },
+  "total": 75,
+  "evidence": {
+    "mechanism": "shot-02s: small centred diamond of about 9 cells with indigo and raspberry rim tones on an ivory grid, 298 grains; shot-08s: 4482-grain pile spanning most of the frame, with raspberry speckle and indigo edges showing the stable count pattern.",
+    "ambition": "shot-08s: per-cell tone shading and a darker indigo edge across a pile about 60 cells wide; shot-20s: 29205 grains with fine contour strokes and four-fold fractal arms filling the frame. A live cell simulation drives all of it.",
+    "craft": "shot-20s: contour strokes resolve into dense white dashes and a mauve-pink muddy mass through the centre, with stair-stepped rim cells; shot-02s and shot-08s cell tones are clean and tidy.",
+    "distinctness": "shot-02s: ivory cell grid with raspberry and indigo counts rather than a smooth heap; shot-20s: four-fold mauve and indigo fractal arms, unlike the recent Stedman rings, Lorenz ribbon or gear discs.",
+    "polish": "shot-02s: small diamond centred with clear margin on the grid; shot-20s: pile grown to fill the frame with resolved outer edges, though the centre loses legibility at this stage of the build."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "shot-20s shows a dense mauve and indigo cell fractal filling the frame, while the median strip is thin cream Stedman rings on dark brown. Tonight is the more striking picture head to head.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "At shot-20s replace the dense white contour dashes with single 3 px band edges and a darker under-edge, so the nested fractal bands read cleanly instead of as muddy mauve noise across the centre.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 2,
+      "change": "At shot-08s, draw the topple wavefront tints as soft raspberry fronts running across the band interiors, so the cascade mechanism is visible in the mid-piece rather than as uniform speckle.",
+      "expected_gain": 3
+    },
+    {
+      "rank": 3,
+      "change": "Anti-alias the rim cells and the cream grid lines so the outer edge of the pile at shot-20s no longer shows stair-stepped aliasing against the pale ground.",
+      "expected_gain": 2
+    }
+  ]
+}
