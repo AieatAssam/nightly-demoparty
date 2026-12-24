@@ -15,7 +15,7 @@ inputs:
     description: research, appraise, brief, build, jury or retro (the usage-entry stage).
     required: true
   model:
-    description: haiku or opus. No other model is allowed.
+    description: haiku, claude-sonnet-5-6 or opus. No other model is allowed. (The sonnet alias follows the installed CLI, so the ID is spelled out.)
     required: true
   effort:
     description: low, medium or high; empty for the model default.
@@ -49,17 +49,24 @@ inputs:
     description: JSONL file the usage row is appended to.
     required: false
     default: audit/usage.jsonl
+  anthropic_api_key:
+    description: Anthropic API key (secrets.ANTHROPIC_API_KEY). Used first when set. Never printed.
+    required: false
+    default: ''
   claude_code_oauth_token:
-    description: Claude Code OAuth token (secrets.CLAUDE_CODE_OAUTH_TOKEN). Never printed.
-    required: true
+    description: >
+      Claude Code OAuth token (secrets.CLAUDE_CODE_OAUTH_TOKEN). Used when there is no API key, or when the API refuses
+      the key (no credit left, invalid key, spend or rate limit). Never printed.
+    required: false
+    default: ''
 
 outputs:
   outcome:
-    description: success or failure of the claude-code-action step (continue-on-error keeps the job going either way).
-    value: ${{ steps.claude.outcome }}
+    description: success or failure of the claude-code-action step that counted (continue-on-error keeps the job going either way).
+    value: ${{ steps.claude_oauth.outcome != 'skipped' && steps.claude_oauth.outcome || steps.claude_api.outcome }}
   conclusion:
     description: Execution status Claude Code itself reported (success or failure; empty when it never ran).
-    value: ${{ steps.claude.outputs.conclusion }}
+    value: ${{ steps.claude_oauth.outcome != 'skipped' && steps.claude_oauth.outputs.conclusion || steps.claude_api.outputs.conclusion }}
   guard:
     description: success when the workspace guard passed.
     value: ${{ steps.guard.outcome }}
@@ -79,13 +86,13 @@ runs:
         ALLOWED: ${{ inputs.allowed_write_paths }}
         PROMPT_FILE: ${{ inputs.prompt_file }}
         ATTEMPT: ${{ inputs.attempt }}
-        TOKEN_SET: ${{ inputs.claude_code_oauth_token != '' }}
+        TOKEN_SET: ${{ inputs.anthropic_api_key != '' || inputs.claude_code_oauth_token != '' }}
       run: |
         set -euo pipefail
         fail() { echo "::error::$1"; exit 1; }
-        [[ "$TOKEN_SET" == "true" ]] || fail "claude_code_oauth_token is empty (set the CLAUDE_CODE_OAUTH_TOKEN secret)"
+        [[ "$TOKEN_SET" == "true" ]] || fail "no credentials (set the ANTHROPIC_API_KEY or the CLAUDE_CODE_OAUTH_TOKEN secret)"
         [[ "$STAGE" =~ ^(research|appraise|brief|build|jury|retro)$ ]] || fail "unknown stage"
-        [[ "$MODEL" =~ ^(haiku|opus)$ ]] || fail "model must be haiku or opus"
+        [[ "$MODEL" =~ ^(haiku|claude-sonnet-5-6|opus)$ ]] || fail "model must be haiku, claude-sonnet-5-6 or opus"
         [[ -z "$EFFORT" || "$EFFORT" =~ ^(low|medium|high)$ ]] || fail "effort must be low, medium, high or empty"
         [[ "$MAX_TURNS" =~ ^[1-9][0-9]?$ ]] || fail "max_turns must be an integer from 1 to 99"
         [[ "$ATTEMPT" =~ ^[1-9][0-9]?$ ]] || fail "attempt must be a positive integer"
@@ -213,13 +220,56 @@ runs:
           echo "$delim"
         } >> "$GITHUB_OUTPUT"
 
-    - name: Run agent
-      id: claude
+    - name: Run agent (API key)
+      id: claude_api
+      if: inputs.anthropic_api_key != ''
       continue-on-error: true
       uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1
       env:
-        # Keeps the OAuth token and other credentials out of every Bash/tool subprocess the agent spawns.
+        # Keeps the credentials out of every Bash/tool subprocess the agent spawns.
         CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: '1'
+        # The builder's gate run can take over the 2-minute default when it needs the stepped strobe pass.
+        BASH_DEFAULT_TIMEOUT_MS: '240000'
+      with:
+        anthropic_api_key: ${{ inputs.anthropic_api_key }}
+        github_token: ${{ github.token }}
+        prompt: ${{ steps.prompt.outputs.text }}
+        claude_args: ${{ steps.args.outputs.claude_args }}
+        display_report: 'false'
+
+    # Fall back only when the API refused the credentials, never because the agent itself failed: that would pay for the
+    # same work twice. The file is removed so a second call that dies early cannot log the first call's usage.
+    - name: Check API key result
+      id: credentials
+      if: steps.claude_api.outcome == 'failure' && inputs.claude_code_oauth_token != ''
+      shell: bash
+      run: |
+        set -euo pipefail
+        file="$RUNNER_TEMP/claude-execution-output.json"
+        refused=false
+        if [ -f "$file" ] && jq -e '
+          any(.[]; .type == "assistant" and (.error == "billing_error" or .error == "authentication_failed" or .error == "rate_limit"))
+          or ([.[] | select(.type == "result")] | last
+              | . != null and .is_error == true
+              and ([.result, .errors[]?] | map(strings) | join(" ")
+                   | test("credit balance|invalid (x-)?api[ -]key|authentication_error|api usage limits|rate_limit_error"; "i")))
+        ' "$file" > /dev/null; then refused=true; fi
+        if [ "$refused" = true ]; then
+          echo "::warning::the API refused ANTHROPIC_API_KEY (no credit, invalid key, spend or rate limit); running this stage on the OAuth token"
+          rm -f "$file"
+        fi
+        echo "refused=$refused" >> "$GITHUB_OUTPUT"
+
+    - name: Run agent (OAuth token)
+      id: claude_oauth
+      if: inputs.claude_code_oauth_token != '' && (inputs.anthropic_api_key == '' || steps.credentials.outputs.refused == 'true')
+      continue-on-error: true
+      uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1
+      env:
+        # Keeps the credentials out of every Bash/tool subprocess the agent spawns.
+        CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: '1'
+        # The builder's gate run can take over the 2-minute default when it needs the stepped strobe pass.
+        BASH_DEFAULT_TIMEOUT_MS: '240000'
       with:
         claude_code_oauth_token: ${{ inputs.claude_code_oauth_token }}
         github_token: ${{ github.token }}
@@ -241,7 +291,7 @@ runs:
       if: always() && steps.guard.outcome == 'success'
       shell: bash
       env:
-        EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        EXECUTION_FILE: ${{ steps.claude_oauth.outcome != 'skipped' && steps.claude_oauth.outputs.execution_file || steps.claude_api.outputs.execution_file }}
         USAGE_FILE: ${{ inputs.usage_file }}
         STAGE: ${{ inputs.stage }}
         ATTEMPT: ${{ inputs.attempt }}

@@ -14,6 +14,7 @@ novelty_a:
   wildcard_every_n_nights: 7
 novelty_b:
   phash_min_hamming: 10
+  layout_similarity_max: 0.5
   histogram_min_distance: 0.18
   histogram_window_nights: 14
 gates:

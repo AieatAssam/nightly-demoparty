@@ -357,35 +357,6 @@ techniques:
 
       // ctx.setTransform(cam.s, 0, 0, cam.s, w / 2 - cam.cx * cam.s, h * (1 -
       capFrac) / 2 - cam.cy * cam.s);
-  - id: luminance-slew-limiter
-    name: Luminance slew limiter for event pulses
-    family: temporal-safety
-    how_to: Never write an event's brightness straight to the screen. Keep a
-      per-event 'shown' intensity, then each frame ease it toward the target
-      with k = 1 - exp(-rate*dt) and rate 3 to 5, and clamp the change per frame
-      to maxStep 0.03 to 0.05. That gives a rise time of at least 0.3 s, which
-      keeps the piece under 3 flashes per second. Keep the pulse to under 20
-      percent of the frame area and its luminance gain under 0.15 over the base.
-      Use size, a hue shift or stroke width as the event cue in place of
-      brightness. Under reduced motion, halve maxStep. The cost is a few flops
-      per event, so it is free on SwiftShader.
-    snippet: |
-      // Slew-limited intensity for event cues. Call once per frame per event.
-      function makeSlew(maxStep = 0.04, rate = 4) {
-        let shown = 0;
-        return function update(target, dt, reduced) {
-          const lim = reduced ? maxStep * 0.5 : maxStep;
-          const k = 1 - Math.exp(-rate * dt);
-          let d = (target - shown) * k;
-          if (d > lim) d = lim;
-          if (d < -lim) d = -lim;
-          shown += d;
-          return shown;
-        };
-      }
-      // Usage: const glow = makeSlew();
-      // const a = glow(eventActive ? 1 : 0, dt, reduced);
-      // colour = mix(base, accent, a * 0.15); radius = r0 * (1 + 0.3 * a);
   - id: accumulation-history-buffer
     name: Accumulation buffer so the subject leaves a growing history
     family: temporal-accumulation

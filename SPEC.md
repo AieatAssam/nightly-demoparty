@@ -23,9 +23,9 @@ One workflow, `nightly.yml`, sequential jobs. Each LLM stage is a separate Claud
 | 0 | Plan | script | `plan.json`: tonight's compo, constraints, banned list |
 | 1 | Research | Haiku + WebSearch/WebFetch | `dossier.json` |
 | 2 | Feel | agent-emotion-core (script) + Haiku appraisal | `mood.json`, updated `state/emotion.json` |
-| 3 | Brief | Haiku | `brief.json` |
+| 3 | Brief | Sonnet at low effort | `brief.json` |
 | 4 | Novelty gate A | script | pass, or back to 3 (max 2) |
-| 5 | Build | Haiku (Opus at low effort on final retry) | `piece/index.html` |
+| 5 | Build | Sonnet at medium effort (Opus at low effort on final retry) | `piece/index.html` |
 | 6 | Hard gates | script (Playwright) | `gates.json`, screenshots, audio probe |
 | 7 | Jury | Haiku, vision (3-sample median) | `verdict.json` |
 | 8 | Decide | script | publish, retry from 5 with critique, or shelve |
@@ -91,7 +91,7 @@ Rules in the prompt:
 - Builder gets a `lib/` of vetted, minified helpers it may inline (noise, SDF primitives, a tiny WebAudio synth, a WebGL2 bootstrap, a WebGPU bootstrap with WebGL2 fallback). Curated at build time by the strong models so Haiku composes from good parts instead of reinventing them badly.
 - Builder may run the local gate script on its own work before handing off (Bash allowlisted to `npm run gate` only).
 - Tools: Read, Write, Edit, Bash(npm run gate). No web access.
-- Model: Haiku for attempts 1 and 2. Attempt 3 escalates to Opus at low effort. Never more than 3 attempts.
+- Model: Sonnet at medium effort for attempts 1 and 2. Attempt 3 escalates to Opus at low effort. Never more than 3 attempts.
 
 ### Stage 6: Hard gates (deterministic, Playwright + headless Chromium with SwiftShader)
 
@@ -101,10 +101,10 @@ All must pass before any jury tokens are spent:
 - Within size budget.
 - Not blank: luminance variance above floor at t = 2, 8, 20 s.
 - Not static: frame-to-frame difference above floor, and scene at 20 s differs meaningfully from 2 s (it develops).
-- Not a strobe: flash-rate limit (photosensitivity safety).
+- Not a strobe: flash-rate limit (photosensitivity safety). A piece that draws too slowly to sample live is sampled again on a stepped clock, and fails if that pass cannot finish.
 - Frame time under budget on the software renderer (calibrated at build time; treat as relative, not real FPS).
 - Audio compos: WebAudio graph produces non-silent, non-clipping output (OfflineAudioContext probe). Audio never autoplays without a user gesture.
-- Novelty gate B: perceptual hash of the three screenshots vs. the whole archive; colour histogram distance vs. last 14.
+- Novelty gate B: perceptual hash of the three screenshots vs. the whole archive, with each hit confirmed against that night's archived screenshots; colour histogram distance vs. last 14.
 - Slop lint: static patterns from section 6.
 - Honours `prefers-reduced-motion` with a calmer variant.
 
@@ -168,7 +168,7 @@ Keeping a cheap judge honest:
 
 ## 5. Cost controls
 
-- Haiku for every nightly LLM stage. Opus at low effort only for the third build attempt and the weekly retrospective.
+- Haiku for research, appraisal and jury. Sonnet for the brief and the first two build attempts. Opus at low effort only for the third build attempt and the weekly retrospective.
 - Worst-case nightly LLM calls: research 2, appraisal 1, brief 3, build 3, jury 9 (3 per judged attempt across 3 attempts, or up to 12 with evidence retries). Typical: 8, of which 3 are jury calls. The Stage 7 jury runs Haiku at `--effort high`.
 - `--max-turns` per stage: research 15, appraisal 3, brief 6, build 30, jury 4.
 - Deterministic gates always run before the jury.
@@ -206,11 +206,11 @@ Three layers. The first is skills, the second is lint, the third is the ledger.
 - The builder has no web tools.
 - Published pieces ship with a CSP meta tag: `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:`. A static scan rejects `fetch`, `XMLHttpRequest`, `WebSocket`, `import(`, `eval` on non-literal input, and any URL literal.
 - Workflow permissions: `contents: write`, `pages: write`, `id-token: write` only on the publish job. Research and build jobs get `contents: read`.
-- Secrets: `CLAUDE_CODE_OAUTH_TOKEN` only. Never echo it. Pin actions by SHA.
+- Secrets: `ANTHROPIC_API_KEY` first, `CLAUDE_CODE_OAUTH_TOKEN` as the fallback, no others. Never echo it. Pin actions by SHA.
 
 ## 8. Claude in Actions
 
-- Use `anthropics/claude-code-action@v1` (or the base action) with `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`. Generate the token locally with `claude setup-token`.
+- Use `anthropics/claude-code-action@v1` (or the base action) with `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`, then `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}` if there is no key or it is refused. Generate the token locally with `claude setup-token`.
 - Model and limits go through `claude_args`, for example `--model haiku --max-turns 15 --allowedTools "WebSearch,WebFetch,Write"`. Opus invocations always add `--effort low`, for example `--model opus --effort low`.
 - Nightly runtime runs only on Claude models in GitHub Actions. No Gemini or OpenAI model may be a runtime dependency of the nightly system.
 - The token draws on the personal Claude subscription that created it, so nightly usage shares limits with interactive use. Schedule the cron for a time you are not working (suggest `17 2 * * *` UTC).

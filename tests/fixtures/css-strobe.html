@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSS Strobe</title>
+<style>
+/* No script: a 6 Hz full-frame flip that only the animation clock drives. */
+html,body{margin:0;height:100%;background:#000}
+div{position:fixed;inset:0;background:#fff;animation:flip .1667s steps(1) infinite}
+@keyframes flip{0%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body><div></div></body>
+</html>

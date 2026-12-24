@@ -35,19 +35,21 @@ import type { Brief, Dossier, GatesResult, LedgerEntry, Mood, NightStatus, Plan,
 const ROOT = findRepoRoot();
 const SHOTS = ["shot-02s.png", "shot-08s.png", "shot-20s.png"] as const;
 
+/** A full ID, not the `sonnet` alias: the alias follows the installed CLI and can lag a release. */
+export const SONNET = "claude-sonnet-5-6";
 /** SPEC section 5. nightly.yml and weekly.yml repeat these; tests/workflows.test.ts keeps them in step. */
 export const STAGES = {
   research: { model: "haiku", effort: null, maxTurns: 15, tools: "WebSearch,WebFetch,Write" },
   appraise: { model: "haiku", effort: null, maxTurns: 3, tools: "Write" },
-  brief: { model: "haiku", effort: null, maxTurns: 6, tools: "Read,Write" },
-  build: { model: "haiku", effort: null, maxTurns: 30, tools: "Read,Write,Edit,Bash(npm run gate:*)" },
+  brief: { model: SONNET, effort: "low", maxTurns: 6, tools: "Read,Write" },
+  build: { model: SONNET, effort: "medium", maxTurns: 30, tools: "Read,Write,Edit,Bash(npm run gate:*)" },
   jury: { model: "haiku", effort: "high", maxTurns: 4, tools: "Read,Write" },
   retro: { model: "opus", effort: "low", maxTurns: 8, tools: "Read,Write" },
 } as const;
-/** Stage 5: Haiku twice, then Opus at low effort. Never more than 3. */
+/** Stage 5: Sonnet twice, then Opus at low effort. Never more than 3. */
 export const BUILD_ATTEMPTS = [
-  { model: "haiku", effort: null },
-  { model: "haiku", effort: null },
+  { model: SONNET, effort: "medium" },
+  { model: SONNET, effort: "medium" },
   { model: "opus", effort: "low" },
 ] as const;
 export const JURY_SAMPLES = 3;
@@ -907,7 +909,7 @@ interface AgentCall {
 async function runAgent(c: NightCtx, a: AgentCall, runId: string): Promise<void> {
   const p = nightPaths(c.night);
   const plan = planOf(c);
-  if (a.model !== "haiku" && a.model !== "opus") throw new Error(`model must be haiku or opus, got ${a.model}`);
+  if (!["haiku", SONNET, "opus"].includes(a.model)) throw new Error(`model must be haiku, ${SONNET} or opus, got ${a.model}`);
   const before = snapshotWorkspace();
   const nightBefore = snapshotDir(p.dir);
   const env: NodeJS.ProcessEnv = { ...process.env, CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1" };

@@ -201,7 +201,8 @@ Gate numbers: luminance variance at least 12 at t2, t8 and t20. Mean frame diffe
    - `motion`: the scene froze. Keep the system evolving.
    - `development`: t20 resembles t2. Change scale, composition or rendering mode in beats 3 and 4.
    - `frame_time`: halve the resolution (`scale: 0.5`), cut march steps or sim size, drop `warp`.
-   - `strobe`: remove beat flashes and ease brightness changes over at least 0.5 s.
+   - `strobe`: a flash was measured. Remove beat flashes and ease brightness changes over at least 0.5 s.
+   - `strobe_sampling`: no flash was seen, but frames draw too slowly to check. Make frames cheaper; do not tone the piece down.
    - `reduced_motion`: step the simulation from `st.time` and freeze grain.
    - `audio_*`: register the probe, start notes at t=0, route through `synthBus`.
    - `console` or `lint`: remove the banned API, never wrap it in try/catch.

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow Calm</title>
+<style>html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+// Too slow for the live strobe capture, but never flashes: the stepped clock must clear it.
+(() => {
+  const ctx = document.getElementById('c').getContext('2d');
+  const speed = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.12 : 1;
+
+  const draw = (ms) => {
+    // Fixed CPU work, so the page runs at roughly 5 to 25 frames per second like a heavy software-rendered piece.
+    let x = 0;
+    for (let i = 0; i < 5e5; i++) x += Math.sin(i);
+    window.name = String(x);
+    const t = (ms / 1000) * speed;
+    const g = ctx.createLinearGradient(0, 0, 1280, 720);
+    g.addColorStop(0, `hsl(${200 + t * 6}, 45%, ${14 + 10 * Math.sin(t * 0.4)}%)`);
+    g.addColorStop(1, `hsl(${250 + t * 6}, 50%, ${30 + 12 * Math.cos(t * 0.3)}%)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1280, 720);
+    ctx.fillStyle = 'hsla(40, 90%, 70%, 0.9)';
+    ctx.beginPath();
+    ctx.arc(640 + 420 * Math.sin(t * 0.7), 360 + 220 * Math.cos(t * 0.5), 140, 0, Math.PI * 2);
+    ctx.fill();
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

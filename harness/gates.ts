@@ -1,6 +1,6 @@
 // Stage 6 hard gates: Playwright + headless Chromium (SwiftShader). Writes gates.json and screenshots.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { AUDIO_INIT_SCRIPT, probeAudioOnPage, type AudioProbeOutcome } from './audio-probe.js';
 import { loadAllConfig } from './config.js';
@@ -19,10 +19,13 @@ import {
   maxFlashesPerSecondFromGrids,
   type DecodedImage,
   type FlashGrid,
+  layoutMap,
+  layoutSimilarity,
 } from './image-metrics.js';
 import { injectOrVerifyCsp, lintPieceHtml } from './lint.js';
 import { checkNoveltyB, readLedger } from './novelty.js';
 import { assertSchema } from './schema.js';
+import { STEPPED_CLOCK_SCRIPT, sampleStepped, type SteppedSample } from './stepped-clock.js';
 import type { GateFailure, GatesResult, RepoConfig, RunGatesOptions } from './types.js';
 
 export const PIECE_ORIGIN = 'http://piece.local';
@@ -46,6 +49,8 @@ const PAIR_GAP_MS = 250; // real time between motion-pair frames; never scaled
 const CALL_TIMEOUT_MS = 15000; // 1280x720 SwiftShader PNG captures on a 4-vCPU Linux runner need headroom
 /** Below this screencast rate a 3 Hz flash limit cannot be resolved (Nyquist: 2 transitions per flash). */
 const STROBE_MIN_FPS = 14;
+/** Wall-clock cap for the stepped strobe pass, so the whole gate still fits its 3-minute step in nightly.yml. */
+const STEPPED_BUDGET_MS = 75_000;
 
 /**
  * rAF frame timestamps (frame-time gate), CSP-blocked URLs (network gate) and every CSP violation
@@ -116,6 +121,7 @@ async function openPiece(
   reducedMotion: 'reduce' | 'no-preference',
   consoleErrors: string[],
   network: Set<string>,
+  firstScript?: string,
 ): Promise<{ context: BrowserContext; page: Page; nodeMsAtPageZero: number }> {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, reducedMotion });
   await context.route('**/*', async (route) => {
@@ -131,6 +137,7 @@ async function openPiece(
     network.add(ws.url());
     void ws.close();
   });
+  if (firstScript) await context.addInitScript({ content: firstScript });
   await context.addInitScript({ content: GATES_INIT_SCRIPT });
   await context.addInitScript({ content: AUDIO_INIT_SCRIPT });
   const page = await context.newPage();
@@ -218,6 +225,14 @@ function samplingRates(grids: FlashGrid[], rafEpochMs: number[]): { fps: number;
   return { fps: (last - first) / spanS, rafFps: Math.max(0, raf - 1) / spanS, spanMs: b - a };
 }
 
+/**
+ * Screencast frames arrive on paint, so a low rate is only a problem when the page itself ran much faster (frames
+ * dropped). An animating piece with no changed frame at all means the capture missed it.
+ */
+function tooSparse(sampling: ReturnType<typeof samplingRates>, animating: boolean): boolean {
+  return animating && (sampling === null || (sampling.fps < STROBE_MIN_FPS && sampling.fps < 0.5 * sampling.rafFps));
+}
+
 export async function runHardGates(opts: RunGatesOptions): Promise<GatesResult> {
   const config = loadAllConfig(opts.repoRoot);
   const repoRoot = config.repoRoot;
@@ -246,6 +261,7 @@ export async function runHardGates(opts: RunGatesOptions): Promise<GatesResult> 
   let strobeGrids: FlashGrid[] = [];
   let sampling: ReturnType<typeof samplingRates> = null;
   let rafDeltas: number[] = [];
+  let stepped: SteppedSample | null = null;
   let quietMs = 0;
   let audio: AudioProbeOutcome | null = null;
   let audioError: string | null = null;
@@ -360,6 +376,18 @@ export async function runHardGates(opts: RunGatesOptions): Promise<GatesResult> 
     } catch (e) {
       harnessErr('reduced-motion run', e);
     }
+
+    // Live capture too sparse to rule out a strobe: sample the same timeline again on a stepped clock.
+    if (tooSparse(sampling, mean(pairDiffs) >= g.frame_diff_min)) {
+      try {
+        // Its console output is not judged: the live runs above already recorded what the piece does on a real clock.
+        const { page } = await openPiece(browser, html, 'no-preference', [], new Set(), STEPPED_CLOCK_SCRIPT);
+        stepped = await sampleStepped(page, 500 * scale, 20500 * scale, STEPPED_BUDGET_MS);
+        await withTimeout(page.context().close(), CALL_TIMEOUT_MS, 'context close').catch(() => undefined);
+      } catch {
+        // stepped stays null: the piece fails strobe_sampling below
+      }
+    }
   } catch (e) {
     harnessErr('browser launch', e);
   } finally {
@@ -399,17 +427,16 @@ export async function runHardGates(opts: RunGatesOptions): Promise<GatesResult> 
   if (!frameDiffOk) fail('motion', `mean frame-to-frame difference ${round(frameDiffMean, 3)} is below ${g.frame_diff_min}: the piece looks static`, frameDiffMean, g.frame_diff_min);
   if (!developmentOk) fail('development', `t=2s vs t=20s difference ${round(developmentDiff, 3)} is below ${g.development_diff_min}: the piece does not develop`, developmentDiff, g.development_diff_min);
 
-  const flashes = maxFlashesPerSecondFromGrids(strobeGrids);
-  // Screencast frames arrive on paint, so a low rate is only a problem when the page itself ran much
-  // faster (frames dropped). An animating piece with no changed frame at all means the capture missed it.
-  // ponytail: a piece that animates via setInterval at < 14 updates/s but keeps rAF at 60 fails closed here;
-  // count real paints (tracing) if such pieces show up.
-  const undersampled = frameDiffOk && (sampling === null || (sampling.fps < STROBE_MIN_FPS && sampling.fps < 0.5 * sampling.rafFps));
-  const strobeOk = flashes <= g.max_flashes_per_sec && !undersampled;
+  const undersampled = tooSparse(sampling, frameDiffOk);
+  const steppedOk = stepped !== null && stepped.complete && stepped.animated;
+  // Flashes seen by either pass count, even when the stepped pass did not finish.
+  const flashes = Math.max(maxFlashesPerSecondFromGrids(strobeGrids), stepped ? maxFlashesPerSecondFromGrids(stepped.grids) : 0);
+  const strobeOk = flashes <= g.max_flashes_per_sec && (!undersampled || steppedOk);
   if (flashes > g.max_flashes_per_sec) fail('strobe', `${flashes} flashes per second over ${round(FLASH_AREA_FRACTION * 100, 1)}% of the screen (limit ${g.max_flashes_per_sec})`, flashes, g.max_flashes_per_sec);
-  else if (undersampled) {
-    const how = sampling ? `${round(sampling.fps, 1)} fps while the page ran at ${round(sampling.rafFps, 1)} fps` : 'no changed frames captured from an animating piece';
-    fail('strobe', `strobe check could not sample the piece densely enough (${how}, need ${STROBE_MIN_FPS} fps)`, sampling ? round(sampling.fps, 1) : 0, STROBE_MIN_FPS);
+  else if (!strobeOk) {
+    const live = sampling ? `${round(sampling.fps, 1)} fps while the page ran at ${round(sampling.rafFps, 1)} fps` : 'no changed frames captured from an animating piece';
+    const why = !stepped ? 'the stepped-clock pass failed' : !stepped.complete ? `the stepped-clock pass ran out of time at ${round((stepped.grids.at(-1)?.tMs ?? 0) / 1000, 1)} s` : 'the piece does not follow the page clock';
+    fail('strobe_sampling', `too slow to check for flashes, none were seen (live capture ${live}, need ${STROBE_MIN_FPS} fps; ${why})`, sampling ? round(sampling.fps, 1) : 0, STROBE_MIN_FPS);
   }
 
   const sortedDeltas = [...rafDeltas].sort((a, b) => a - b);
@@ -441,7 +468,15 @@ export async function runHardGates(opts: RunGatesOptions): Promise<GatesResult> 
   const ledgerPath = resolve(repoRoot, opts.ledgerPath ?? 'ledger/ledger.jsonl');
   const ledger = existsSync(ledgerPath) ? readLedger(ledgerPath) : [];
   const nb = config.thresholds.novelty_b;
-  const novelty = checkNoveltyB({ phashes, colorHistogram, ledger, thresholds: nb, ...(opts.date ? { date: opts.date } : {}) });
+  // The hash only sees 9x8 cells, so any centred subject on a plain ground hits another. Look at the pictures before failing.
+  const myLayouts = [shots.t2, shots.t8, shots.t20].map(layoutMap);
+  const similarityTo = (date: string): number | null => {
+    const files = (['t2', 't8', 't20'] as const).map((k) => join(repoRoot, 'site', 'pieces', date, basename(shotPaths[k])));
+    if (!files.every((f) => existsSync(f))) return null;
+    const theirs = files.map((f) => layoutMap(decodePng(readFileSync(f))));
+    return Math.max(...myLayouts.flatMap((a) => theirs.map((b) => layoutSimilarity(a, b))));
+  };
+  const novelty = checkNoveltyB({ phashes, colorHistogram, ledger, thresholds: nb, similarityTo, ...(opts.date ? { date: opts.date } : {}) });
   if (!novelty.passed) {
     const vs = novelty.closest_date ? ` (closest: ${novelty.closest_date})` : '';
     const hamFail = novelty.min_hamming_distance !== null && novelty.min_hamming_distance < nb.phash_min_hamming;
@@ -477,7 +512,7 @@ export async function runHardGates(opts: RunGatesOptions): Promise<GatesResult> 
       development_floor: g.development_diff_min,
       passed: frameDiffOk && developmentOk,
     },
-    strobe: { max_flashes_per_sec: flashes, limit: g.max_flashes_per_sec, passed: strobeOk },
+    strobe: { max_flashes_per_sec: flashes, limit: g.max_flashes_per_sec, passed: strobeOk, sampling: undersampled ? ('stepped' as const) : ('live' as const) },
     frame_time_ms: { median: round(ftMedian, 2), p90: round(ftP90, 2), budget_ms: g.frame_time_median_budget_ms, passed: frameTimeOk },
     audio_probe: audioProbe,
     novelty_b: {
@@ -486,6 +521,7 @@ export async function runHardGates(opts: RunGatesOptions): Promise<GatesResult> 
       min_hamming_distance: novelty.min_hamming_distance,
       min_histogram_distance: novelty.min_histogram_distance === null ? null : round(novelty.min_histogram_distance, 6),
       closest_date: novelty.closest_date,
+      cleared: novelty.cleared,
       passed: novelty.passed,
     },
     slop_lint: { passed: slopOk, violations: lintViolations },

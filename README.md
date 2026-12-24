@@ -10,15 +10,15 @@
 
 ## What it is and why
 
-Nightly Demoparty is an autonomous creative coding system in the demoscene tradition. It runs unattended on GitHub Actions. The only secret it uses is `CLAUDE_CODE_OAUTH_TOKEN`.
+Nightly Demoparty is an autonomous creative coding system in the demoscene tradition. It runs unattended on GitHub Actions. It signs in to Claude with `ANTHROPIC_API_KEY`, and falls back to `CLAUDE_CODE_OAUTH_TOKEN` when the key is missing or refused.
 
 Every night it:
 
 1. **Plans.** A script picks a compo (one of 8, see [Compos and size budgets](#compos-and-size-budgets)) and a domain from 60 real-world topics in `config/domains.yml`, plus constraints and bans from the ledger.
 2. **Researches.** Haiku searches the open web for a visualisable mechanism and writes a sourced dossier.
 3. **Feels.** Haiku appraises the dossier, and [`agent-emotion-core`](.claude/skills/agent-emotion-core/) updates the persistent crew emotional state in `state/emotion.json`.
-4. **Briefs.** Haiku turns the research and the mood into a creative brief, which must pass Novelty Gate A.
-5. **Builds.** One self-contained single-file HTML/CSS/JS piece under the compo's byte budget. Haiku builds attempts 1 and 2. Opus at low effort builds attempt 3.
+4. **Briefs.** Sonnet at low effort turns the research and the mood into a creative brief, which must pass Novelty Gate A.
+5. **Builds.** One self-contained single-file HTML/CSS/JS piece under the compo's byte budget. Sonnet at medium effort builds attempts 1 and 2. Opus at low effort builds attempt 3.
 6. **Gates.** Deterministic Playwright hard gates in headless Chromium with SwiftShader, plus visual novelty checks (Novelty Gate B).
 7. **Judges.** A 3-sample median Haiku `--effort high` vision jury, calibrated against 12 anchor pieces with agreed scores.
 8. **Publishes.** A Hallmark-audited static gallery on GitHub Pages, with the full audit trail.
@@ -40,9 +40,9 @@ flowchart TD
         Research["1 · Research<br/>Haiku searches the web and writes a sourced dossier"]
         ResearchCheck{"At least 3 sources and a visualisable mechanism?"}
         Feel["2 · Feel<br/>agent-emotion-core updates mood from Haiku appraisal"]
-        Brief["3 · Brief<br/>Haiku turns research and mood into a creative brief"]
+        Brief["3 · Brief<br/>Sonnet turns research and mood into a creative brief"]
         Novelty{"4 · Novelty Gate A<br/>Technique, concept and palette checks"}
-        Build["5 · Build a self-contained HTML piece<br/>Haiku on attempts 1–2, Opus at low effort on attempt 3"]
+        Build["5 · Build a self-contained HTML piece<br/>Sonnet on attempts 1–2, Opus at low effort on attempt 3"]
         Gates{"6 · Hard Gates<br/>Playwright and headless Chromium with SwiftShader<br/>Runtime, safety, performance and Novelty Gate B"}
         GateRetry{"Build attempts left?"}
         Jury["7 · Jury<br/>3 Haiku vision calls at --effort high<br/>Median per criterion and majority pairwise vote<br/>Repeat once for missing evidence"]
@@ -98,9 +98,9 @@ flowchart TD
 | 0 · Plan | Script (`harness/plan.ts`) | No LLM | `plan` | Seeded pick of compo, domain, constraints and ledger bans |
 | 1 · Research | Haiku | `WebSearch,WebFetch,Write`, 15 turns, 1 retry | `dossier` | Sourced dossier with at least 3 sources and a visualisable mechanism |
 | 2 · Feel | Haiku + `agent-emotion-core` | `Write`, 3 turns | `appraisals`, `mood` | Appraise tonight's facts, update the crew state, map it to creative levels |
-| 3 · Brief | Haiku | `Read,Write`, 6 turns, up to 3 tries | `brief` | Concept, mechanism, storyboard, palette and liner note |
+| 3 · Brief | Sonnet `--effort low` | `Read,Write`, 6 turns, up to 3 tries | `brief` | Concept, mechanism, storyboard, palette and liner note |
 | 4 · Novelty Gate A | Script | No LLM | `brief` (checked against the ledger) | Reject technique, concept and palette collisions |
-| 5 · Build | Haiku (attempts 1 and 2), Opus `--effort low` (attempt 3) | `Read,Write,Edit,Bash(npm run gate:*)`, 30 turns | Compo byte budget (`config/compos.yml`) | One self-contained `piece/index.html` |
+| 5 · Build | Sonnet `--effort medium` (attempts 1 and 2), Opus `--effort low` (attempt 3) | `Read,Write,Edit,Bash(npm run gate:*)`, 30 turns | Compo byte budget (`config/compos.yml`) | One self-contained `piece/index.html` |
 | 6 · Hard Gates | Script (Playwright, headless Chromium with SwiftShader) | No LLM, fresh folder | `gates` | Static lint, runtime, safety, performance and Novelty Gate B |
 | 7 · Jury | Haiku `--effort high`, 3 samples | `Read,Write`, 4 turns each, 1 evidence retry | `verdict` | Median per criterion and majority pairwise vote |
 | 8 · Decide | Script (`harness/decide.ts`) | No LLM | Reads `verdict` and `gates` | Release, retry with critique, B-side or shelve |
@@ -248,11 +248,11 @@ From `config/compos.yml`. Sizes are the whole piece in bytes.
   - no console or network errors;
   - non-blank luminance and real motion;
   - visible development from 2 s to 20 s;
-  - a continuous WCAG strobe check over any 9.5% area;
+  - a continuous WCAG strobe check over any 9.5% area, repeated frame by frame on a stepped clock when a piece draws too slowly to sample live;
   - a frame-time ceiling;
   - an audio probe for audio compos;
   - `prefers-reduced-motion` support;
-  - Novelty Gate B: pHash and a 64-bin RGB histogram against the archive.
+  - Novelty Gate B: pHash (confirmed against the archived screenshots) and a 64-bin RGB histogram against the archive.
 
 ### Three-layer anti-slop
 

@@ -227,7 +227,8 @@ export function checkNoveltyA(params: {
 // ---------- Gate B ----------
 
 /**
- * Perceptual hashes vs every archived entry (all 3x3 timestamp pairs), colour histogram vs the
+ * Perceptual hashes vs every archived entry (all 3x3 timestamp pairs), confirmed with `similarityTo` (0..1 between tonight's
+ * screenshots and that night's, null when it has none, in which case the hash verdict stands), and colour histogram vs the
  * last `histogram_window_nights`. With `date`, only entries before it count and the window is in
  * calendar nights; without it, the window is the newest N entries.
  */
@@ -237,6 +238,7 @@ export function checkNoveltyB(params: {
   ledger: LedgerEntry[];
   thresholds: ThresholdsConfig["novelty_b"];
   date?: string;
+  similarityTo?: (date: string) => number | null;
 }): NoveltyBResult {
   const { phashes, colorHistogram, thresholds: th, date } = params;
   const past = date
@@ -246,16 +248,26 @@ export function checkNoveltyB(params: {
 
   let minHam: number | null = null;
   let hamDate: string | null = null;
+  const cleared: NonNullable<NoveltyBResult["cleared"]> = [];
   for (const e of past) {
+    let best = Infinity;
     for (const theirs of [e.phashes.t2, e.phashes.t8, e.phashes.t20]) {
       if (!theirs) continue;
       for (const h of mine) {
         const d = hammingDistanceHex(h, theirs);
-        if (d !== null && (minHam === null || d < minHam)) {
-          minHam = d;
-          hamDate = e.date;
-        }
+        if (d !== null && d < best) best = d;
       }
+    }
+    if (best < th.phash_min_hamming) {
+      const similarity = params.similarityTo?.(e.date) ?? null;
+      if (similarity !== null && similarity < th.layout_similarity_max) {
+        cleared.push({ date: e.date, hamming_distance: best, layout_similarity: Math.round(similarity * 1000) / 1000 });
+        continue;
+      }
+    }
+    if (best < (minHam ?? Infinity)) {
+      minHam = best;
+      hamDate = e.date;
     }
   }
 
@@ -284,6 +296,7 @@ export function checkNoveltyB(params: {
     min_hamming_distance: minHam,
     min_histogram_distance: minHist,
     closest_date: hamRatio <= histRatio ? (hamDate ?? histDate) : histDate,
+    cleared,
     passed: phashOk && histOk,
   };
 }

@@ -107,7 +107,8 @@ Then, in one turn and in parallel, `Read` `{{GATE_OUT_DIR}}/gates.json`, `{{GATE
   - `luminance`: the frame is empty or flat; pre-seed beat 1 and lift the ground. Do not add noise.
   - `motion`: the scene froze; keep the system evolving.
   - `development`: t = 20 s looks like t = 2 s; change scale, composition or rendering mode in beats 3 and 4.
-  - `strobe`: remove flashes; ease brightness over at least 0.5 s.
+  - `strobe`: a flash was measured. Remove flashes; ease brightness over at least 0.5 s.
+  - `strobe_sampling`: no flash was seen, but the piece draws too slowly to check. Make each frame cheaper (half resolution, fewer particles, march steps or simulation cells). Do not tone the piece down.
   - `frame_time`: halve resolution, cut march steps or simulation size.
   - `reduced_motion`: step from story time, slow it further, freeze grain; keep it non-blank at 2 s and 8 s.
   - `audio_autoplay`, `audio_probe`: gate sound behind a gesture, register the probe, start notes at t = 0, route through `synthBus`.

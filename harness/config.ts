@@ -148,7 +148,7 @@ export function loadThresholds(repoRoot: string): ThresholdsConfig {
     ),
     novelty_b: nums(
       o.novelty_b,
-      ["phash_min_hamming", "histogram_min_distance", "histogram_window_nights"] as const,
+      ["phash_min_hamming", "layout_similarity_max", "histogram_min_distance", "histogram_window_nights"] as const,
       `${p}.novelty_b`,
     ),
     gates: nums(
