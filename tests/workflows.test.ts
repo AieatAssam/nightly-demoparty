@@ -408,6 +408,15 @@ describe("M6B hardening (6R and Codex consultation #3)", () => {
     }
   });
 
+  test("a rerun on a date already in the repo starts without that night's committed attempts", () => {
+    for (const [name, job] of Object.entries(wf("nightly.yml").jobs)) {
+      const clear = job.steps.findIndex((s) => /\brm -rf "(audit\/\$date|\$\{NIGHT:\?\})"/.test(String(s.run ?? "")));
+      const first = job.steps.findIndex((s) => /download-artifact|dry-run\.ts step/.test(`${s.uses ?? ""}${s.run ?? ""}`));
+      expect(clear, name).toBeGreaterThanOrEqual(0);
+      expect(clear, name).toBeLessThan(first);
+    }
+  });
+
   test("weekly and monthly have their own concurrency groups; nightly keeps the SPEC group", () => {
     expect(wf("nightly.yml").concurrency).toEqual({ group: "nightly", "cancel-in-progress": false });
     expect(wf("weekly.yml").concurrency).toEqual({ group: "weekly", "cancel-in-progress": false });

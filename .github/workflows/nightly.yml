@@ -63,6 +63,7 @@ jobs:
           echo "date=$date" >> "$GITHUB_OUTPUT"
           echo "night=audit/$date" >> "$GITHUB_OUTPUT"
           echo "NIGHT=audit/$date" >> "$GITHUB_ENV"
+          rm -rf "audit/$date"
       - name: "Init"
         run: node --import tsx harness/dry-run.ts step init --night "$NIGHT"
       - name: "Stage 0: plan"
@@ -107,6 +108,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (plan)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -226,6 +230,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (research)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -319,6 +326,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (feel)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -490,6 +500,9 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (brief)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -1083,6 +1096,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       # Each artifact holds the whole night so far. Only artifacts of jobs that succeeded (every guard passed) are
       # laid over the night folder, in order, and never one after a job that did not succeed.
       - name: Download night (plan)
