@@ -40,9 +40,9 @@ jobs:
       MONTH: ${{ inputs.month }}
       DRY_RUN: ${{ inputs.dry_run == true }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
           cache: npm
@@ -67,7 +67,7 @@ jobs:
         run: if [ -f site/build.ts ]; then npm run site:build; fi
 
       - name: Upload the page
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: monthly-${{ steps.showcase.outputs.month }}
           path: site/monthly/${{ steps.showcase.outputs.month }}/
@@ -93,16 +93,16 @@ jobs:
           exit 1
       - name: Configure Pages
         if: env.DRY_RUN != 'true' && hashFiles('site/dist/index.html') != ''
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       - name: Upload Pages artifact
         if: env.DRY_RUN != 'true' && hashFiles('site/dist/index.html') != ''
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: site/dist
 
       - name: Deploy Pages
         id: deployment
         if: env.DRY_RUN != 'true' && hashFiles('site/dist/index.html') != ''
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
