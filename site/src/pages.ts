@@ -289,14 +289,24 @@ ${score !== null ? `<div><dt>Score</dt><dd class="num">${score}</dd></div>` : ""
 </dl>`;
 }
 
+/** Pictured covers per shelf on the front page; older nights follow as a text list, so stills never outweigh the page. */
+const SHELF_COVERS = 3;
+
 function coverSection(data: SiteData, list: Meta[], heading: string, line: string, up: string, cls = ""): string {
   if (!list.length) return "";
+  const pictured = list.slice(0, SHELF_COVERS);
+  const rest = list.slice(SHELF_COVERS);
+  const row = (m: Meta): string => {
+    const score = scoreOf(m);
+    return `<li><span class="when">${time(m.date)}</span><h3><a href="${up}pieces/${m.date}/index.html">${esc(titleOf(m))}</a></h3>${score !== null ? `<span class="score num">Score ${score}</span>` : ""}</li>`;
+  };
   return `<section class="${cls}" aria-labelledby="${cls || "more"}-h">
 <div class="container">
 <div class="head"><h2 id="${cls || "more"}-h">${heading}</h2><p>${line}</p></div>
-<ul class="${coversClass(list.length)}">
-${list.map((m) => `<li class="cover">${cover(data, m, up)}</li>`).join("\n")}
+<ul class="${coversClass(pictured.length)}">
+${pictured.map((m) => `<li class="cover">${cover(data, m, up)}</li>`).join("\n")}
 </ul>
+${rest.length ? `<ul class="rows shelf-list">${rest.map(row).join("\n")}</ul>` : ""}
 </div>
 </section>`;
 }
@@ -588,13 +598,23 @@ export interface Night {
   date: string;
   status: "published" | "b-side" | "shelved";
   reason: string | null;
+  /** A few words on how a shelved night ended, shown before its reason is opened. */
+  outcome: string;
+}
+
+/** How a shelved night ended, from its attempts: the best jury score, no build past the gates, or an early stop. */
+export function outcomeOf(m: Meta): string {
+  const scores = m.attempts.flatMap((a) => (a.verdict ? [a.verdict.total] : []));
+  if (scores.length) return `Best score ${Math.max(...scores)}`;
+  if (m.attempts.length && !m.attempts.some((a) => a.gates?.passed)) return "No attempt passed the gates";
+  return "Stopped early";
 }
 
 /** One row per night: ledger rows first, meta.json fills nights the ledger lacks. */
 export function nightsOf(data: SiteData): Night[] {
   const by = new Map<string, Night>();
-  for (const m of data.metas) by.set(m.date, { date: m.date, status: m.status, reason: m.reason });
-  for (const e of data.ledger) by.set(e.date, { date: e.date, status: e.status, reason: by.get(e.date)?.reason ?? null });
+  for (const m of data.metas) by.set(m.date, { date: m.date, status: m.status, reason: m.reason, outcome: outcomeOf(m) });
+  for (const e of data.ledger) by.set(e.date, { date: e.date, status: e.status, reason: by.get(e.date)?.reason ?? null, outcome: by.get(e.date)?.outcome ?? "Shelved" });
   return [...by.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
@@ -660,7 +680,7 @@ export function renderCrew(data: SiteData): string {
 </section>
 <section class="well" aria-labelledby="counts-h">
 <div class="container">
-<div class="head"><h2 id="counts-h">Streaks and shelved nights</h2><p>Every night counted from the ledger, and each shelved night with the reason the crew gave.</p></div>
+<div class="head"><h2 id="counts-h">Streaks and shelved nights</h2><p>Every night counted from the ledger, and each shelved night. Open one for the reason the crew gave.</p></div>
 <div class="figures">
 <div><b>${s.published}</b><span>published</span></div>
 <div><b>${s.bsides}</b><span>B-sides</span></div>
@@ -670,7 +690,7 @@ export function renderCrew(data: SiteData): string {
 </div>
 <div class="shelved-log">
 <h3>Shelved nights</h3>
-${shelved.length ? `<ol class="rows">${shelved.map((n) => `<li><span class="when">${time(n.date)}</span><p>${prose(n.reason ?? "No reason recorded.")}</p></li>`).join("\n")}</ol>` : `<p class="muted">No night has been shelved yet.</p>`}
+${shelved.length ? `<ol class="log">${shelved.map((n) => `<li><details><summary><span class="when">${time(n.date)}</span><span>${esc(n.outcome)}</span></summary><p>${prose(n.reason ?? "No reason recorded.")}</p></details></li>`).join("\n")}</ol>` : `<p class="muted">No night has been shelved yet.</p>`}
 </div>
 </div>
 </section>
@@ -706,7 +726,7 @@ export function renderMonthlyIndex(data: SiteData): string {
     const line = s.entries.length
       ? `${s.entries.length} published piece${s.entries.length === 1 ? "" : "s"}, led by ${esc(lead?.title ?? lead?.date ?? "")}.`
       : "No piece was published this month.";
-    return `<li class="month">${img ? `<a href="${s.month}/index.html" tabindex="-1" aria-hidden="true">${img}</a>` : ""}<div><h2><a href="${s.month}/index.html">${esc(monthName(s.month))}</a></h2><p>${line}</p></div></li>`;
+    return `<li class="month${img ? "" : " month--text"}">${img ? `<a href="${s.month}/index.html" tabindex="-1" aria-hidden="true">${img}</a>` : ""}<div><h2><a href="${s.month}/index.html">${esc(monthName(s.month))}</a></h2><p>${line}</p></div></li>`;
   };
   const body = months.length ? `<ol>${months.map(row).join("\n")}</ol>` : `<p class="empty">No month has closed with a showcase yet.</p>`;
   return layout({

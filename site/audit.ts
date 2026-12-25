@@ -4,12 +4,14 @@
 // Usage: tsx site/audit.ts [--dir site/dist]
 // Fails when the render tier did not run, on any FAIL, and on any unwaived REFLEX.
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join, relative, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { findRepoRoot } from "../harness/config.js";
+import { WEBGL_ARGS } from "../harness/gates.js";
 
 export interface SlopFinding {
   gate: string;
@@ -51,6 +53,17 @@ export function findChrome(): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * A launcher that starts Chrome with software WebGL2. The gallery frames run the pieces, and a runner has no GPU, so
+ * without it a WebGL2 piece throws and the audit blames the page. sloplint takes a Chrome path but no flags.
+ */
+export function webglChrome(chrome: string, parent = tmpdir()): string {
+  const quoted = `'${chrome.replace(/'/g, "'\\''")}'`;
+  const launcher = join(mkdtempSync(join(parent, "audit-chrome-")), "chrome");
+  writeFileSync(launcher, `#!/bin/sh\nexec ${quoted} ${WEBGL_ARGS.join(" ")} "$@"\n`, { mode: 0o755 });
+  return launcher;
 }
 
 /** Why the report fails the gate; empty when it passes. */
@@ -101,10 +114,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const files = collectAuditFiles(dir);
   const chrome = findChrome();
   console.log(`site:audit: ${files.length} files in ${dir}, Chrome: ${chrome ?? "not found"}`);
+  const launcher = chrome && webglChrome(chrome);
   let report: SlopReport;
   try {
-    report = runSloplint(files.map((f) => join(dir, f)), { repoRoot, render: true, chrome });
+    report = runSloplint(files.map((f) => join(dir, f)), { repoRoot, render: true, chrome: launcher });
   } finally {
+    if (launcher) rmSync(dirname(launcher), { recursive: true, force: true });
     clean(dir);
   }
   for (const f of report.findings) console.log(`  ${f.grade} ${f.gate} ${f.file}:${f.line} ${f.evidence}${f.fix && (f.grade === "FAIL" || f.grade === "REFLEX") ? ` | fix: ${f.fix}` : ""}`);

@@ -1,12 +1,14 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, posix, relative } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { findRepoRoot } from "../harness/config.js";
 import type { Meta } from "../harness/types.js";
-import { collectAuditFiles, runSloplint, verdictProblems, type SlopReport } from "../site/audit.js";
+import { WEBGL_ARGS } from "../harness/gates.js";
+import { collectAuditFiles, runSloplint, verdictProblems, webglChrome, type SlopReport } from "../site/audit.js";
 import { buildSite, PREVIEW_SHELVED_DATE, PREVIEW_SHELVED_REASON, stagePreview } from "../site/build.js";
-import { esc, padTimeline, safeUrl } from "../site/src/pages.js";
+import { esc, outcomeOf, padTimeline, renderFront, renderMonthlyIndex, safeUrl, type SiteData } from "../site/src/pages.js";
 
 const ROOT = findRepoRoot();
 const tmp = mkdtempSync(join(tmpdir(), "site-test-"));
@@ -276,6 +278,40 @@ describe("populated build from the staged dry runs", () => {
     expect(html).toContain(esc(PREVIEW_SHELVED_REASON));
   });
 
+  test("crew page: each shelved night is one closed row with a short outcome, its reason inside", () => {
+    const log = read(out, "crew/index.html").match(/<ol class="log">.*?<\/ol>/s)?.[0] ?? "";
+    expect(log.match(/<details>/g)).toHaveLength(1);
+    expect(log).toMatch(/<summary>[^\n]*No attempt passed the gates<\/span><\/summary><p>/);
+    expect(log.slice(log.indexOf("</summary>"))).toContain(esc(PREVIEW_SHELVED_REASON));
+  });
+
+  test("a shelved night's outcome comes from its attempts", () => {
+    const m = JSON.parse(readFileSync(join(staged.siteDir, "pieces", PUBLISHED, "meta.json"), "utf8")) as Meta;
+    const base = m.attempts.find((a) => a.gates && a.verdict)!;
+    const attempt = (passed: boolean, total: number | null): Meta["attempts"][number] => ({ ...base, gates: { ...base.gates!, passed }, verdict: total === null ? null : { ...base.verdict!, total } });
+    expect(outcomeOf({ ...m, attempts: [attempt(true, 52), attempt(false, null), attempt(true, 56)] })).toBe("Best score 56");
+    expect(outcomeOf({ ...m, attempts: [attempt(false, null), attempt(false, null)] })).toBe("No attempt passed the gates");
+    expect(outcomeOf({ ...m, attempts: [attempt(true, null)] })).toBe("Stopped early");
+    expect(outcomeOf({ ...m, attempts: [] })).toBe("Stopped early");
+  });
+
+  test("front shelf pictures three nights and lists the next three as text", () => {
+    const m = JSON.parse(readFileSync(join(staged.siteDir, "pieces", BSIDES[1]!, "meta.json"), "utf8")) as Meta;
+    const metas = Array.from({ length: 8 }, (_, i) => ({ ...m, date: `2026-11-0${i + 1}` }));
+    const data: SiteData = { metas, ledger: [], emotion: null, showcases: [], compos: [], shots: Object.fromEntries(metas.map((x) => [x.date, { t2: true, t8: true, t20: true }])) };
+    const shelf = section(renderFront(data), "b-sides");
+    expect(shelf.match(/<img /g)).toHaveLength(3);
+    const list = shelf.slice(shelf.indexOf('<ul class="rows shelf-list">'));
+    expect([...list.matchAll(/href="pieces\/([\d-]+)\/index\.html"/g)].map((x) => x[1])).toEqual(["2026-11-05", "2026-11-04", "2026-11-03"]);
+    expect(section(renderFront({ ...data, metas: metas.slice(0, 3) }), "b-sides")).not.toContain("shelf-list");
+  });
+
+  test("a month with no showcase uses the text layout", () => {
+    const html = renderMonthlyIndex({ metas: [], ledger: [], emotion: null, compos: [], shots: {}, showcases: [{ month: "2026-11", entries: [] }] });
+    expect(html).toContain('<li class="month month--text">');
+    expect(read(out, "monthly/index.html")).toContain('<li class="month">');
+  });
+
   test("monthly pages link back to pieces with relative paths", () => {
     expect(read(out, "monthly/index.html")).toContain('href="2026-11/index.html"');
     const month = read(out, "monthly/2026-11/index.html");
@@ -294,6 +330,16 @@ describe("populated build from the staged dry runs", () => {
     expect(bad, JSON.stringify(bad, null, 1)).toEqual([]);
     expect(report.summary.fails).toBe(0);
     expect(report.summary.reflex).toBe(0);
+  });
+});
+
+describe("audit browser", () => {
+  test("the launcher passes the software WebGL2 flags and every argument on, whatever the path holds", () => {
+    const dir = mkdtempSync(join(tmp, "it's a path "));
+    const fake = join(dir, "chrome");
+    writeFileSync(fake, '#!/bin/sh\nprintf "%s\\n" "$@"\n', { mode: 0o755 });
+    const args = execFileSync(webglChrome(fake, dir), ["--headless", "a b"], { encoding: "utf8" });
+    expect(args.trim().split("\n")).toEqual([...WEBGL_ARGS, "--headless", "a b"]);
   });
 });
 
