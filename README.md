@@ -284,7 +284,7 @@ tests/               Vitest suites
 
 ### Prerequisites
 
-- Node `>=22.4.0`
+- Node `>=22.12.0`
 - Python 3 (needed by `agent-emotion-core`)
 - Playwright Chromium (installed in the setup step below)
 - The local `claude` CLI, only for LLM dry runs. Deterministic tests and gates need no LLM.
