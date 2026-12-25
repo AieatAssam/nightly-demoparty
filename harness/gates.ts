@@ -31,10 +31,10 @@ import type { GateFailure, GatesResult, RepoConfig, RunGatesOptions } from './ty
 export const PIECE_ORIGIN = 'http://piece.local';
 export const PIECE_URL = `${PIECE_ORIGIN}/index.html`;
 export const VIEWPORT = { width: 1280, height: 720 };
+/** Software WebGL2 on machines without a GPU, such as the Actions runners. site/audit.ts uses these too. */
+export const WEBGL_ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 export const CHROMIUM_ARGS = [
-  '--use-gl=angle',
-  '--use-angle=swiftshader',
-  '--enable-unsafe-swiftshader',
+  ...WEBGL_ARGS,
   '--ignore-gpu-blocklist',
   '--enable-unsafe-webgpu',
   // Lets an autoplaying piece actually play, so AUDIO_INIT_SCRIPT hears it instead of Chromium muting it.
