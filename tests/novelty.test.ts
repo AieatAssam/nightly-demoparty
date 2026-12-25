@@ -218,6 +218,24 @@ describe('Novelty Gate B', () => {
     expect(fail.closest_date).toBe(offset(DATE, 6)); // histogram ratio 0 beats hamming ratio 0.5
   });
 
+  it('a hash hit is cleared when the pictures differ, and the next closest row still counts', () => {
+    const ledger = [row(offset(DATE, 40), { phashes: far }), row(offset(DATE, 50), { phashes: { t2: 'fffffffffffffff0', t8: null, t20: null } })];
+    const check = (similarityTo: (date: string) => number | null) =>
+      checkNoveltyB({ phashes: far, colorHistogram: hist, ledger, thresholds: th.novelty_b, date: DATE, similarityTo });
+    const both = check(() => 0.2);
+    expect(both).toMatchObject({ passed: true, min_hamming_distance: null });
+    expect(both.cleared).toHaveLength(2);
+    const one = check((d) => (d === offset(DATE, 40) ? 0.2 : 0.9));
+    expect(one).toMatchObject({ passed: false, min_hamming_distance: 4, closest_date: offset(DATE, 50) });
+    expect(one.cleared).toEqual([{ date: offset(DATE, 40), hamming_distance: 0, layout_similarity: 0.2 }]);
+  });
+
+  it('a hash hit stands when that night has no screenshots to compare', () => {
+    const ledger = [row(offset(DATE, 40), { phashes: far })];
+    const r = checkNoveltyB({ phashes: far, colorHistogram: hist, ledger, thresholds: th.novelty_b, date: DATE, similarityTo: () => null });
+    expect(r).toMatchObject({ passed: false, min_hamming_distance: 0, cleared: [] });
+  });
+
   it('ignores a same-date row when date is passed (gate rerun on the same night)', () => {
     const ledger = [row(DATE, { phashes: far, color_histogram: hist })];
     const r = checkNoveltyB({ phashes: far, colorHistogram: hist, ledger, thresholds: th.novelty_b, date: DATE });

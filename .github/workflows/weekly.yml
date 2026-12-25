@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Claude Code strips credentials (the OAuth token) from the environment of every subprocess an agent starts.
+  # Claude Code strips credentials (the API key and the OAuth token) from the environment of every subprocess an agent starts.
   CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: '1'
 
 jobs:
@@ -70,6 +70,7 @@ jobs:
           run_id: ${{ github.run_id }}-${{ github.run_attempt }}
           date: ${{ steps.render.outputs.week }}
           usage_file: ${{ steps.render.outputs.dir }}/usage.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Retro"
         if: always() && steps.retro.outcome == 'failure'

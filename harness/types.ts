@@ -226,6 +226,7 @@ export type GateName =
   | "motion"
   | "development"
   | "strobe"
+  | "strobe_sampling"
   | "frame_time"
   | "audio_autoplay"
   | "audio_probe"
@@ -246,6 +247,8 @@ export interface NoveltyBResult {
   min_hamming_distance: number | null;
   min_histogram_distance: number | null;
   closest_date: string | null;
+  /** Hash hits that the screenshot comparison ruled out. They do not count towards min_hamming_distance. */
+  cleared?: { date: string; hamming_distance: number; layout_similarity: number }[];
   passed: boolean;
 }
 
@@ -270,7 +273,7 @@ export interface GatesResult {
     development_floor: number;
     passed: boolean;
   };
-  strobe: { max_flashes_per_sec: number; limit: number; passed: boolean };
+  strobe: { max_flashes_per_sec: number; limit: number; passed: boolean; /** Absent on nights before the stepped pass existed. */ sampling?: "live" | "stepped" };
   frame_time_ms: { median: number; p90: number; budget_ms: number; passed: boolean };
   audio_probe: {
     required: boolean;
@@ -443,6 +446,7 @@ export interface ThresholdsConfig {
   };
   novelty_b: {
     phash_min_hamming: number;
+    layout_similarity_max: number;
     histogram_min_distance: number;
     histogram_window_nights: number;
   };

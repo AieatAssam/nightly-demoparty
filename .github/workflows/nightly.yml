@@ -35,7 +35,7 @@ concurrency:
 
 env:
   DRY_RUN: ${{ inputs.dry_run == true }}
-  # Claude Code strips credentials (the OAuth token) from the environment of every subprocess an agent starts.
+  # Claude Code strips credentials (the API key and the OAuth token) from the environment of every subprocess an agent starts.
   CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: '1'
 
 jobs:
@@ -63,6 +63,7 @@ jobs:
           echo "date=$date" >> "$GITHUB_OUTPUT"
           echo "night=audit/$date" >> "$GITHUB_OUTPUT"
           echo "NIGHT=audit/$date" >> "$GITHUB_ENV"
+          rm -rf "audit/$date"
       - name: "Init"
         run: node --import tsx harness/dry-run.ts step init --night "$NIGHT"
       - name: "Stage 0: plan"
@@ -107,6 +108,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (plan)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -131,6 +135,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '1'
           usage_file: ${{ env.NIGHT }}/usage/research.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 1: research (try 1)"
         if: always() && steps.research1.outcome == 'failure'
@@ -165,6 +170,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '2'
           usage_file: ${{ env.NIGHT }}/usage/research.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 1: research (try 2)"
         if: always() && steps.research2.outcome == 'failure'
@@ -224,6 +230,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (research)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -256,6 +265,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '1'
           usage_file: ${{ env.NIGHT }}/usage/appraise.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 2: appraise"
         if: always() && steps.appraise.outcome == 'failure'
@@ -316,6 +326,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (feel)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -331,7 +344,8 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: brief
-          model: haiku
+          model: claude-sonnet-5-6
+          effort: low
           max_turns: '6'
           tools: Read,Write
           prompt_file: ${{ steps.render1.outputs.prompt_file }}
@@ -340,6 +354,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '1'
           usage_file: ${{ env.NIGHT }}/usage/brief.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 3: brief (try 1)"
         if: always() && steps.brief1.outcome == 'failure'
@@ -365,7 +380,8 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: brief
-          model: haiku
+          model: claude-sonnet-5-6
+          effort: low
           max_turns: '6'
           tools: Read,Write
           prompt_file: ${{ steps.render2.outputs.prompt_file }}
@@ -374,6 +390,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '2'
           usage_file: ${{ env.NIGHT }}/usage/brief.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 3: brief (try 2)"
         if: always() && steps.brief2.outcome == 'failure'
@@ -400,7 +417,8 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: brief
-          model: haiku
+          model: claude-sonnet-5-6
+          effort: low
           max_turns: '6'
           tools: Read,Write
           prompt_file: ${{ steps.render3.outputs.prompt_file }}
@@ -409,6 +427,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '3'
           usage_file: ${{ env.NIGHT }}/usage/brief.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 3: brief (try 3)"
         if: always() && steps.brief3.outcome == 'failure'
@@ -481,6 +500,9 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       - name: Download night (brief)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -499,7 +521,8 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: build
-          model: haiku
+          model: claude-sonnet-5-6
+          effort: medium
           max_turns: '30'
           tools: Read,Write,Edit,Bash(npm run gate:*)
           prompt_file: ${{ steps.renderbuild1.outputs.prompt_file }}
@@ -508,6 +531,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '1'
           usage_file: ${{ env.NIGHT }}/usage/build.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 5: build (attempt 1)"
         if: always() && steps.build1.outcome == 'failure'
@@ -532,7 +556,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -542,6 +566,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '1'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 1 (attempt 1)"
         if: always() && steps.jury1s1.outcome == 'failure'
@@ -557,7 +582,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -567,6 +592,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '2'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 2 (attempt 1)"
         if: always() && steps.jury1s2.outcome == 'failure'
@@ -582,7 +608,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -592,6 +618,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '3'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 3 (attempt 1)"
         if: always() && steps.jury1s3.outcome == 'failure'
@@ -611,7 +638,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -621,6 +648,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '4'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury evidence retry (attempt 1)"
         if: always() && steps.jury1s4.outcome == 'failure'
@@ -674,7 +702,8 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: build
-          model: haiku
+          model: claude-sonnet-5-6
+          effort: medium
           max_turns: '30'
           tools: Read,Write,Edit,Bash(npm run gate:*)
           prompt_file: ${{ steps.renderbuild2.outputs.prompt_file }}
@@ -683,6 +712,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '2'
           usage_file: ${{ env.NIGHT }}/usage/build.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 5: build (attempt 2)"
         if: always() && steps.build2.outcome == 'failure'
@@ -708,7 +738,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -718,6 +748,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '5'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 1 (attempt 2)"
         if: always() && steps.jury2s1.outcome == 'failure'
@@ -733,7 +764,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -743,6 +774,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '6'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 2 (attempt 2)"
         if: always() && steps.jury2s2.outcome == 'failure'
@@ -758,7 +790,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -768,6 +800,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '7'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 3 (attempt 2)"
         if: always() && steps.jury2s3.outcome == 'failure'
@@ -787,7 +820,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -797,6 +830,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '8'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury evidence retry (attempt 2)"
         if: always() && steps.jury2s4.outcome == 'failure'
@@ -861,6 +895,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '3'
           usage_file: ${{ env.NIGHT }}/usage/build.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 5: build (attempt 3)"
         if: always() && steps.build3.outcome == 'failure'
@@ -886,7 +921,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -896,6 +931,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '9'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 1 (attempt 3)"
         if: always() && steps.jury3s1.outcome == 'failure'
@@ -911,7 +947,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -921,6 +957,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '10'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 2 (attempt 3)"
         if: always() && steps.jury3s2.outcome == 'failure'
@@ -936,7 +973,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -946,6 +983,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '11'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury sample 3 (attempt 3)"
         if: always() && steps.jury3s3.outcome == 'failure'
@@ -965,7 +1003,7 @@ jobs:
         uses: ./.github/actions/agent
         with:
           stage: jury
-          model: haiku
+          model: claude-sonnet-5-6
           effort: high
           max_turns: '4'
           tools: Read,Write
@@ -975,6 +1013,7 @@ jobs:
           date: ${{ needs.plan.outputs.date }}
           attempt: '12'
           usage_file: ${{ env.NIGHT }}/usage/jury.jsonl
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: "Guard after a cut-off call: Stage 7: jury evidence retry (attempt 3)"
         if: always() && steps.jury3s4.outcome == 'failure'
@@ -1057,6 +1096,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # A rerun on a date already in the repo must not see that night's committed attempts.
+      - name: Clear a committed night
+        run: rm -rf "${NIGHT:?}"
       # Each artifact holds the whole night so far. Only artifacts of jobs that succeeded (every guard passed) are
       # laid over the night folder, in order, and never one after a job that did not succeed.
       - name: Download night (plan)

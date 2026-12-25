@@ -66,7 +66,8 @@
       "properties": {
         "max_flashes_per_sec": { "type": "number", "minimum": 0 },
         "limit": { "type": "number", "minimum": 0 },
-        "passed": { "type": "boolean" }
+        "passed": { "type": "boolean" },
+        "sampling": { "enum": ["live", "stepped"], "description": "live: real-time screencast. stepped: the live capture was too sparse, so every frame was sampled on a stepped clock." }
       }
     },
     "frame_time_ms": {
@@ -114,6 +115,20 @@
           "anyOf": [{ "$ref": "plan.schema.json#/$defs/date" }, { "type": "null" }],
           "description": "Date of the most similar archived piece."
         },
+        "cleared": {
+          "type": "array",
+          "description": "Hash hits that the screenshot comparison ruled out. They do not count towards min_hamming_distance.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "hamming_distance", "layout_similarity"],
+            "properties": {
+              "date": { "$ref": "plan.schema.json#/$defs/date" },
+              "hamming_distance": { "type": "number", "minimum": 0 },
+              "layout_similarity": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
         "passed": { "type": "boolean" }
       }
     },
@@ -160,8 +175,8 @@
         "properties": {
           "gate": {
             "type": "string",
-            "enum": ["size", "lint", "console", "network", "luminance", "motion", "development", "strobe", "frame_time", "audio_autoplay", "audio_probe", "novelty_phash", "novelty_histogram", "reduced_motion"],
-            "description": "Which check failed. size: byte_size; lint: slop_lint; console: console_errors; network: network_requests; luminance: luminance_variance; motion: motion.frame_diff_mean; development: motion.development_diff_t2_t20; strobe; frame_time: frame_time_ms; audio_autoplay: audio_probe.autoplayed; audio_probe: audio_probe level or clipping; novelty_phash and novelty_histogram: novelty_b; reduced_motion."
+            "enum": ["size", "lint", "console", "network", "luminance", "motion", "development", "strobe", "strobe_sampling", "frame_time", "audio_autoplay", "audio_probe", "novelty_phash", "novelty_histogram", "reduced_motion"],
+            "description": "Which check failed. size: byte_size; lint: slop_lint; console: console_errors; network: network_requests; luminance: luminance_variance; motion: motion.frame_diff_mean; development: motion.development_diff_t2_t20; strobe: measured flashes; strobe_sampling: the piece could not be sampled densely enough, no flash was measured; frame_time: frame_time_ms; audio_autoplay: audio_probe.autoplayed; audio_probe: audio_probe level or clipping; novelty_phash and novelty_histogram: novelty_b; reduced_motion."
           },
           "message": { "type": "string", "minLength": 1 },
           "measured": { "anyOf": [{ "type": "number" }, { "type": "string" }] },

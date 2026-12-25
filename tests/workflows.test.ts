@@ -11,6 +11,7 @@ import {
   hasUsageTelemetry,
   pathAllowed,
   scopedAllowedTools,
+  SONNET,
   snapshotDir,
   snapshotWorkspace,
   STAGES,
@@ -68,11 +69,15 @@ describe(".github", () => {
   test("no other model vendor or tier, no token echo, no eval", () => {
     for (const f of FILES) {
       const text = readFileSync(f, "utf8");
-      expect(text, f).not.toMatch(/sonnet|gemini|openai|gpt-/i);
+      // The one Sonnet allowed is the pinned ID: the bare alias follows the installed CLI version.
+      expect(text.replaceAll(SONNET, ""), f).not.toMatch(/sonnet-|: sonnet|gemini|openai|gpt-/i);
       expect(text, f).not.toMatch(/\beval\b/);
-      for (const line of text.split("\n").filter((l) => /CLAUDE_CODE_OAUTH_TOKEN|claude_code_oauth_token/.test(l))) {
-        expect(line, f).not.toMatch(/\b(echo|printf|cat|tee)\b/);
-        expect(line.trim(), f).toMatch(/^(claude_code_oauth_token:|# |description: |TOKEN_SET: \$\{\{ inputs\.claude_code_oauth_token != '' \}\}$|\[\[ "\$TOKEN_SET")/);
+      for (const line of text.split("\n").filter((l) => /CLAUDE_CODE_OAUTH_TOKEN|claude_code_oauth_token|ANTHROPIC_API_KEY|anthropic_api_key/.test(l))) {
+        // Only the names may be printed, never a value: no expression and no shell variable on an echo line.
+        if (/\b(echo|printf|cat|tee)\b/.test(line)) expect(line, f).not.toMatch(/\$/);
+        expect(line.trim(), f).toMatch(
+          /^(claude_code_oauth_token:|anthropic_api_key:|# |description: |Claude Code OAuth token \(secrets|TOKEN_SET: \$\{\{ inputs\.anthropic_api_key != '' \|\| inputs\.claude_code_oauth_token != '' \}\}$|if: [^$]*$|\[\[ "\$TOKEN_SET"|echo "::warning::the API refused ANTHROPIC_API_KEY)/,
+        );
       }
     }
   });
@@ -117,7 +122,7 @@ describe(".github", () => {
     expect(w.jobs.apply!.steps.some((s) => s.uses?.includes("agent") || s.uses?.includes("claude"))).toBe(false);
     for (const f of ["monthly.yml", "ci.yml"]) {
       const text = readFileSync(join(GH, "workflows", f), "utf8");
-      expect(text, f).not.toMatch(/actions\/agent|claude-code-action|CLAUDE_CODE_OAUTH_TOKEN/);
+      expect(text, f).not.toMatch(/actions\/agent|claude-code-action|CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY/);
     }
   });
 
@@ -133,6 +138,7 @@ describe(".github", () => {
       let effort: string | null = stage.effort;
       if (w.stage === "build") ({ model, effort } = BUILD_ATTEMPTS[Number(w.attempt) - 1]!);
       expect([w.model, w.effort ?? null, Number(w.max_turns), w.tools], `${file}: ${String(step.name)}`).toEqual([model, effort, stage.maxTurns, stage.tools]);
+      expect(w.anthropic_api_key).toBe("${{ secrets.ANTHROPIC_API_KEY }}");
       expect(w.claude_code_oauth_token).toBe("${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}");
       expect(step["timeout-minutes"], String(step.name)).toBeGreaterThan(0);
     }
@@ -184,15 +190,45 @@ describe("M6B hardening (6R and Codex consultation #3)", () => {
   test("CLAUDE_CODE_SUBPROCESS_ENV_SCRUB is on for nightly, weekly and the claude-code-action step", () => {
     expect(wf("nightly.yml").env?.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB).toBe("1");
     expect(wf("weekly.yml").env?.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB).toBe("1");
-    expect(actionStep("claude").env?.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB).toBe("1");
+    for (const id of ["claude_api", "claude_oauth"]) expect(actionStep(id).env?.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB, id).toBe("1");
   });
 
   test("the action exposes outcome and conclusion separately and logs usage only after a passing guard", () => {
-    expect(action.outputs.outcome!.value).toBe("${{ steps.claude.outcome }}");
-    expect(action.outputs.conclusion!.value).toBe("${{ steps.claude.outputs.conclusion }}");
+    expect(action.outputs.outcome!.value).toContain("steps.claude_api.outcome");
+    expect(action.outputs.conclusion!.value).toContain("steps.claude_api.outputs.conclusion");
     const logStep = action.runs.steps.find((s) => s.name === "Log usage")!;
     expect(logStep.if).toBe("always() && steps.guard.outcome == 'success'");
     expect(readFileSync(join(ROOT, "harness", "dry-run.ts"), "utf8")).toContain("if (!hasUsageTelemetry(raw))");
+  });
+
+  test("API key first; the OAuth token runs only without a key or when the API refused it", () => {
+    const api = actionStep("claude_api");
+    const oauth = actionStep("claude_oauth");
+    expect(api.if).toBe("inputs.anthropic_api_key != ''");
+    expect(api.with!.claude_code_oauth_token).toBeUndefined();
+    expect(oauth.if).toBe("inputs.claude_code_oauth_token != '' && (inputs.anthropic_api_key == '' || steps.credentials.outputs.refused == 'true')");
+    expect(oauth.with!.anthropic_api_key).toBeUndefined();
+    expect([oauth.uses, oauth.with!.prompt, oauth.with!.claude_args]).toEqual([api.uses, api.with!.prompt, api.with!.claude_args]);
+
+    const refused = (messages: unknown[] | null): string => {
+      const dir = mkdtempSync(join(tmp, "cred-"));
+      const file = join(dir, "claude-execution-output.json");
+      if (messages) writeFileSync(file, JSON.stringify(messages));
+      writeFileSync(join(dir, "out"), "");
+      const r = spawnSync("bash", ["-c", actionStep("credentials").run!], { encoding: "utf8", env: { ...process.env, RUNNER_TEMP: dir, GITHUB_OUTPUT: join(dir, "out") } });
+      expect(r.status, r.stderr).toBe(0);
+      const out = readFileSync(join(dir, "out"), "utf8").trim();
+      expect(existsSync(file), "a refused call's usage file is removed").toBe(messages !== null && out === "refused=false");
+      return out;
+    };
+    const result = (o: object) => [{ type: "system" }, { type: "result", ...o }];
+    expect(refused(result({ is_error: true, result: "Credit balance is too low" }))).toBe("refused=true");
+    expect(refused(result({ is_error: true, result: "Invalid API key · Fix external API key" }))).toBe("refused=true");
+    expect(refused([{ type: "assistant", error: "billing_error" }])).toBe("refused=true");
+    // The agent failing, or merely talking about credit, never runs the stage twice.
+    expect(refused(result({ is_error: true, subtype: "error_max_turns", errors: ["Reached maximum number of turns"] }))).toBe("refused=false");
+    expect(refused([{ type: "assistant", message: "credit balance" }, { type: "result", is_error: false, result: "credit balance is too low" }])).toBe("refused=false");
+    expect(refused(null)).toBe("refused=false");
   });
 
   test("the workspace guard is pure Bash: no tsx or node before or in the guard, git hooks and fsmonitor off", () => {
@@ -372,6 +408,15 @@ describe("M6B hardening (6R and Codex consultation #3)", () => {
     }
   });
 
+  test("a rerun on a date already in the repo starts without that night's committed attempts", () => {
+    for (const [name, job] of Object.entries(wf("nightly.yml").jobs)) {
+      const clear = job.steps.findIndex((s) => /\brm -rf "(audit\/\$date|\$\{NIGHT:\?\})"/.test(String(s.run ?? "")));
+      const first = job.steps.findIndex((s) => /download-artifact|dry-run\.ts step/.test(`${s.uses ?? ""}${s.run ?? ""}`));
+      expect(clear, name).toBeGreaterThanOrEqual(0);
+      expect(clear, name).toBeLessThan(first);
+    }
+  });
+
   test("weekly and monthly have their own concurrency groups; nightly keeps the SPEC group", () => {
     expect(wf("nightly.yml").concurrency).toEqual({ group: "nightly", "cancel-in-progress": false });
     expect(wf("weekly.yml").concurrency).toEqual({ group: "weekly", "cancel-in-progress": false });
@@ -485,7 +530,7 @@ describe("retro-apply", () => {
       { id: "spectral-bands", name: "Spectral bands", family: "optics-light", how_to: "Map wavelength to colour.", snippet: "#version 300 es\nprecision highp float;\nout vec4 o;\nvoid main() { o = vec4(0.5); }" },
       { id: "ring-buffer-trails", name: "Ring buffer trails", family: "data-form", how_to: "Keep the last N positions.", snippet: "const buf = new Float32Array(256);\nlet head = 0;\nexport function push(x) { buf[head] = x; head = (head + 1) & 255; }" },
     ],
-    threshold_recommendation: { previous: 72, median_30d: null, computed: 72, applied: 60 },
+    threshold_recommendation: { previous: 64, median_30d: null, computed: 64, applied: 60 },
     usage_alerts: [],
   });
   const configCopy = (name: string): string => {
@@ -513,7 +558,7 @@ describe("retro-apply", () => {
       slop_static: ["hsl-rainbow-cycle"],
       slop_visual: ["centred-disc-opening"],
       curriculum: ["integer-hash-scatter", "spectral-bands", "ring-buffer-trails"],
-      publish_min: { from: 72, to: 85 },
+      publish_min: { from: 64, to: 85 },
     });
     expect(r.threshold.model_applied).toBe(60);
     const slop = loadSlop(dir);
@@ -553,7 +598,7 @@ describe("retro-apply", () => {
   test("the retro prompt renders with the recomputed ratchet and usage report", () => {
     const text = renderRetroPrompt({ weekEnding: "2026-11-22", outputPath: join(tmp, "retro.json"), ledger: [], usagePath: join(tmp, "no-usage.jsonl") });
     expect(text).not.toMatch(/\{\{[A-Z_]+\}\}/);
-    expect(text).toContain('{"current_publish_min":72,"median_30d":null,"publish_min":72}');
+    expect(text).toContain('{"current_publish_min":64,"median_30d":null,"publish_min":64}');
     expect(text).toContain(join(tmp, "retro.json"));
   });
 

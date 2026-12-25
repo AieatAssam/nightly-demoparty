@@ -81,6 +81,48 @@ function downsample(img: DecodedImage, w: number, h: number, channels: Array<(d:
   return out;
 }
 
+const LAYOUT_W = 64;
+const LAYOUT_H = 36;
+
+/** 64x36 luma with the 9x9 local mean removed: what is drawn where, without the background gradient or the brightness. */
+export function layoutMap(img: DecodedImage): Float64Array {
+  const [g] = downsample(img, LAYOUT_W, LAYOUT_H, [luma]);
+  return g.map((v, k) => {
+    const x = k % LAYOUT_W;
+    const y = (k - x) / LAYOUT_W;
+    let sum = 0;
+    let n = 0;
+    for (let j = Math.max(0, y - 4); j <= Math.min(LAYOUT_H - 1, y + 4); j++)
+      for (let i = Math.max(0, x - 4); i <= Math.min(LAYOUT_W - 1, x + 4); i++, n++) sum += g[j * LAYOUT_W + i];
+    return v - sum / n;
+  });
+}
+
+/**
+ * How alike two layout maps are, 0..1: the strongest correlation over shifts of up to 2 cells each way. The sign is dropped, so a
+ * recoloured or inverted copy still matches. 1 when either map is too flat to compare.
+ */
+export function layoutSimilarity(a: Float64Array, b: Float64Array): number {
+  let best = 0;
+  for (let dy = -2; dy <= 2; dy++) {
+    for (let dx = -2; dx <= 2; dx++) {
+      let n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+      for (let y = Math.max(0, dy); y < Math.min(LAYOUT_H, LAYOUT_H + dy); y++) {
+        for (let x = Math.max(0, dx); x < Math.min(LAYOUT_W, LAYOUT_W + dx); x++) {
+          const p = a[y * LAYOUT_W + x];
+          const q = b[(y - dy) * LAYOUT_W + x - dx];
+          n++; sa += p; sb += q; saa += p * p; sbb += q * q; sab += p * q;
+        }
+      }
+      const va = saa / n - (sa / n) ** 2;
+      const vb = sbb / n - (sb / n) ** 2;
+      if (va < 0.05 || vb < 0.05) return 1;
+      best = Math.max(best, Math.abs(sab / n - (sa / n) * (sb / n)) / Math.sqrt(va * vb));
+    }
+  }
+  return Math.min(1, best);
+}
+
 /** 64-bit difference hash: 9x8 area-averaged luma, bit = left > right. 16 lowercase hex chars. */
 export function computeDHash64(img: DecodedImage): string {
   const [g] = downsample(img, 9, 8, [luma]);

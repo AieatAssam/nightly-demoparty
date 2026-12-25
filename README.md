@@ -10,22 +10,22 @@
 
 ## What it is and why
 
-Nightly Demoparty is an autonomous creative coding system in the demoscene tradition. It runs unattended on GitHub Actions. The only secret it uses is `CLAUDE_CODE_OAUTH_TOKEN`.
+Nightly Demoparty is an autonomous creative coding system in the demoscene tradition. It runs unattended on GitHub Actions. It signs in to Claude with `ANTHROPIC_API_KEY`, and falls back to `CLAUDE_CODE_OAUTH_TOKEN` when the key is missing or refused.
 
 Every night it:
 
 1. **Plans.** A script picks a compo (one of 8, see [Compos and size budgets](#compos-and-size-budgets)) and a domain from 60 real-world topics in `config/domains.yml`, plus constraints and bans from the ledger.
 2. **Researches.** Haiku searches the open web for a visualisable mechanism and writes a sourced dossier.
 3. **Feels.** Haiku appraises the dossier, and [`agent-emotion-core`](.claude/skills/agent-emotion-core/) updates the persistent crew emotional state in `state/emotion.json`.
-4. **Briefs.** Haiku turns the research and the mood into a creative brief, which must pass Novelty Gate A.
-5. **Builds.** One self-contained single-file HTML/CSS/JS piece under the compo's byte budget. Haiku builds attempts 1 and 2. Opus at low effort builds attempt 3.
+4. **Briefs.** Sonnet at low effort turns the research and the mood into a creative brief, which must pass Novelty Gate A.
+5. **Builds.** One self-contained single-file HTML/CSS/JS piece under the compo's byte budget. Sonnet at medium effort builds attempts 1 and 2. Opus at low effort builds attempt 3.
 6. **Gates.** Deterministic Playwright hard gates in headless Chromium with SwiftShader, plus visual novelty checks (Novelty Gate B).
-7. **Judges.** A 3-sample median Haiku `--effort high` vision jury, calibrated against 12 anchor pieces with agreed scores.
+7. **Judges.** A 3-sample median Sonnet `--effort high` vision jury, calibrated against 12 anchor pieces with agreed scores.
 8. **Publishes.** A Hallmark-audited static gallery on GitHub Pages, with the full audit trail.
 
 Two slower loops sit on top:
 
-- **Weekly.** An Opus low-effort retrospective reviews the verdicts and the ledger. It grows `config/slop.yml` and `config/curriculum.yml` and ratchets the publish threshold within 72 to 85.
+- **Weekly.** An Opus low-effort retrospective reviews the verdicts and the ledger. It grows `config/slop.yml` and `config/curriculum.yml` and ratchets the publish threshold within 64 to 85.
 - **Monthly.** A no-LLM script publishes a best-of-month showcase page from the top scores.
 
 Weak work is retried with the critique. Work that clears the bar is released to the front page. Everything else goes to the B-sides shelf or a shelved card with its reason. Every night leaves an audit trail: research, mood, brief, each attempt, scores and verdicts.
@@ -40,12 +40,12 @@ flowchart TD
         Research["1 · Research<br/>Haiku searches the web and writes a sourced dossier"]
         ResearchCheck{"At least 3 sources and a visualisable mechanism?"}
         Feel["2 · Feel<br/>agent-emotion-core updates mood from Haiku appraisal"]
-        Brief["3 · Brief<br/>Haiku turns research and mood into a creative brief"]
+        Brief["3 · Brief<br/>Sonnet turns research and mood into a creative brief"]
         Novelty{"4 · Novelty Gate A<br/>Technique, concept and palette checks"}
-        Build["5 · Build a self-contained HTML piece<br/>Haiku on attempts 1–2, Opus at low effort on attempt 3"]
+        Build["5 · Build a self-contained HTML piece<br/>Sonnet on attempts 1–2, Opus at low effort on attempt 3"]
         Gates{"6 · Hard Gates<br/>Playwright and headless Chromium with SwiftShader<br/>Runtime, safety, performance and Novelty Gate B"}
         GateRetry{"Build attempts left?"}
-        Jury["7 · Jury<br/>3 Haiku vision calls at --effort high<br/>Median per criterion and majority pairwise vote<br/>Repeat once for missing evidence"]
+        Jury["7 · Jury<br/>3 Sonnet vision calls at --effort high<br/>Median per criterion and majority pairwise vote<br/>Repeat once for missing evidence"]
         Decide{"8 · Decide<br/>Score meets threshold and wins pairwise?"}
         Retry{"Build attempts left?"}
         Best{"Best attempt score"}
@@ -65,7 +65,7 @@ flowchart TD
         Gates -->|Fail| GateRetry
         GateRetry -->|"Yes · return failing measurements"| Build
         GateRetry -->|No| Shelve
-        Decide -->|"Yes · threshold starts at 72"| Main --> Publish
+        Decide -->|"Yes · threshold starts at 64"| Main --> Publish
         Decide -->|No| Retry
         Retry -->|"Yes · return critique, max 3 total attempts"| Build
         Retry -->|No| Best
@@ -77,7 +77,7 @@ flowchart TD
         Weekly["Weekly Retrospective<br/>Opus at low effort reviews verdicts and ledger"]
         Slop["Add recurring patterns to slop list"]
         Curriculum["Add 3 techniques with how-tos and reference snippets"]
-        Threshold["Ratchet threshold<br/>30-night median minus 3, bounded to 72–85"]
+        Threshold["Ratchet threshold<br/>30-night median minus 3, bounded to 64–85"]
         Monthly["Monthly Showcase<br/>Script builds a best-of-month page from top scores · no LLM"]
 
         Weekly --> Slop & Curriculum & Threshold
@@ -98,18 +98,18 @@ flowchart TD
 | 0 · Plan | Script (`harness/plan.ts`) | No LLM | `plan` | Seeded pick of compo, domain, constraints and ledger bans |
 | 1 · Research | Haiku | `WebSearch,WebFetch,Write`, 15 turns, 1 retry | `dossier` | Sourced dossier with at least 3 sources and a visualisable mechanism |
 | 2 · Feel | Haiku + `agent-emotion-core` | `Write`, 3 turns | `appraisals`, `mood` | Appraise tonight's facts, update the crew state, map it to creative levels |
-| 3 · Brief | Haiku | `Read,Write`, 6 turns, up to 3 tries | `brief` | Concept, mechanism, storyboard, palette and liner note |
+| 3 · Brief | Sonnet `--effort low` | `Read,Write`, 6 turns, up to 3 tries | `brief` | Concept, mechanism, storyboard, palette and liner note |
 | 4 · Novelty Gate A | Script | No LLM | `brief` (checked against the ledger) | Reject technique, concept and palette collisions |
-| 5 · Build | Haiku (attempts 1 and 2), Opus `--effort low` (attempt 3) | `Read,Write,Edit,Bash(npm run gate:*)`, 30 turns | Compo byte budget (`config/compos.yml`) | One self-contained `piece/index.html` |
+| 5 · Build | Sonnet `--effort medium` (attempts 1 and 2), Opus `--effort low` (attempt 3) | `Read,Write,Edit,Bash(npm run gate:*)`, 30 turns | Compo byte budget (`config/compos.yml`) | One self-contained `piece/index.html` |
 | 6 · Hard Gates | Script (Playwright, headless Chromium with SwiftShader) | No LLM, fresh folder | `gates` | Static lint, runtime, safety, performance and Novelty Gate B |
-| 7 · Jury | Haiku `--effort high`, 3 samples | `Read,Write`, 4 turns each, 1 evidence retry | `verdict` | Median per criterion and majority pairwise vote |
+| 7 · Jury | Sonnet `--effort high`, 3 samples | `Read,Write`, 4 turns each, 1 evidence retry | `verdict` | Median per criterion and majority pairwise vote |
 | 8 · Decide | Script (`harness/decide.ts`) | No LLM | Reads `verdict` and `gates` | Release, retry with critique, B-side or shelve |
 | 9 · Publish | Script | No LLM, runs on every night | `meta`, `ledger-entry`, `usage-entry` | Gallery build, Pages deploy, ledger row, verdict fed back into the emotion engine |
 
 Key points:
 
 - **Publish always runs.** The `publish` job runs `if: always() && needs.plan.result == 'success'`. Halted nights and nights where every gate failed still route to `Shelve`, so every night writes a shelved card with its reason and a ledger row.
-- **Thresholds.** `publish_min` is 72 and `b_side_min` is 60 (`config/thresholds.yml`). The weekly ratchet moves the publish threshold within 72 to 85.
+- **Thresholds.** `publish_min` is 64 and `b_side_min` is 60 (`config/thresholds.yml`). The weekly ratchet moves the publish threshold within 64 to 85.
 - **Stages are separate Claude Code calls.** Each LLM stage has its own tool allowlist and turn cap. Stages exchange JSON files that are validated against `schemas/`.
 
 ## How crew mood shapes the art
@@ -191,7 +191,7 @@ Three full local runs of the nightly pipeline (`npm run dry-run -- --max-attempt
 | run-02 | A Warren truss diagonal flips from tension to compression as the load crosses its panel | 68 64 66 = **67** | 53 63 64 = **62** | 70 71 68 = **69** |
 | run-03 | Sink-driven sugar flow through shared mycorrhizal hyphae, reversible under shade | 63 62 67 = **64** | 67 70 67 = **67** | 67 65 67 = **66** |
 
-Totals: 46 LLM calls, $5.23. 9/9 attempts passed the real hard gates and 27/27 jury samples were valid. All three nights ended as B-sides between 67 and 69, under the publish threshold of 72. Full per-stage files are in `audit/dry-runs/run-01..03/`.
+Totals: 46 LLM calls, $5.23. 9/9 attempts passed the real hard gates and 27/27 jury samples were valid. All three nights ended as B-sides between 67 and 69, under the publish threshold of 72 in force then. Full per-stage files are in `audit/dry-runs/run-01..03/`.
 
 ## Calibrated anchors and jury
 
@@ -206,7 +206,7 @@ The jury is calibrated against 12 anchor pieces in `anchors/` with agreed scores
   </tr>
 </table>
 
-A 12-anchor leave-one-out run of the 3-sample median Haiku `--effort high` jury scored **Spearman rho 0.8278** against the Codex-reconciled scores, with MAE 6.33 and bias -0.83. All 36/36 raw verdicts were valid within 4 turns. The known weakness is scale compression: the four top anchors read 5 to 11 points low (anchor-10 at 87 reads 78, anchor-12 at 82 reads 71), and the three shelved anchors read 6 to 13 points high. Details are in [`DECISIONS.md`](DECISIONS.md) and `audit/calibration/jury-calibration.json`.
+A 12-anchor leave-one-out run of the 3-sample median Sonnet `--effort high` jury scored **Spearman rho 0.947** against the agreed scores, with MAE 8.0 and bias -7.5. All 36/36 raw verdicts were valid within 4 turns. It reads low, so the publish threshold is 64 rather than the 72 used with the earlier Haiku jury (rho 0.828 on the same day). At 64 it publishes 4 of the 5 publish-grade anchors and none of the other 7. Details are in [`DECISIONS.md`](DECISIONS.md).
 
 ## Compos and size budgets
 
@@ -248,11 +248,11 @@ From `config/compos.yml`. Sizes are the whole piece in bytes.
   - no console or network errors;
   - non-blank luminance and real motion;
   - visible development from 2 s to 20 s;
-  - a continuous WCAG strobe check over any 9.5% area;
+  - a continuous WCAG strobe check over any 9.5% area, repeated frame by frame on a stepped clock when a piece draws too slowly to sample live;
   - a frame-time ceiling;
   - an audio probe for audio compos;
   - `prefers-reduced-motion` support;
-  - Novelty Gate B: pHash and a 64-bin RGB histogram against the archive.
+  - Novelty Gate B: pHash (confirmed against the archived screenshots) and a 64-bin RGB histogram against the archive.
 
 ### Three-layer anti-slop
 

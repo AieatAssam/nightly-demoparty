@@ -51,7 +51,7 @@ Current `config/thresholds.yml`:
 {{CURRENT_THRESHOLDS_YML}}
 ```
 
-Deterministic ratchet from `harness/cli.ts ratchet` (already computed as `min(85, max(72, floor(median_30d - 3)))`, or 72 when nothing is scored):
+Deterministic ratchet from `harness/cli.ts ratchet` (already computed as `min(85, max(64, floor(median_30d - 3)))`, or 64 when nothing is scored):
 
 ```json
 {{COMPUTED_RATCHET_JSON}}

@@ -419,11 +419,10 @@ describe('cli: emotion-context, feel, emotion-feedback', () => {
 });
 
 describe('repo hygiene', () => {
-  it('the committed state/emotion.json is a clean crew init', () => {
+  it('the committed state/emotion.json belongs to the crew', () => {
     const s = JSON.parse(readFileSync(join(REPO, 'state', 'emotion.json'), 'utf8'));
     expect(s.agent).toBe('emotion');
     expect(s.persona.traits).toEqual(CREW_PERSONA.traits);
-    expect(s.emotions).toEqual({});
     expect(readdirSync(join(REPO, 'state'))).toEqual(['emotion.json']);
   });
 

@@ -30,11 +30,13 @@ git push -u origin main
 
 Use the HTTPS URL instead if you do not use SSH keys with GitHub.
 
-## 2. Generate and add `CLAUDE_CODE_OAUTH_TOKEN`
+## 2. Add `ANTHROPIC_API_KEY` and `CLAUDE_CODE_OAUTH_TOKEN`
 
-> **Fork owners:** the workflows ship with active `schedule:` blocks, so comment out each `schedule:` block (or disable the workflows under Actions, see Step 6) *before* you add `CLAUDE_CODE_OAUTH_TOKEN`, and keep them off until your Step 5 `dry_run: true` run passes.
+Every agent call uses the API key first. If the key is missing, or the API refuses it (no credit, invalid key, rate or usage limit), the same call runs again on the OAuth token. Either secret on its own is enough to run.
 
-1. Run this locally and follow the prompts:
+> **Fork owners:** the workflows ship with active `schedule:` blocks, so comment out each `schedule:` block (or disable the workflows under Actions, see Step 6) *before* you add either secret, and keep them off until your Step 5 `dry_run: true` run passes.
+
+1. For the OAuth token, run this locally and follow the prompts:
 
    ```sh
    claude setup-token
@@ -42,17 +44,20 @@ Use the HTTPS URL instead if you do not use SSH keys with GitHub.
 
 2. In GitHub, open **Settings -> Secrets and variables -> Actions -> New repository secret**.
 3. Name it `CLAUDE_CODE_OAUTH_TOKEN` and paste the token from step 1.
+4. Create an API key in the [Claude Console](https://platform.claude.com/settings/keys) and add it the same way as `ANTHROPIC_API_KEY`.
 
-Or set it from the command line with the GitHub CLI, which prompts for the value so it never lands in your shell history:
+Or set it from the command line with the GitHub CLI, which prompts for each value so it never lands in your shell history:
 
 ```sh
+gh secret set ANTHROPIC_API_KEY --repo AieatAssam/nightly-demoparty
 gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo AieatAssam/nightly-demoparty
 ```
 
 Notes:
 
+- The API key is billed per token. Set a monthly spend limit on it in the Console.
 - The token draws on the personal Claude subscription that created it. Nightly runs share its rate limits with your interactive use.
-- This is the **only** secret the workflows use. Do not add others.
+- These are the **only** secrets the workflows use. Do not add others.
 
 ## 3. Enable GitHub Pages with GitHub Actions
 
@@ -91,7 +96,7 @@ The three schedules ship active in the workflows:
 - `.github/workflows/weekly.yml`: `cron: '30 3 * * 0'` (Sunday, 03:30 UTC, retrospective).
 - `.github/workflows/monthly.yml`: `cron: '0 4 1 * *'` (1st of the month, 04:00 UTC, showcase).
 
-On `AieatAssam/nightly-demoparty` they are already live. On a fork, comment out each `schedule:` block (or disable the workflows under Actions) before you add `CLAUDE_CODE_OAUTH_TOKEN`, and keep them off until your Step 5 `dry_run: true` check passes. Then re-enable them:
+On `AieatAssam/nightly-demoparty` they are already live. On a fork, comment out each `schedule:` block (or disable the workflows under Actions) before you add the secrets from Step 2, and keep them off until your Step 5 `dry_run: true` check passes. Then re-enable them:
 
 ```sh
 git add .github/workflows/nightly.yml .github/workflows/weekly.yml .github/workflows/monthly.yml
