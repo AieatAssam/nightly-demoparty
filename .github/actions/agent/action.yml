@@ -158,10 +158,12 @@ runs:
           find "${prot[@]}" \( -type f -o -type l \) -print0 | sort -z |
             while IFS= read -r -d '' f; do printf '%s\tprotected %s\n' "$f" "$(hash_of "$f")"; done
           # claude-code-action rewrites the origin URL, the commit identity, the credential helper and the checkout
-          # extraheader inside the agent step. Every other key (core.*, include*, alias.*, filter.*) is compared.
+          # extraheader inside the agent step. It also turns fsmonitor and hooks off while the agent runs and undoes that
+          # at the end, which a step timeout prevents. Only those two exact values are ignored: any other core.* value
+          # and every other key (include*, alias.*, filter.*) is compared.
           local cfg
           cfg=$(git config --file .git/config --list 2>&1 |
-            grep -Ev '^(remote\.origin\.url|user\.(name|email)|credential\.https://[^=]*\.helper|http\.https://[^=]*/\.extraheader)=' || true)
+            grep -Ev '^(remote\.origin\.url|user\.(name|email)|credential\.https://[^=]*\.helper|http\.https://[^=]*/\.extraheader)=|^core\.(fsmonitor=false|hookspath=/dev/null)$' || true)
           printf '.git/config\tprotected %s\n' "$(printf '%s' "$cfg" | sha256sum | cut -c1-64)"
         }
         case "${1:-}" in
@@ -247,15 +249,20 @@ runs:
         set -euo pipefail
         file="$RUNNER_TEMP/claude-execution-output.json"
         refused=false
-        if [ -f "$file" ] && jq -e '
-          any(.[]; .type == "assistant" and (.error == "billing_error" or .error == "authentication_failed" or .error == "rate_limit"))
-          or ([.[] | select(.type == "result")] | last
-              | . != null and .is_error == true
-              and ([.result, .errors[]?] | map(strings) | join(" ")
-                   | test("credit balance|invalid (x-)?api[ -]key|authentication_error|api usage limits|rate_limit_error"; "i")))
-        ' "$file" > /dev/null; then refused=true; fi
-        if [ "$refused" = true ]; then
-          echo "::warning::the API refused ANTHROPIC_API_KEY (no credit, invalid key, spend or rate limit); running this stage on the OAuth token"
+        # A fixed label, never the API's own text.
+        reason=$( [ -f "$file" ] && jq -r '
+          ([.[] | select(.type == "result")] | last) as $r
+          | ([.[] | select(.type == "assistant") | .error] | map(strings)) as $e
+          | (if $r != null and $r.is_error == true then [$r.result, $r.errors[]?] | map(strings) | join(" ") else "" end) as $t
+          | if ($e | index("billing_error")) or ($t | test("credit balance"; "i")) then "no credit left"
+            elif ($e | index("authentication_failed")) or ($t | test("invalid (x-)?api[ -]key|authentication_error"; "i")) then "invalid key"
+            elif ($t | test("api usage limits"; "i")) then "spend limit reached"
+            elif ($e | index("rate_limit")) or ($t | test("rate_limit_error"; "i")) then "rate limit"
+            else "" end
+        ' "$file" ) || reason=""
+        if [ -n "$reason" ]; then
+          refused=true
+          echo "::warning::the API refused the key ($reason); running this stage on the OAuth token"
           rm -f "$file"
         fi
         echo "refused=$refused" >> "$GITHUB_OUTPUT"

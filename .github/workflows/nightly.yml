@@ -93,7 +93,7 @@ jobs:
   research:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     env:
       NIGHT: ${{ needs.plan.outputs.night }}
     outputs:
@@ -121,7 +121,7 @@ jobs:
         run: node --import tsx harness/dry-run.ts step render-research --night "$NIGHT" --try 1
       - name: "Stage 1: research (try 1)"
         id: research1
-        timeout-minutes: 3
+        timeout-minutes: 5
         continue-on-error: true
         uses: ./.github/actions/agent
         with:
@@ -156,7 +156,7 @@ jobs:
       - name: "Stage 1: research (try 2)"
         id: research2
         if: steps.check1.outputs.ok != 'true'
-        timeout-minutes: 2
+        timeout-minutes: 4
         continue-on-error: true
         uses: ./.github/actions/agent
         with:
