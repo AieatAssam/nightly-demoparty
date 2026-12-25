@@ -103,10 +103,10 @@ describe(".github", () => {
     }
     expect(Object.keys(w.jobs)).toEqual(["plan", "research", "feel", "brief", "build_and_judge", "publish"]);
     expect(w.jobs.publish!.if).toBe("always() && needs.plan.result == 'success'");
-    // SPEC Section 5: 79 minutes worst-case, 45 for build_and_judge (DECISIONS.md, M6C). Pinned, so a change is deliberate.
+    // SPEC Section 5: 85 minutes worst-case, 45 for build_and_judge (DECISIONS.md, M6C). Pinned, so a change is deliberate.
     expect(Object.fromEntries(Object.entries(w.jobs).map(([k, j]) => [k, j["timeout-minutes"]]))).toEqual({
       plan: 2,
-      research: 6,
+      research: 12,
       feel: 3,
       brief: 8,
       build_and_judge: 45,
@@ -210,6 +210,7 @@ describe("M6B hardening (6R and Codex consultation #3)", () => {
     expect(oauth.with!.anthropic_api_key).toBeUndefined();
     expect([oauth.uses, oauth.with!.prompt, oauth.with!.claude_args]).toEqual([api.uses, api.with!.prompt, api.with!.claude_args]);
 
+    let log = "";
     const refused = (messages: unknown[] | null): string => {
       const dir = mkdtempSync(join(tmp, "cred-"));
       const file = join(dir, "claude-execution-output.json");
@@ -217,13 +218,18 @@ describe("M6B hardening (6R and Codex consultation #3)", () => {
       writeFileSync(join(dir, "out"), "");
       const r = spawnSync("bash", ["-c", actionStep("credentials").run!], { encoding: "utf8", env: { ...process.env, RUNNER_TEMP: dir, GITHUB_OUTPUT: join(dir, "out") } });
       expect(r.status, r.stderr).toBe(0);
+      log = r.stdout;
       const out = readFileSync(join(dir, "out"), "utf8").trim();
       expect(existsSync(file), "a refused call's usage file is removed").toBe(messages !== null && out === "refused=false");
       return out;
     };
     const result = (o: object) => [{ type: "system" }, { type: "result", ...o }];
     expect(refused(result({ is_error: true, result: "Credit balance is too low" }))).toBe("refused=true");
+    expect(log).toContain("(no credit left)");
+    expect(refused(result({ is_error: true, result: "You have reached your specified API usage limits" }))).toBe("refused=true");
+    expect(log).toContain("(spend limit reached)");
     expect(refused(result({ is_error: true, result: "Invalid API key · Fix external API key" }))).toBe("refused=true");
+    expect(log).toContain("(invalid key)");
     expect(refused([{ type: "assistant", error: "billing_error" }])).toBe("refused=true");
     // The agent failing, or merely talking about credit, never runs the stage twice.
     expect(refused(result({ is_error: true, subtype: "error_max_turns", errors: ["Reached maximum number of turns"] }))).toBe("refused=false");
@@ -286,6 +292,16 @@ describe("M6B hardening (6R and Codex consultation #3)", () => {
     git("remote", "set-url", "origin", "https://x-access-token:t@github.com/o/r.git");
     git("config", "credential.https://github.com.helper", "!/tmp/helper");
     expect(check().stdout).toContain("workspace guard: ok");
+
+    // A step timeout stops the action before it takes its own hardening back out of .git/config.
+    sh(repo, script, "snapshot", snap);
+    git("config", "core.fsmonitor", "false");
+    git("config", "core.hooksPath", "/dev/null");
+    expect(check().stdout).toContain("workspace guard: ok");
+    git("config", "core.hooksPath", "/tmp/hooks");
+    expect(check().status).toBe(1);
+    git("config", "--unset", "core.hooksPath");
+    git("config", "--unset", "core.fsmonitor");
 
     sh(repo, script, "snapshot", snap);
     writeFileSync(join(repo, ".git", "config"), `${readFileSync(join(repo, ".git", "config"), "utf8")}[core]\n\tfsmonitor = evil\n`);
