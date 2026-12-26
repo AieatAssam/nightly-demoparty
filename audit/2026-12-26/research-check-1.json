@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "schema": "dossier",
+  "file": "audit/2026-12-26/dossier.json",
+  "strict": true,
+  "errors": [
+    "data-sculpture night requires a non-null dossier.dataset"
+  ]
+}

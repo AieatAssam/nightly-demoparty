@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-26",
+  "dry_run": false,
+  "compo": "data-sculpture",
+  "domain": "phantasmagoria-lantern",
+  "status": "shelved",
+  "reason": "Stopped at research: the dossier failed validation twice",
+  "best_attempt": null,
+  "attempts": [],
+  "llm_calls": 2,
+  "cost_usd": 0.2192,
+  "tokens": 424624,
+  "duration_s": 239
+}

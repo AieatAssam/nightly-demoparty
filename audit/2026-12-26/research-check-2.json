@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "schema": "dossier",
+  "file": "audit/2026-12-26/dossier.json",
+  "strict": true,
+  "errors": [
+    "/dataset must be null {\"type\":\"null\"}",
+    "/dataset/rows/5/1 must be number {\"type\":\"number\"}",
+    "/dataset/rows/5/1 must NOT have more than 40 characters {\"limit\":40}",
+    "/dataset/rows/5/1 must be null {\"type\":\"null\"}",
+    "/dataset/rows/5/1 must match a schema in anyOf {}",
+    "/dataset/rows/7/1 must be number {\"type\":\"number\"}",
+    "/dataset/rows/7/1 must NOT have more than 40 characters {\"limit\":40}",
+    "/dataset/rows/7/1 must be null {\"type\":\"null\"}",
+    "/dataset/rows/7/1 must match a schema in anyOf {}",
+    "/dataset must match a schema in anyOf {}"
+  ]
+}
