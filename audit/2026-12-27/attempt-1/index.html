@@ -1,0 +1,286 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PINNACLE</title>
+<style>*{margin:0}body{overflow:hidden;background:#A8D5BF}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const SKY = '#A8D5BF', CH = '#F8F6E8', OL = '#5B6B1F', INK = '#17110D', RED = '#B3150C';
+const TAU = Math.PI * 2;
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const beat = (t, a, b) => sm((t - a) / (b - a));
+const mix = (a, b, k) => a + (b - a) * k;
+let seed = 20261227;
+const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+
+// mortar grain
+const gr = document.createElement('canvas'); gr.width = gr.height = 128;
+const gg = gr.getContext('2d');
+for (let i = 0; i < 2600; i++) {
+  gg.fillStyle = i % 3 ? 'rgba(91,107,31,.22)' : 'rgba(248,246,232,.3)';
+  const s = 1 + rnd() * 2;
+  gg.fillRect(rnd() * 126, rnd() * 126, s, s);
+}
+const grain = g.createPattern(gr, 'repeat');
+const spill = Array.from({ length: 90 }, () => [rnd(), rnd(), rnd()]);
+const jitter = Array.from({ length: 14 }, () => .55 + rnd() * .45);
+
+function path(p) {
+  g.beginPath();
+  p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.closePath();
+}
+// one bevel-lit stone with a cut letter, light from upper left
+function stone(p, face, ch, size, rot = 0) {
+  let cx = 0, cy = 0;
+  for (const q of p) { cx += q[0] / p.length; cy += q[1] / p.length; }
+  path(p.map(q => [q[0] + 5, q[1] + 6])); g.fillStyle = 'rgba(23,17,13,.28)'; g.fill();
+  path(p); g.fillStyle = face; g.fill();
+  const l = g.createLinearGradient(cx - size, cy - size, cx + size, cy + size);
+  l.addColorStop(0, 'rgba(248,246,232,.25)'); l.addColorStop(1, 'rgba(91,107,31,.42)');
+  g.fillStyle = l; g.fill();
+  g.fillStyle = grain; g.fill();
+  g.save(); g.clip();
+  g.lineWidth = 8;
+  p.forEach((a, i) => {
+    const b = p[(i + 1) % p.length];
+    let nx = b[1] - a[1], ny = a[0] - b[0];
+    if (nx * ((a[0] + b[0]) / 2 - cx) + ny * ((a[1] + b[1]) / 2 - cy) < 0) { nx = -nx; ny = -ny; }
+    g.strokeStyle = nx + ny < 0 ? (face == INK ? 'rgba(168,213,191,.55)' : CH) : (face == INK ? '#000' : 'rgba(91,107,31,.8)');
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  });
+  g.restore();
+  path(p); g.lineWidth = 1.5; g.strokeStyle = INK; g.stroke();
+  if (ch) {
+    g.save(); g.translate(cx, cy); g.rotate(rot);
+    g.font = 'bold ' + size + 'px Georgia,serif';
+    g.fillStyle = face == INK ? '#000' : CH; g.fillText(ch, 1.8, 2.8);
+    g.fillStyle = face == INK ? CH : INK; g.fillText(ch, 0, 1);
+    g.restore();
+  }
+}
+const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const mir = (p, s) => s > 0 ? p : p.map(q => [1280 - q[0], q[1]]);
+const bez = (a, b, c, u) => [(1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * b[0] + u * u * c[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * b[1] + u * u * c[1]];
+// falling-in offset with short recoil for a stone landing at time at
+function drop(t, at, h = 420) {
+  const u = (t - at + .4) / .4;
+  if (u <= 0) return null;
+  if (u < 1) return -h * (1 - u * u);
+  const d = t - at;
+  return d < .6 ? -9 * Math.abs(Math.sin(d * 16)) * Math.exp(-d * 7) : 0;
+}
+
+// flyer: arc of huge letters from the wall to the pier
+function flyer(s, t, start, step, word, a, b, c, th) {
+  const n = word.length;
+  for (let i = 0; i < n; i++) {
+    const dy = drop(t, start + i * step);
+    if (dy === null) continue;
+    const u0 = i / n, u1 = (i + 1) / n, p = bez(a, b, c, u0), q = bez(a, b, c, u1);
+    const k = s > 0 ? i : n - 1 - i;
+    stone(mir([[p[0], p[1] - th / 2 + dy], [q[0], q[1] - th / 2 + dy], [q[0], q[1] + th / 2 + dy], [p[0], p[1] + th / 2 + dy]], s),
+      CH, word[k], th * .8,s * Math.atan2(q[1] - p[1], q[0] - p[0]));
+  }
+}
+
+// vault half: wall, web panel and rib voussoirs
+const RC = 513.7, RR = 316.3, A1 = -Math.acos((640 - RC) / RR);
+const arc = (a, r) => [RC + r * Math.cos(a), 420 + r * Math.sin(a)];
+function vault(s, t, start) {
+  if (t < start) return;
+  const k = beat(t, start, start + 1.2);
+  g.save(); g.globalAlpha = k; g.translate(0, (k - 1) * 120);
+  const web = [];
+  for (let i = 0; i <= 12; i++) web.push(arc(A1 * (1 - i / 12), RR));
+  web.push([878, 420], [878, 112], [640, 112]);
+  path(mir(web, s)); g.fillStyle = OL; g.fill(); g.fillStyle = grain; g.fill();
+  g.save(); g.clip(); g.strokeStyle = 'rgba(23,17,13,.55)'; g.lineWidth = 2;
+  for (let y = 112; y < 420; y += 26) {
+    g.beginPath(); g.moveTo(300, y); g.lineTo(980, y); g.stroke();
+    for (let x = 310 + (y / 26 % 2) * 26; x < 980; x += 52) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 26); g.stroke(); }
+  }
+  g.restore();
+  const W = 'VAULTVAULT';
+  for (let i = 0; i < 10; i++) stone(mir(rect(830, 112 + i * 57.8, 48, 57.8), s), INK, W[i], 36);
+  for (let i = 0; i < 7; i++) {
+    const a = A1 * (1 - i / 7), b = A1 * (1 - (i + 1) / 7), m = (a + b) / 2;
+    stone(mir([arc(a, RR - 24), arc(a, RR + 24), arc(m, RR + 24), arc(b, RR + 24), arc(b, RR - 24), arc(m, RR - 24)], s), CH, 'RIBRIBR'[s > 0 ? i : 6 - i], 32, s * (m + Math.PI / 2) * .8);
+  }
+  g.restore();
+}
+
+// block-weight resultant: horizontal push H against summed weight above each level
+const YF = 470, TOP = 330, BASE = 690;
+const ecc = (y, H, P) => (H * (y - YF) - 2400) / (P + (y - TOP) + 60);
+
+function pier(s, t, H, P, lean, built) {
+  g.save();
+  g.translate(1160, BASE); g.rotate(lean); g.translate(-1160, -BASE);
+  const mx = x => s > 0 ? x : 1280 - x; // mirror positions only, so light and letters stay true
+  const W = 'PIERPIERPIER';
+  g.fillStyle = OL; g.fillRect(s > 0 ? 1084 : 124, TOP + 4, 72, BASE - TOP - 4);
+  for (let i = 0; i < 12; i++) {
+    const y = TOP + i * 30;
+    const dy = drop(t, built + (11 - i) * .07, 260);
+    if (dy === null) continue;
+    const am = s > 0 ? clamp((ecc(y + 15, H, P) - 40) / 30) * jitter[i] : 0;
+    const x = 1080 + am * 34;
+    const p = mir([[x, y + dy + am * 3], [x + 80, y + dy + am * (i % 2 ? 9 : 1)], [x + 80, y + 30 + dy - am * 3], [x, y + 30 + dy - am * (i % 2 ? 1 : 8)]], s);
+    stone(p, i % 4 == 3 ? OL : CH, '', 40);
+    g.save(); g.translate(mx(x + 40), y + 16 + dy);
+    g.font = 'bold 27px Georgia,serif';
+    g.fillStyle = i % 4 == 3 ? INK : CH; g.fillText(W[i], 1.5, 2.5);
+    g.fillStyle = i % 4 == 3 ? CH : INK; g.fillText(W[i], 0, 1);
+    g.restore();
+    if (am > .2) {
+      g.strokeStyle = INK; g.lineWidth = 1 + am * 3; g.beginPath();
+      g.moveTo(x + 58, y); g.lineTo(x + 49, y + 9); g.lineTo(x + 62, y + 18); g.lineTo(x + 53, y + 30); g.stroke();
+    }
+  }
+  // the pinnacle: each letter stone adds weight
+  for (let i = 0; i < 8; i++) {
+    const dy = drop(t, (s > 0 ? 10.3 : 10.9) + i * .55, 520);
+    if (dy === null) continue;
+    const w = 112 - i * 11, y = TOP - (i + 1) * 35 + dy;
+    stone(mir([[1120 - w / 2, y + 35], [1120 - w / 2 + 5, y], [1120 + w / 2 - 5, y], [1120 + w / 2, y + 35]], s), i % 2 ? CH : INK, '', 40);
+    g.save(); g.translate(mx(1120), y + 19);
+    g.font = 'bold 36px Georgia,serif';
+    g.fillStyle = i % 2 ? INK : CH; g.fillText('PINNACLE'[i], 0, 0);
+    g.restore();
+  }
+  g.restore();
+}
+
+// letters flowing along a polyline
+function walk(pts, gap, off, fn) {
+  let d = off % gap, acc = 0, n = Math.floor(off / gap);
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    while (d < acc + L) {
+      const u = (d - acc) / L;
+      fn(mix(a[0], b[0], u), mix(a[1], b[1], u), Math.atan2(b[1] - a[1], b[0] - a[0]), Math.floor(d / gap) - n);
+      d += gap;
+    }
+    acc += L;
+  }
+}
+function glyph(x, y, a, ch) {
+  if (Math.cos(a) < -.01) a += Math.PI;
+  g.save(); g.translate(x, y); g.rotate(a); g.fillText(ch, 0, 1); g.restore();
+}
+function stream(pts, t) {
+  g.lineJoin = g.lineCap = 'round';
+  g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+  g.strokeStyle = CH; g.lineWidth = 25; g.stroke();
+  g.strokeStyle = RED; g.lineWidth = 20; g.stroke();
+  g.fillStyle = CH; g.font = 'bold 17px Georgia,serif';
+  walk(pts, 14, t * 70, (x, y, a, i) => glyph(x, y, a, 'THRUST '[((i % 7) + 7) % 7]));
+}
+function load(s, t, start) {
+  if (t < start + 1) return;
+  g.fillStyle = INK; g.font = 'bold 12px Georgia,serif';
+  for (const [r, v] of [[RR + 31, 64], [RR + 43, 52], [RR - 32, 76]]) {
+    const p = [];
+    for (let i = 0; i <= 14; i++) p.push(arc(A1 * (1 - i / 14), r));
+    g.fillStyle = r > RR ? CH : INK;
+    walk(mir(p, s), 13, t * v, (x, y, a, i) => glyph(x, y, a, 'LOAD'[((i % 4) + 4) % 4]));
+  }
+}
+
+function draw(t) {
+  const w = cv.width, h = cv.height, k = Math.min(w / 1280, h / 720);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const sky = g.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, SKY); sky.addColorStop(.6, SKY); sky.addColorStop(1, '#8fb596');
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  g.setTransform(k, 0, 0, k, (w - 1280 * k) / 2, (h - 720 * k) / 2);
+  // drifting cloud bands
+  g.fillStyle = 'rgba(248,246,232,.3)';
+  for (let i = 0; i < 9; i++) {
+    const x = ((spill[i][0] * 1800 + t * (22 + i * 4)) % 1800) - 260, y = 40 + spill[i][1] * 480;
+    for (let j = 0; j < 3; j++) { g.beginPath(); g.ellipse(x + j * 55, y - (j & 1) * 14, 110 - j * 15, 17 + j * 3, 0, 0, TAU); g.fill(); }
+  }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const c = beat(t, 10, 17), z = mix(1.13, 1.02, c) + .012 * beat(t, 18, 30);
+  g.translate(640, 360); g.scale(z, z); g.translate(-mix(925, 640, c), -mix(405, 374, c));
+
+  // weight and push
+  let P = 0;
+  for (let i = 0; i < 8; i++) P += 160.4 * sm((t - 10.3 - i * .55) / .3);
+  const H = 180 * beat(t, 6.2, 7.6);
+  const eb = ecc(BASE, H, P), over = clamp((eb - 40) / 45);
+  const lean = .052 * over;
+
+  // ground course
+  const G = 'FOOTINGSTONESFOOTINGS';
+  for (let i = -4; i < 26; i++) stone(rect(-30 + i * 64, BASE, 64, 44), INK, G[(i + 21) % 21], 24);
+
+  vault(1, t, -5); vault(-1, t, 10.6);
+  pier(1, t, H, P, lean, -3);
+  if (t > 10) pier(-1, t, 180, 1283, 0, 11);
+  const A = [878, 408], B = [1000, 385], C = [1084, 466];
+  flyer(1, t, 5.2, .18, 'FLYER', A, B, C, 46);
+  flyer(-1, t, 12, .18, 'FLYER', A, B, C, 46);
+  flyer(1, t, 14.4, .12, 'WIND', [878, 215], [1010, 230], [1090, 350], 30);
+  flyer(-1, t, 14.9, .12, 'WIND', [878, 215], [1010, 230], [1090, 350], 30);
+  load(1, t, -5); load(-1, t, 10.6);
+
+  // thrust path: open air first, then down the flyer and through the pier
+  const rot = (x, y) => {
+    const co = Math.cos(lean), si = Math.sin(lean), dx = x - 1160, dy = y - BASE;
+    return [1160 + dx * co - dy * si, BASE + dx * si + dy * co];
+  };
+  const route = (h, p, lf) => {
+    const pts = [arc(-.55, RR), [830, 420]];
+    for (let i = 0; i <= 12; i++) pts.push(bez(A, B, C, i / 12));
+    for (let i = 1; i <= 22; i++) {
+      const y = YF + i * 10, x = 1120 + mix(-36, ecc(y, h, p), sm(i / 6));
+      pts.push(lf ? rot(x, y) : [x, y]);
+    }
+    return pts;
+  };
+  const free = beat(t, 6, 6.6);
+  let pts = route(H, P, true);
+  if (free < 1) {
+    pts = pts.map((q, i) => {
+      const u = i / (pts.length - 1);
+      const a = bez([780, 345], [850, 425], [875, 425], Math.min(1, u * 8));
+      const f = u < .125 ? a : bez([875, 425], [1190, 415], [1250, 600], (u - .125) / .875);
+      return [mix(f[0], q[0], free), mix(f[1], q[1], free)];
+    });
+  }
+  stream(pts, t);
+  if (t > 14.3) {
+    g.save(); g.globalAlpha = beat(t, 14.3, 15.3);
+    stream(mir(route(180, 1283, false), -1), t);
+    g.restore();
+  }
+
+  // red letters spilling where the resultant leaves the masonry
+  const spillK = t < 6 ? 1 - free : over;
+  if (spillK > .02) {
+    let y0 = 690;
+    for (let y = YF; y < BASE; y += 5) if (ecc(y, H, P) > 40) { y0 = y; break; }
+    const o = t < 6 ? [1150, 460] : rot(1162, y0);
+    g.fillStyle = RED; g.font = 'bold 24px Georgia,serif';
+    spill.forEach(([a, b, d], i) => {
+      const u = (t * (.55 + d * .3) + a) % 1;
+      const x = o[0] + u * (20 + b * 130), y = o[1] - u * (40 + d * 90) + u * u * 300;
+      if (y < BASE && i < 90 * spillK) glyph(x, y, u * (b - .5) * 7 + .001, 'THRUST'[i % 6]);
+    });
+  }
+}
+
+let story = 0, last = -1;
+function frame(ms) {
+  requestAnimationFrame(frame);
+  if (cv.width != innerWidth || cv.height != innerHeight) { cv.width = innerWidth; cv.height = innerHeight; }
+  if (last >= 0) story += Math.min((ms - last) / 1000, .5) * (RM.matches ? .15 : 1);
+  last = ms;
+  draw(story);
+}
+requestAnimationFrame(frame);
+</script>

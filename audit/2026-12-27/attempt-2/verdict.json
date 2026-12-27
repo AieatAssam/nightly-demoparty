@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 14,
+    "craft": 13,
+    "distinctness": 16,
+    "polish": 6
+  },
+  "total": 64,
+  "evidence": {
+    "mechanism": "shot-08s: the red stream leaves the right pier's outer face while the lower courses slide apart with zigzag cracks; by shot-20s eight-stone pinnacles top both piers and the stream reaches the ground inside them. At shot-02s it already arcs through open air with no flyer.",
+    "ambition": "shot-20s: a mirrored bay of bevelled letter stones, a brick vault, two flyer tiers, tapered pinnacles and curved text ribbons, after a cracking state at shot-08s. It is still flat 2D fills with drop shadows, with no visible lighting or depth beyond that.",
+    "craft": "shot-02s: small loose letters pile on top of the large stone letters in the columns, rib and pier, turning them into illegible clumps. The celadon, chalk, olive and red palette holds together, but the red ribbon kinks hard at the springing in shot-20s.",
+    "distinctness": "shot-20s: a symmetrical Gothic section built from letter stones on a celadon sky with a red THRUST ribbon. Subject, palette, composition and technique resemble none of the grids, rings, spikes or grain networks of the recent nights.",
+    "polish": "shot-02s: the vault and rib run into the top edge, the structure sits left with an empty zone right of the pier, and the ground letters are cut in half. shot-20s resolves into a centred, symmetrical finished bay with clear margins."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight fills the frame with a readable structure that cracks at 8 s and stands complete with twin pinnacles at 20 s. The median is a small orange ring on flat plum that mainly fills in its remaining arc.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-06",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Clear the loose load letters off the big stone letters. Run them as one narrow, ordered stream along the rib and column inner edges, smaller and lighter than the stone lettering, so VAULT, PIER and RIB read cleanly in every shot.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Frame shot-02s and shot-08s so the whole vault, rib crown, pier and ground row sit inside 40 px margins and are centred. Open on a visibly unstable state with the flyer in place, not a red ribbon crossing empty air.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Make the masonry and thrust feel physical: stones meeting tightly at the springings, smooth joins in the red path, real shading on stone faces and pier depth, and cracks as opening joints with falling fragments in place of black zigzags.",
+      "expected_gain": 5
+    }
+  ]
+}

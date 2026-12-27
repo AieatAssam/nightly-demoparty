@@ -1,0 +1,142 @@
+<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:">
+<meta charset="utf-8">
+<title>PINNACLE</title>
+<style>*{margin:0}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+const SKY='#A8D5BF',CH='#F8F6E8',OL='#5B6B1F',INK='#17110D',RED='#B3150C';
+const cl=x=>x<0?0:x>1?1:x,sm=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,k)=>a+(b-a)*k;
+const h=n=>{n=Math.imul(n^0x5bd1e995,2654435761);n^=n>>>15;n=Math.imul(n,2246822519);return((n^n>>>13)>>>0)/4294967296};
+const gr=document.createElement('canvas');gr.width=gr.height=96;
+{const q=gr.getContext('2d');for(let i=0;i<520;i++){q.fillStyle=i%3?'rgba(91,107,31,.22)':'rgba(23,17,13,.16)';q.fillRect(h(i)*96,h(i+999)*96,1+h(i+7)*1.6,1.4)}}
+const grain=g.createPattern(gr,'repeat');
+
+function path(p){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath()}
+function txt(s,x,y,a,size,col){g.save();g.translate(x,y);g.rotate(a);g.font='bold '+size+'px Georgia,serif';g.fillStyle=col;g.fillText(s,0,1);g.restore()}
+// one letter stone: cast shadow, face, grain, bevel lit from upper left, cut letter
+function stone(p,ch,fill,size,ang){
+ g.save();g.translate(5,6);path(p);g.fillStyle='rgba(23,17,13,.3)';g.fill();g.restore();
+ path(p);g.fillStyle=fill;g.fill();g.fillStyle=grain;g.fill();
+ let cx=0,cy=0;for(const q of p){cx+=q[0]/p.length;cy+=q[1]/p.length}
+ g.lineWidth=3.5;
+ p.forEach((a,i)=>{const b=p[(i+1)%p.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+  g.strokeStyle=(mx-cx)/size+(my-cy)/size<0?'#fff':OL;g.beginPath();g.moveTo(lp(a[0],cx,.07),lp(a[1],cy,.07));g.lineTo(lp(b[0],cx,.07),lp(b[1],cy,.07));g.stroke()});
+ path(p);g.lineWidth=1.8;g.strokeStyle=INK;g.stroke();
+ if(ch){txt(ch,cx+1.3,cy+1.5,ang,size,'#fff');txt(ch,cx,cy,ang,size,INK)}
+}
+// falling stone offset: drops over .35 s then recoils
+const fall=(t,t0,d=170)=>{const p=(t-t0)/.35;if(p<0)return null;if(p<1)return-d*(1-p*p);const r=(t-t0-.35)/.3;return r<1?-7*Math.sin(Math.PI*r):0};
+const box=(x0,y0,x1,y1,s,dy=0)=>[[x0,y0+dy],[x1,y0+dy],[x1,y1+dy],[x0,y1+dy]].map(q=>[s>0?q[0]:1280-q[0],q[1]]);
+const bz=(a,b,c,u)=>[(1-u)**2*a[0]+2*u*(1-u)*b[0]+u*u*c[0],(1-u)**2*a[1]+2*u*(1-u)*b[1]+u*u*c[1]];
+const ribPt=(u,r)=>{const a=(1-u)*1.409;return[607.4+r*Math.cos(a),330-r*Math.sin(a)]}; // u 0 apex, 1 springing
+
+function arc(n,fn,word,size,s,t,t0,dt){
+ for(let i=0;i<n;i++){
+  const dy=t0==null?0:fall(t,t0+i*dt);if(dy==null)continue;
+  const u=i/n,v=(i+1)/n,p=[fn(u,1),fn(v,1),fn(v,-1),fn(u,-1)].map(q=>[s>0?q[0]:1280-q[0],q[1]+dy]);
+  const a=fn(u,0),b=fn(v,0);
+  stone(p,word[(s>0?i:n-1-i)%word.length],CH,size,Math.atan2(b[1]-a[1],b[0]-a[0])*s);
+ }
+}
+const rib=(u,k)=>ribPt(u,202.6+k*18);
+const flyer=(P,C,Q,w)=>(u,k)=>{const q=bz(P,C,Q,u);return[q[0],q[1]-k*w]};
+const F1=[[856,330],[966,316],[1020,420]],F2=[[856,252],[945,262],[1020,330]];
+
+// thrust through the pier: flyer push H against flyer load, pinnacle weight W and own weight
+const ecc=(y,W,H)=>(H*(y-420)-19)/(.5+.004*(y-300)+W);
+function sample(p,n){const L=[0];for(let i=1;i<p.length;i++)L[i]=L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+ return d=>{let i=1;while(i<p.length-1&&L[i]<d*L[L.length-1])i++;const k=cl((d*L[L.length-1]-L[i-1])/(L[i]-L[i-1]||1));return[lp(p[i-1][0],p[i][0],k),lp(p[i-1][1],p[i][1],k),L[L.length-1]]}}
+
+function wall(s){
+ for(let i=0;i<9;i++)stone(box(810,660-(i+1)*44,858,660-i*44,s),'VAULT'[i%5],CH,27,0);
+}
+function spandrel(s){
+ g.save();const p=[[640,112],[858,112],[858,268],[810,268]];
+ for(let i=0;i<=16;i++)p.push(ribPt(1-i/16,218));
+ path(p.map(q=>[s>0?q[0]:1280-q[0],q[1]]));g.fillStyle=OL;g.fill();g.clip();
+ for(let r=0;r<7;r++)for(let i=0;i<6;i++){const x=640+i*46-(r%2)*23,y=112+r*25;
+  stone(box(x+1,y+1,x+45,y+24,s),'VAULT'[(i+r*2)%5],'#cfd2ae',17,0)}
+ g.restore();
+}
+
+function side(s,t,W,H,f,built,dyAll){
+ const X=x=>s>0?x:1280-x;
+ const base=ecc(660,W,H),lean=cl((base-34)/70)*.055,shift=y=>(660-y)*lean;
+ // pier courses slip where the line leaves the section
+ for(let i=0;i<10;i++){const y1=660-i*36,y0=y1-36,ex=ecc(y1-18,W,H)-36,sl=Math.max(0,Math.min(30,ex*.7)),dy=dyAll;
+  if(sl>1){path(box(1017+shift(y1),y0,1093+shift(y1),y1,s));g.fillStyle=OL;g.fill()}
+  const x=1017+shift(y1-18)+sl,gap=Math.min(5,sl*.25);
+  stone(box(x,y0+gap,x+76,y1,s,dy),'PIER'[(9-i)%4],CH,25,0);
+  g.fillStyle='rgba(91,107,31,.45)';path(box(x+(s>0?60:2),y0+gap+2,x+(s>0?74:16),y1-2,s,dy));g.fill();
+  if(sl>5){g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(X(x+12),y0+gap);g.lineTo(X(x+28),y0+15);g.lineTo(X(x+20),y0+24);g.lineTo(X(x+38),y1);g.stroke()}
+ }
+ // pinnacle: eight letter stones tapering upward
+ for(let i=0;i<8;i++){const dy=fall(t,built+i*(s>0?.5:.2),240);if(dy==null)continue;
+  const w=42-i*3.6,y1=300-i*30,x=1055+shift(y1);
+  const p=[[x-w+4,y1-30],[x+w-4,y1-30],[x+w,y1],[x-w,y1]].map(q=>[X(q[0]),q[1]+dy+dyAll]);
+  if(i==7){p[0]=[X(x-5),y1-38+dy+dyAll];p[1]=[X(x+5),p[0][1]]}
+  stone(p,'PINNACLE'[i],CH,30-i*.7,0)}
+}
+
+function stream(s,t,W,H,f){
+ const open=[];for(let i=0;i<=10;i++){const u=i/10;open.push([812+205*u-(u*u*20),332+328*u*u])}
+ const via=[];for(let i=0;i<=10;i++)via.push(bz(...F1,i/10));
+ const lean=cl((ecc(660,W,H)-34)/70)*.055;
+ for(let y=440;y<=660;y+=20){const e=Math.min(ecc(y,W,H),150);via.push([1055+e+(660-y)*lean,y])}
+ const A=sample(open,0),B=sample(via,0),p=[];
+ for(let i=0;i<=8;i++)p.push(ribPt(i/8,202.6));
+ for(let i=0;i<=40;i++){const a=A(i/40),b=B(i/40);p.push([lp(a[0],b[0],f),lp(a[1],b[1],f)])}
+ const q=p.map(v=>[s>0?v[0]:1280-v[0],v[1]]);
+ g.beginPath();q.forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));
+ g.lineCap=g.lineJoin='round';g.lineWidth=21;g.strokeStyle=CH;g.stroke();g.lineWidth=16;g.strokeStyle=RED;g.stroke();
+ const S=sample(q),len=S(0)[2],n=len/12|0,off=t*5,k=off|0;
+ for(let i=0;i<n;i++){const d=(i+off-k)/n,a=S(d),b=S(Math.min(1,d+.01)),c=S(Math.max(0,d-.01));
+  let an=Math.atan2(b[1]-c[1],b[0]-c[0]);if(s<0)an+=Math.PI;
+  txt('THRUST'[(((s>0?i-k:k-i)%6)+6)%6],a[0],a[1],an,13,CH)}
+ // letters spill where the line breaks the outer face
+ const out=cl((ecc(660,W,H)-40)/30)*f;
+ if(out>0){let y=420;while(y<660&&ecc(y,W,H)<38)y+=6;
+  for(let i=0;i<46;i++){const u=(t*.7+h(i+31))%1,x=1094+(660-y)*lean+u*(30+h(i+57)*125),yy=Math.min(652-h(i+3)*14,y-30*u+(690-y)*u*u*1.3);
+   g.globalAlpha=out*(1-u*u*.5);txt('THRUST'[i%6],s>0?x:1280-x,yy,u*6*(h(i)-.5),21,RED)}
+  g.globalAlpha=1}
+}
+
+// small load letters pouring down rib, wall and pier
+function load(s,t,pier){
+ for(let i=0;i<170;i++){const u=(h(i)+t*(.11+h(i+400)*.05))%1,k=h(i+800)-.5;let p;
+  if(pier&&i%3==0)p=[1055+k*58,310+u*345];
+  else if(u<.5)p=ribPt(u*2,202.6+k*30);else p=[834+k*38,330+(u-.5)*650];
+  txt('LOAD'[i%4],s>0?p[0]:1280-p[0],p[1],k,11,i%5?INK:OL)}
+}
+
+let T=0,M=-1;
+function frame(m){
+ requestAnimationFrame(frame);
+ const W0=innerWidth,H0=innerHeight;if(cv.width!=W0||cv.height!=H0){cv.width=W0;cv.height=H0}
+ T+=M<0?0:Math.min((m-M)/1e3,.5)*(RM.matches?.08:1);M=m;
+ const t=T;
+ const sky=g.createLinearGradient(0,0,0,H0);sky.addColorStop(0,'#8fc2ac');sky.addColorStop(.55,SKY);sky.addColorStop(1,'#e4eddc');
+ g.setTransform(1,0,0,1,0,0);g.fillStyle=sky;g.fillRect(0,0,W0,H0);
+ const k=sm(10,17,t),z=lp(1.28,1.01,k)*(1+.008*Math.sin(t*.4)),fit=Math.min(W0/1280,H0/720);
+ g.translate(W0/2,H0/2);g.scale(z*fit,z*fit);g.translate(-lp(875,640,k),-lp(395,372,k));
+ g.textAlign='center';g.textBaseline='middle';
+ let W=0;for(let i=0;i<8;i++)W+=.86*sm(10.55+i*.5,10.95+i*.5,t);
+ const f=sm(6.5,7.4,t),H=f,left=t>14;
+ for(const s of[1,-1]){spandrel(s);wall(s);arc(9,rib,'RIB',19,s,t)}
+ side(1,t,W,H,f,10.2,0);
+ arc(7,flyer(...F1,17),'FLYER',27,1,t,5,.24);
+ arc(5,flyer(...F2,11),'WIND',19,1,t,13.6,.2);
+ if(left){const d=-520*(1-sm(14,15,t));
+  side(-1,t,7,1,1,15,d);
+  arc(7,flyer(...F1,17),'FLYER',27,-1,t,15,.1);
+  arc(5,flyer(...F2,11),'WIND',19,-1,t,15.7,.1)}
+ // ground course
+ g.fillStyle=INK;g.fillRect(-200,660,1700,300);
+ for(let i=-6;i<34;i++){const x=i*50;g.strokeStyle=OL;g.lineWidth=2;g.strokeRect(x+2,663,46,30);txt('GROUND'[((i%6)+6)%6],x+25,678,0,19,CH)}
+ load(1,t,true);load(-1,t,t>15);
+ stream(1,t,W,H,f);
+ if(t>15){g.globalAlpha=sm(15,16,t);stream(-1,t,7,1,1);g.globalAlpha=1}
+}
+requestAnimationFrame(frame);
+</script>

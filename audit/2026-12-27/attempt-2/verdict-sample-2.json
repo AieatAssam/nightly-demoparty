@@ -1,0 +1,38 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 15,
+    "craft": 14,
+    "distinctness": 17,
+    "polish": 6
+  },
+  "total": 67,
+  "evidence": {
+    "mechanism": "shot-08s: the red stream crosses the flyer and leaves the pier's outer side while the lower courses slip and split with zigzag cracks; by shot-20s pinnacles sit on intact piers with the stream inside. The pinnacle's push on the line is inferred between frames, and word labels do part of the naming.",
+    "ambition": "shot-20s: bevelled grainy letter stones, two pinnacles, four flying arches, a vault wall, red text-on-path streams and small loose load letters make a layered structure with cracking and a pull-back, but it is all flat 2D blocks and ribbons with no depth or lighting beyond edge bevels.",
+    "craft": "shot-02s: the celadon, chalk, olive and red palette is coherent and the stones are crisp, but dozens of tiny loose letters pile over the big carved letters like dirt, obscuring them, and the thick red ribbon covers the right half of the rib.",
+    "distinctness": "shot-20s: a symmetric Gothic bay built from carved letters, with chalk stones and red type streams on celadon, is unlike any of the seven recent tiles (grids, discs, spike field, walk, attractor, grains, ring) in subject, palette and composition.",
+    "polish": "shot-20s: the end state resolves into a centred, mirrored section with spires and a ground course. shot-02s is weaker: the vault wall and rib are cut by the top edge, the right quarter is bare sky, and the red stream drops to ground beside the pier."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight builds a full-frame letter cathedral that cracks at 8 s and resolves into a mirrored bay at 20 s; the median is a small thin-line ring on flat plum that only closes its circle. Tonight's scale and development would win the vote.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-06", "anchor-12"],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Make the pinnacle counter-thrust unmistakable: keep one pier large while each pinnacle stone lands, leave a faded ghost of the old thrust line, and let the red line swing from well outside the pier to its centre instead of hugging the outer face at shot-20s.",
+      "expected_gain": 7
+    },
+    {
+      "rank": 2,
+      "change": "Remove the clutter of tiny loose letters over the stones, or run them as a thin ordered stream in a groove beside the carved letters, so each stone reads cleanly. Fix the reversed VAULT rows and the doubled, broken red stream at the arch apex.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 3,
+      "change": "Give the masonry depth and weight: stone thickness with cast shadows, tonal variation per block, dust and debris when courses crack, and frame shot-02s so the rib and vault are not cut off at the top and the right side is not bare.",
+      "expected_gain": 6
+    }
+  ]
+}

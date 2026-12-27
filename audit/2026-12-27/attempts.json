@@ -1,0 +1,329 @@
+[
+  {
+    "attempt": 1,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-27/attempt-1/index.html",
+      "compo": "kinetic-type",
+      "byte_size": 12660,
+      "size_budget_bytes": 12288,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 2117.1629,
+        "t8": 2192.9703,
+        "t20": 3049.7308,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 3.1542,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 36.2493,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 33.3,
+        "p90": 33.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "e0e46324342424a4",
+          "t8": "60636425382424ac",
+          "t20": "a6e8e8aacc8ccded"
+        },
+        "color_histogram": [
+          0.032504,
+          0,
+          0,
+          0,
+          0.001298,
+          0.000005,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000205,
+          0,
+          0,
+          0,
+          0.063842,
+          0.025626,
+          0,
+          0,
+          0.002428,
+          0.008177,
+          0.008513,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.021075,
+          0,
+          0,
+          0,
+          0.00019,
+          0.000974,
+          0,
+          0,
+          0,
+          0.007293,
+          0.078685,
+          0,
+          0,
+          0,
+          0.630151,
+          0.00546,
+          0.000023,
+          0,
+          0,
+          0,
+          0.000285,
+          0.001348,
+          0,
+          0,
+          0,
+          0.000345,
+          0.001404,
+          0,
+          0,
+          0,
+          0.019099,
+          0.091068
+        ],
+        "min_hamming_distance": 23,
+        "min_histogram_distance": 0.790635,
+        "closest_date": "2026-12-09",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": false,
+        "normal_motion": 2.8937,
+        "reduced_motion": 2.7071,
+        "ratio": 0.9355
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-27/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-27/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-27/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "size",
+          "message": "index.html is 12660 bytes, over the 12288 byte budget",
+          "measured": 12660,
+          "threshold": 12288
+        },
+        {
+          "gate": "reduced_motion",
+          "message": "prefers-reduced-motion is not honoured: motion 2.707 vs normal 2.894 (ratio 0.936, max 0.65, or absolute <= 1.5)",
+          "measured": 0.9355,
+          "threshold": 0.65
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-27/attempt-2/index.html",
+      "compo": "kinetic-type",
+      "byte_size": 8275,
+      "size_budget_bytes": 12288,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 2718.3591,
+        "t8": 2986.784,
+        "t20": 4231.056,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 5.7683,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 43.3668,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 33.3,
+        "p90": 33.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "a2222434343c3c7c",
+          "t8": "c222203034343c3c",
+          "t20": "aaaae8ccaeaaaaaa"
+        },
+        "color_histogram": [
+          0.077104,
+          0,
+          0,
+          0,
+          0.000626,
+          0.000007,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.00088,
+          0,
+          0,
+          0,
+          0.024669,
+          0.007356,
+          0,
+          0,
+          0.000122,
+          0.002346,
+          0.005717,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.018389,
+          0,
+          0,
+          0,
+          0.00014,
+          0.00045,
+          0,
+          0,
+          0,
+          0.004251,
+          0.024991,
+          0,
+          0,
+          0,
+          0.411536,
+          0.132598,
+          0.00003,
+          0,
+          0,
+          0,
+          0.000372,
+          0.001882,
+          0,
+          0,
+          0,
+          0.000499,
+          0.002022,
+          0,
+          0,
+          0,
+          0.022488,
+          0.261527
+        ],
+        "min_hamming_distance": 17,
+        "min_histogram_distance": 0.60076,
+        "closest_date": "2026-11-23",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 7.6638,
+        "reduced_motion": 3.7496,
+        "ratio": 0.4893
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-27/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-27/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-27/attempt-2/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 15,
+        "ambition": 14,
+        "craft": 13,
+        "distinctness": 16,
+        "polish": 6
+      },
+      "total": 64,
+      "evidence": {
+        "mechanism": "shot-08s: the red stream leaves the right pier's outer face while the lower courses slide apart with zigzag cracks; by shot-20s eight-stone pinnacles top both piers and the stream reaches the ground inside them. At shot-02s it already arcs through open air with no flyer.",
+        "ambition": "shot-20s: a mirrored bay of bevelled letter stones, a brick vault, two flyer tiers, tapered pinnacles and curved text ribbons, after a cracking state at shot-08s. It is still flat 2D fills with drop shadows, with no visible lighting or depth beyond that.",
+        "craft": "shot-02s: small loose letters pile on top of the large stone letters in the columns, rib and pier, turning them into illegible clumps. The celadon, chalk, olive and red palette holds together, but the red ribbon kinks hard at the springing in shot-20s.",
+        "distinctness": "shot-20s: a symmetrical Gothic section built from letter stones on a celadon sky with a red THRUST ribbon. Subject, palette, composition and technique resemble none of the grids, rings, spikes or grain networks of the recent nights.",
+        "polish": "shot-02s: the vault and rib run into the top edge, the structure sits left with an empty zone right of the pier, and the ground letters are cut in half. shot-20s resolves into a centred, symmetrical finished bay with clear margins."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-03",
+      "pairwise_justification": "Tonight fills the frame with a readable structure that cracks at 8 s and stands complete with twin pinnacles at 20 s. The median is a small orange ring on flat plum that mainly fills in its remaining arc.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-08",
+        "anchor-06",
+        "anchor-12"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Clear the loose load letters off the big stone letters. Run them as one narrow, ordered stream along the rib and column inner edges, smaller and lighter than the stone lettering, so VAULT, PIER and RIB read cleanly in every shot.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 2,
+          "change": "Frame shot-02s and shot-08s so the whole vault, rib crown, pier and ground row sit inside 40 px margins and are centred. Open on a visibly unstable state with the flyer in place, not a red ribbon crossing empty air.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 3,
+          "change": "Make the masonry and thrust feel physical: stones meeting tightly at the springings, smooth joins in the red path, real shading on stone faces and pier depth, and cracks as opening joints with falling fragments in place of black zigzags.",
+          "expected_gain": 5
+        }
+      ]
+    }
+  }
+]

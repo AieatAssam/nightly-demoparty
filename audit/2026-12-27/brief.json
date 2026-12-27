@@ -1,0 +1,31 @@
+{
+  "title": "PINNACLE: the letters that hold the pier",
+  "concept": "Words cut as stones build a pointed rib, two flyers and a slender pier, while a red stream spelling THRUST spills from the pier until the letters of PINNACLE stack on top and press it back inside the masonry.",
+  "mechanism_embodied": {
+    "mechanism_name": "pinnacle counter-thrust",
+    "how_visualised": "The pier is courses of letter stones. A thick red line of small THRUST glyphs is computed course by course from the flyer's sideways push and the summed weight of blocks above. Without the pinnacle it breaks out of the outer face and the courses there crack and slide. Each of eight PINNACLE letter stones that lands adds weight, and the line visibly moves toward the pier centre until it reaches the ground inside."
+  },
+  "discarded_obvious_idea": "Obvious: the word GOTHIC drawn as a pointed window, letters fading in one by one. Rejected: it is a logo shaped like a cathedral, carries no forces, and nothing about weight or thrust changes between frames.",
+  "compo": "kinetic-type",
+  "constraint_honoured": null,
+  "techniques": [
+    "glyph voussoirs set along structural curves",
+    "block-weight resultant thrust polyline",
+    "text-on-path load stream of flowing letters",
+    "bevel-lit letter stones with mortar grain",
+    "eccentricity-driven course cracking and slip"
+  ],
+  "novel_technique": "block-weight resultant thrust polyline",
+  "technique_family": "typography-sdf",
+  "palette": ["#A8D5BF", "#F8F6E8", "#5B6B1F", "#17110D", "#B3150C"],
+  "motion_sound_plan": "Silent. High tempo: letter stones slam in every 0.35 to 0.6 s with short recoil, and 1200 small load letters stream down the ribs. Balanced palette: celadon sky, chalk stones, olive shade, red thrust; partial symmetry. Measured framing: one eased pull-back from 10 to 17 s. Moderate risk: the computed thrust polyline on a plain 2D canvas.",
+  "storyboard": [
+    { "beat": 1, "t_start_s": 0, "t_end_s": 5, "description": "Celadon ground, close view. Half a pointed rib of chalk RIB stones springs from a wall of VAULT letters; a slender PIER stands right. Load letters pour down the rib. A thick red THRUST stream shoots sideways into open air. At 2 s rib and pier are already built." },
+    { "beat": 2, "t_start_s": 5, "t_end_s": 10, "description": "Huge FLYER letters slam into an arc from the rib springing to the pier. The red stream follows it, then bursts out of the pier's outer face halfway down. Outer courses crack, slide 30 px and show olive gaps; the pier leans 3 degrees. Red letters spill at 8 s." },
+    { "beat": 3, "t_start_s": 10, "t_end_s": 15, "description": "Eight giant PINNACLE letters drop one by one onto the pier into a tapering spire. With each impact the red stream steps inward, cracks close and the lean straightens. An upper WIND flyer locks in above. Camera begins pulling back." },
+    { "beat": 4, "t_start_s": 15, "t_end_s": 20, "description": "Whole section fills the frame with 40 px margins: mirrored second half vault and pier complete the bay, pinnacles on both, red streams running unbroken inside both piers to a black ground course of letters. Chalk and black masses, bevels lit upper left." }
+  ],
+  "memorable_moment": "The final E of PINNACLE lands, the red line of letters snaps back inside the pier, and the cracked stones slam shut.",
+  "self_declared_risk": "Letter stones may read as scattered text instead of solid masonry, and the thrust line shift may be too small to see. Draw stones as filled blocks with large cut letters, and exaggerate eccentricity so the line clearly leaves the pier.",
+  "liner_note": "Romano and Ochsendorf of MIT masonry research report that pointed arches produce less thrust than circular ones. That remaining sideways push still has to reach the ground. A lower flying buttress carries it to a heavy pier, where the weight of a pinnacle adds vertical load to resist it. Here the stones are letters and the thrust is a red stream of type. It first breaks out of the pier and cracks it. Each falling letter of PINNACLE presses the stream further inward, until it runs to the ground inside the masonry."
+}

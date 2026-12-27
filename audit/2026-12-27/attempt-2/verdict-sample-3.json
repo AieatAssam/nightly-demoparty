@@ -1,0 +1,38 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 14,
+    "craft": 12,
+    "distinctness": 16,
+    "polish": 6
+  },
+  "total": 62,
+  "evidence": {
+    "mechanism": "shot-08s: the red stream leaves the right pier, lower courses slide and crack and red letters spill out; by shot-20s it stays within both piers under tapering spires. It hugs the outer side of each pier, and the role of the added weight is only inferred across frames.",
+    "ambition": "shot-20s: bevelled and speckled letter stones, a pointed rib, two tiers of flyers, mirrored piers, a thick text-on-path stream and a pulled-back full section, with cracking at shot-08s. It remains a flat 2D elevation with drop shadows and no lighting or depth beyond that.",
+    "craft": "shot-02s: dozens of small loose glyphs pile over the large stone letters (A, V, U, L) and collide into unreadable clumps; the vault wall is cut by the top edge and the GROUND band by the bottom. At shot-20s the red stream hides the lower flyer's lettering. The celadon, chalk, olive and red palette holds well.",
+    "distinctness": "shot-20s: a symmetric Gothic section built of letter blocks on a pale celadon sky with one red type ribbon. Nothing in the recent strip, with its grids, rings, spikes and grain mosaics, shares this subject, palette or composition.",
+    "polish": "shot-02s: the close view is off-centre, with the arch cut at the top and a wide blank area right of the lone pier. shot-20s resolves strongly into a centred, symmetric bay with both pinnacles complete and clear margins above."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight's shot-20s fills the frame with a built two-pier bay and a red thrust ribbon, after visible cracking at 8 s. The median's three frames are a small orange braid ring on flat plum that mostly just closes its circle. Tonight wins despite its glyph clutter.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-06", "anchor-12"],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Remove the loose load glyphs sitting on top of the stone letters. Confine the flowing load to one narrow, evenly spaced channel beside the rib and pier faces, so every stone reads cleanly and the flow direction is visible.",
+      "expected_gain": 7
+    },
+    {
+      "rank": 2,
+      "change": "Make the thrust shift unmistakable: widen the piers, keep a faint ghost of the broken-out 8 s path, and have the final red line run clearly down the pier's centre instead of hugging the outer face. Draw it thinner so the FLYER stones stay readable.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Reframe the 2 s and 8 s views: keep the vault and GROUND band fully inside the frame, centre the half bay so the right third is not blank, and add depth with raking light and graded shadow on stone masses instead of uniform flat bevels.",
+      "expected_gain": 5
+    }
+  ]
+}
