@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-28",
+  "dry_run": false,
+  "compo": "data-sculpture",
+  "domain": "cicada-chorus-synchrony",
+  "status": "shelved",
+  "reason": "Stopped at research: the dossier failed validation twice",
+  "best_attempt": null,
+  "attempts": [],
+  "llm_calls": 2,
+  "cost_usd": 0.1635,
+  "tokens": 414408,
+  "duration_s": 167
+}
