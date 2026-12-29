@@ -1,0 +1,30 @@
+{
+  "title": "Past the Kiss: 24 Sorts, One Sheet, and the Bumps on the Back",
+  "concept": "Twenty-four ultramarine sorts strike a chrome-yellow sheet with rising squeeze, so kissed marks stay flat while bitten ones sink into wells, bend the fibres below and swell out of the reverse side.",
+  "mechanism_embodied": {
+    "mechanism_name": "kiss-threshold well",
+    "how_visualised": "Squeeze rises across 6 columns. Columns 1 to 3 get flat ink with no shadow. Columns 4 to 6 get side-lit sunken wells, deeper each column. In a fibre section under the sheet, stacked fibre lines stay straight under columns 1 to 3 and dip under 4 to 6. When the sheet turns over, only columns 4 to 6 (now mirrored to the left) show raised bumps."
+  },
+  "discarded_obvious_idea": "Obvious: one big letter stamped again and again with a fake emboss text-shadow. Rejected: it puts the whole idea on a font effect and never shows the threshold, because there is no untouched kiss beside a bite and no reverse side or fibre section.",
+  "compo": "constraint-night",
+  "constraint_honoured": "css-only",
+  "techniques": [
+    "threshold-gated deboss depth from a per-column CSS calc clamp",
+    "side-lit wells and bumps from paired inset and drop box-shadows",
+    "segmented fibre-layer cross-section that dents under each column",
+    "sheet turn-over that swaps wells for mirrored raised bumps"
+  ],
+  "novel_technique": "threshold-gated deboss depth from a per-column CSS calc clamp",
+  "technique_family": "optics-light",
+  "palette": ["#E3C23C", "#1F2F7A", "#FFF3A6", "#A8861C"],
+  "motion_sound_plan": "High tempo: sorts strike in quick volleys, 4+ changes, none under 0.34 s apart. Silent. Balanced: warm yellow stock, cool ultramarine ink, front and back mirrored. Measured: one pull-back at 15 s. Experimental: depth = max(0, column - threshold) via calc on custom properties. CSS only: @keyframes, gradients, box-shadows and DOM; no script or canvas. Run once, hold the end (fill-mode forwards).",
+  "storyboard": [
+    {"beat": 1, "t_start_s": 0, "t_end_s": 5, "description": "Yellow sheet, centred, 6x4 sorts (discs, rings, bars, squares, ~110px). Flat ultramarine marks slam in by volleys, 12 visible by 2 s, all 24 by 5 s. No shadows. Below, inside margins, a pale section of 8 straight fibre lines in 6 column segments."},
+    {"beat": 2, "t_start_s": 5, "t_end_s": 10, "description": "Plates strike again, column by column left to right, squash-scaling. Columns 4-6 sink into wells 6, 14 and 24px deep: dark inner shadow top-left, pale lip bottom-right. Columns 1-3 stay flat. Fibres under 4-6 dip in matching steps. All three wells visible by 8 s."},
+    {"beat": 3, "t_start_s": 10, "t_end_s": 15, "description": "The sheet turns over (rotateY, 1 s) and fills the frame. Faint mirrored ink; left 3 columns now carry tall domed bumps, lit top-left with long olive-gold drop shadows, largest at far left. Right 3 columns are smooth. Fibre section bulges upward under the bumps."},
+    {"beat": 4, "t_start_s": 15, "t_end_s": 20, "description": "Camera pulls back: front sheet on the left, reverse on the right, both whole, equal size, tilted slightly toward each other. Deep wells face matching bumps in mirror order. Each sheet keeps its fibre section below, one dented, one bulged. Holds still by 18 s."}
+  ],
+  "memorable_moment": "The sheet flips and the deep wells come out the back as fat lit domes, while the kissed columns leave the paper perfectly smooth.",
+  "self_declared_risk": "Box-shadow depth may read as flat at screenshot size, so wells need strong contrast and large offsets. The flip must not be caught edge-on at any screenshot; keep it within 10 to 11 s.",
+  "liner_note": "Before the letterpress revival, printers aimed for no visible impression, and the light contact that did this was called the kiss. A 1993 BioResources paper described an apparatus for imaging paper surfaces under about 0 to 5 MPa. Past the kiss, type drives fibres down into a well, usually with a raised surface on the reverse. Here 24 sorts strike a yellow sheet. Their squeeze grows from left to right, and only those past the threshold sink, both in the face view and in the fibre section below. The sheet then turns over to show bumps behind the wells."
+}

@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 12,
+    "craft": 14,
+    "distinctness": 14,
+    "polish": 7
+  },
+  "total": 62,
+  "evidence": {
+    "mechanism": "shot-08s: columns 1-3 stay flat ink while columns 4-6 sink into progressively darker wells and the fibre lines dip beneath them; shot-20s adds mirrored domes on the reverse. It reads without text, but as staged depth steps with no visible press or squeeze.",
+    "ambition": "shot-20s: two tilted sheets, 24 shadowed wells and domes or ghosts each, plus two wavy fibre sections. It is one lighting trick (paired shadows) on four flat primitives, with no simulation or paper texture.",
+    "craft": "shot-20s: the chrome-yellow and ultramarine pairing is bold and the domes are nicely side-lit, but the paper is flat fill, the fibre sections look like a vector line chart, and the smooth reverse rings carry odd glossy dots in their holes.",
+    "distinctness": "shot-08s: a 6x4 relief grid of discs, rings, bars and squares on yellow over blue differs from the last seven nights in palette and technique, though the layout resembles a UI shadow swatch sheet.",
+    "polish": "shot-02s: a centred, composed sheet with 14 flat marks, but the small title stack sits stranded top-left; by shot-20s the FACE/REVERSE pair resolves well, though the squeeze wedge crowds the left sheet's corner."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "Tonight's lit wells and domes are cleaner, but the median's letter-stone arches and red thrust stream grow into a richer, more surprising architecture than a grid of four primitives with shadows.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-04",
+    "anchor-06",
+    "anchor-11"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Show the strike itself: a visible forme or platen descending column by column, casting a closing shadow, squashing the sheet, then lifting to leave the well, with the fibre lines deflecting in the same frame. At shot-02s the marks just appear as flat shapes.",
+      "expected_gain": 7
+    },
+    {
+      "rank": 2,
+      "change": "Give the sheet real material: fibre grain lit from the same side as the wells, ink squash haloes and edge build-up on bitten marks, and a thick torn cross-section of tangled, compressing fibres in place of the evenly ruled lines on pale rectangles.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 3,
+      "change": "Replace the four UI-like primitives with real type sorts (letters with counters and serifs), and let repeated bites fill in counters. Drop the corner title and wedge, and make the sheets larger so depth differences between columns 4, 5 and 6 read boldly, including on the domes.",
+      "expected_gain": 5
+    }
+  ]
+}

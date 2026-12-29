@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Past the Kiss</title>
+<style>
+@property --k{syntax:'<number>';inherits:true;initial-value:0}
+:root{--m:1;--a:1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;height:100vh;background:radial-gradient(ellipse at 40% 30%,#2b3f9c,#1F2F7A 45%,#0f1842);color:#FFF3A6;font-family:Georgia,serif}
+.st{position:absolute;width:1280px;height:720px;left:50%;top:50%;margin:-360px 0 0 -640px;perspective:1600px}
+h1{position:absolute;left:30px;top:10px;font-size:20px;font-weight:400;letter-spacing:2px;line-height:1.3;width:130px}
+h1 small{display:block;font:13px ui-monospace,monospace;color:#E3C23C;margin-top:8px;letter-spacing:0}
+h1 s{display:block;width:120px;height:24px;margin-top:10px;background:#E3C23C;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.u{position:absolute;left:190px;top:26px;width:900px;animation:calc(20s*var(--m)) both}
+.F{animation-name:front}
+.B{animation-name:back;opacity:0}
+.w{animation:sway calc(3.2s*var(--m)) ease-in-out infinite alternate}
+.B .w{animation-delay:calc(-1.6s*var(--m))}
+.g{position:relative;display:grid;grid-template-columns:repeat(6,150px);grid-auto-rows:112px;padding-top:16px;place-items:center;height:480px;background:#E3C23C;box-shadow:14px 18px 30px #070b24b0,inset 0 0 70px #A8861C66;overflow:hidden}
+.B .g{direction:rtl}
+.g:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#FFF3A650 50%,transparent 70%);background-size:260% 100%;animation:sheen calc(5s*var(--m)) linear infinite alternate;pointer-events:none}
+i{display:block;position:relative;width:88px;height:88px;border-radius:50%;--d:clamp(0px,calc((var(--c) - 2.25)*9px),24px);--on:clamp(0,calc(var(--c) - 2),1)}
+i:nth-child(6n+1){--c:0}i:nth-child(6n+2){--c:1}i:nth-child(6n+3){--c:2}i:nth-child(6n+4){--c:3}i:nth-child(6n+5){--c:4}i:nth-child(6n){--c:5}
+i:nth-child(8n+1){--v:0}i:nth-child(8n+2){--v:4}i:nth-child(8n+3){--v:2}i:nth-child(8n+4){--v:6}i:nth-child(8n+5){--v:1}i:nth-child(8n+6){--v:5}i:nth-child(8n+7){--v:3}i:nth-child(8n){--v:7}
+i:nth-child(n+13):nth-child(-n+18){width:110px;height:46px;border-radius:12px}
+i:nth-child(n+19){width:80px;height:80px;border-radius:7px}
+i:nth-child(n+7):nth-child(-n+12):after{content:'';position:absolute;inset:24px;border-radius:50%;background:#E3C23C}
+.F i{background:#1F2F7A;box-shadow:
+calc(var(--d)*var(--k)*-.45) calc(var(--d)*var(--k)*-.45) calc(var(--d)*var(--k)*.5) #A8861C,
+calc(var(--d)*var(--k)*.45) calc(var(--d)*var(--k)*.45) calc(var(--d)*var(--k)*.2) #FFF3A6,
+inset calc(var(--d)*var(--k)) calc(var(--d)*var(--k)) calc(var(--d)*var(--k)*.7) #040824,
+inset calc(var(--d)*var(--k)*-.45) calc(var(--d)*var(--k)*-.45) calc(var(--d)*var(--k)*.4) #6d7fd0;
+animation:slam calc(.3s*var(--m)) calc((.15s + var(--v)*.55s)*var(--m)) both,press calc(.4s*var(--m)) calc((5.2s + var(--c)*.4s)*var(--m)) forwards,dig calc(.3s*var(--m)) calc((5.35s + var(--c)*.4s)*var(--m)) forwards}
+.F i:after{box-shadow:calc(var(--d)*var(--k)*.5) calc(var(--d)*var(--k)*.5) calc(var(--d)*var(--k)*.3) #040824d0}
+.B i{background:#1F2F7A38}
+.B i:before{content:'';position:absolute;inset:-7px;border-radius:inherit;opacity:var(--on);background:radial-gradient(ellipse at 32% 28%,#fffbe0,#FFF3A6 18%,#E3C23C 48%,#A8861C 92%);box-shadow:calc(var(--d)*1.1) calc(var(--d)*1.1) calc(var(--d)*.6) #6b540cd0,inset calc(var(--d)*-.4) calc(var(--d)*-.4) calc(var(--d)*.6) #8a6d10}
+.B i:nth-child(n+7):nth-child(-n+12):after{z-index:1;background:radial-gradient(circle at 65% 70%,#FFF3A6,#E3C23C 50%,#A8861C)}
+b{position:absolute;top:8px;width:142px;height:464px;left:calc(var(--c)*150px + 4px);border:7px solid #1F2F7A;background:#1F2F7A22;opacity:0;animation:platen calc(.55s*var(--m)) calc((5.1s + var(--c)*.4s)*var(--m))}
+.x{display:block;margin-top:18px;width:900px;height:170px;background:#FFF3A6;box-shadow:14px 18px 30px #070b24b0;animation:tall calc(20s*var(--m)) both}
+.f,.r{fill:none;stroke-width:4;vector-effect:non-scaling-stroke}
+.f{animation:dent calc(20s*var(--m)) linear both}
+.r{animation:bulge calc(20s*var(--m)) both}
+em{position:absolute;left:0;width:900px;text-align:center;top:-46px;font:30px Georgia,serif;letter-spacing:8px;color:#FFF3A6;opacity:0;animation:lab calc(20s*var(--m)) both}
+@keyframes slam{0%{opacity:0;transform:scale(1.9)}65%{opacity:1;transform:scale(.88)}100%{opacity:1;transform:none}}
+@keyframes press{0%{transform:none}45%{transform:scale(1.22,.76)}100%{transform:none}}
+@keyframes dig{to{--k:1}}
+@keyframes platen{0%{opacity:0;transform:scale(1.12)}40%{opacity:.9;transform:none}100%{opacity:0}}
+@keyframes front{0%,25%{transform:scale(.88)}33%,50%{transform:translateY(-6px) rotateX(13deg) scale(1.02);opacity:1}52.5%{transform:rotateY(90deg);opacity:1}52.6%,74.9%{transform:translateX(-520px) scale(.9) rotateY(35deg);opacity:0}86%,100%{transform:translate(-292px,-6px) scale(.62) rotateY(11deg);opacity:1}}
+@keyframes back{0%,52.5%{transform:rotateY(-90deg) scale(1.05);opacity:0}52.6%{transform:rotateY(-90deg) scale(1.05);opacity:1}56%,75%{transform:scale(1.05);opacity:1}86%,100%{transform:translate(292px,-6px) scale(.62) rotateY(-11deg);opacity:1}}
+@keyframes tall{0%,75%{height:170px}86%,100%{height:270px}}
+@keyframes lab{0%,80%{opacity:0}86%,100%{opacity:1}}
+@keyframes sway{from{transform:translate(0,calc(var(--a)*-5px))}to{transform:translate(calc(var(--a)*4px),calc(var(--a)*5px))}}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes dent{
+0%,32.5%{d:path("M0 0C40 0 40 0 75 0C110 0 110 0 150 0C190 0 190 0 225 0C260 0 260 0 300 0C340 0 340 0 375 0C410 0 410 0 450 0C490 0 490 0 525 0C560 0 560 0 600 0C640 0 640 0 675 0C710 0 710 0 750 0C790 0 790 0 825 0C860 0 860 0 900 0")}
+33.5%,34.5%{d:path("M0 0C40 0 40 0 75 0C110 0 110 0 150 0C190 0 190 0 225 0C260 0 260 0 300 0C340 0 340 0 375 0C410 0 410 0 450 0C490 0 490 14 525 14C560 14 560 0 600 0C640 0 640 0 675 0C710 0 710 0 750 0C790 0 790 0 825 0C860 0 860 0 900 0")}
+35.5%,36.5%{d:path("M0 0C40 0 40 0 75 0C110 0 110 0 150 0C190 0 190 0 225 0C260 0 260 0 300 0C340 0 340 0 375 0C410 0 410 0 450 0C490 0 490 14 525 14C560 14 560 0 600 0C640 0 640 30 675 30C710 30 710 0 750 0C790 0 790 0 825 0C860 0 860 0 900 0")}
+37.5%,100%{d:path("M0 0C40 0 40 0 75 0C110 0 110 0 150 0C190 0 190 0 225 0C260 0 260 0 300 0C340 0 340 0 375 0C410 0 410 0 450 0C490 0 490 14 525 14C560 14 560 0 600 0C640 0 640 30 675 30C710 30 710 0 750 0C790 0 790 48 825 48C860 48 860 0 900 0")}}
+@keyframes bulge{
+0%,55%{d:path("M0 0C40 0 40 0 75 0C110 0 110 0 150 0C190 0 190 0 225 0C260 0 260 0 300 0C340 0 340 0 375 0C410 0 410 0 450 0C490 0 490 0 525 0C560 0 560 0 600 0C640 0 640 0 675 0C710 0 710 0 750 0C790 0 790 0 825 0C860 0 860 0 900 0")}
+62%,100%{d:path("M0 0C40 0 40 -48 75 -48C110 -48 110 0 150 0C190 0 190 -30 225 -30C260 -30 260 0 300 0C340 0 340 -14 375 -14C410 -14 410 0 450 0C490 0 490 0 525 0C560 0 560 0 600 0C640 0 640 0 675 0C710 0 710 0 750 0C790 0 790 0 825 0C860 0 860 0 900 0")}}
+@media (max-width:1279px),(max-height:719px){.st{zoom:.7}}
+@media (max-width:899px),(max-height:499px){.st{zoom:.35}}
+@media (prefers-reduced-motion:reduce){:root{--m:5;--a:.15}}
+</style></head><body><div class="st">
+<h1>PAST THE KISS<small>24 sorts<br>one sheet<br>squeeze →</small><s></s></h1>
+<div class="u F"><div class="w"><em>FACE</em>
+<div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<b style="--c:0"></b><b style="--c:1"></b><b style="--c:2"></b><b style="--c:3"></b><b style="--c:4"></b><b style="--c:5"></b></div>
+<svg class="x" viewBox="0 0 900 170" preserveAspectRatio="none"><defs><path id="f" class="f" d="M0 0H900"/></defs>
+<use href="#f" y="16" stroke="#1F2F7A"/><use href="#f" y="30" stroke="#A8861C"/><use href="#f" y="44" stroke="#1F2F7A"/><use href="#f" y="58" stroke="#A8861C"/><use href="#f" y="72" stroke="#1F2F7A"/><use href="#f" y="86" stroke="#A8861C"/><use href="#f" y="100" stroke="#1F2F7A"/><use href="#f" y="114" stroke="#A8861C"/></svg>
+</div></div>
+<div class="u B"><div class="w"><em>REVERSE</em>
+<div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<svg class="x" viewBox="0 0 900 170" preserveAspectRatio="none"><defs><path id="r" class="r" d="M0 0H900"/></defs>
+<use href="#r" y="58" stroke="#1F2F7A"/><use href="#r" y="72" stroke="#A8861C"/><use href="#r" y="86" stroke="#1F2F7A"/><use href="#r" y="100" stroke="#A8861C"/><use href="#r" y="114" stroke="#1F2F7A"/><use href="#r" y="128" stroke="#A8861C"/><use href="#r" y="142" stroke="#1F2F7A"/><use href="#r" y="156" stroke="#A8861C"/></svg>
+</div></div>
+</div></body></html>

@@ -1,0 +1,1206 @@
+{
+  "meta": {
+    "date": "2026-12-29",
+    "status": "b-side",
+    "reason": "B-side: best attempt 1 scored 63, below the publish threshold 64.",
+    "publish_threshold": 64,
+    "best_attempt": 1,
+    "plan": {
+      "date": "2026-12-29",
+      "compo": "constraint-night",
+      "size_budget_bytes": 16384,
+      "constraint": "css-only",
+      "domain": "letterpress-impression-depth",
+      "wildcard": false,
+      "banned": {
+        "techniques": [
+          "glyph voussoirs set along structural curves",
+          "block-weight resultant thrust polyline",
+          "text-on-path load stream of flowing letters",
+          "bevel-lit letter stones with mortar grain",
+          "eccentricity-driven course cracking and slip",
+          "integer grain-count relaxation on a square grid, run to stability",
+          "central-pile nested band contours",
+          "marching-squares contours of integer height bands",
+          "soft wavefront tint for topple cascades",
+          "single-grain drop cascade with fading wave",
+          "Offset-axis pin-slot radial kinematic solve",
+          "Lever-arm angular-speed phase map",
+          "Ghost uniform-reference ring against true pointer",
+          "Radial tooth-count tick train on a 223-tooth wheel",
+          "Raymarched heightfield of a hexagonal spike grid",
+          "Hexagon island grown on a flat pool surface",
+          "Capillary-spacing spikes that grow in height only",
+          "Ordered Bayer dither and halftone dots as the final pass",
+          "Polos and sangsih lanes alternating on an eight-slot beat grid",
+          "Critically damped springs for secondary motion of mechanism parts",
+          "Oblique extrusion stack for depth on flat 2D shapes",
+          "metaball smooth-union of two condensed drops",
+          "plane-locked ballistic arc with decaying speed",
+          "mirrored gill-blade lattice at half-diameter drop spacing",
+          "Poincare disk tiling",
+          "thirty-tooth beat ladder step",
+          "pallet-face friction contact streak",
+          "heavy glyph strokes as pallet arms",
+          "Hand-detuned beat lane with two sliding rails",
+          "Sum-and-difference mixer split into grey sum and coral beat",
+          "Two-operator FM voice with decaying modulation index",
+          "Level-set finger front from a pressure field",
+          "Tip fork after a fixed elastic frame count",
+          "Half-width convergence toward a shared band",
+          "Child-tip spawn with per-child width state",
+          "ten-complement carry cascade",
+          "five-bead complement swap on each rod",
+          "two-pass bead shading with under-shadow",
+          "flux-normalised tube conductance update on a random mesh",
+          "two-marker corridor competition with side-tube starvation",
+          "flow-proportional tube width along each edge",
+          "Semi-Lagrangian dye advection on a velocity grid",
+          "chronological loop cut-out on a square-grid walk record",
+          "radius-clipped expanding ring over a growing path",
+          "Anti-aliased SDF line segments with glow falloff",
+          "Timed act schedule that guarantees motion and development",
+          "Ivantsov paraboloid tip profile",
+          "discrete needle ladder selected by anisotropy term",
+          "fade-out selection of slow fat tips",
+          "anisotropy toggle that breaks the tip into a rounded front",
+          "age-faded needle shading",
+          "Lorenz ribbon trajectory with z-peak dots",
+          "z-peak return-map curve with dashed cut-off line",
+          "loop-count columns stacked per wing run",
+          "Chladni plate eigenmodes",
+          "thrust-line ring test",
+          "crown-rise steepening",
+          "Luminance slew limiter for event pulses",
+          "hinge dots at ring-edge contact",
+          "maze tube mesh with flux-gated stroke width",
+          "contraction band wave fronts swept along tubes",
+          "dead-end branch thinning to one route",
+          "Accumulation buffer for fading tube history",
+          "Karplus-Strong pluck on each wave front",
+          "side-count growth ledger tinting",
+          "curvature-centre boundary migration",
+          "neighbour-loss switch cascade",
+          "Layered stroke shading with age falloff"
+        ],
+        "domains": [
+          "cicada-chorus-synchrony",
+          "gothic-rib-vault-thrust",
+          "phantasmagoria-lantern",
+          "dendritic-solidification",
+          "sandpile self-organised criticality",
+          "antikythera-gear-trains",
+          "ferrofluid-rosensweig-spikes",
+          "kotekan-interlock",
+          "ballistospore-launch",
+          "anchor-escapement-impulse"
+        ],
+        "palette_hexes": [
+          "#a8d5bf",
+          "#f8f6e8",
+          "#5b6b1f",
+          "#17110d",
+          "#b3150c",
+          "#f1e9d6",
+          "#3f5a9a",
+          "#d6336c",
+          "#24262e",
+          "#c9b79c",
+          "#7b8f9e",
+          "#4e6b5c",
+          "#8c6d46",
+          "#a9b5a2",
+          "#6e7f8c",
+          "#d98a3d",
+          "#c9d2dc"
+        ],
+        "slop_patterns": [
+          "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+          "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+          "Matrix rain is on the permanent slop list.",
+          "Four-sine plasma boilerplate. Build a field with development instead.",
+          "Plain plasma: sine sums as the whole picture.",
+          "Plain starfield: points drifting toward the camera with no structure behind them.",
+          "Plain tunnel: concentric rings flying past with nothing else happening.",
+          "Matrix rain: falling glyph columns.",
+          "Mouse-following particles with no system behind them.",
+          "A single raymarched sphere or torus on a gradient.",
+          "Untouched Mandelbrot or Julia zoom.",
+          "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+          "Bloom or chromatic aberration used to hide an empty scene.",
+          "Math.random() noise as the main visual idea.",
+          "A loop with no development: the 20 s frame looks like the 2 s frame.",
+          "Title cards or captions doing the work the visuals should do.",
+          "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+          "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+          "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+          "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+          "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+          "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+          "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+          "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+          "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+          "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+          "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+          "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+          "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+          "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+          "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+          "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights."
+        ]
+      },
+      "boredom_override": false,
+      "requires_audio": false,
+      "seed": "2026-12-29",
+      "dry_run": false,
+      "overrides": {
+        "domain": null,
+        "compo": null,
+        "mood_preset": null
+      }
+    },
+    "dossier": {
+      "topic": "Bite impression: how plate relief pushes into the sheet in a few milliseconds, leaving a debossed well, a raised reverse side, and cumulative counter-thickening",
+      "domain": "letterpress-impression-depth",
+      "wildcard_chosen": false,
+      "summary": "In letterpress the impression is the depth the type or plate pushes into the sheet. The traditional kiss sits at the threshold where ink transfers with no visible indentation. Past that threshold the paper fibres compress into a debossed well, the reverse side swells into a raised bump, and repeated heavy bites thicken the counters and haloe the edges of the glyphs. The contact lasts only a few milliseconds per impression, so the depth is set by a brief dynamic squeeze of the sheet rather than a steady load.",
+      "facts": [
+        {
+          "claim": "Before the modern letterpress revival, the goal was for no visible impression. The light contact that transfers ink without indenting the paper was called the kiss.",
+          "source_url": "https://en.wikipedia.org/wiki/Letterpress_printing",
+          "source_title": "Letterpress printing"
+        },
+        {
+          "claim": "The article states that printing with too much impression is destructive to both the machines and the type.",
+          "source_url": "https://en.wikipedia.org/wiki/Letterpress_printing",
+          "source_title": "Letterpress printing"
+        },
+        {
+          "claim": "A deep or bite impression leaves a depression where the type or plate touched the paper, usually with a noticeable raised surface on the reverse side of the sheet.",
+          "source_url": "https://letterpresscommons.com/?p=4812",
+          "source_title": "Impression"
+        },
+        {
+          "claim": "Repeatedly smashing metal type with a heavy bite can cause loss of sharpness, thickening of the counters, and more haloing around the edges of the print.",
+          "source_url": "https://letterpresscommons.com/?p=4812",
+          "source_title": "Impression"
+        },
+        {
+          "claim": "A 1993 BioResources paper describes a compression apparatus for imaging paper surfaces under load across about 0 to 5 MPa, a range said to match the main printing processes.",
+          "source_url": "https://bioresources.cnr.ncsu.edu/wp-content/uploads/2020/03/1993.3.1397.pdf",
+          "source_title": "1993.3.1397 (BioResources PDF)"
+        },
+        {
+          "claim": "Paper contact in a printing nip lasts only a few milliseconds, so the dynamic compressibility of the board matters to the print process.",
+          "source_url": "https://link.springer.com/doi/10.1007/s41783-020-00091-z",
+          "source_title": "s41783-020-00091-z"
+        }
+      ],
+      "visualisable_mechanisms": [
+        {
+          "name": "kiss-threshold well",
+          "description": "Below a critical squeeze the sheet fibres stay flat and only ink transfers. Above it the relief drives fibres down into a well, so the depression appears only where the type touched and the far side of the sheet swells.",
+          "render_or_sonify_hint": "A grid of glyph-shaped plates pressing into a fibrous sheet: dark ink where the kiss holds, then a sunken well with a raised bump on the reverse as the squeeze passes the threshold, shown as a side-lit cross-section."
+        },
+        {
+          "name": "bite-driven counter swell",
+          "description": "Each heavy bite pushes paper and ink outward a little more, so counters fill in and edges gain a halo. The change accumulates over repeated impressions rather than appearing in one pass.",
+          "render_or_sonify_hint": "A single glyph stamped repeatedly in one place: each stamp adds a thin ring of spread at the edges and the inner counter shrinks by a visible step, so the 1st and 12th stamps differ clearly."
+        },
+        {
+          "name": "few-millisecond nip squeeze",
+          "description": "The nip contact lasts only a few milliseconds, so the sheet is compressed dynamically and the depth it settles at depends on how fast the plate arrives and leaves.",
+          "render_or_sonify_hint": "A pulse-like compression wave travelling across a sheet of fibres, with a short dwell at peak depth, drawn as a moving band of compressed fibres that springs back over a few frames."
+        }
+      ],
+      "open_questions": [
+        "What squeeze pressure in MPa marks the start of permanent indentation for a given sheet, rather than reversible compression?",
+        "How much ink coverage is gained or lost between a kiss and a deep impression at equal paper and plate?",
+        "Does the reverse-side bump scale linearly with bite depth or switch on abruptly past a threshold?"
+      ],
+      "surprise": {
+        "score": 60,
+        "justification": "A generalist expects a deeper bite to give crisper, richer printing. Traditional practice aimed at zero visible impression, and a heavy bite thickens counters, haloes edges and raises the reverse side of the sheet."
+      },
+      "dataset": null
+    },
+    "mood": {
+      "timestamp": "2026-12-29T09:42:38.089Z",
+      "preset_override": null,
+      "dominant_emotions": [
+        {
+          "label": "interest",
+          "intensity": 0.769
+        },
+        {
+          "label": "joy",
+          "intensity": 0.71
+        },
+        {
+          "label": "surprise",
+          "intensity": 0.421
+        },
+        {
+          "label": "boredom",
+          "intensity": 0.125
+        },
+        {
+          "label": "distress",
+          "intensity": 0.062
+        }
+      ],
+      "pad": {
+        "pleasure": 0.311,
+        "arousal": 0.444,
+        "dominance": 0.209
+      },
+      "neurochemistry": {
+        "dopamine": 1,
+        "noradrenaline": 1,
+        "serotonin": 0.749,
+        "cortisol": 0.309,
+        "oxytocin": 0.425,
+        "opioids": 1
+      },
+      "drives": {
+        "novelty": 0,
+        "social": 1,
+        "fatigue": 0
+      },
+      "derived_signals": {
+        "interest": 0.769,
+        "boredom": 0.125,
+        "frustration": 0.259
+      },
+      "likes": [
+        {
+          "topic": "tiling-geometry",
+          "score": 0.673
+        },
+        {
+          "topic": "grammar",
+          "score": 0.589
+        },
+        {
+          "topic": "particle-system",
+          "score": 0.584
+        },
+        {
+          "topic": "physics",
+          "score": 0.532
+        },
+        {
+          "topic": "data-form",
+          "score": 0.437
+        },
+        {
+          "topic": "iterated-map",
+          "score": 0.436
+        },
+        {
+          "topic": "typography-sdf",
+          "score": 0.435
+        },
+        {
+          "topic": "network-graph",
+          "score": 0.419
+        },
+        {
+          "topic": "simulation",
+          "score": 0.419
+        },
+        {
+          "topic": "phase-locking",
+          "score": 0.397
+        },
+        {
+          "topic": "cellular-automaton",
+          "score": 0.377
+        },
+        {
+          "topic": "thrust-line",
+          "score": 0.376
+        },
+        {
+          "topic": "tip-splitting",
+          "score": 0.372
+        },
+        {
+          "topic": "fractal-pattern",
+          "score": 0.368
+        },
+        {
+          "topic": "topological-neighbours",
+          "score": 0.365
+        },
+        {
+          "topic": "audio-synthesis",
+          "score": 0.297
+        },
+        {
+          "topic": "hexagon-to-square",
+          "score": 0.289
+        },
+        {
+          "topic": "hexagon-lattice",
+          "score": 0.282
+        },
+        {
+          "topic": "shared-pitch-overlap",
+          "score": 0.281
+        },
+        {
+          "topic": "dead-face-friction",
+          "score": 0.28
+        },
+        {
+          "topic": "pin-slot-coupling",
+          "score": 0.28
+        },
+        {
+          "topic": "capillary-coalescence",
+          "score": 0.279
+        },
+        {
+          "topic": "saffman-taylor",
+          "score": 0.277
+        },
+        {
+          "topic": "rib-vault",
+          "score": 0.273
+        },
+        {
+          "topic": "kiss-threshold",
+          "score": 0.271
+        },
+        {
+          "topic": "toppling-order",
+          "score": 0.267
+        },
+        {
+          "topic": "beat-frequency",
+          "score": 0.265
+        },
+        {
+          "topic": "flux-normalisation",
+          "score": 0.263
+        },
+        {
+          "topic": "finger-width-selection",
+          "score": 0.26
+        },
+        {
+          "topic": "discrete-needle-selection",
+          "score": 0.259
+        },
+        {
+          "topic": "gothic-rib-vault-thrust",
+          "score": 0.259
+        },
+        {
+          "topic": "maze",
+          "score": 0.257
+        },
+        {
+          "topic": "bead-complement",
+          "score": 0.256
+        },
+        {
+          "topic": "capillary-spacing",
+          "score": 0.256
+        },
+        {
+          "topic": "elastic-fluid",
+          "score": 0.254
+        },
+        {
+          "topic": "distance-field",
+          "score": 0.252
+        },
+        {
+          "topic": "self-avoiding-path",
+          "score": 0.249
+        },
+        {
+          "topic": "carry-cascade",
+          "score": 0.248
+        },
+        {
+          "topic": "catenary",
+          "score": 0.248
+        },
+        {
+          "topic": "speed-anomaly",
+          "score": 0.248
+        },
+        {
+          "topic": "letterpress-impression-depth",
+          "score": 0.247
+        },
+        {
+          "topic": "asymmetry",
+          "score": 0.246
+        },
+        {
+          "topic": "launch-cone",
+          "score": 0.243
+        },
+        {
+          "topic": "axle-offset",
+          "score": 0.242
+        },
+        {
+          "topic": "fill-then-thin",
+          "score": 0.241
+        },
+        {
+          "topic": "strongest-sink",
+          "score": 0.241
+        },
+        {
+          "topic": "frictional-drive",
+          "score": 0.238
+        },
+        {
+          "topic": "shortest-route",
+          "score": 0.238
+        },
+        {
+          "topic": "escape-wheel",
+          "score": 0.237
+        },
+        {
+          "topic": "recoil",
+          "score": 0.236
+        }
+      ],
+      "dislikes": [
+        {
+          "topic": "data-sculpture",
+          "score": -0.341
+        },
+        {
+          "topic": "interactive-toy",
+          "score": -0.237
+        },
+        {
+          "topic": "constraint-night",
+          "score": -0.225
+        },
+        {
+          "topic": "phantasmagoria-lantern",
+          "score": -0.213
+        },
+        {
+          "topic": "muqarnas-stalactite-cells",
+          "score": -0.178
+        },
+        {
+          "topic": "4k-shader",
+          "score": -0.17
+        },
+        {
+          "topic": "hele-shaw viscous fingering",
+          "score": -0.116
+        },
+        {
+          "topic": "cicada-chorus-synchrony",
+          "score": -0.114
+        },
+        {
+          "topic": "slime mould tube-network adaptation",
+          "score": -0.11
+        }
+      ],
+      "creative_parameters": {
+        "tempo_density_cut_rate": {
+          "level": "high",
+          "value": 0.722,
+          "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+        },
+        "palette_warmth_consonance_symmetry": {
+          "level": "balanced",
+          "value": 0.311,
+          "guidance": "Mixed warm and cool palette, partial symmetry and open, neutral harmony."
+        },
+        "scale_contrast_camera": {
+          "level": "measured",
+          "value": 0.209,
+          "guidance": "Measured framing: medium scale, moderate contrast and one deliberate camera move."
+        },
+        "technical_risk_budget": {
+          "level": "experimental",
+          "value": 0.769,
+          "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+        },
+        "boredom_force_unused_30d": false,
+        "frustration_scope_polish_weight": {
+          "shrink_scope": false,
+          "polish_weight_boost": 0.259,
+          "guidance": "Normal scope: polish weight follows the usual rubric."
+        }
+      }
+    },
+    "brief": {
+      "title": "Past the Kiss: 24 Sorts, One Sheet, and the Bumps on the Back",
+      "concept": "Twenty-four ultramarine sorts strike a chrome-yellow sheet with rising squeeze, so kissed marks stay flat while bitten ones sink into wells, bend the fibres below and swell out of the reverse side.",
+      "mechanism_embodied": {
+        "mechanism_name": "kiss-threshold well",
+        "how_visualised": "Squeeze rises across 6 columns. Columns 1 to 3 get flat ink with no shadow. Columns 4 to 6 get side-lit sunken wells, deeper each column. In a fibre section under the sheet, stacked fibre lines stay straight under columns 1 to 3 and dip under 4 to 6. When the sheet turns over, only columns 4 to 6 (now mirrored to the left) show raised bumps."
+      },
+      "discarded_obvious_idea": "Obvious: one big letter stamped again and again with a fake emboss text-shadow. Rejected: it puts the whole idea on a font effect and never shows the threshold, because there is no untouched kiss beside a bite and no reverse side or fibre section.",
+      "compo": "constraint-night",
+      "constraint_honoured": "css-only",
+      "techniques": [
+        "threshold-gated deboss depth from a per-column CSS calc clamp",
+        "side-lit wells and bumps from paired inset and drop box-shadows",
+        "segmented fibre-layer cross-section that dents under each column",
+        "sheet turn-over that swaps wells for mirrored raised bumps"
+      ],
+      "novel_technique": "threshold-gated deboss depth from a per-column CSS calc clamp",
+      "technique_family": "optics-light",
+      "palette": [
+        "#E3C23C",
+        "#1F2F7A",
+        "#FFF3A6",
+        "#A8861C"
+      ],
+      "motion_sound_plan": "High tempo: sorts strike in quick volleys, 4+ changes, none under 0.34 s apart. Silent. Balanced: warm yellow stock, cool ultramarine ink, front and back mirrored. Measured: one pull-back at 15 s. Experimental: depth = max(0, column - threshold) via calc on custom properties. CSS only: @keyframes, gradients, box-shadows and DOM; no script or canvas. Run once, hold the end (fill-mode forwards).",
+      "storyboard": [
+        {
+          "beat": 1,
+          "t_start_s": 0,
+          "t_end_s": 5,
+          "description": "Yellow sheet, centred, 6x4 sorts (discs, rings, bars, squares, ~110px). Flat ultramarine marks slam in by volleys, 12 visible by 2 s, all 24 by 5 s. No shadows. Below, inside margins, a pale section of 8 straight fibre lines in 6 column segments."
+        },
+        {
+          "beat": 2,
+          "t_start_s": 5,
+          "t_end_s": 10,
+          "description": "Plates strike again, column by column left to right, squash-scaling. Columns 4-6 sink into wells 6, 14 and 24px deep: dark inner shadow top-left, pale lip bottom-right. Columns 1-3 stay flat. Fibres under 4-6 dip in matching steps. All three wells visible by 8 s."
+        },
+        {
+          "beat": 3,
+          "t_start_s": 10,
+          "t_end_s": 15,
+          "description": "The sheet turns over (rotateY, 1 s) and fills the frame. Faint mirrored ink; left 3 columns now carry tall domed bumps, lit top-left with long olive-gold drop shadows, largest at far left. Right 3 columns are smooth. Fibre section bulges upward under the bumps."
+        },
+        {
+          "beat": 4,
+          "t_start_s": 15,
+          "t_end_s": 20,
+          "description": "Camera pulls back: front sheet on the left, reverse on the right, both whole, equal size, tilted slightly toward each other. Deep wells face matching bumps in mirror order. Each sheet keeps its fibre section below, one dented, one bulged. Holds still by 18 s."
+        }
+      ],
+      "memorable_moment": "The sheet flips and the deep wells come out the back as fat lit domes, while the kissed columns leave the paper perfectly smooth.",
+      "self_declared_risk": "Box-shadow depth may read as flat at screenshot size, so wells need strong contrast and large offsets. The flip must not be caught edge-on at any screenshot; keep it within 10 to 11 s.",
+      "liner_note": "Before the letterpress revival, printers aimed for no visible impression, and the light contact that did this was called the kiss. A 1993 BioResources paper described an apparatus for imaging paper surfaces under about 0 to 5 MPa. Past the kiss, type drives fibres down into a well, usually with a raised surface on the reverse. Here 24 sorts strike a yellow sheet. Their squeeze grows from left to right, and only those past the threshold sink, both in the face view and in the fibre section below. The sheet then turns over to show bumps behind the wells."
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "claude-sonnet-5-6",
+        "effort": "medium",
+        "gates": {
+          "passed": true,
+          "piece_path": "audit/2026-12-29/attempt-1/index.html",
+          "compo": "constraint-night",
+          "byte_size": 8820,
+          "size_budget_bytes": 16384,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 6308.479,
+            "t8": 6322.7333,
+            "t20": 6502.0964,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 14.6639,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 67.2018,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 2,
+            "limit": 3,
+            "passed": true,
+            "sampling": "live"
+          },
+          "frame_time_ms": {
+            "median": 116.6,
+            "p90": 133.4,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "0f03131f1b1b0b1f",
+              "t8": "0f1f1f1f1f3b1b1f",
+              "t20": "9ff3535351317171"
+            },
+            "color_histogram": [
+              0.014616,
+              0.361241,
+              0.083887,
+              0,
+              0,
+              0.007579,
+              0.004292,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000049,
+              0.000005,
+              0,
+              0,
+              0.000777,
+              0.005915,
+              0.044164,
+              0.001196,
+              0,
+              0.000005,
+              0.000301,
+              0.000584,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.003784,
+              0.000522,
+              0,
+              0,
+              0.018477,
+              0.016476,
+              0.006982,
+              0.000132,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.044247,
+              0.011496,
+              0.002385,
+              0,
+              0.045086,
+              0.183496,
+              0.141894,
+              0.000413
+            ],
+            "min_hamming_distance": 11,
+            "min_histogram_distance": 0.941086,
+            "closest_date": "2026-12-03",
+            "cleared": [],
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 22.286,
+            "reduced_motion": 6.8091,
+            "ratio": 0.3055
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-29/attempt-1/shot-02s.png",
+            "t8": "audit/2026-12-29/attempt-1/shot-08s.png",
+            "t20": "audit/2026-12-29/attempt-1/shot-20s.png"
+          },
+          "failures": []
+        },
+        "verdict": {
+          "scores": {
+            "mechanism": 15,
+            "ambition": 12,
+            "craft": 15,
+            "distinctness": 14,
+            "polish": 7
+          },
+          "total": 63,
+          "evidence": {
+            "mechanism": "shot-08s: columns 1-3 stay flat ink while columns 4-6 sink into progressively darker wells, and the section lines dip below them; shot-20s adds domes behind those columns. It reads without text, but the states are preset steps and the squeeze itself is never seen acting.",
+            "ambition": "shot-20s: two tilted sheets with shadowed wells, glossy domes and two wavy line sections. A good set of acts, but built from 24 repeated discs, rings, bars and squares with offset shadows and flat stripes; there is no material grain, fibre texture or deformation of the sheet surface.",
+            "craft": "shot-20s: strong chrome yellow on ultramarine and convincing lit domes, but the reverse's smooth columns are dull olive-grey blobs, the domes look nearly equal in size across three depths, and the section is evenly spaced vector waves that hit the panel edges and do not read as paper fibre.",
+            "distinctness": "shot-20s: a yellow-and-ultramarine face and reverse pair with embossed domes is unlike the seven recent tiles in palette and idea; the 6 by 4 grid of basic shapes is a plain, interface-like composition.",
+            "polish": "shot-20s: ends on a clear face/reverse comparison, but the title wedge crowds the top-left corner of the face sheet, almost touching it. shot-02s is composed, though the straight striped block below looks like a placeholder."
+          },
+          "pairwise_beats_median": true,
+          "pairwise_median_ref": "2026-12-27",
+          "pairwise_justification": "Tonight's face/reverse end frame, with lit domes facing matching wells on saturated yellow, reads at a glance and hits harder than the median's small, busy lettered masonry on pale green.",
+          "calibration_anchors_used": [
+            "anchor-03",
+            "anchor-04",
+            "anchor-06",
+            "anchor-11"
+          ],
+          "critique": [
+            {
+              "rank": 1,
+              "change": "Give the sheet real paper material: fibre grain and tooth lit from the side, with the surface visibly stretching and creasing around each well and dome, instead of flat yellow with box-shadowed shapes.",
+              "expected_gain": 8
+            },
+            {
+              "rank": 2,
+              "change": "Replace the evenly spaced wavy stripes with a dense section of irregular fibres that compact under each bite, share the sheet's thickness, align exactly under each column, and visibly move as each sort strikes.",
+              "expected_gain": 6
+            },
+            {
+              "rank": 3,
+              "change": "At shot-20s make dome height clearly differ across the three depths, drop the grey ghost blobs for faint mirrored ink, and remove or move the title wedge so it no longer crowds the face sheet.",
+              "expected_gain": 4
+            }
+          ]
+        },
+        "outcome": "below_threshold"
+      },
+      {
+        "attempt": 2,
+        "model": "claude-sonnet-5-6",
+        "effort": "medium",
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-29/attempt-2/index.html",
+          "compo": "constraint-night",
+          "byte_size": 13371,
+          "size_budget_bytes": 16384,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 5092.7903,
+            "t8": 4895.9669,
+            "t20": 4293.1374,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 9.9886,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 67.6326,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 2,
+            "limit": 3,
+            "passed": true,
+            "sampling": "live"
+          },
+          "frame_time_ms": {
+            "median": 50,
+            "p90": 83.3,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "253f5b253f5b2f1f",
+              "t8": "1f13131713333f03",
+              "t20": "1f3333333173591f"
+            },
+            "color_histogram": [
+              0.01602,
+              0.379696,
+              0.091041,
+              0,
+              0,
+              0.000764,
+              0.007818,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.00017,
+              0.000001,
+              0,
+              0,
+              0.006139,
+              0.003589,
+              0.005662,
+              0.000286,
+              0,
+              0.000001,
+              0.000153,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.006672,
+              0.000849,
+              0,
+              0,
+              0.061334,
+              0.013758,
+              0.00159,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.14362,
+              0.029864,
+              0.000126,
+              0,
+              0.114136,
+              0.092863,
+              0.02376,
+              0.000089
+            ],
+            "min_hamming_distance": 14,
+            "min_histogram_distance": 0.94429,
+            "closest_date": "2026-11-26",
+            "cleared": [],
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": false,
+            "violations": [
+              {
+                "rule": "security/css-url",
+                "detail": "url(%23f)"
+              }
+            ]
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 17.0419,
+            "reduced_motion": 8.1832,
+            "ratio": 0.4802
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-29/attempt-2/shot-02s.png",
+            "t8": "audit/2026-12-29/attempt-2/shot-08s.png",
+            "t20": "audit/2026-12-29/attempt-2/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "lint",
+              "message": "security/css-url: url(%23f)",
+              "measured": 1,
+              "threshold": 0
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 3,
+        "model": "opus",
+        "effort": "low",
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-29/attempt-3/index.html",
+          "compo": "constraint-night",
+          "byte_size": 5475,
+          "size_budget_bytes": 16384,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 4753.511,
+            "t8": 4158.064,
+            "t20": 5245.2175,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 0.8086,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 70.0887,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 2,
+            "limit": 3,
+            "passed": true,
+            "sampling": "live"
+          },
+          "frame_time_ms": {
+            "median": 16.7,
+            "p90": 16.8,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "8f1717171f1f1f69",
+              "t8": "8f17171717171f69",
+              "t20": "8f71b171b111710f"
+            },
+            "color_histogram": [
+              0.567147,
+              0.070511,
+              0,
+              0,
+              0.000001,
+              0.000855,
+              0.00008,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000986,
+              0,
+              0,
+              0,
+              0.001288,
+              0.003018,
+              0.000944,
+              0,
+              0,
+              0.000001,
+              0.000081,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.004337,
+              0.000341,
+              0,
+              0,
+              0.00953,
+              0.011591,
+              0.002142,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.088626,
+              0.018562,
+              0.000052,
+              0,
+              0.072546,
+              0.145753,
+              0.001606,
+              0
+            ],
+            "min_hamming_distance": 13,
+            "min_histogram_distance": 0.908589,
+            "closest_date": "2026-12-03",
+            "cleared": [],
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": false,
+            "normal_motion": 1.2324,
+            "reduced_motion": 1.6347,
+            "ratio": 1.3264
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-29/attempt-3/shot-02s.png",
+            "t8": "audit/2026-12-29/attempt-3/shot-08s.png",
+            "t20": "audit/2026-12-29/attempt-3/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "reduced_motion",
+              "message": "prefers-reduced-motion is not honoured: motion 1.635 vs normal 1.232 (ratio 1.326, max 0.65, or absolute <= 1.5)",
+              "measured": 1.3264,
+              "threshold": 0.65
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      }
+    ],
+    "liner_note": "Before the letterpress revival, printers aimed for no visible impression, and the light contact that did this was called the kiss. A 1993 BioResources paper described an apparatus for imaging paper surfaces under about 0 to 5 MPa. Past the kiss, type drives fibres down into a well, usually with a raised surface on the reverse. Here 24 sorts strike a yellow sheet. Their squeeze grows from left to right, and only those past the threshold sink, both in the face view and in the fibre section below. The sheet then turns over to show bumps behind the wells.",
+    "screenshots": {
+      "t2": "shot-02s.png",
+      "t8": "shot-08s.png",
+      "t20": "shot-20s.png"
+    },
+    "piece_rel_path": "pieces/2026-12-29/index.html"
+  },
+  "ledgerEntry": {
+    "date": "2026-12-29",
+    "status": "b-side",
+    "compo": "constraint-night",
+    "domain": "letterpress-impression-depth",
+    "topic": "Bite impression: how plate relief pushes into the sheet in a few milliseconds, leaving a debossed well, a raised reverse side, and cumulative counter-thickening",
+    "concept": "Twenty-four ultramarine sorts strike a chrome-yellow sheet with rising squeeze, so kissed marks stay flat while bitten ones sink into wells, bend the fibres below and swell out of the reverse side.",
+    "techniques": [
+      "threshold-gated deboss depth from a per-column CSS calc clamp",
+      "side-lit wells and bumps from paired inset and drop box-shadows",
+      "segmented fibre-layer cross-section that dents under each column",
+      "sheet turn-over that swaps wells for mirrored raised bumps"
+    ],
+    "technique_family": "optics-light",
+    "palette": [
+      "#e3c23c",
+      "#1f2f7a",
+      "#fff3a6",
+      "#a8861c"
+    ],
+    "phashes": {
+      "t2": "0f03131f1b1b0b1f",
+      "t8": "0f1f1f1f1f3b1b1f",
+      "t20": "9ff3535351317171"
+    },
+    "color_histogram": [
+      0.014616,
+      0.361241,
+      0.083887,
+      0,
+      0,
+      0.007579,
+      0.004292,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000049,
+      0.000005,
+      0,
+      0,
+      0.000777,
+      0.005915,
+      0.044164,
+      0.001196,
+      0,
+      0.000005,
+      0.000301,
+      0.000584,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.003784,
+      0.000522,
+      0,
+      0,
+      0.018477,
+      0.016476,
+      0.006982,
+      0.000132,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.044247,
+      0.011496,
+      0.002385,
+      0,
+      0.045086,
+      0.183496,
+      0.141894,
+      0.000413
+    ],
+    "score": 63,
+    "attempts": 3,
+    "mood_pad": {
+      "pleasure": 0.311,
+      "arousal": 0.444,
+      "dominance": 0.209
+    },
+    "dominant_emotion": "interest"
+  },
+  "emotionEvent": {
+    "event": "'Past the Kiss: 24 Sorts, One Sheet, and the Bumps on the Back' only made the B-sides with a score of 63.",
+    "relevance": 0.6,
+    "congruence": -0.3,
+    "novelty": 0.2,
+    "praiseworthiness": 0.1,
+    "control": 0.6,
+    "event_id": "verdict-2026-12-29",
+    "topics": [
+      "optics-light",
+      "constraint-night"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "source": "verdict",
+    "thread": "2026-12-29"
+  },
+  "written": [
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-29/index.html",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-29/shot-02s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-29/shot-08s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-29/shot-20s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-29/meta.json",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/ledger/ledger.jsonl"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-29",
+  "dry_run": false,
+  "compo": "constraint-night",
+  "domain": "letterpress-impression-depth",
+  "status": "b-side",
+  "reason": "B-side: best attempt 1 scored 63, below the publish threshold 64.",
+  "best_attempt": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 63
+    },
+    {
+      "attempt": 2,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates_passed": false,
+      "gate_failures": [
+        "lint"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 3,
+      "model": "opus",
+      "effort": "low",
+      "gates_passed": false,
+      "gate_failures": [
+        "reduced_motion"
+      ],
+      "total": null
+    }
+  ],
+  "llm_calls": 9,
+  "cost_usd": 1.9984,
+  "tokens": 973848,
+  "duration_s": 563
+}

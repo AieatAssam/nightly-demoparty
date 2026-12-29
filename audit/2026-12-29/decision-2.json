@@ -1,0 +1,29 @@
+{
+  "publish_threshold": 64,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    },
+    {
+      "attempt": 2,
+      "outcome": "gates_failed"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 63,
+  "reason": "Attempt 2: hard gates failed: lint. Retrying (3/3).",
+  "feedback": {
+    "gate_failures": [
+      {
+        "gate": "lint",
+        "message": "security/css-url: url(%23f)",
+        "measured": 1,
+        "threshold": 0
+      }
+    ],
+    "critique": [],
+    "build_failed": false
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Past the Kiss</title>
+<style>
+@property --k{syntax:'<number>';inherits:true;initial-value:0}
+:root{--u:1s}
+@media (prefers-reduced-motion:reduce){:root{--u:3.2s}}
+html,body{margin:0;height:100%;background:#24262e;overflow:hidden;font:13px ui-monospace,Menlo,monospace;color:#FFF3A6}
+.stage{position:absolute;inset:0;perspective:1400px;background:radial-gradient(ellipse at 50% 45%,#3a3a34,#24262e 70%)}
+h1{position:absolute;left:24px;top:14px;margin:0;font:600 15px Georgia,serif;letter-spacing:.08em;opacity:.8}
+.sheet{position:absolute;left:50%;top:50%;width:594px;height:540px;margin:-270px 0 0 -297px;background:linear-gradient(160deg,#ecd04a,#E3C23C 55%,#cfae2e);border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.5);backface-visibility:hidden;transform-style:preserve-3d;animation:fr calc(20*var(--u)) ease-in-out both}
+.back{animation-name:bk}
+@keyframes fr{0%,50%{transform:none}53%,74%{transform:rotateY(-90deg)}88%,100%{transform:translateX(-318px) rotateY(16deg) scale(.93)}}
+@keyframes bk{0%,52%{transform:rotateY(90deg) scale(1.1)}56%,74%{transform:scale(1.18)}88%,100%{transform:translateX(318px) rotateY(-16deg) scale(.93)}}
+.g{position:absolute;left:30px;top:28px;display:grid;grid-template-columns:repeat(6,74px);gap:18px}
+.g i{display:block;width:74px;height:74px;background:#1F2F7A;--d:0;opacity:0;
+box-shadow:inset calc(var(--d)*var(--k)*7px) calc(var(--d)*var(--k)*7px) calc(var(--d)*var(--k)*5px) rgba(10,8,0,.75),inset calc(var(--d)*var(--k)*-3px) calc(var(--d)*var(--k)*-3px) calc(var(--d)*var(--k)*3px) rgba(255,243,166,.7),0 0 0 calc(var(--d)*var(--k)*2px) rgba(168,134,28,.55);
+animation:st calc(.35*var(--u)) cubic-bezier(.2,1.6,.4,1) calc(.3*var(--u)) both,pr calc(.9*var(--u)) ease-out var(--pd) both}
+.g i:nth-child(n+7){animation-delay:calc(1.1*var(--u)),var(--pd)}
+.g i:nth-child(n+13){animation-delay:calc(2.7*var(--u)),var(--pd)}
+.g i:nth-child(n+19){animation-delay:calc(3.9*var(--u)),var(--pd)}
+.g i:nth-child(4n+1){border-radius:50%}
+.g i:nth-child(4n+2){border-radius:50%;background:transparent;border:17px solid #1F2F7A;box-sizing:border-box}
+.g i:nth-child(4n+3){height:30px;margin-top:22px}
+@keyframes st{0%{opacity:0;transform:scale(1.7)}100%{opacity:1;transform:none}}
+@keyframes pr{0%{--k:0}35%{--k:1.25}100%{--k:1}}
+.f .c1{--pd:calc(5.2*var(--u))}.f .c2{--pd:calc(5.9*var(--u))}.f .c3{--pd:calc(6.6*var(--u))}
+.f .c4{--pd:calc(7*var(--u));--d:.75}.f .c5{--pd:calc(7.4*var(--u));--d:1.75}.f .c6{--pd:calc(7.8*var(--u));--d:3}
+.b .c1,.b .c2,.b .c3,.b .c4,.b .c5,.b .c6{--pd:calc(11*var(--u))}
+.b .c1{--d:3}.b .c2{--d:1.75}.b .c3{--d:.75}
+.b .g i{background:rgba(31,47,122,.16);border-color:rgba(31,47,122,.16);animation:st 1ms both,pr calc(1.5*var(--u)) ease-out var(--pd) both;
+box-shadow:calc(var(--d)*var(--k)*6px) calc(var(--d)*var(--k)*7px) calc(var(--d)*var(--k)*4px) rgba(120,90,10,.85),inset calc(var(--d)*var(--k)*-5px) calc(var(--d)*var(--k)*-5px) calc(var(--d)*var(--k)*6px) rgba(140,105,15,.8),inset calc(var(--d)*var(--k)*4px) calc(var(--d)*var(--k)*4px) calc(var(--d)*var(--k)*4px) rgba(255,243,166,.9)}
+.b .g i:is(.c1,.c2,.c3){transform:scale(calc(1 + var(--d)*var(--k)*.04))}
+.fb{position:absolute;left:30px;right:30px;bottom:18px;height:84px;display:flex;gap:6px;background:rgba(255,243,166,.25);border-radius:3px;overflow:hidden}
+.fb s{flex:1;margin-top:20px;height:48px;background:repeating-linear-gradient(#A8861C 0 2px,transparent 2px 6px);--d:0;transform:translateY(calc(var(--d)*var(--k)*5px)) scaleY(calc(1 - var(--d)*var(--k)*.08));animation:pr calc(.9*var(--u)) ease-out var(--pd) both}
+.b .fb s{transform:translateY(calc(var(--d)*var(--k)*-5px)) scaleY(calc(1 + var(--d)*var(--k)*.06))}
+.fb s.c4,.fb s.c5,.fb s.c6,.b .fb s.c1,.b .fb s.c2,.b .fb s.c3{background:repeating-linear-gradient(#1F2F7A 0 2px,transparent 2px 6px)}
+.lab{position:absolute;top:6px;left:30px;right:30px;display:flex;justify-content:space-between;color:#1F2F7A;font-size:11px;letter-spacing:.1em;opacity:.7}
+</style></head><body><div class="stage"><h1>PAST THE KISS</h1>
+<div class="sheet f"><div class="lab"><span>FRONT · kiss</span><span>bite →</span></div><div class="g">
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+</div><div class="fb"><s class="c1"></s><s class="c2"></s><s class="c3"></s><s class="c4"></s><s class="c5"></s><s class="c6"></s></div></div>
+<div class="sheet back b"><div class="lab"><span>← bumps</span><span>REVERSE</span></div><div class="g">
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+<i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+</div><div class="fb"><s class="c1"></s><s class="c2"></s><s class="c3"></s><s class="c4"></s><s class="c5"></s><s class="c6"></s></div></div>
+</div></body></html>

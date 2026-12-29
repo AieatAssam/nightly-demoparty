@@ -1,0 +1,471 @@
+[
+  {
+    "attempt": 1,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-29/attempt-1/index.html",
+      "compo": "constraint-night",
+      "byte_size": 8820,
+      "size_budget_bytes": 16384,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 6308.479,
+        "t8": 6322.7333,
+        "t20": 6502.0964,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 14.6639,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 67.2018,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 2,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 116.6,
+        "p90": 133.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f03131f1b1b0b1f",
+          "t8": "0f1f1f1f1f3b1b1f",
+          "t20": "9ff3535351317171"
+        },
+        "color_histogram": [
+          0.014616,
+          0.361241,
+          0.083887,
+          0,
+          0,
+          0.007579,
+          0.004292,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000049,
+          0.000005,
+          0,
+          0,
+          0.000777,
+          0.005915,
+          0.044164,
+          0.001196,
+          0,
+          0.000005,
+          0.000301,
+          0.000584,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.003784,
+          0.000522,
+          0,
+          0,
+          0.018477,
+          0.016476,
+          0.006982,
+          0.000132,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.044247,
+          0.011496,
+          0.002385,
+          0,
+          0.045086,
+          0.183496,
+          0.141894,
+          0.000413
+        ],
+        "min_hamming_distance": 11,
+        "min_histogram_distance": 0.941086,
+        "closest_date": "2026-12-03",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 22.286,
+        "reduced_motion": 6.8091,
+        "ratio": 0.3055
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-29/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-29/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-29/attempt-1/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 15,
+        "ambition": 12,
+        "craft": 15,
+        "distinctness": 14,
+        "polish": 7
+      },
+      "total": 63,
+      "evidence": {
+        "mechanism": "shot-08s: columns 1-3 stay flat ink while columns 4-6 sink into progressively darker wells, and the section lines dip below them; shot-20s adds domes behind those columns. It reads without text, but the states are preset steps and the squeeze itself is never seen acting.",
+        "ambition": "shot-20s: two tilted sheets with shadowed wells, glossy domes and two wavy line sections. A good set of acts, but built from 24 repeated discs, rings, bars and squares with offset shadows and flat stripes; there is no material grain, fibre texture or deformation of the sheet surface.",
+        "craft": "shot-20s: strong chrome yellow on ultramarine and convincing lit domes, but the reverse's smooth columns are dull olive-grey blobs, the domes look nearly equal in size across three depths, and the section is evenly spaced vector waves that hit the panel edges and do not read as paper fibre.",
+        "distinctness": "shot-20s: a yellow-and-ultramarine face and reverse pair with embossed domes is unlike the seven recent tiles in palette and idea; the 6 by 4 grid of basic shapes is a plain, interface-like composition.",
+        "polish": "shot-20s: ends on a clear face/reverse comparison, but the title wedge crowds the top-left corner of the face sheet, almost touching it. shot-02s is composed, though the straight striped block below looks like a placeholder."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-27",
+      "pairwise_justification": "Tonight's face/reverse end frame, with lit domes facing matching wells on saturated yellow, reads at a glance and hits harder than the median's small, busy lettered masonry on pale green.",
+      "calibration_anchors_used": [
+        "anchor-03",
+        "anchor-04",
+        "anchor-06",
+        "anchor-11"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Give the sheet real paper material: fibre grain and tooth lit from the side, with the surface visibly stretching and creasing around each well and dome, instead of flat yellow with box-shadowed shapes.",
+          "expected_gain": 8
+        },
+        {
+          "rank": 2,
+          "change": "Replace the evenly spaced wavy stripes with a dense section of irregular fibres that compact under each bite, share the sheet's thickness, align exactly under each column, and visibly move as each sort strikes.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 3,
+          "change": "At shot-20s make dome height clearly differ across the three depths, drop the grey ghost blobs for faint mirrored ink, and remove or move the title wedge so it no longer crowds the face sheet.",
+          "expected_gain": 4
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 2,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-29/attempt-2/index.html",
+      "compo": "constraint-night",
+      "byte_size": 13371,
+      "size_budget_bytes": 16384,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 5092.7903,
+        "t8": 4895.9669,
+        "t20": 4293.1374,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 9.9886,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 67.6326,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 2,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 50,
+        "p90": 83.3,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "253f5b253f5b2f1f",
+          "t8": "1f13131713333f03",
+          "t20": "1f3333333173591f"
+        },
+        "color_histogram": [
+          0.01602,
+          0.379696,
+          0.091041,
+          0,
+          0,
+          0.000764,
+          0.007818,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.00017,
+          0.000001,
+          0,
+          0,
+          0.006139,
+          0.003589,
+          0.005662,
+          0.000286,
+          0,
+          0.000001,
+          0.000153,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.006672,
+          0.000849,
+          0,
+          0,
+          0.061334,
+          0.013758,
+          0.00159,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.14362,
+          0.029864,
+          0.000126,
+          0,
+          0.114136,
+          0.092863,
+          0.02376,
+          0.000089
+        ],
+        "min_hamming_distance": 14,
+        "min_histogram_distance": 0.94429,
+        "closest_date": "2026-11-26",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": false,
+        "violations": [
+          {
+            "rule": "security/css-url",
+            "detail": "url(%23f)"
+          }
+        ]
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 17.0419,
+        "reduced_motion": 8.1832,
+        "ratio": 0.4802
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-29/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-29/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-29/attempt-2/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "lint",
+          "message": "security/css-url: url(%23f)",
+          "measured": 1,
+          "threshold": 0
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 3,
+    "model": "opus",
+    "effort": "low",
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-29/attempt-3/index.html",
+      "compo": "constraint-night",
+      "byte_size": 5475,
+      "size_budget_bytes": 16384,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 4753.511,
+        "t8": 4158.064,
+        "t20": 5245.2175,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 0.8086,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 70.0887,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 2,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 16.7,
+        "p90": 16.8,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "8f1717171f1f1f69",
+          "t8": "8f17171717171f69",
+          "t20": "8f71b171b111710f"
+        },
+        "color_histogram": [
+          0.567147,
+          0.070511,
+          0,
+          0,
+          0.000001,
+          0.000855,
+          0.00008,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000986,
+          0,
+          0,
+          0,
+          0.001288,
+          0.003018,
+          0.000944,
+          0,
+          0,
+          0.000001,
+          0.000081,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.004337,
+          0.000341,
+          0,
+          0,
+          0.00953,
+          0.011591,
+          0.002142,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.088626,
+          0.018562,
+          0.000052,
+          0,
+          0.072546,
+          0.145753,
+          0.001606,
+          0
+        ],
+        "min_hamming_distance": 13,
+        "min_histogram_distance": 0.908589,
+        "closest_date": "2026-12-03",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": false,
+        "normal_motion": 1.2324,
+        "reduced_motion": 1.6347,
+        "ratio": 1.3264
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-29/attempt-3/shot-02s.png",
+        "t8": "audit/2026-12-29/attempt-3/shot-08s.png",
+        "t20": "audit/2026-12-29/attempt-3/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "reduced_motion",
+          "message": "prefers-reduced-motion is not honoured: motion 1.635 vs normal 1.232 (ratio 1.326, max 0.65, or absolute <= 1.5)",
+          "measured": 1.3264,
+          "threshold": 0.65
+        }
+      ]
+    },
+    "verdict": null
+  }
+]
