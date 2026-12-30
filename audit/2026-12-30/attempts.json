@@ -1,0 +1,378 @@
+[
+  {
+    "attempt": 1,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-30/attempt-1/index.html",
+      "compo": "interactive-toy",
+      "byte_size": 13667,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 3440.3729,
+        "t8": 2817.7604,
+        "t20": 3059.8062,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 4.7885,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 64.6834,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 3,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 50,
+        "p90": 66.7,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": false,
+        "autoplayed": false,
+        "rms": 0,
+        "peak": 0,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "aaaabaf0f0aaaaaa",
+          "t8": "2baaaaaaaaaaaa2b",
+          "t20": "8f0f4d2b2b4d0f0f"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.252531,
+          0.083648,
+          0,
+          0,
+          0.001017,
+          0.021095,
+          0.000098,
+          0,
+          0,
+          0,
+          0.000027,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.163011,
+          0,
+          0,
+          0.064222,
+          0.107417,
+          0.001318,
+          0,
+          0,
+          0.00587,
+          0.018936,
+          0.000264,
+          0,
+          0,
+          0,
+          0.000756,
+          0,
+          0,
+          0,
+          0,
+          0.03257,
+          0.00073,
+          0,
+          0,
+          0.09333,
+          0.005822,
+          0.034415,
+          0.000004,
+          0,
+          0,
+          0.099247,
+          0.013671
+        ],
+        "min_hamming_distance": 11,
+        "min_histogram_distance": 0.823725,
+        "closest_date": "2026-12-27",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 9.3336,
+        "reduced_motion": 1.893,
+        "ratio": 0.2028
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-30/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-30/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-30/attempt-1/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 12,
+        "ambition": 14,
+        "craft": 13,
+        "distinctness": 13,
+        "polish": 5
+      },
+      "total": 57,
+      "evidence": {
+        "mechanism": "shot-02s: six big sacs show liquid levels, clasped blue dots, shut jaws and protons at the left pair; shot-08s is about 300 identical full sacs with nothing firing; shot-20s lights only six central sacs blue, too small to read the clasp-to-jaw hand-off.",
+        "ambition": "shot-20s: a pull-back from six sacs to a whole lens-shaped cell with a banded wall, hundreds of stateful sacs, grey spent corners and a soft blue glow at centre; shading is light radial gradients on repeated flat vector icons, and no spike front is visible in any frame.",
+        "craft": "shot-08s: a wallpaper of identical tiny orange icons runs off all four edges, their clasps and jaws reduced to specks, with the title printed over the top-left sacs; the wine, tangerine and peach palette is coherent and shot-20s is clean and symmetrical.",
+        "distinctness": "shot-02s: large mirrored orange sacs with C-shaped clasps and two-jaw discs on a wine ground differ in palette and subject from the last seven nights, though shot-08s collapses into a plain repeated-tile grid.",
+        "polish": "shot-02s: the left cell wall slices through the 'BELOW SEVEN' title and a stray 'pH 7' label floats beside the sacs; shot-08s is a clipped mid-zoom; shot-20s lands a centred whole cell, but its flash is only six small sacs, a weak climax."
+      },
+      "pairwise_beats_median": false,
+      "pairwise_median_ref": "2026-12-27",
+      "pairwise_justification": "The median's arch, flyers and piers visibly build across its three frames into a symmetrical cathedral; tonight's 8s frame is a static-looking tile wallpaper and its 20s payoff is only six small blue sacs.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-08",
+        "anchor-09",
+        "anchor-12"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Make the spike and flashes dominate: at shot-08s and shot-20s show broad ice-blue crescent fronts sweeping across a third or more of the sacs, with drained, notch-crossing and full sacs side by side and light spilling onto the cytoplasm and vacuole.",
+          "expected_gain": 12
+        },
+        {
+          "rank": 2,
+          "change": "Replace the 8s wallpaper with about 60 sacs at least 80 px wide, all inside the frame along the vacuole, varied in size and depth, so the falling level, pH 7 notch, opening clasp and jaws stay readable while proton streams pour in.",
+          "expected_gain": 9
+        },
+        {
+          "rank": 3,
+          "change": "Give sacs and membrane real material (thickness shading, refraction, liquid meniscus, depth falloff), and clear the title and 'pH 7' text into a margin so the cell wall no longer cuts through the lettering at shot-02s.",
+          "expected_gain": 6
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 2,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-30/attempt-2/index.html",
+      "compo": "interactive-toy",
+      "byte_size": 12928,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 3231.7121,
+        "t8": 4491.801,
+        "t20": 4115.1769,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 31.8206,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 64.6293,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 66.7,
+        "p90": 83.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": false,
+        "autoplayed": false,
+        "rms": 0.042389,
+        "peak": 0.141228,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "0d292b294d2b2b0f",
+          "t8": "2b2b717171692b2b",
+          "t20": "8f0f0f0f0f0f0f0f"
+        },
+        "color_histogram": [
+          0.160312,
+          0.00046,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.088896,
+          0.160992,
+          0,
+          0,
+          0.000136,
+          0.083481,
+          0.001882,
+          0,
+          0,
+          0,
+          0.001426,
+          0.00659,
+          0,
+          0,
+          0,
+          0,
+          0.000035,
+          0.006054,
+          0,
+          0,
+          0.002729,
+          0.111345,
+          0.054241,
+          0,
+          0,
+          0.002536,
+          0.044738,
+          0.009205,
+          0,
+          0,
+          0.000003,
+          0.061886,
+          0,
+          0,
+          0,
+          0,
+          0.014187,
+          0.019246,
+          0.00187,
+          0,
+          0.023522,
+          0.014547,
+          0.028825,
+          0.000363,
+          0,
+          0,
+          0.044685,
+          0.05581
+        ],
+        "min_hamming_distance": 11,
+        "min_histogram_distance": 0.733115,
+        "closest_date": "2026-12-29",
+        "cleared": [
+          {
+            "date": "2026-12-03",
+            "hamming_distance": 4,
+            "layout_similarity": 0.101
+          }
+        ],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 41.0182,
+        "reduced_motion": 20.7363,
+        "ratio": 0.5055
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-30/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-30/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-30/attempt-2/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 14,
+        "ambition": 16,
+        "craft": 16,
+        "distinctness": 14,
+        "polish": 7
+      },
+      "total": 67,
+      "evidence": {
+        "mechanism": "shot-08s: orange-filled sacs sit centrally with pale blue flashed ones at both sides; by shot-20s the centre is lit and the sides are drained. The flip reads, but the pH 7 notch is not legible and protons are only tiny dots at sac rims.",
+        "ambition": "shot-08s: about 56 glossy sacs with liquid levels, two-state inner icons, particle vacuole band, double-rim cell wall and soft light spill. A live multi-part system, but built from one repeated flat sprite-like sac.",
+        "craft": "shot-08s: clean anti-aliased discs in a warm wine, tangerine and ice-blue scheme, but top and bottom row sacs are cut by the cell wall, the clasp and jaws read as tiny UI icons or faces, and pale beams streak behind the grid.",
+        "distinctness": "shot-20s: a mirrored capsule cell with a cross of 24 ice-blue sacs amid dim spent ones differs clearly from the recent sheet, arch, pile and ribbon tiles; the plum, rose and peach ground is a familiar palette.",
+        "polish": "shot-02s: 8 of 12 sacs are already lit, so the flash has mostly happened before the viewer can read it, and a flat tan column splits the frame. shot-20s resolves into a centred, well-margined cell with a clear end state."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-27",
+      "pairwise_justification": "Tonight's cell changes state visibly, orange sacs flipping ice blue and draining across a camera pull-back, with richer shading than the median's flat letter-block arches on a mint gradient.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-08",
+        "anchor-09",
+        "anchor-12"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Open with all sacs full and tangerine at shot-02s, then let one visible spike front cross the vacuole and flip sacs in a travelling wave, with thick proton streams pouring from membrane into each sac just ahead of its flash.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 2,
+          "change": "Make the pH 7 threshold readable: a bold bright notch line on every sac, a liquid surface that visibly sinks toward it, and a flash that blooms light over neighbours and cytoplasm instead of swapping to a flat pale-blue disc.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 3,
+          "change": "Fit all sacs inside the cell wall with no clipping or overlap, vary their size and depth, replace the icon-like C and jaw glyphs with shaded molecular shapes, and remove the hard tan column and beam streaks behind them.",
+          "expected_gain": 5
+        }
+      ]
+    }
+  }
+]

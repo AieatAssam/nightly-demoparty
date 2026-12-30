@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 16,
+    "craft": 17,
+    "distinctness": 14,
+    "polish": 7
+  },
+  "total": 68,
+  "evidence": {
+    "mechanism": "shot-08s: full tangerine sacs hold a clasped blue dot while side sacs are flooded ice blue; by shot-20s the sides are drained and the centre is lit. The state flips run, but no pH 7 notch is readable and the spike shows only as pale dot clumps in the vacuole.",
+    "ambition": "shot-08s: about 60 glossy sacs in mirrored rows inside a thick peach lens wall, with liquid levels, droplets, light spill and a pull-back from the 12-sac close-up of shot-02s. It is still one 2D sprite stamped repeatedly over soft dots.",
+    "craft": "shot-02s: glossy rims, highlights and a tangerine gradient give clean material, but the C-shape and jaw glyphs read as flat UI icons, a hard tan vertical column splits the background, and droplets sit on top of the sac rims.",
+    "distinctness": "shot-20s: a lens-shaped cell with a lit blue core of sacs ringed by dim spent ones is unlike the last seven nights in subject and layout; the plum, mulberry and peach ground is a familiar palette, and the sac rows read as a regular icon grid.",
+    "polish": "shot-20s: resolves clearly, with a bright central cluster inside drained sacs, centred with margin. shot-02s is composed but already has 8 of 12 sacs lit, so the first flash is largely spent before the viewer sees the loaded state."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "Tonight's glossy tangerine and ice-blue sacs change state visibly from 2 s to 8 s to 20 s inside one cell, which out-reads and out-shines the median's flat lettered stone arches on a mint gradient.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Make the threshold visible: draw a bold bright pH 7 notch line across every sac and let the liquid visibly drain to it, with the clasp releasing the dot and the dot travelling to the jaws over a few frames, enlarged on a few foreground sacs.", "expected_gain": 6 },
+    { "rank": 2, "change": "Show the spike as a continuous bright travelling front along the vacuole membrane that bends the membrane and pulls thick proton streams into each sac in turn, replacing the scattered pale dot clumps seen at shot-08s and shot-20s.", "expected_gain": 6 },
+    { "rank": 3, "change": "Break the icon-grid look: vary sac size, packing and depth, let lit sacs throw strong blue light onto neighbours and wall over a darker cytoplasm, remove the tan column at shot-02s, and open with all sacs full so the first flash is seen.", "expected_gain": 5 }
+  ]
+}

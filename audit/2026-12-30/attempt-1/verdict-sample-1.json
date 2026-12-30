@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 11,
+    "ambition": 14,
+    "craft": 13,
+    "distinctness": 12,
+    "polish": 5
+  },
+  "total": 55,
+  "evidence": {
+    "mechanism": "shot-02s: the left pair of sacs shows lowered liquid with peach proton dots beside it, but no sac is lit; shot-08s shows only full orange sacs, no spike or protons; shot-20s lights just 6 central sacs, too small to read clasp or jaws.",
+    "ambition": "shot-02s: six shaded sacs with liquid surface, clasp, jaw and bent wall strands; shot-20s shows about 350 tiny copies in a lens-shaped cell with grey spent clusters and a soft blue central glow. The spike front itself is hard to see as a travelling wave.",
+    "craft": "shot-08s: a wallpaper of identical orange icons, clipped at all edges, with sacs running under the title. In shot-02s the left wall strand crosses the BELOW SEVEN text. The large sacs in shot-02s are clean and nicely shaded.",
+    "distinctness": "shot-20s: a mirrored oval cell packed with rows of orange sacs on wine-plum differs in subject and layout from the recent strip, but the plum and peach palette is a familiar form and the body reads as a regular icon grid.",
+    "polish": "shot-02s: composed close-up, though the title is struck through by the wall; shot-08s is an unframed middle state with no focal point; shot-20s is centred with a blue heart, but most sacs are still untouched orange, so it barely resolves."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "The median shows an arch and piers growing into a full mirrored structure with a red thrust line. Tonight's 8 s frame is a static-looking tile of identical sacs with no visible event.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Replace the uniform orange wallpaper at shot-08s with a visible spike front: a bright crest on the membrane, proton streams behind it, and a broad crescent of ice-blue lit sacs, then half-drained, then full ones ahead.", "expected_gain": 12 },
+    { "rank": 2, "change": "Use far fewer, larger sacs (about 60 to 90, at least 60 px) in the wide shots so the liquid level, pH 7 notch, clasp and jaws stay readable, with size or depth variation to break the icon grid.", "expected_gain": 8 },
+    { "rank": 3, "change": "Make shot-20s a resolved end state: most sacs spent or glowing in a clear mirrored map with strong light spill on cytoplasm and vacuole, instead of 6 lit sacs among hundreds of idle ones. Keep the title clear of the wall and sacs.", "expected_gain": 6 }
+  ]
+}

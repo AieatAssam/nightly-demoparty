@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "piece_path": "audit/2026-12-30/attempt-2/index.html",
+  "compo": "interactive-toy",
+  "byte_size": 12928,
+  "size_budget_bytes": 24576,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 3231.7121,
+    "t8": 4491.801,
+    "t20": 4115.1769,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 31.8206,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 64.6293,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 1,
+    "limit": 3,
+    "passed": true,
+    "sampling": "live"
+  },
+  "frame_time_ms": {
+    "median": 66.7,
+    "p90": 83.4,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": {
+    "required": false,
+    "autoplayed": false,
+    "rms": 0.042389,
+    "peak": 0.141228,
+    "clipped_ratio": 0,
+    "passed": true
+  },
+  "novelty_b": {
+    "phashes": {
+      "t2": "0d292b294d2b2b0f",
+      "t8": "2b2b717171692b2b",
+      "t20": "8f0f0f0f0f0f0f0f"
+    },
+    "color_histogram": [
+      0.160312,
+      0.00046,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.088896,
+      0.160992,
+      0,
+      0,
+      0.000136,
+      0.083481,
+      0.001882,
+      0,
+      0,
+      0,
+      0.001426,
+      0.00659,
+      0,
+      0,
+      0,
+      0,
+      0.000035,
+      0.006054,
+      0,
+      0,
+      0.002729,
+      0.111345,
+      0.054241,
+      0,
+      0,
+      0.002536,
+      0.044738,
+      0.009205,
+      0,
+      0,
+      0.000003,
+      0.061886,
+      0,
+      0,
+      0,
+      0,
+      0.014187,
+      0.019246,
+      0.00187,
+      0,
+      0.023522,
+      0.014547,
+      0.028825,
+      0.000363,
+      0,
+      0,
+      0.044685,
+      0.05581
+    ],
+    "min_hamming_distance": 11,
+    "min_histogram_distance": 0.733115,
+    "closest_date": "2026-12-29",
+    "cleared": [
+      {
+        "date": "2026-12-03",
+        "hamming_distance": 4,
+        "layout_similarity": 0.101
+      }
+    ],
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 41.0182,
+    "reduced_motion": 20.7363,
+    "ratio": 0.5055
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-30/attempt-2/shot-02s.png",
+    "t8": "audit/2026-12-30/attempt-2/shot-08s.png",
+    "t20": "audit/2026-12-30/attempt-2/shot-20s.png"
+  },
+  "failures": []
+}

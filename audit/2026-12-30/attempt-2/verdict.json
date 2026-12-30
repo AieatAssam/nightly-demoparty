@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 16,
+    "craft": 16,
+    "distinctness": 14,
+    "polish": 7
+  },
+  "total": 67,
+  "evidence": {
+    "mechanism": "shot-08s: orange-filled sacs sit centrally with pale blue flashed ones at both sides; by shot-20s the centre is lit and the sides are drained. The flip reads, but the pH 7 notch is not legible and protons are only tiny dots at sac rims.",
+    "ambition": "shot-08s: about 56 glossy sacs with liquid levels, two-state inner icons, particle vacuole band, double-rim cell wall and soft light spill. A live multi-part system, but built from one repeated flat sprite-like sac.",
+    "craft": "shot-08s: clean anti-aliased discs in a warm wine, tangerine and ice-blue scheme, but top and bottom row sacs are cut by the cell wall, the clasp and jaws read as tiny UI icons or faces, and pale beams streak behind the grid.",
+    "distinctness": "shot-20s: a mirrored capsule cell with a cross of 24 ice-blue sacs amid dim spent ones differs clearly from the recent sheet, arch, pile and ribbon tiles; the plum, rose and peach ground is a familiar palette.",
+    "polish": "shot-02s: 8 of 12 sacs are already lit, so the flash has mostly happened before the viewer can read it, and a flat tan column splits the frame. shot-20s resolves into a centred, well-margined cell with a clear end state."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "Tonight's cell changes state visibly, orange sacs flipping ice blue and draining across a camera pull-back, with richer shading than the median's flat letter-block arches on a mint gradient.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Open with all sacs full and tangerine at shot-02s, then let one visible spike front cross the vacuole and flip sacs in a travelling wave, with thick proton streams pouring from membrane into each sac just ahead of its flash.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Make the pH 7 threshold readable: a bold bright notch line on every sac, a liquid surface that visibly sinks toward it, and a flash that blooms light over neighbours and cytoplasm instead of swapping to a flat pale-blue disc.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 3,
+      "change": "Fit all sacs inside the cell wall with no clipping or overlap, vary their size and depth, replace the icon-like C and jaw glyphs with shaded molecular shapes, and remove the hard tan column and beam streaks behind them.",
+      "expected_gain": 5
+    }
+  ]
+}

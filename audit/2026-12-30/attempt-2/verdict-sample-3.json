@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 16,
+    "craft": 16,
+    "distinctness": 15,
+    "polish": 7
+  },
+  "total": 69,
+  "evidence": {
+    "mechanism": "shot-02s: four tangerine sacs hold a liquid level with a clasped blue dot beside shut jaws, while eight flooded sacs show both opened; by shot-20s the outer sacs are drained and the centre is lit. The threshold flip reads, but the pH 7 notch and the spike front are faint.",
+    "ambition": "shot-08s: about 60 glossy sacs with liquid levels and two-state glyphs, a thick layered cell wall, a dotted vacuole slit, light spill and a pull-back from the 12-sac close-up. It is a live system, but flat 2D and built from one repeated sprite.",
+    "craft": "shot-08s: the wine, tangerine and ice-blue palette and glossy shading are cohesive, but the top and bottom sacs crowd into or are cut by the cell wall, the clasp and jaws shrink to eye-and-play-button icons, and shot-02s has a hard-to-read pale vertical column behind the sacs.",
+    "distinctness": "shot-20s: a lens-shaped plum cell packed with mirrored liquid-filled spheres, lit ice blue in the centre, looks unlike the recent ferrofluid, sandpile, arch or orbit pieces; the plum-and-peach colouring and regular row layout are the less fresh parts.",
+    "polish": "shot-20s: the whole cell sits centred with a clear end state of blue core and drained flanks, a real change from the six-pair close-up in shot-02s. The strict four-way mirroring makes the finish feel static and the top-right control hint is small and faint."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "Tonight's glossy sacs, draining liquid and the pull-back from 12 spheres to a whole walled cell with a blue core beat the median's flat letter-block arches on a plain mint ground, which change mostly by adding stones and zooming out.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Show the spike as a sharp bright front travelling along the vacuole membrane, with visible proton streams crossing into each sac just ahead of its flip, so shot-08s reads as cause then effect instead of static blocks of blue and orange.", "expected_gain": 6 },
+    { "rank": 2, "change": "Replace the icon-like C and triangle glyphs, which read as eyes or play buttons at cell scale, with volumetric protein shapes and a clear pH 7 line across each sac; let lit sacs bloom and tint neighbours and cytoplasm.", "expected_gain": 5 },
+    { "rank": 3, "change": "Break the rigid mirrored rows: vary sac size, depth and spacing, keep every sac inside the cell wall with a margin, and let the two spike fronts collide asymmetrically so shot-20s leaves an organic trail of spent and unspent sacs.", "expected_gain": 4 }
+  ]
+}

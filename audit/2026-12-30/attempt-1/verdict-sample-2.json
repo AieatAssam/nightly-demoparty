@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 12,
+    "ambition": 14,
+    "craft": 13,
+    "distinctness": 13,
+    "polish": 4
+  },
+  "total": 56,
+  "evidence": {
+    "mechanism": "shot-02s: six big sacs show liquid level, clasped blue dot, shut jaws and a few proton dots, a readable setup. But nothing flashes; shot-08s is a field of identical full sacs with no visible spike or protons; only at shot-20s do six centre sacs turn ice blue, too small to read the release.",
+    "ambition": "shot-20s: a lens-shaped cell with a banded wall, a slit vacuole, about 300 small sacs in three states and a soft glow on the lit six; with the close-up of shot-02s this is a real zoom-out, but the sacs are one flat icon repeated, with little lighting or material beyond a radial shade.",
+    "craft": "shot-02s: clean vector sacs with soft shading in a warm plum and tangerine scheme, but the left cell wall runs straight through the BELOW SEVEN title. shot-08s: sacs cover the title and the grid reads as wallpaper, with fine clasp and jaw detail shrunk to specks.",
+    "distinctness": "shot-20s: a symmetric plum oval packed with tangerine organelles and an ice-blue heart differs in subject and colour from the arch, sandpile, ferrofluid and Lorenz nights; the regular grid of small discs and the plum, rose and peach palette are less fresh.",
+    "polish": "shot-08s: the mid-shot is cropped hard at top and bottom, rows sliced by the frame and the title buried. shot-02s is composed apart from the title collision; shot-20s is centred and tidy but ends on only six lit sacs, a weak payoff."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "The median strip builds visibly from one arch to a full symmetric structure with a red flow carrying it. Tonight's 8s frame is a near-uniform tile of orange discs and its 20s flash is only six small sacs, so it would lose the vote.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Make the flash the picture: by shot-08s have a wavefront crossing the cell with dozens of sacs lit ice blue, others half-drained at a bold pH 7 notch and others full, with strong light spill. At shot-20s show a large mapped trail, not six lit sacs.",
+      "expected_gain": 12
+    },
+    {
+      "rank": 2,
+      "change": "Replace the shot-08s wallpaper with about 40 to 60 larger sacs, all inside the frame, lining a thick visible vacuole membrane where a bright spike front travels and proton streams pour into the sacs behind it.",
+      "expected_gain": 8
+    },
+    {
+      "rank": 3,
+      "change": "Move the title into a clear margin so the wall at shot-02s and the sacs at shot-08s never cross it, and show one sac at shot-02s already flipped to full blue, clasp open and jaws open, so the opening frame states the payoff.",
+      "expected_gain": 4
+    }
+  ]
+}

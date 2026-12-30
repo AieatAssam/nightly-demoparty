@@ -1,0 +1,34 @@
+{
+  "publish_threshold": 64,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "below_threshold"
+    }
+  ],
+  "action": "retry",
+  "best_attempt": 1,
+  "best_total": 57,
+  "reason": "Attempt 1: scored 57, below 64. Retrying (2/3).",
+  "feedback": {
+    "gate_failures": [],
+    "critique": [
+      {
+        "rank": 1,
+        "change": "Make the spike and flashes dominate: at shot-08s and shot-20s show broad ice-blue crescent fronts sweeping across a third or more of the sacs, with drained, notch-crossing and full sacs side by side and light spilling onto the cytoplasm and vacuole.",
+        "expected_gain": 12
+      },
+      {
+        "rank": 2,
+        "change": "Replace the 8s wallpaper with about 60 sacs at least 80 px wide, all inside the frame along the vacuole, varied in size and depth, so the falling level, pH 7 notch, opening clasp and jaws stay readable while proton streams pour in.",
+        "expected_gain": 9
+      },
+      {
+        "rank": 3,
+        "change": "Give sacs and membrane real material (thickness shading, refraction, liquid meniscus, depth falloff), and clear the title and 'pH 7' text into a margin so the cell wall no longer cuts through the lettering at shot-02s.",
+        "expected_gain": 6
+      }
+    ],
+    "build_failed": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-30",
+  "dry_run": false,
+  "compo": "interactive-toy",
+  "domain": "bioluminescent-flash-cascades",
+  "status": "published",
+  "reason": null,
+  "best_attempt": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 57
+    },
+    {
+      "attempt": 2,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 67
+    }
+  ],
+  "llm_calls": 12,
+  "cost_usd": 2.2239,
+  "tokens": 1348186,
+  "duration_s": 753
+}

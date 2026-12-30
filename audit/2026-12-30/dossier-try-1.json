@@ -1,0 +1,76 @@
+{
+  "topic": "Dinoflagellate flash: a vacuolar action potential opens proton channels, so only a fraction of scintillons fire and a propagated trigger peaks later",
+  "domain": "bioluminescent-flash-cascades",
+  "wildcard_chosen": false,
+  "summary": "Dinoflagellates flash when mechanical shear or a predator's grip opens TRP channels, which depolarise the vacuole membrane. A self-propagating action potential then runs along that membrane and opens proton channels. Protons flow into the scintillons and drop their internal pH from about 8 to about 6, which releases luciferin and lets luciferase emit blue light. Not every scintillon fires: as few as 5 percent do in N. scintillans. Flash length depends on species, from 80 ms to 500 ms. A flash triggered by a propagated action potential peaks more slowly than one triggered synchronously across the cell.",
+  "facts": [
+    {
+      "claim": "The number of scintillons stimulated in one flash has been found to be as few as 5 percent in Noctiluca scintillans.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5029497",
+      "source_title": "Understanding Bioluminescence in Dinoflagellates - How Far Have We Come?"
+    },
+    {
+      "claim": "Flash durations differ by species: 80 ms in N. scintillans, 130 to 150 ms in Lingulodinium polyedrum and 500 ms in Pyrocystis fusiformis.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5029497",
+      "source_title": "Understanding Bioluminescence in Dinoflagellates - How Far Have We Come?"
+    },
+    {
+      "claim": "The action potential leads to an influx of protons from the acidic vacuole into the scintillons, decreasing their internal pH from about 8 to about 6.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5029497",
+      "source_title": "Understanding Bioluminescence in Dinoflagellates - How Far Have We Come?"
+    },
+    {
+      "claim": "Eckert (1967) reported that the flash triggered by a propagated action potential is measurably slower than the flash triggered synchronously across the cell.",
+      "source_url": "https://rupress.org/jgp/article-pdf/50/9/2211/1244105/2211.pdf",
+      "source_title": "The Wave Form of Luminescence Emitted by Noctiluca"
+    },
+    {
+      "claim": "Propagation of the action potential over the subspherical Noctiluca cell is thought to depend largely on the core conductor properties of the thin perivacuolar cytoplasm shell.",
+      "source_url": "https://rupress.org/jgp/article/52/2/258/30891/The-Flash-Triggering-Action-Potential-of-the",
+      "source_title": "The Flash-Triggering Action Potential of the Luminescent Dinoflagellate Noctiluca"
+    },
+    {
+      "claim": "Mechanical forces such as a predator's grip or water-flow shear open TRP channels; the resulting vacuole depolarisation launches a self-propagating action potential that opens a proton-selective channel, and the whole chain responds within 20 ms.",
+      "source_url": "https://sqonline.ucsd.edu/?p=104066",
+      "source_title": "Shining Blue Stars in the Ocean"
+    },
+    {
+      "claim": "Scintillons appear as cytoplasmic drops hanging in the vacuolar space, almost completely surrounded by the vacuolar membrane.",
+      "source_url": "https://en.wikipedia.org/wiki/Scintillon",
+      "source_title": "Scintillon"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "vacuolar relay wavefront",
+      "description": "A trigger depolarises the vacuole membrane and an action potential travels along it. Each scintillon hangs in the vacuole and is reached by this wave, which opens proton channels and drops its pH from about 8 to 6.",
+      "render_or_sonify_hint": "A ring of small glowing drops hung inside a dark translucent sphere. A pale wave crawls around the inner membrane, and each drop flares blue as the wave reaches it, leaving a short afterglow."
+    },
+    {
+      "name": "five-percent sparse firing",
+      "description": "Only a minority of scintillons fire per flash, as few as 5 percent in N. scintillans. The rest stay dark, so flash brightness depends on how many drops the wave reaches.",
+      "render_or_sonify_hint": "Many dim drops in a cluster; each trigger lights a scattered small subset, with a count of lit drops rising and falling while most stay dark, so the cell reads as sparse sparks rather than a full glow."
+    },
+    {
+      "name": "propagated-trigger peak lag",
+      "description": "When the flash is started by a wave that travels across the cell, the flash peaks later than when all scintillons are triggered at once. Conduction delay across the cell sets the difference.",
+      "render_or_sonify_hint": "Two side-by-side cells with the same flash: one brightens all at once and peaks early, the other lights from one edge and its peak curve bends later, so the lagging peak is visible on a brightness trace under each cell."
+    },
+    {
+      "name": "species flash clock",
+      "description": "Each species has a characteristic flash length: 80 ms in N. scintillans, 130 to 150 ms in L. polyedrum, and 500 ms in P. fusiformis. Flash duration is set by species, not by the trigger.",
+      "render_or_sonify_hint": "Three rows, each with one flash envelope of a different length: a short sharp blip, a medium pulse, and a long slow glow. The same trigger produces each row's own length."
+    }
+  ],
+  "open_questions": [
+    "The sources do not say how the scintillons return to their resting pH after a flash; the mechanism is described as unknown.",
+    "The sources do not give a propagation speed for the vacuolar action potential, so the wave's travel time across a cell is unknown.",
+    "Whether the proton channel sits on the vacuole membrane or the scintillon membrane is assumed in one review, not established.",
+    "The sources do not explain why only some scintillons fire per flash while others in the same vacuole stay dark."
+  ],
+  "surprise": {
+    "score": 72,
+    "justification": "A generalist expects a bioluminescent flash to switch on every light organ at once. In fact only a minority of scintillons fire (as few as 5 percent in one species), and the wave that carries the trigger across the cell delays the flash peak."
+  },
+  "dataset": null
+}

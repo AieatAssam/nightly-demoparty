@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 12,
+    "ambition": 14,
+    "craft": 13,
+    "distinctness": 13,
+    "polish": 5
+  },
+  "total": 57,
+  "evidence": {
+    "mechanism": "shot-02s: six big sacs show liquid levels, clasped blue dots, shut jaws and protons at the left pair; shot-08s is about 300 identical full sacs with nothing firing; shot-20s lights only six central sacs blue, too small to read the clasp-to-jaw hand-off.",
+    "ambition": "shot-20s: a pull-back from six sacs to a whole lens-shaped cell with a banded wall, hundreds of stateful sacs, grey spent corners and a soft blue glow at centre; shading is light radial gradients on repeated flat vector icons, and no spike front is visible in any frame.",
+    "craft": "shot-08s: a wallpaper of identical tiny orange icons runs off all four edges, their clasps and jaws reduced to specks, with the title printed over the top-left sacs; the wine, tangerine and peach palette is coherent and shot-20s is clean and symmetrical.",
+    "distinctness": "shot-02s: large mirrored orange sacs with C-shaped clasps and two-jaw discs on a wine ground differ in palette and subject from the last seven nights, though shot-08s collapses into a plain repeated-tile grid.",
+    "polish": "shot-02s: the left cell wall slices through the 'BELOW SEVEN' title and a stray 'pH 7' label floats beside the sacs; shot-08s is a clipped mid-zoom; shot-20s lands a centred whole cell, but its flash is only six small sacs, a weak climax."
+  },
+  "pairwise_beats_median": false,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "The median's arch, flyers and piers visibly build across its three frames into a symmetrical cathedral; tonight's 8s frame is a static-looking tile wallpaper and its 20s payoff is only six small blue sacs.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Make the spike and flashes dominate: at shot-08s and shot-20s show broad ice-blue crescent fronts sweeping across a third or more of the sacs, with drained, notch-crossing and full sacs side by side and light spilling onto the cytoplasm and vacuole.", "expected_gain": 12 },
+    { "rank": 2, "change": "Replace the 8s wallpaper with about 60 sacs at least 80 px wide, all inside the frame along the vacuole, varied in size and depth, so the falling level, pH 7 notch, opening clasp and jaws stay readable while proton streams pour in.", "expected_gain": 9 },
+    { "rank": 3, "change": "Give sacs and membrane real material (thickness shading, refraction, liquid meniscus, depth falloff), and clear the title and 'pH 7' text into a margin so the cell wall no longer cuts through the lettering at shot-02s.", "expected_gain": 6 }
+  ]
+}

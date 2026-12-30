@@ -1,0 +1,52 @@
+{
+  "title": "Below Seven: Shear, Spike, Scintillon",
+  "concept": "Shear on a Lingulodinium cell fires a spike along its vacuole membrane, protons pour into hundreds of scintillon sacs, and each sac flashes only when its liquid level falls past the pH 7 notch that frees luciferin and wakes luciferase.",
+  "mechanism_embodied": {
+    "mechanism_name": "pH-7 double gate",
+    "how_visualised": "Each scintillon sac holds tangerine liquid whose height is its pH, from 8 down to 6, with a notch at 7. Above the notch an ice-blue luciferin dot sits clasped in a C-shaped binding protein beside a shut two-jaw luciferase. As protons drip in and the level crosses the notch, the clasp opens, the dot jumps to the enzyme, the jaws open and the whole sac floods ice blue, all in one instant."
+  },
+  "discarded_obvious_idea": "Obvious: glowing blue plankton particles on a black sea that light up where the mouse swipes. Rejected: it is neon on black and mouse-following particles, and it shows touch causing light directly, which skips the vacuole spike, the proton influx and the single pH 7 threshold that are the actual finding.",
+  "compo": "interactive-toy",
+  "constraint_honoured": null,
+  "techniques": [
+    "FitzHugh-Nagumo excitable spike front on a vacuole membrane grid",
+    "per-sac proton fill level with a shared pH 7 threshold flip",
+    "paired binding-protein clasp and luciferase jaw state morph",
+    "thickness-shaded SDF sacs with flash light spill onto cytoplasm",
+    "proton droplet streams fed by local spike current",
+    "pointer shear strain that bends the cell wall and seeds the spike"
+  ],
+  "novel_technique": "FitzHugh-Nagumo excitable spike front on a vacuole membrane grid",
+  "technique_family": "simulation",
+  "palette": ["#43203a", "#7e2f4b", "#f08a32", "#f6d3b4", "#bdeeff"],
+  "motion_sound_plan": "High tempo (124 BPM): spike volleys every 4 beats, thousands of proton droplets, 4+ changes. Warm-consonant: wine ground, tangerine liquid, left-right mirrored sacs. Measured: one eased pull-back from 6 sacs to the whole cell, then hold. Experimental: ping-pong excitable-medium spike. Drag shears the wall and fires a spike there; R refills. After a click, each flash ticks and rings a C major pentatonic note. Attract mode drags a scripted shear.",
+  "storyboard": [
+    {
+      "beat": 1,
+      "t_start_s": 0,
+      "t_end_s": 5,
+      "description": "Close, centred: 6 large shaded sacs, mirrored 3 above and 3 below a garnet vacuole band. At 1 s a shear dents both ends; a peach spike runs inward. At 2 s the outer pair is flooded ice blue, the middle pair is draining past the notch, the inner pair is full tangerine with clasps shut."
+    },
+    {
+      "beat": 2,
+      "t_start_s": 5,
+      "t_end_s": 10,
+      "description": "Camera pulls back to about 60 sacs in mirrored rows lining the vacuole. Two spike fronts meet at centre; proton droplets stream through the membrane behind them. At 8 s a clear gradient: blue lit sacs, half-drained sacs with visible notches, full sacs ahead. Light spills onto the cytoplasm."
+    },
+    {
+      "beat": 3,
+      "t_start_s": 10,
+      "t_end_s": 15,
+      "description": "Whole cell: a broad lens with a thick peach wall filling 85% of frame width, about 300 sacs packed in mirrored rows. Volleys from top, bottom and sides collide; thousands of droplets; sacs flip in fast crescent waves, each lit one lighting its neighbours' rims and the vacuole."
+    },
+    {
+      "beat": 4,
+      "t_start_s": 15,
+      "t_end_s": 20,
+      "description": "Full cell held. Spent sacs keep a low liquid level with a dim blue tail, forming a mirrored map of where spikes passed. At 19 s a last shear fires the remaining full sacs in the centre; at 20 s a bright ice-blue heart sits inside the dimmer spent sacs and tangerine stragglers."
+    }
+  ],
+  "memorable_moment": "A sac's tangerine level slips past the notch, the clasp lets go of its blue dot, the jaws open and the whole sac fills with light in the same instant.",
+  "self_declared_risk": "At full-cell scale the clasp and jaws become too small to read, so keep sacs at least 26 px wide and the notch 2 px thick. The spike simulation may die or fill the grid; tune it with a fixed timestep and scripted seeds.",
+  "liner_note": "The protein LpHV1 has been identified as the voltage-gated proton channel behind the flash of the dinoflagellate Lingulodinium polyedrum, which in single cells arrives 15 to 22 msec after a stimulus. Shear fires an action potential across the vacuole membrane. The channel opens, protons flow into sacs called scintillons, and their pH drops from about 8 to about 6. Below 7 the binding protein releases luciferin and luciferase activates. Here each sac holds a falling liquid level with a notch at 7. When the level crosses it, a dot slips free and the sac lights pale blue. Drag to shear the cell."
+}
