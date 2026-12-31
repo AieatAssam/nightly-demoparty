@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 17,
+    "ambition": 13,
+    "craft": 15,
+    "distinctness": 15,
+    "polish": 6
+  },
+  "total": 66,
+  "evidence": {
+    "mechanism": "shot-20s: 12 cords each step one lane per row, and the violet treble draws a clear zigzag that runs straight at the left and right edges beside paired white studs. The permutation reads without any text, though the swaps form a very regular lattice.",
+    "ambition": "shot-08s: 8 shaded cords with over-under crossings, soft contact shadows, dome bell heads and a mild perspective taper; 2s has 4 cords and 20s has 12. It remains one analytic 2D weave on a plain green ground, with no simulation or further layer.",
+    "craft": "shot-02s: bold violet, white and two greens with glossy rope relief on leaf green. But the side studs are sliced flat on top, straight segments meet diagonals in hard horizontal steps, and the bell domes overlap in clumsy pairs.",
+    "distinctness": "shot-08s: an edge-to-edge braid of thick violet, white and green cords on lime green is unlike the recent cells, arches, gears, spikes and random walk. The form is still a familiar braided lattice tiling.",
+    "polish": "shot-20s: the 12-cord panel sits centred with wide margins and gives a readable end state, but its top and bottom are hard cuts and grey shadow streaks leak past both sides. At 2s and 8s the cords run off the bottom edge."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-27",
+  "pairwise_justification": "Tonight's thick glossy violet, white and green cords read at a glance and grow from 4 to 12 strands, beating the median's small jumbled letters on flat stone blocks and thin red text ribbon, though the median's final cathedral composition is stronger.",
+  "calibration_anchors_used": ["anchor-01", "anchor-05", "anchor-06", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Fix the row-boundary geometry: draw each cord as one continuous SDF across rows so the straight end segments join the diagonals with no horizontal steps or knuckles, and draw the strike studs whole instead of sliced flat on top.", "expected_gain": 5 },
+    { "rank": 2, "change": "Make the 20s state a real payoff: end the course with rounded cord ends and no hard top or bottom cuts or side shadow streaks, enlarge the panel, and lift the treble with depth and light while the other cords settle back.", "expected_gain": 5 },
+    { "rank": 3, "change": "Show the bells ringing: give each dome a real bell profile, keep swapping pairs from overlapping into blobs, and make each bell swing and flash in row order, with the treble's double strike lighting its two studs.", "expected_gain": 4 }
+  ]
+}

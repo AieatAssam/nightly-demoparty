@@ -1,0 +1,137 @@
+{
+  "passed": false,
+  "piece_path": "audit/2026-12-31/attempt-1/index.html",
+  "compo": "4k-shader",
+  "byte_size": 3667,
+  "size_budget_bytes": 4096,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 2838.041,
+    "t8": 3588.2384,
+    "t20": 2641.3862,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 36.9804,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 52.1562,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 4,
+    "limit": 3,
+    "passed": false,
+    "sampling": "live"
+  },
+  "frame_time_ms": {
+    "median": 66.7,
+    "p90": 100,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "c6c6da6c7a64ded6",
+      "t8": "99cb668a99e466e8",
+      "t20": "a592d2aecc3ca8d2"
+    },
+    "color_histogram": [
+      0.050051,
+      0.000204,
+      0,
+      0,
+      0.057318,
+      0.012036,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.009749,
+      0.027548,
+      0,
+      0.101266,
+      0.02402,
+      0.000647,
+      0,
+      0.052255,
+      0.039091,
+      0.000507,
+      0,
+      0,
+      0.000122,
+      0,
+      0,
+      0,
+      0,
+      0.007156,
+      0.008118,
+      0,
+      0.00001,
+      0.002104,
+      0.022299,
+      0.381869,
+      0.008234,
+      0.029988,
+      0.00119,
+      0,
+      0.020957,
+      0.004867,
+      0.000264,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.013751,
+      0,
+      0,
+      0.000111,
+      0.002966,
+      0,
+      0.000002,
+      0.00088,
+      0.12042
+    ],
+    "min_hamming_distance": 18,
+    "min_histogram_distance": 0.758523,
+    "closest_date": "2026-12-24",
+    "cleared": [],
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": true,
+    "normal_motion": 56.476,
+    "reduced_motion": 26.3946,
+    "ratio": 0.4674
+  },
+  "screenshots": {
+    "t2": "audit/2026-12-31/attempt-1/shot-02s.png",
+    "t8": "audit/2026-12-31/attempt-1/shot-08s.png",
+    "t20": "audit/2026-12-31/attempt-1/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "strobe",
+      "message": "4 flashes per second over 9.5% of the screen (limit 3)",
+      "measured": 4,
+      "threshold": 3
+    }
+  ]
+}

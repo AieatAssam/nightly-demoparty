@@ -1,0 +1,1069 @@
+{
+  "meta": {
+    "date": "2026-12-31",
+    "status": "published",
+    "reason": null,
+    "publish_threshold": 64,
+    "best_attempt": 2,
+    "plan": {
+      "date": "2026-12-31",
+      "compo": "4k-shader",
+      "size_budget_bytes": 4096,
+      "constraint": null,
+      "domain": "wildcard",
+      "wildcard": true,
+      "banned": {
+        "techniques": [
+          "FitzHugh-Nagumo excitable spike front on a vacuole membrane grid",
+          "per-sac proton fill level with a shared pH 7 threshold flip",
+          "paired binding-protein clasp and luciferase jaw state morph",
+          "thickness-shaded SDF sacs with flash light spill onto cytoplasm",
+          "proton droplet streams fed by local spike current",
+          "pointer shear strain that bends the cell wall and seeds the spike",
+          "threshold-gated deboss depth from a per-column CSS calc clamp",
+          "side-lit wells and bumps from paired inset and drop box-shadows",
+          "segmented fibre-layer cross-section that dents under each column",
+          "sheet turn-over that swaps wells for mirrored raised bumps",
+          "glyph voussoirs set along structural curves",
+          "block-weight resultant thrust polyline",
+          "text-on-path load stream of flowing letters",
+          "bevel-lit letter stones with mortar grain",
+          "eccentricity-driven course cracking and slip",
+          "integer grain-count relaxation on a square grid, run to stability",
+          "central-pile nested band contours",
+          "marching-squares contours of integer height bands",
+          "soft wavefront tint for topple cascades",
+          "single-grain drop cascade with fading wave",
+          "Offset-axis pin-slot radial kinematic solve",
+          "Lever-arm angular-speed phase map",
+          "Ghost uniform-reference ring against true pointer",
+          "Radial tooth-count tick train on a 223-tooth wheel",
+          "Raymarched heightfield of a hexagonal spike grid",
+          "Hexagon island grown on a flat pool surface",
+          "Capillary-spacing spikes that grow in height only",
+          "Ordered Bayer dither and halftone dots as the final pass",
+          "Polos and sangsih lanes alternating on an eight-slot beat grid",
+          "Critically damped springs for secondary motion of mechanism parts",
+          "Oblique extrusion stack for depth on flat 2D shapes",
+          "metaball smooth-union of two condensed drops",
+          "plane-locked ballistic arc with decaying speed",
+          "mirrored gill-blade lattice at half-diameter drop spacing",
+          "Poincare disk tiling",
+          "thirty-tooth beat ladder step",
+          "pallet-face friction contact streak",
+          "heavy glyph strokes as pallet arms",
+          "Hand-detuned beat lane with two sliding rails",
+          "Sum-and-difference mixer split into grey sum and coral beat",
+          "Two-operator FM voice with decaying modulation index",
+          "Level-set finger front from a pressure field",
+          "Tip fork after a fixed elastic frame count",
+          "Half-width convergence toward a shared band",
+          "Child-tip spawn with per-child width state",
+          "ten-complement carry cascade",
+          "five-bead complement swap on each rod",
+          "two-pass bead shading with under-shadow",
+          "flux-normalised tube conductance update on a random mesh",
+          "two-marker corridor competition with side-tube starvation",
+          "flow-proportional tube width along each edge",
+          "Semi-Lagrangian dye advection on a velocity grid",
+          "chronological loop cut-out on a square-grid walk record",
+          "radius-clipped expanding ring over a growing path",
+          "Anti-aliased SDF line segments with glow falloff",
+          "Timed act schedule that guarantees motion and development",
+          "Ivantsov paraboloid tip profile",
+          "discrete needle ladder selected by anisotropy term",
+          "fade-out selection of slow fat tips",
+          "anisotropy toggle that breaks the tip into a rounded front",
+          "age-faded needle shading",
+          "Lorenz ribbon trajectory with z-peak dots",
+          "z-peak return-map curve with dashed cut-off line",
+          "loop-count columns stacked per wing run",
+          "Chladni plate eigenmodes",
+          "thrust-line ring test",
+          "crown-rise steepening",
+          "Luminance slew limiter for event pulses",
+          "hinge dots at ring-edge contact",
+          "maze tube mesh with flux-gated stroke width",
+          "contraction band wave fronts swept along tubes",
+          "dead-end branch thinning to one route",
+          "Accumulation buffer for fading tube history",
+          "Karplus-Strong pluck on each wave front"
+        ],
+        "domains": [
+          "bioluminescent-flash-cascades",
+          "letterpress-impression-depth",
+          "cicada-chorus-synchrony",
+          "gothic-rib-vault-thrust",
+          "phantasmagoria-lantern",
+          "dendritic-solidification",
+          "sandpile self-organised criticality",
+          "antikythera-gear-trains",
+          "ferrofluid-rosensweig-spikes",
+          "kotekan-interlock"
+        ],
+        "palette_hexes": [
+          "#43203a",
+          "#7e2f4b",
+          "#f08a32",
+          "#f6d3b4",
+          "#bdeeff",
+          "#e3c23c",
+          "#1f2f7a",
+          "#fff3a6",
+          "#a8861c",
+          "#a8d5bf",
+          "#f8f6e8",
+          "#5b6b1f",
+          "#17110d",
+          "#b3150c",
+          "#f1e9d6",
+          "#3f5a9a",
+          "#d6336c",
+          "#24262e"
+        ],
+        "slop_patterns": [
+          "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+          "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+          "Matrix rain is on the permanent slop list.",
+          "Four-sine plasma boilerplate. Build a field with development instead.",
+          "Plain plasma: sine sums as the whole picture.",
+          "Plain starfield: points drifting toward the camera with no structure behind them.",
+          "Plain tunnel: concentric rings flying past with nothing else happening.",
+          "Matrix rain: falling glyph columns.",
+          "Mouse-following particles with no system behind them.",
+          "A single raymarched sphere or torus on a gradient.",
+          "Untouched Mandelbrot or Julia zoom.",
+          "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+          "Bloom or chromatic aberration used to hide an empty scene.",
+          "Math.random() noise as the main visual idea.",
+          "A loop with no development: the 20 s frame looks like the 2 s frame.",
+          "Title cards or captions doing the work the visuals should do.",
+          "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+          "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+          "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+          "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+          "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+          "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+          "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+          "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+          "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+          "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+          "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+          "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+          "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+          "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+          "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+          "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights."
+        ]
+      },
+      "boredom_override": false,
+      "requires_audio": false,
+      "seed": "2026-12-31",
+      "dry_run": false,
+      "overrides": {
+        "domain": null,
+        "compo": null,
+        "mood_preset": null
+      }
+    },
+    "dossier": {
+      "topic": "Change ringing: plain hunt moves each bell one place per change, and every row of a peal is a permutation reached by adjacent swaps",
+      "domain": "change-ringing-permutations",
+      "wildcard_chosen": true,
+      "summary": "In change ringing, bells are rung in a sequence of orders called rows. Each change swaps bells that are next to each other, so a bell moves only one place at a time. In plain hunt each bell travels linearly from the front to the back and turns around with two strikes at each end. Counting rows gives exact numbers: three bells give six orders, four bells give 24. A peal is an attempt to ring every possible order once in a constrained sequence, which is a Hamiltonian-cycle style search that is still open.",
+      "facts": [
+        {
+          "claim": "Plain hunting is a linear, undeviating course of a bell between the first and last places, with two strikes in the first and last position to allow a turn-around.",
+          "source_url": "https://en.wikipedia.org/wiki/Plain_hunt",
+          "source_title": "Plain hunt"
+        },
+        {
+          "claim": "In plain hunt each bell moves one position at each change; at each end of its course it stays put for two changes before heading back.",
+          "source_url": "https://en.wikipedia.org/wiki/Plain_hunt",
+          "source_title": "Plain hunt"
+        },
+        {
+          "claim": "With just three bells there are six possible orders in which they can be rung.",
+          "source_url": "https://nrich.maths.org/node/55605",
+          "source_title": "NRICH: bell ringing rows (nrich.maths.org)"
+        },
+        {
+          "claim": "Starting from row 123, the next row can only be 213 (first two bells swapped) or 132 (last two bells swapped).",
+          "source_url": "https://nrich.maths.org/node/55605",
+          "source_title": "NRICH: bell ringing rows (nrich.maths.org)"
+        },
+        {
+          "claim": "With four bells there are twenty-four different permutations; the rows form a network where adjacent rows differ by one allowed change.",
+          "source_url": "https://nrich.maths.org/node/55605",
+          "source_title": "NRICH: bell ringing rows (nrich.maths.org)"
+        },
+        {
+          "claim": "The search for peals is described as a heavily constrained sequence of all possible permutations of a given size, and whether such a peal exists is still an open problem.",
+          "source_url": "https://arxiv.org/abs/1702.02623",
+          "source_title": "Haythorpe and Johnson, peal search as constrained Hamiltonian cycle (arXiv 1702.02623)"
+        },
+        {
+          "claim": "The peal problem can be recast as a constrained form of the Hamiltonian cycle problem, and the instances known to have solutions are exceptionally difficult instances of that problem.",
+          "source_url": "https://arxiv.org/abs/1702.02623",
+          "source_title": "Haythorpe and Johnson, peal search as constrained Hamiltonian cycle (arXiv 1702.02623)"
+        }
+      ],
+      "visualisable_mechanisms": [
+        {
+          "name": "treble hunt bounce",
+          "description": "One bell moves a single place per change along a line of places, from front to back. At each end it pauses for two changes with two strikes, then reverses. Cause and effect: a regular bounce that repeats with period set by the number of places.",
+          "render_or_sonify_hint": "A row of N bell-dots in a line. One dot steps one lane per beat along the row, holds for two beats at each end, then reverses. Other dots stay fixed for a clear reference."
+        },
+        {
+          "name": "three-bell row hexagon",
+          "description": "The six rows on three bells form a network where each row connects to the rows reachable by one adjacent swap. From 123 only 213 or 132 are allowed next, so the walk is strictly constrained.",
+          "render_or_sonify_hint": "Six labelled nodes arranged as a hexagon. A token moves along edges one change at a time; each used edge lights up and stays lit, and the swapped bell pair is highlighted on the edge."
+        },
+        {
+          "name": "four-bell row lattice",
+          "description": "The 24 rows on four bells form a network of adjacent-swap moves. A ringing sequence is a walk that visits each row once; building it up over time reveals how much of the network it has used.",
+          "render_or_sonify_hint": "24 small nodes in a fixed lattice layout. A thin trail is drawn one node per beat, each node filling in once visited; by the end the trail covers all 24 nodes and closes back to the start."
+        },
+        {
+          "name": "constrained peal trail",
+          "description": "A peal attempt is a permutation walk that must hit every order exactly once under extra constraints. The trail grows, stalls at dead ends, and must backtrack, showing the Hamiltonian-cycle search.",
+          "render_or_sonify_hint": "A trail of connected nodes grows across the frame, stalls and retracts at dead ends, and grows elsewhere. Visited nodes accumulate brightness; the sequence is a slow beginning-middle-end arc."
+        }
+      ],
+      "open_questions": [
+        "Does a true peal of all possible rows exist for the bell counts discussed in the arXiv paper? The abstract says this is still open.",
+        "Which adjacent swaps are legal at each change depends on the method's rule, and how should that rule be drawn so a viewer can read it from the picture?"
+      ],
+      "surprise": {
+        "score": 66,
+        "justification": "A generalist expects bell ringing to be random clanging or simple cycling. In fact each row is a strict permutation reached by one adjacent swap, so three bells have only two legal next rows from any start, and the full set of orders is a constrained graph walk."
+      },
+      "dataset": null
+    },
+    "mood": {
+      "timestamp": "2026-12-31T09:32:04.671Z",
+      "preset_override": null,
+      "dominant_emotions": [
+        {
+          "label": "interest",
+          "intensity": 0.773
+        },
+        {
+          "label": "joy",
+          "intensity": 0.77
+        },
+        {
+          "label": "surprise",
+          "intensity": 0.42
+        },
+        {
+          "label": "boredom",
+          "intensity": 0.035
+        }
+      ],
+      "pad": {
+        "pleasure": 0.453,
+        "arousal": 0.556,
+        "dominance": 0.389
+      },
+      "neurochemistry": {
+        "dopamine": 1,
+        "noradrenaline": 1,
+        "serotonin": 1,
+        "cortisol": 0.288,
+        "oxytocin": 0.425,
+        "opioids": 1
+      },
+      "drives": {
+        "novelty": 0,
+        "social": 1,
+        "fatigue": 0
+      },
+      "derived_signals": {
+        "interest": 0.773,
+        "boredom": 0.035,
+        "frustration": 0.072
+      },
+      "likes": [
+        {
+          "topic": "tiling-geometry",
+          "score": 0.666
+        },
+        {
+          "topic": "grammar",
+          "score": 0.615
+        },
+        {
+          "topic": "particle-system",
+          "score": 0.614
+        },
+        {
+          "topic": "physics",
+          "score": 0.55
+        },
+        {
+          "topic": "network-graph",
+          "score": 0.473
+        },
+        {
+          "topic": "simulation",
+          "score": 0.46
+        },
+        {
+          "topic": "data-form",
+          "score": 0.457
+        },
+        {
+          "topic": "cellular-automaton",
+          "score": 0.455
+        },
+        {
+          "topic": "typography-sdf",
+          "score": 0.451
+        },
+        {
+          "topic": "iterated-map",
+          "score": 0.449
+        },
+        {
+          "topic": "phase-locking",
+          "score": 0.389
+        },
+        {
+          "topic": "thrust-line",
+          "score": 0.369
+        },
+        {
+          "topic": "audio-synthesis",
+          "score": 0.368
+        },
+        {
+          "topic": "tip-splitting",
+          "score": 0.365
+        },
+        {
+          "topic": "fractal-pattern",
+          "score": 0.361
+        },
+        {
+          "topic": "topological-neighbours",
+          "score": 0.358
+        },
+        {
+          "topic": "kiss-threshold",
+          "score": 0.299
+        },
+        {
+          "topic": "change-ringing-permutations",
+          "score": 0.291
+        },
+        {
+          "topic": "hexagon-to-square",
+          "score": 0.283
+        },
+        {
+          "topic": "hexagon-lattice",
+          "score": 0.276
+        },
+        {
+          "topic": "shared-pitch-overlap",
+          "score": 0.275
+        },
+        {
+          "topic": "capillary-coalescence",
+          "score": 0.274
+        },
+        {
+          "topic": "dead-face-friction",
+          "score": 0.274
+        },
+        {
+          "topic": "pin-slot-coupling",
+          "score": 0.274
+        },
+        {
+          "topic": "permutation-lattice",
+          "score": 0.273
+        },
+        {
+          "topic": "saffman-taylor",
+          "score": 0.271
+        },
+        {
+          "topic": "threshold-gate",
+          "score": 0.271
+        },
+        {
+          "topic": "rib-vault",
+          "score": 0.268
+        },
+        {
+          "topic": "debossed-well",
+          "score": 0.261
+        },
+        {
+          "topic": "toppling-order",
+          "score": 0.261
+        },
+        {
+          "topic": "beat-frequency",
+          "score": 0.259
+        },
+        {
+          "topic": "flux-normalisation",
+          "score": 0.258
+        },
+        {
+          "topic": "finger-width-selection",
+          "score": 0.255
+        },
+        {
+          "topic": "discrete-needle-selection",
+          "score": 0.254
+        },
+        {
+          "topic": "gothic-rib-vault-thrust",
+          "score": 0.254
+        },
+        {
+          "topic": "maze",
+          "score": 0.252
+        },
+        {
+          "topic": "capillary-spacing",
+          "score": 0.251
+        },
+        {
+          "topic": "counter-thickening",
+          "score": 0.251
+        },
+        {
+          "topic": "action-potential",
+          "score": 0.25
+        },
+        {
+          "topic": "bead-complement",
+          "score": 0.25
+        },
+        {
+          "topic": "bioluminescent-flash-cascades",
+          "score": 0.25
+        },
+        {
+          "topic": "elastic-fluid",
+          "score": 0.249
+        },
+        {
+          "topic": "wave-front-spread",
+          "score": 0.248
+        },
+        {
+          "topic": "distance-field",
+          "score": 0.247
+        },
+        {
+          "topic": "adjacent-swap",
+          "score": 0.246
+        },
+        {
+          "topic": "self-avoiding-path",
+          "score": 0.244
+        },
+        {
+          "topic": "carry-cascade",
+          "score": 0.243
+        },
+        {
+          "topic": "speed-anomaly",
+          "score": 0.243
+        },
+        {
+          "topic": "catenary",
+          "score": 0.242
+        },
+        {
+          "topic": "timing",
+          "score": 0.242
+        }
+      ],
+      "dislikes": [
+        {
+          "topic": "data-sculpture",
+          "score": -0.338
+        },
+        {
+          "topic": "phantasmagoria-lantern",
+          "score": -0.21
+        },
+        {
+          "topic": "muqarnas-stalactite-cells",
+          "score": -0.176
+        },
+        {
+          "topic": "4k-shader",
+          "score": -0.169
+        },
+        {
+          "topic": "constraint-night",
+          "score": -0.131
+        },
+        {
+          "topic": "hele-shaw viscous fingering",
+          "score": -0.114
+        },
+        {
+          "topic": "cicada-chorus-synchrony",
+          "score": -0.113
+        },
+        {
+          "topic": "slime mould tube-network adaptation",
+          "score": -0.109
+        }
+      ],
+      "creative_parameters": {
+        "tempo_density_cut_rate": {
+          "level": "high",
+          "value": 0.778,
+          "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+        },
+        "palette_warmth_consonance_symmetry": {
+          "level": "warm-consonant",
+          "value": 0.453,
+          "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+        },
+        "scale_contrast_camera": {
+          "level": "assertive",
+          "value": 0.389,
+          "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+        },
+        "technical_risk_budget": {
+          "level": "experimental",
+          "value": 0.773,
+          "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+        },
+        "boredom_force_unused_30d": false,
+        "frustration_scope_polish_weight": {
+          "shrink_scope": false,
+          "polish_weight_boost": 0.072,
+          "guidance": "Normal scope: polish weight follows the usual rubric."
+        }
+      }
+    },
+    "brief": {
+      "title": "Plain Hunt: the treble turns after two strikes",
+      "concept": "Every bell in plain hunt becomes a thick braided cord that shifts one place per change by swapping with its neighbour, while the violet treble bounces between first and last place, striking twice at each end.",
+      "mechanism_embodied": {
+        "mechanism_name": "treble hunt bounce",
+        "how_visualised": "Each bell is a fat cord with a domed bell head at the newest row; rows are history running down the screen. Each change, neighbouring heads trade places, one cord passing over the other. The violet treble steps one lane per change, runs straight for two strike studs at the first or last lane, then slants back, drawing a zigzag. All other bells hunt by the same rule, so every row is a new order."
+      },
+      "discarded_obvious_idea": "Obvious: swinging bell icons ringing in turn, or a ring of six labelled row nodes with a token hopping between them. Rejected: icons hide the permutation, and a node ring is a static diagram where only a marker moves. Here the history of rows is itself the solid object, so the bounce is its shape.",
+      "compo": "4k-shader",
+      "constraint_honoured": null,
+      "techniques": [
+        "closed-form inverse plain-hunt permutation evaluated per pixel",
+        "over-under braided cord relief at every adjacent swap",
+        "twisted rope-strand shading with contact shadows",
+        "double-strike studs at first and last places",
+        "bell-count doubling acts with camera pull-back"
+      ],
+      "novel_technique": "closed-form inverse plain-hunt permutation evaluated per pixel",
+      "technique_family": "tiling-geometry",
+      "palette": [
+        "#9DBB34",
+        "#123D24",
+        "#4F8A2E",
+        "#FFFFFF",
+        "#7A1FB0"
+      ],
+      "motion_sound_plan": "High tempo, 120 BPM: swaps every 0.5 s early, faster later; 4 eased camera or bell-count changes, no sound. Warm-consonant: sunny leaf-green ground, mirrored lanes. Assertive: cords fill the frame edge to edge, strong contrast, big pull-back. Experimental: one fragment shader inverts the permutation per pixel. Lane k of N, row t: even N, phase p=(start+t) mod 2N, position p if p<N else 2N-1-p; start=k for even k, 2N-1-k for odd k.",
+      "storyboard": [
+        {
+          "beat": 1,
+          "t_start_s": 0,
+          "t_end_s": 5,
+          "description": "Close, flat view: 4 huge cords (violet treble, white, mid green, dark green) on leaf green fill 85% of width, centred. Domed heads near top, 8 past rows already braided below (pre-rolled at t=0). Rows scroll down one per 0.5 s; neighbours cross over and under with shadows."
+        },
+        {
+          "beat": 2,
+          "t_start_s": 5,
+          "t_end_s": 10,
+          "description": "Count jumps to 8 cords; camera tilts so history recedes toward the bottom in mild perspective. The violet treble makes a wide diagonal, reaches the edge lane, runs straight between two large white strike studs, and slants back. Twisted rope strands visible on every cord."
+        },
+        {
+          "beat": 3,
+          "t_start_s": 10,
+          "t_end_s": 15,
+          "description": "12 cords, swaps every 0.25 s, ground flips to dark forest green inside the weave with white, leaf and mid-green cords; dense lattice of crossings fills the whole frame, strike studs line both side edges. Violet treble twice as thick, its zigzag cuts corner to corner."
+        },
+        {
+          "beat": 4,
+          "t_start_s": 15,
+          "t_end_s": 20,
+          "description": "Pull back to flat top view on leaf green: one complete course of 12 bells, 24 changes, as a centred braided panel with clear margins, mirrored top to bottom in shape. Scroll eases to stop. Violet treble path stands raised and bright; its start and end lanes match."
+        }
+      ],
+      "memorable_moment": "The violet cord slams into the edge of the weave, rides straight through two white studs, and turns back across all the other cords.",
+      "self_declared_risk": "The parity formula or over-under order may break cord continuity between rows; draw each row segment as an SDF from lane x(t) to x(t+1), testing neighbouring lanes. Thin cords at 12 bells could alias, so keep width at least 40% of lane spacing.",
+      "liner_note": "Haythorpe and Johnson describe the search for bell ringing peals as a constrained Hamiltonian cycle problem, and whether such a peal exists is still open. The basic move is small: a bell shifts one place per change by swapping with a neighbour. Four bells allow 24 orders. In plain hunt each bell travels from front to back, strikes twice at the end and turns round. Here every bell is a thick cord, and each crossing is one swap. The violet cord is the treble. Watch it reach an edge, run straight for two strikes, then head back."
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "claude-sonnet-5-6",
+        "effort": "medium",
+        "gates": {
+          "passed": false,
+          "piece_path": "audit/2026-12-31/attempt-1/index.html",
+          "compo": "4k-shader",
+          "byte_size": 3667,
+          "size_budget_bytes": 4096,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 2838.041,
+            "t8": 3588.2384,
+            "t20": 2641.3862,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 36.9804,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 52.1562,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 4,
+            "limit": 3,
+            "passed": false,
+            "sampling": "live"
+          },
+          "frame_time_ms": {
+            "median": 66.7,
+            "p90": 100,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "c6c6da6c7a64ded6",
+              "t8": "99cb668a99e466e8",
+              "t20": "a592d2aecc3ca8d2"
+            },
+            "color_histogram": [
+              0.050051,
+              0.000204,
+              0,
+              0,
+              0.057318,
+              0.012036,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.009749,
+              0.027548,
+              0,
+              0.101266,
+              0.02402,
+              0.000647,
+              0,
+              0.052255,
+              0.039091,
+              0.000507,
+              0,
+              0,
+              0.000122,
+              0,
+              0,
+              0,
+              0,
+              0.007156,
+              0.008118,
+              0,
+              0.00001,
+              0.002104,
+              0.022299,
+              0.381869,
+              0.008234,
+              0.029988,
+              0.00119,
+              0,
+              0.020957,
+              0.004867,
+              0.000264,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.013751,
+              0,
+              0,
+              0.000111,
+              0.002966,
+              0,
+              0.000002,
+              0.00088,
+              0.12042
+            ],
+            "min_hamming_distance": 18,
+            "min_histogram_distance": 0.758523,
+            "closest_date": "2026-12-24",
+            "cleared": [],
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 56.476,
+            "reduced_motion": 26.3946,
+            "ratio": 0.4674
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-31/attempt-1/shot-02s.png",
+            "t8": "audit/2026-12-31/attempt-1/shot-08s.png",
+            "t20": "audit/2026-12-31/attempt-1/shot-20s.png"
+          },
+          "failures": [
+            {
+              "gate": "strobe",
+              "message": "4 flashes per second over 9.5% of the screen (limit 3)",
+              "measured": 4,
+              "threshold": 3
+            }
+          ]
+        },
+        "verdict": null,
+        "outcome": "gates_failed"
+      },
+      {
+        "attempt": 2,
+        "model": "claude-sonnet-5-6",
+        "effort": "medium",
+        "gates": {
+          "passed": true,
+          "piece_path": "audit/2026-12-31/attempt-2/index.html",
+          "compo": "4k-shader",
+          "byte_size": 3267,
+          "size_budget_bytes": 4096,
+          "console_errors": [],
+          "network_requests": [],
+          "luminance_variance": {
+            "t2": 3161.0473,
+            "t8": 2938.0007,
+            "t20": 2251.6837,
+            "floor": 12,
+            "passed": true
+          },
+          "motion": {
+            "frame_diff_mean": 39.9988,
+            "frame_diff_floor": 0.8,
+            "development_diff_t2_t20": 46.9106,
+            "development_floor": 2.5,
+            "passed": true
+          },
+          "strobe": {
+            "max_flashes_per_sec": 1,
+            "limit": 3,
+            "passed": true,
+            "sampling": "live"
+          },
+          "frame_time_ms": {
+            "median": 66.7,
+            "p90": 116.69,
+            "budget_ms": 250,
+            "passed": true
+          },
+          "audio_probe": null,
+          "novelty_b": {
+            "phashes": {
+              "t2": "45ccb9e9caae9aac",
+              "t8": "546442e2addbb464",
+              "t20": "69556955696d5569"
+            },
+            "color_histogram": [
+              0.081738,
+              0.000679,
+              0,
+              0,
+              0.044689,
+              0.01242,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.003957,
+              0.037246,
+              0,
+              0.055119,
+              0.017327,
+              0.000486,
+              0,
+              0.047491,
+              0.017777,
+              0.000685,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.004875,
+              0.00202,
+              0,
+              0.00002,
+              0.004293,
+              0.008741,
+              0.514354,
+              0.002749,
+              0.017432,
+              0.002377,
+              0.020063,
+              0.000296,
+              0.000476,
+              0.000335,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.000124,
+              0,
+              0,
+              0.000356,
+              0.003415,
+              0,
+              0,
+              0.000141,
+              0.098319
+            ],
+            "min_hamming_distance": 23,
+            "min_histogram_distance": 0.767258,
+            "closest_date": "2026-12-30",
+            "cleared": [],
+            "passed": true
+          },
+          "slop_lint": {
+            "passed": true,
+            "violations": []
+          },
+          "reduced_motion": {
+            "passed": true,
+            "normal_motion": 49.1504,
+            "reduced_motion": 15.4593,
+            "ratio": 0.3145
+          },
+          "screenshots": {
+            "t2": "audit/2026-12-31/attempt-2/shot-02s.png",
+            "t8": "audit/2026-12-31/attempt-2/shot-08s.png",
+            "t20": "audit/2026-12-31/attempt-2/shot-20s.png"
+          },
+          "failures": []
+        },
+        "verdict": {
+          "scores": {
+            "mechanism": 17,
+            "ambition": 13,
+            "craft": 15,
+            "distinctness": 16,
+            "polish": 6
+          },
+          "total": 67,
+          "evidence": {
+            "mechanism": "shot-08s: eight cords shift one lane per row, crossing over and under, and run straight between paired white studs at the edges; the violet treble's diagonal and turn read without any text. By shot-20s twelve cords make the zigzag obvious.",
+            "ambition": "shot-02s: one 2D weave layer with tubular shading, soft contact shadows, domed heads and studs. shot-08s adds a mild perspective taper and eight cords; shot-20s twelve. No simulation, real lighting or second kind of act.",
+            "craft": "shot-02s: bold violet, white and two-green cords have clean highlights, but hard horizontal seams break them at each straight run, edge studs are sliced flat on top, and bell domes overlap each other awkwardly.",
+            "distinctness": "shot-08s: a thick over-under braid with a single violet cord on a bright leaf-green ground; none of the last seven tiles uses a woven permutation history or this palette, though the lattice itself is a familiar tiling look.",
+            "polish": "shot-20s: the twelve-bell panel is centred with side margins, but it ends in a flat hard cut at the bottom with ragged shadow stubs at the sides. shot-02s and shot-08s run cords off the bottom edge."
+          },
+          "pairwise_beats_median": true,
+          "pairwise_median_ref": "2026-12-27",
+          "pairwise_justification": "Tonight's shot-08s shows large shaded cords whose crossings carry the rule with no words; the median's arch relies on tiny lettered stones and a red word stream that turn cluttered at thumbnail size. The median's twin-pinnacle ending is stronger, so the win is narrow.",
+          "calibration_anchors_used": [
+            "anchor-01",
+            "anchor-05",
+            "anchor-06",
+            "anchor-10"
+          ],
+          "critique": [
+            {
+              "rank": 1,
+              "change": "Draw each cord as one continuous SDF across row boundaries: remove the horizontal seams and notches at the straight edge runs, stop slicing the tops off the studs, and keep neighbouring bell domes from piling onto each other.",
+              "expected_gain": 4
+            },
+            {
+              "rank": 2,
+              "change": "Give shot-20s a real ending: show the whole twelve-bell course closing, with rounded cord ends and matching bell heads at the bottom instead of a flat cut, scaled to fill the height, with the violet path lifted and lit against dimmed cords.",
+              "expected_gain": 4
+            },
+            {
+              "rank": 3,
+              "change": "Add a second visible rendering idea beyond the flat braid: fibre-level rope twist under a moving light, depth-cast shadows onto a textured ground, and bells that swing and flash as each row strikes.",
+              "expected_gain": 5
+            }
+          ]
+        },
+        "outcome": "passed"
+      }
+    ],
+    "liner_note": "Haythorpe and Johnson describe the search for bell ringing peals as a constrained Hamiltonian cycle problem, and whether such a peal exists is still open. The basic move is small: a bell shifts one place per change by swapping with a neighbour. Four bells allow 24 orders. In plain hunt each bell travels from front to back, strikes twice at the end and turns round. Here every bell is a thick cord, and each crossing is one swap. The violet cord is the treble. Watch it reach an edge, run straight for two strikes, then head back.",
+    "screenshots": {
+      "t2": "shot-02s.png",
+      "t8": "shot-08s.png",
+      "t20": "shot-20s.png"
+    },
+    "piece_rel_path": "pieces/2026-12-31/index.html"
+  },
+  "ledgerEntry": {
+    "date": "2026-12-31",
+    "status": "published",
+    "compo": "4k-shader",
+    "domain": "change-ringing-permutations",
+    "topic": "Change ringing: plain hunt moves each bell one place per change, and every row of a peal is a permutation reached by adjacent swaps",
+    "concept": "Every bell in plain hunt becomes a thick braided cord that shifts one place per change by swapping with its neighbour, while the violet treble bounces between first and last place, striking twice at each end.",
+    "techniques": [
+      "closed-form inverse plain-hunt permutation evaluated per pixel",
+      "over-under braided cord relief at every adjacent swap",
+      "twisted rope-strand shading with contact shadows",
+      "double-strike studs at first and last places",
+      "bell-count doubling acts with camera pull-back"
+    ],
+    "technique_family": "tiling-geometry",
+    "palette": [
+      "#9dbb34",
+      "#123d24",
+      "#4f8a2e",
+      "#ffffff",
+      "#7a1fb0"
+    ],
+    "phashes": {
+      "t2": "45ccb9e9caae9aac",
+      "t8": "546442e2addbb464",
+      "t20": "69556955696d5569"
+    },
+    "color_histogram": [
+      0.081738,
+      0.000679,
+      0,
+      0,
+      0.044689,
+      0.01242,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.003957,
+      0.037246,
+      0,
+      0.055119,
+      0.017327,
+      0.000486,
+      0,
+      0.047491,
+      0.017777,
+      0.000685,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.004875,
+      0.00202,
+      0,
+      0.00002,
+      0.004293,
+      0.008741,
+      0.514354,
+      0.002749,
+      0.017432,
+      0.002377,
+      0.020063,
+      0.000296,
+      0.000476,
+      0.000335,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.000124,
+      0,
+      0,
+      0.000356,
+      0.003415,
+      0,
+      0,
+      0.000141,
+      0.098319
+    ],
+    "score": 67,
+    "attempts": 2,
+    "mood_pad": {
+      "pleasure": 0.453,
+      "arousal": 0.556,
+      "dominance": 0.389
+    },
+    "dominant_emotion": "interest"
+  },
+  "emotionEvent": {
+    "event": "The crew published 'Plain Hunt: the treble turns after two strikes' with a score of 67.",
+    "relevance": 0.8,
+    "congruence": 0.8,
+    "novelty": 0.3,
+    "praiseworthiness": 0.7,
+    "control": 0.8,
+    "event_id": "verdict-2026-12-31",
+    "topics": [
+      "tiling-geometry",
+      "4k-shader"
+    ],
+    "agency": "self",
+    "certainty": 1,
+    "source": "verdict",
+    "thread": "2026-12-31"
+  },
+  "written": [
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-31/index.html",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-31/shot-02s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-31/shot-08s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-31/shot-20s.png",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/site/pieces/2026-12-31/meta.json",
+    "/home/runner/work/nightly-demoparty/nightly-demoparty/ledger/ledger.jsonl"
+  ]
+}

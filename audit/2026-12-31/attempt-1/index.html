@@ -1,0 +1,87 @@
+<!doctype html>
+<title>Plain Hunt</title>
+<style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style>
+<canvas id=c></canvas>
+<script type="module">
+const F=`#version 300 es
+precision highp float;precision highp int;uniform vec4 U;out vec4 o;
+const vec3 G=vec3(.62,.73,.2),D=vec3(.07,.24,.14),E=vec3(.31,.54,.18),W=vec3(1),V=vec3(.48,.12,.69);
+int N;
+int md(int a){return(a+200*N)%(2*N);}
+int pos(int k,int r){int p=md((k%2==0?k:2*N-1-k)+r);return p<N?p:2*N-1-p;}
+int bell(int x,int r){int s=md(x-r);if(s%2==1)s=md(-1-x-r);return s<N?s:2*N-1-s;}
+vec3 scene(int A,vec2 P){
+N=A==0?4:A==1?8:12;
+float T=U.x,S=vec4(235,155,105,51)[A],H=vec4(118,92,64,48)[A],head=8.+(A==2?4.:2.)*T,lo=-99.,hi=head,u,l;
+vec3 bg=A==2?D:G;
+if(A<3){
+float y=P.y-vec3(105,75,55)[A],z=A==1?1.+max(y,0.)/1100.:1.;
+l=P.x*z/S+float(N-1)*.5;u=head-y*(.5+.5*z)/H;
+}else{
+lo=6.*(1.-smoothstep(15.,18.8,T));hi=lo+24.;
+l=(P.y-360.)/S+5.5;u=lo+(P.x+576.)/H;
+}
+float t=clamp(u,lo,hi),f=fract(t),q=mix(f,f*f*(3.-2.*f),.6),py=(u-t)*H,bz=-9.,sz=-9.,sh=0.;
+int i=int(floor(t));
+vec3 col=bg;
+if(l>-.5&&l<float(N)-.5)col=mix(bg,A==2?E:D,.14*smoothstep(.34,.38,abs(fract(l+.5)-.5)));
+for(int j=-2;j<3;j++){
+int a=int(floor(l+.5))+j;
+if(a<0||a>=N)continue;
+int k=bell(a,i),b=pos(k,i+1);
+bool V0=k==0;
+float dx=(l-mix(float(a),float(b),q))*S,sl=float(b-a)*(.4+3.6*f*(1.-f))*S/H,n=dx/sqrt(1.+sl*sl);
+float w=S*(V0?(A>1?.4:A==1?.34:.27):A==0?.22:.25),d=length(vec2(n,py));
+float z=(b>a)!=((min(a,b)+i)/2%2==1)?1.:-1.;
+if(a==b)z=0.;else if(b==pos(0,i)&&a==pos(0,i+1))z=-1.;
+if(V0)z=1.2;
+z*=sin(3.1416*f);
+float s=smoothstep(w*1.7,w*.7,length(vec2(n-w*.35,py)));
+sh=max(sh,s);if(s>.3)sz=max(sz,z);
+vec3 base=V0?V:k%3==1?W:k%3==2?E:A==2?G:D;
+if(d<w+1.){
+float v=n/w,h=sqrt(max(1.-v*v,0.)),zz=z+h*.3,al=smoothstep(w+1.,w-1.,d);
+float tw=smoothstep(-.5,.3,sin(6.283*(v*.55+t*H/(w*2.2)-(A==3?T*.35:0.))));
+vec3 m=base*(.62+.45*h-.22*v)*(.82+.18*tw)+pow(max(h*.9-v*.45,0.),9.)*.3;
+if(V0){
+float x=mod(t-T*3.,24.)-12.;
+if(A==3)m=mix(m,W,.45*exp(-x*x));
+m=mix(m,W,.8*smoothstep(w-5.,w-3.,d));
+}else if(d>w-2.)m=mix(m,D,.5);
+if(zz>bz){col=mix(col,m,al);if(al>.5)bz=zz;}
+}
+if(a==b&&u<=hi+.1&&u>=lo-.1){
+float e=length(vec2(dx,(f-floor(f+.5))*H)),r=S*(V0?.25:.13);
+if(e<r+3.){col=mix(col,e>r-1.?(V0?V:D):W*(1.05-.3*e/r),smoothstep(r+3.,r+1.,e));bz=3.;}
+}
+if(A<3){
+vec2 v=vec2(dx,(u-head)*H);
+float R=min(S*(V0?.36:.31),62.),e=length(v);
+if(e<R+2.){
+v/=R;
+float h=sqrt(max(1.-dot(v,v),0.)),g=v.y-v.x;
+vec3 m=base*(.5+.6*h+.2*g)+pow(max(h*.7+g*.4,0.),8.)*.4;
+col=mix(col,mix(m,V0?W:D,smoothstep(R-6.,R-3.,e)),smoothstep(R+2.,R,e));bz=4.;
+}
+}
+}
+if(sz>bz+.35&&bz<2.)col*=1.-.42*sh;
+if(u>hi&&A<3&&bz<3.)col=bg;
+if(A==3&&(u<lo||u>hi)&&bz<2.)col=G;
+return col;
+}
+void main(){
+float k=720./U.z,T=U.x;
+vec2 P=vec2(gl_FragCoord.x-U.y*.5,U.z-gl_FragCoord.y)*k;
+int A=int(min(T/5.,3.));
+float m=A==0?1.:smoothstep(0.,.8,T-float(A)*5.);
+vec3 c=scene(A,P);
+if(m<1.)c=mix(scene(A-1,P),c,m);
+o=vec4(c,1);
+}`;
+const c=document.getElementById('c'),g=c.getContext('webgl2'),R=matchMedia('(prefers-reduced-motion: reduce)'),P=g.createProgram();
+[[35633,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[35632,F]].forEach(([k,s])=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(P,h)});
+g.linkProgram(P);g.useProgram(P);const L=g.getUniformLocation(P,'U');let T=0,M=-1;
+const f=m=>{requestAnimationFrame(f);const w=c.clientWidth>>1,h=c.clientHeight>>1;if(c.width!=w||c.height!=h){c.width=w;c.height=h}T+=M<0?0:Math.min((m-M)/1e3,.5)*(R.matches?.1:1);M=m;g.viewport(0,0,w,h);g.uniform4f(L,T,w,h,0);g.drawArrays(4,0,3)};
+requestAnimationFrame(f);
+</script>

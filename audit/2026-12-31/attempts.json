@@ -1,0 +1,323 @@
+[
+  {
+    "attempt": 1,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2026-12-31/attempt-1/index.html",
+      "compo": "4k-shader",
+      "byte_size": 3667,
+      "size_budget_bytes": 4096,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 2838.041,
+        "t8": 3588.2384,
+        "t20": 2641.3862,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 36.9804,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 52.1562,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 4,
+        "limit": 3,
+        "passed": false,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 66.7,
+        "p90": 100,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "c6c6da6c7a64ded6",
+          "t8": "99cb668a99e466e8",
+          "t20": "a592d2aecc3ca8d2"
+        },
+        "color_histogram": [
+          0.050051,
+          0.000204,
+          0,
+          0,
+          0.057318,
+          0.012036,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.009749,
+          0.027548,
+          0,
+          0.101266,
+          0.02402,
+          0.000647,
+          0,
+          0.052255,
+          0.039091,
+          0.000507,
+          0,
+          0,
+          0.000122,
+          0,
+          0,
+          0,
+          0,
+          0.007156,
+          0.008118,
+          0,
+          0.00001,
+          0.002104,
+          0.022299,
+          0.381869,
+          0.008234,
+          0.029988,
+          0.00119,
+          0,
+          0.020957,
+          0.004867,
+          0.000264,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.013751,
+          0,
+          0,
+          0.000111,
+          0.002966,
+          0,
+          0.000002,
+          0.00088,
+          0.12042
+        ],
+        "min_hamming_distance": 18,
+        "min_histogram_distance": 0.758523,
+        "closest_date": "2026-12-24",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 56.476,
+        "reduced_motion": 26.3946,
+        "ratio": 0.4674
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-31/attempt-1/shot-02s.png",
+        "t8": "audit/2026-12-31/attempt-1/shot-08s.png",
+        "t20": "audit/2026-12-31/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "strobe",
+          "message": "4 flashes per second over 9.5% of the screen (limit 3)",
+          "measured": 4,
+          "threshold": 3
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2026-12-31/attempt-2/index.html",
+      "compo": "4k-shader",
+      "byte_size": 3267,
+      "size_budget_bytes": 4096,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 3161.0473,
+        "t8": 2938.0007,
+        "t20": 2251.6837,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 39.9988,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 46.9106,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 66.7,
+        "p90": 116.69,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "45ccb9e9caae9aac",
+          "t8": "546442e2addbb464",
+          "t20": "69556955696d5569"
+        },
+        "color_histogram": [
+          0.081738,
+          0.000679,
+          0,
+          0,
+          0.044689,
+          0.01242,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.003957,
+          0.037246,
+          0,
+          0.055119,
+          0.017327,
+          0.000486,
+          0,
+          0.047491,
+          0.017777,
+          0.000685,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.004875,
+          0.00202,
+          0,
+          0.00002,
+          0.004293,
+          0.008741,
+          0.514354,
+          0.002749,
+          0.017432,
+          0.002377,
+          0.020063,
+          0.000296,
+          0.000476,
+          0.000335,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000124,
+          0,
+          0,
+          0.000356,
+          0.003415,
+          0,
+          0,
+          0.000141,
+          0.098319
+        ],
+        "min_hamming_distance": 23,
+        "min_histogram_distance": 0.767258,
+        "closest_date": "2026-12-30",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 49.1504,
+        "reduced_motion": 15.4593,
+        "ratio": 0.3145
+      },
+      "screenshots": {
+        "t2": "audit/2026-12-31/attempt-2/shot-02s.png",
+        "t8": "audit/2026-12-31/attempt-2/shot-08s.png",
+        "t20": "audit/2026-12-31/attempt-2/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 17,
+        "ambition": 13,
+        "craft": 15,
+        "distinctness": 16,
+        "polish": 6
+      },
+      "total": 67,
+      "evidence": {
+        "mechanism": "shot-08s: eight cords shift one lane per row, crossing over and under, and run straight between paired white studs at the edges; the violet treble's diagonal and turn read without any text. By shot-20s twelve cords make the zigzag obvious.",
+        "ambition": "shot-02s: one 2D weave layer with tubular shading, soft contact shadows, domed heads and studs. shot-08s adds a mild perspective taper and eight cords; shot-20s twelve. No simulation, real lighting or second kind of act.",
+        "craft": "shot-02s: bold violet, white and two-green cords have clean highlights, but hard horizontal seams break them at each straight run, edge studs are sliced flat on top, and bell domes overlap each other awkwardly.",
+        "distinctness": "shot-08s: a thick over-under braid with a single violet cord on a bright leaf-green ground; none of the last seven tiles uses a woven permutation history or this palette, though the lattice itself is a familiar tiling look.",
+        "polish": "shot-20s: the twelve-bell panel is centred with side margins, but it ends in a flat hard cut at the bottom with ragged shadow stubs at the sides. shot-02s and shot-08s run cords off the bottom edge."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-27",
+      "pairwise_justification": "Tonight's shot-08s shows large shaded cords whose crossings carry the rule with no words; the median's arch relies on tiny lettered stones and a red word stream that turn cluttered at thumbnail size. The median's twin-pinnacle ending is stronger, so the win is narrow.",
+      "calibration_anchors_used": [
+        "anchor-01",
+        "anchor-05",
+        "anchor-06",
+        "anchor-10"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Draw each cord as one continuous SDF across row boundaries: remove the horizontal seams and notches at the straight edge runs, stop slicing the tops off the studs, and keep neighbouring bell domes from piling onto each other.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 2,
+          "change": "Give shot-20s a real ending: show the whole twelve-bell course closing, with rounded cord ends and matching bell heads at the bottom instead of a flat cut, scaled to fill the height, with the violet path lifted and lit against dimmed cords.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 3,
+          "change": "Add a second visible rendering idea beyond the flat braid: fibre-level rope twist under a moving light, depth-cast shadows onto a textured ground, and bells that swing and flash as each row strikes.",
+          "expected_gain": 5
+        }
+      ]
+    }
+  }
+]
