@@ -1,0 +1,41 @@
+{
+  "month": "2026-12",
+  "entries": [
+    {
+      "rank": 1,
+      "date": "2026-12-30",
+      "score": 67,
+      "compo": "interactive-toy",
+      "domain": "bioluminescent-flash-cascades",
+      "title": "Below Seven: Shear, Spike, Scintillon",
+      "concept": "Shear on a Lingulodinium cell fires a spike along its vacuole membrane, protons pour into hundreds of scintillon sacs, and each sac flashes only when its liquid level falls past the pH 7 notch that frees luciferin and wakes luciferase.",
+      "liner_note": "The protein LpHV1 has been identified as the voltage-gated proton channel behind the flash of the dinoflagellate Lingulodinium polyedrum, which in single cells arrives 15 to 22 msec after a stimulus. Shear fires an action potential across the vacuole membrane. The channel opens, protons flow into sacs called scintillons, and their pH drops from about 8 to about 6. Below 7 the binding protein releases luciferin and luciferase activates. Here each sac holds a falling liquid level with a notch at 7. When the level crosses it, a dot slips free and the sac lights pale blue. Drag to shear the cell.",
+      "piece": "../../pieces/2026-12-30/index.html",
+      "thumbnail": "../../pieces/2026-12-30/shot-08s.png"
+    },
+    {
+      "rank": 2,
+      "date": "2026-12-31",
+      "score": 67,
+      "compo": "4k-shader",
+      "domain": "change-ringing-permutations",
+      "title": "Plain Hunt: the treble turns after two strikes",
+      "concept": "Every bell in plain hunt becomes a thick braided cord that shifts one place per change by swapping with its neighbour, while the violet treble bounces between first and last place, striking twice at each end.",
+      "liner_note": "Haythorpe and Johnson describe the search for bell ringing peals as a constrained Hamiltonian cycle problem, and whether such a peal exists is still open. The basic move is small: a bell shifts one place per change by swapping with a neighbour. Four bells allow 24 orders. In plain hunt each bell travels from front to back, strikes twice at the end and turns round. Here every bell is a thick cord, and each crossing is one swap. The violet cord is the treble. Watch it reach an edge, run straight for two strikes, then head back.",
+      "piece": "../../pieces/2026-12-31/index.html",
+      "thumbnail": "../../pieces/2026-12-31/shot-08s.png"
+    },
+    {
+      "rank": 3,
+      "date": "2026-12-27",
+      "score": 64,
+      "compo": "kinetic-type",
+      "domain": "gothic-rib-vault-thrust",
+      "title": "PINNACLE: the letters that hold the pier",
+      "concept": "Words cut as stones build a pointed rib, two flyers and a slender pier, while a red stream spelling THRUST spills from the pier until the letters of PINNACLE stack on top and press it back inside the masonry.",
+      "liner_note": "Romano and Ochsendorf of MIT masonry research report that pointed arches produce less thrust than circular ones. That remaining sideways push still has to reach the ground. A lower flying buttress carries it to a heavy pier, where the weight of a pinnacle adds vertical load to resist it. Here the stones are letters and the thrust is a red stream of type. It first breaks out of the pier and cracks it. Each falling letter of PINNACLE presses the stream further inward, until it runs to the ground inside the masonry.",
+      "piece": "../../pieces/2026-12-27/index.html",
+      "thumbnail": "../../pieces/2026-12-27/shot-08s.png"
+    }
+  ]
+}
