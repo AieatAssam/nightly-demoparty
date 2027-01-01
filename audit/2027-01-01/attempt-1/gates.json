@@ -1,0 +1,148 @@
+{
+  "passed": false,
+  "piece_path": "audit/2027-01-01/attempt-1/index.html",
+  "compo": "kinetic-type",
+  "byte_size": 9638,
+  "size_budget_bytes": 12288,
+  "console_errors": [],
+  "network_requests": [],
+  "luminance_variance": {
+    "t2": 1142.1301,
+    "t8": 852.9517,
+    "t20": 454.8936,
+    "floor": 12,
+    "passed": true
+  },
+  "motion": {
+    "frame_diff_mean": 4.5131,
+    "frame_diff_floor": 0.8,
+    "development_diff_t2_t20": 21.4483,
+    "development_floor": 2.5,
+    "passed": true
+  },
+  "strobe": {
+    "max_flashes_per_sec": 0,
+    "limit": 3,
+    "passed": true,
+    "sampling": "live"
+  },
+  "frame_time_ms": {
+    "median": 150,
+    "p90": 183.4,
+    "budget_ms": 250,
+    "passed": true
+  },
+  "audio_probe": null,
+  "novelty_b": {
+    "phashes": {
+      "t2": "0f0f4d130b4d0f0f",
+      "t8": "0f1bab194f2a170f",
+      "t20": "0f2549131366920f"
+    },
+    "color_histogram": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.022193,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.03706,
+      0.000004,
+      0,
+      0,
+      0.011378,
+      0.004456,
+      0,
+      0,
+      0,
+      0.000294,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.002018,
+      0.821183,
+      0,
+      0,
+      0.0429,
+      0.006829,
+      0.000503,
+      0,
+      0.000064,
+      0.001928,
+      0.049184,
+      0.000006
+    ],
+    "min_hamming_distance": 14,
+    "min_histogram_distance": 0.873481,
+    "closest_date": "2026-12-29",
+    "cleared": [
+      {
+        "date": "2026-12-30",
+        "hamming_distance": 9,
+        "layout_similarity": 0.093
+      },
+      {
+        "date": "2026-12-03",
+        "hamming_distance": 7,
+        "layout_similarity": 0.293
+      }
+    ],
+    "passed": true
+  },
+  "slop_lint": {
+    "passed": true,
+    "violations": []
+  },
+  "reduced_motion": {
+    "passed": false,
+    "normal_motion": 7.6521,
+    "reduced_motion": 5.3026,
+    "ratio": 0.693
+  },
+  "screenshots": {
+    "t2": "audit/2027-01-01/attempt-1/shot-02s.png",
+    "t8": "audit/2027-01-01/attempt-1/shot-08s.png",
+    "t20": "audit/2027-01-01/attempt-1/shot-20s.png"
+  },
+  "failures": [
+    {
+      "gate": "reduced_motion",
+      "message": "prefers-reduced-motion is not honoured: motion 5.303 vs normal 7.652 (ratio 0.693, max 0.65, or absolute <= 1.5)",
+      "measured": 0.693,
+      "threshold": 0.65
+    }
+  ]
+}

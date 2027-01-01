@@ -1,0 +1,33 @@
+{
+  "date": "2027-01-01",
+  "dry_run": false,
+  "compo": "kinetic-type",
+  "domain": "quaternion-julia-slices",
+  "status": "published",
+  "reason": null,
+  "best_attempt": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates_passed": false,
+      "gate_failures": [
+        "reduced_motion"
+      ],
+      "total": null
+    },
+    {
+      "attempt": 2,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 65
+    }
+  ],
+  "llm_calls": 8,
+  "cost_usd": 1.6017,
+  "tokens": 918146,
+  "duration_s": 516
+}

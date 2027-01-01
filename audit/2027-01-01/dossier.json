@@ -1,0 +1,75 @@
+{
+  "topic": "Quaternion Julia slices: a 3D cross-section at fixed w is a 2D complex Julia curve spun around an axis, and escape-time renders hide the disconnected parts",
+  "domain": "quaternion-julia-slices",
+  "wildcard_chosen": false,
+  "summary": "A quaternion Julia set lives in four dimensions. Viewers see it by cutting with a 3D plane, which fixes one quaternion component (w) and makes it depend on the other three. For many constants the cut shows rotational symmetry: the slice is a 2D complex Julia curve turned around an axis. Connectedness depends on the constant c, as in 2D. Standard escape-time rendering fails on the non-filled-in (disconnected) cases, so those parts need an orbit-step test to show up. Sweeping the cutting plane along the perpendicular axis gives the piece its development over time.",
+  "facts": [
+    {
+      "claim": "The slice is made by intersecting the 4D set with a plane, which makes one quaternion component depend on the other three.",
+      "source_url": "https://paulbourke.net/fractals/quatjulia/",
+      "source_title": "Quaternion Julia Fractals"
+    },
+    {
+      "claim": "Quaternion Julia sets are connected or not depending on the constant c, in the same way as 2D Julia sets.",
+      "source_url": "https://paulbourke.net/fractals/quatjulia/",
+      "source_title": "Quaternion Julia Fractals"
+    },
+    {
+      "claim": "To understand the quaternion fractal, one makes a series of slices moving the cutting plane along an axis perpendicular to the plane; the example uses six slices in steps of 0.1 with c = (-0.08, 0.0, -0.8, -0.03).",
+      "source_url": "https://paulbourke.net/fractals/quatjulia/",
+      "source_title": "Quaternion Julia Fractals"
+    },
+    {
+      "claim": "Escape-time rendering fails to draw the non-filled-in (disconnected) variety of quaternionic Julia sets.",
+      "source_url": "https://arxiv.org/pdf/cs/0608003",
+      "source_title": "On a solution to display non-filled-in quaternionic Julia sets"
+    },
+    {
+      "claim": "The proposed method plots an orbit point only when the distance between successive iterates is at least a cut-off radius r; points not plotted show as black regions.",
+      "source_url": "https://arxiv.org/pdf/cs/0608003",
+      "source_title": "On a solution to display non-filled-in quaternionic Julia sets"
+    },
+    {
+      "claim": "Quaternionic Julia sets display in three dimensions as rotations of a complex Julia set around an axis (the X-axis in the paper's footnote).",
+      "source_url": "https://arxiv.org/pdf/cs/0608003",
+      "source_title": "On a solution to display non-filled-in quaternionic Julia sets"
+    },
+    {
+      "claim": "A canonical 3-dimensional Mandelbrot set does not exist, but Mandelbrot sets can be constructed in 4 dimensions using quaternions.",
+      "source_url": "https://en.wikipedia.org/wiki/Mandelbulb",
+      "source_title": "Mandelbulb"
+    }
+  ],
+  "visualisable_mechanisms": [
+    {
+      "name": "axis-spun complex slice",
+      "description": "At a fixed w, the 3D slice has rotational symmetry about one axis, so a single 2D complex Julia curve in the cut plane, turned around that axis, generates the whole body. Cause: the quadratic map commutes with rotations about the axis.",
+      "render_or_sonify_hint": "Draw one bright 2D Julia curve in a side panel and the revolved 3D body in the main frame, with the revolution axis drawn as a thin line through the centre."
+    },
+    {
+      "name": "orbit-step gap test",
+      "description": "Instead of a bailout test, each orbit is drawn only when consecutive iterates are at least r apart. Orbits trapped in disconnected regions fail the test, so dust appears as gaps in what looks like a solid escape-time image.",
+      "render_or_sonify_hint": "Show the same slice twice: first as a filled escape-time blob, then as sparse dust, with unplotted pixels in black and the radius r shown as a changing ring."
+    },
+    {
+      "name": "perpendicular slice sweep",
+      "description": "Moving the cutting plane along the axis perpendicular to it, in steps of 0.1 from the origin, changes the 2D cut slice by slice, so one constant yields a sequence of related shapes.",
+      "render_or_sonify_hint": "A plane marker slides along a thin axis from the origin while the cut shape morphs frame to frame; the 2D cut grows and splits as the plane moves outward."
+    },
+    {
+      "name": "fixed-point basin test balls",
+      "description": "The non-filled-in method places one test ball per attracting fixed point, with centres found rather than preset. Orbits falling into each ball are counted as belonging to that basin.",
+      "render_or_sonify_hint": "Small coloured spheres sit on the attracting points, and orbit dots are tinted by which ball captured them, so basins show as separate colour groups."
+    }
+  ],
+  "open_questions": [
+    "Which values of c give connected slices at a fixed w, and which give dust?",
+    "Does the rotational-symmetry property hold for every fixed-w slice, or only for slices through the axis of c?",
+    "How sensitive is the orbit-step gap test to the choice of r for a given iteration count?"
+  ],
+  "surprise": {
+    "score": 68,
+    "justification": "A generalist expects a true 3D fractal with detail everywhere, like a 3D Mandelbrot. In fact a quaternion slice is usually a 2D complex Julia curve spun around an axis, and the disconnected parts are missed by standard escape-time rendering."
+  },
+  "dataset": null
+}

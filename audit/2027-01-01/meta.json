@@ -1,0 +1,958 @@
+{
+  "date": "2027-01-01",
+  "status": "published",
+  "reason": null,
+  "publish_threshold": 64,
+  "best_attempt": 2,
+  "plan": {
+    "date": "2027-01-01",
+    "compo": "kinetic-type",
+    "size_budget_bytes": 12288,
+    "constraint": null,
+    "domain": "quaternion-julia-slices",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "closed-form inverse plain-hunt permutation evaluated per pixel",
+        "over-under braided cord relief at every adjacent swap",
+        "twisted rope-strand shading with contact shadows",
+        "double-strike studs at first and last places",
+        "bell-count doubling acts with camera pull-back",
+        "FitzHugh-Nagumo excitable spike front on a vacuole membrane grid",
+        "per-sac proton fill level with a shared pH 7 threshold flip",
+        "paired binding-protein clasp and luciferase jaw state morph",
+        "thickness-shaded SDF sacs with flash light spill onto cytoplasm",
+        "proton droplet streams fed by local spike current",
+        "pointer shear strain that bends the cell wall and seeds the spike",
+        "threshold-gated deboss depth from a per-column CSS calc clamp",
+        "side-lit wells and bumps from paired inset and drop box-shadows",
+        "segmented fibre-layer cross-section that dents under each column",
+        "sheet turn-over that swaps wells for mirrored raised bumps",
+        "glyph voussoirs set along structural curves",
+        "block-weight resultant thrust polyline",
+        "text-on-path load stream of flowing letters",
+        "bevel-lit letter stones with mortar grain",
+        "eccentricity-driven course cracking and slip",
+        "integer grain-count relaxation on a square grid, run to stability",
+        "central-pile nested band contours",
+        "marching-squares contours of integer height bands",
+        "soft wavefront tint for topple cascades",
+        "single-grain drop cascade with fading wave",
+        "Offset-axis pin-slot radial kinematic solve",
+        "Lever-arm angular-speed phase map",
+        "Ghost uniform-reference ring against true pointer",
+        "Radial tooth-count tick train on a 223-tooth wheel",
+        "Raymarched heightfield of a hexagonal spike grid",
+        "Hexagon island grown on a flat pool surface",
+        "Capillary-spacing spikes that grow in height only",
+        "Ordered Bayer dither and halftone dots as the final pass",
+        "Polos and sangsih lanes alternating on an eight-slot beat grid",
+        "Critically damped springs for secondary motion of mechanism parts",
+        "Oblique extrusion stack for depth on flat 2D shapes",
+        "metaball smooth-union of two condensed drops",
+        "plane-locked ballistic arc with decaying speed",
+        "mirrored gill-blade lattice at half-diameter drop spacing",
+        "Poincare disk tiling",
+        "thirty-tooth beat ladder step",
+        "pallet-face friction contact streak",
+        "heavy glyph strokes as pallet arms",
+        "Hand-detuned beat lane with two sliding rails",
+        "Sum-and-difference mixer split into grey sum and coral beat",
+        "Two-operator FM voice with decaying modulation index",
+        "Level-set finger front from a pressure field",
+        "Tip fork after a fixed elastic frame count",
+        "Half-width convergence toward a shared band",
+        "Child-tip spawn with per-child width state",
+        "ten-complement carry cascade",
+        "five-bead complement swap on each rod",
+        "two-pass bead shading with under-shadow",
+        "flux-normalised tube conductance update on a random mesh",
+        "two-marker corridor competition with side-tube starvation",
+        "flow-proportional tube width along each edge",
+        "Semi-Lagrangian dye advection on a velocity grid",
+        "chronological loop cut-out on a square-grid walk record",
+        "radius-clipped expanding ring over a growing path",
+        "Anti-aliased SDF line segments with glow falloff",
+        "Timed act schedule that guarantees motion and development",
+        "Ivantsov paraboloid tip profile",
+        "discrete needle ladder selected by anisotropy term",
+        "fade-out selection of slow fat tips",
+        "anisotropy toggle that breaks the tip into a rounded front",
+        "age-faded needle shading",
+        "Lorenz ribbon trajectory with z-peak dots",
+        "z-peak return-map curve with dashed cut-off line",
+        "loop-count columns stacked per wing run",
+        "Chladni plate eigenmodes",
+        "thrust-line ring test",
+        "crown-rise steepening",
+        "Luminance slew limiter for event pulses",
+        "hinge dots at ring-edge contact"
+      ],
+      "domains": [
+        "change-ringing-permutations",
+        "bioluminescent-flash-cascades",
+        "letterpress-impression-depth",
+        "cicada-chorus-synchrony",
+        "gothic-rib-vault-thrust",
+        "phantasmagoria-lantern",
+        "dendritic-solidification",
+        "sandpile self-organised criticality",
+        "antikythera-gear-trains",
+        "ferrofluid-rosensweig-spikes"
+      ],
+      "palette_hexes": [
+        "#9dbb34",
+        "#123d24",
+        "#4f8a2e",
+        "#ffffff",
+        "#7a1fb0",
+        "#43203a",
+        "#7e2f4b",
+        "#f08a32",
+        "#f6d3b4",
+        "#bdeeff",
+        "#e3c23c",
+        "#1f2f7a",
+        "#fff3a6",
+        "#a8861c",
+        "#a8d5bf",
+        "#f8f6e8",
+        "#5b6b1f",
+        "#17110d",
+        "#b3150c"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+        "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+        "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+        "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+        "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+        "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+        "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+        "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+        "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2027-01-01",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Quaternion Julia slices: a 3D cross-section at fixed w is a 2D complex Julia curve spun around an axis, and escape-time renders hide the disconnected parts",
+    "domain": "quaternion-julia-slices",
+    "wildcard_chosen": false,
+    "summary": "A quaternion Julia set lives in four dimensions. Viewers see it by cutting with a 3D plane, which fixes one quaternion component (w) and makes it depend on the other three. For many constants the cut shows rotational symmetry: the slice is a 2D complex Julia curve turned around an axis. Connectedness depends on the constant c, as in 2D. Standard escape-time rendering fails on the non-filled-in (disconnected) cases, so those parts need an orbit-step test to show up. Sweeping the cutting plane along the perpendicular axis gives the piece its development over time.",
+    "facts": [
+      {
+        "claim": "The slice is made by intersecting the 4D set with a plane, which makes one quaternion component depend on the other three.",
+        "source_url": "https://paulbourke.net/fractals/quatjulia/",
+        "source_title": "Quaternion Julia Fractals"
+      },
+      {
+        "claim": "Quaternion Julia sets are connected or not depending on the constant c, in the same way as 2D Julia sets.",
+        "source_url": "https://paulbourke.net/fractals/quatjulia/",
+        "source_title": "Quaternion Julia Fractals"
+      },
+      {
+        "claim": "To understand the quaternion fractal, one makes a series of slices moving the cutting plane along an axis perpendicular to the plane; the example uses six slices in steps of 0.1 with c = (-0.08, 0.0, -0.8, -0.03).",
+        "source_url": "https://paulbourke.net/fractals/quatjulia/",
+        "source_title": "Quaternion Julia Fractals"
+      },
+      {
+        "claim": "Escape-time rendering fails to draw the non-filled-in (disconnected) variety of quaternionic Julia sets.",
+        "source_url": "https://arxiv.org/pdf/cs/0608003",
+        "source_title": "On a solution to display non-filled-in quaternionic Julia sets"
+      },
+      {
+        "claim": "The proposed method plots an orbit point only when the distance between successive iterates is at least a cut-off radius r; points not plotted show as black regions.",
+        "source_url": "https://arxiv.org/pdf/cs/0608003",
+        "source_title": "On a solution to display non-filled-in quaternionic Julia sets"
+      },
+      {
+        "claim": "Quaternionic Julia sets display in three dimensions as rotations of a complex Julia set around an axis (the X-axis in the paper's footnote).",
+        "source_url": "https://arxiv.org/pdf/cs/0608003",
+        "source_title": "On a solution to display non-filled-in quaternionic Julia sets"
+      },
+      {
+        "claim": "A canonical 3-dimensional Mandelbrot set does not exist, but Mandelbrot sets can be constructed in 4 dimensions using quaternions.",
+        "source_url": "https://en.wikipedia.org/wiki/Mandelbulb",
+        "source_title": "Mandelbulb"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "axis-spun complex slice",
+        "description": "At a fixed w, the 3D slice has rotational symmetry about one axis, so a single 2D complex Julia curve in the cut plane, turned around that axis, generates the whole body. Cause: the quadratic map commutes with rotations about the axis.",
+        "render_or_sonify_hint": "Draw one bright 2D Julia curve in a side panel and the revolved 3D body in the main frame, with the revolution axis drawn as a thin line through the centre."
+      },
+      {
+        "name": "orbit-step gap test",
+        "description": "Instead of a bailout test, each orbit is drawn only when consecutive iterates are at least r apart. Orbits trapped in disconnected regions fail the test, so dust appears as gaps in what looks like a solid escape-time image.",
+        "render_or_sonify_hint": "Show the same slice twice: first as a filled escape-time blob, then as sparse dust, with unplotted pixels in black and the radius r shown as a changing ring."
+      },
+      {
+        "name": "perpendicular slice sweep",
+        "description": "Moving the cutting plane along the axis perpendicular to it, in steps of 0.1 from the origin, changes the 2D cut slice by slice, so one constant yields a sequence of related shapes.",
+        "render_or_sonify_hint": "A plane marker slides along a thin axis from the origin while the cut shape morphs frame to frame; the 2D cut grows and splits as the plane moves outward."
+      },
+      {
+        "name": "fixed-point basin test balls",
+        "description": "The non-filled-in method places one test ball per attracting fixed point, with centres found rather than preset. Orbits falling into each ball are counted as belonging to that basin.",
+        "render_or_sonify_hint": "Small coloured spheres sit on the attracting points, and orbit dots are tinted by which ball captured them, so basins show as separate colour groups."
+      }
+    ],
+    "open_questions": [
+      "Which values of c give connected slices at a fixed w, and which give dust?",
+      "Does the rotational-symmetry property hold for every fixed-w slice, or only for slices through the axis of c?",
+      "How sensitive is the orbit-step gap test to the choice of r for a given iteration count?"
+    ],
+    "surprise": {
+      "score": 68,
+      "justification": "A generalist expects a true 3D fractal with detail everywhere, like a 3D Mandelbrot. In fact a quaternion slice is usually a 2D complex Julia curve spun around an axis, and the disconnected parts are missed by standard escape-time rendering."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2027-01-01T09:53:33.983Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.775
+      },
+      {
+        "label": "joy",
+        "intensity": 0.719
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.517
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.038
+      }
+    ],
+    "pad": {
+      "pleasure": 0.456,
+      "arousal": 0.575,
+      "dominance": 0.421
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 1,
+      "cortisol": 0.288,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.775,
+      "boredom": 0.038,
+      "frustration": 0.072
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.699
+      },
+      {
+        "topic": "grammar",
+        "score": 0.618
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.603
+      },
+      {
+        "topic": "physics",
+        "score": 0.549
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.503
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.462
+      },
+      {
+        "topic": "simulation",
+        "score": 0.458
+      },
+      {
+        "topic": "data-form",
+        "score": 0.454
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.451
+      },
+      {
+        "topic": "typography-sdf",
+        "score": 0.447
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.386
+      },
+      {
+        "topic": "audio-synthesis",
+        "score": 0.365
+      },
+      {
+        "topic": "thrust-line",
+        "score": 0.365
+      },
+      {
+        "topic": "tip-splitting",
+        "score": 0.362
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.358
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.355
+      },
+      {
+        "topic": "change-ringing-permutations",
+        "score": 0.306
+      },
+      {
+        "topic": "permutation-lattice",
+        "score": 0.303
+      },
+      {
+        "topic": "kiss-threshold",
+        "score": 0.295
+      },
+      {
+        "topic": "hexagon-to-square",
+        "score": 0.28
+      },
+      {
+        "topic": "adjacent-swap",
+        "score": 0.277
+      },
+      {
+        "topic": "hexagon-lattice",
+        "score": 0.273
+      },
+      {
+        "topic": "shared-pitch-overlap",
+        "score": 0.272
+      },
+      {
+        "topic": "capillary-coalescence",
+        "score": 0.271
+      },
+      {
+        "topic": "dead-face-friction",
+        "score": 0.271
+      },
+      {
+        "topic": "pin-slot-coupling",
+        "score": 0.271
+      },
+      {
+        "topic": "saffman-taylor",
+        "score": 0.268
+      },
+      {
+        "topic": "threshold-gate",
+        "score": 0.268
+      },
+      {
+        "topic": "rib-vault",
+        "score": 0.265
+      },
+      {
+        "topic": "bell-movement",
+        "score": 0.259
+      },
+      {
+        "topic": "debossed-well",
+        "score": 0.258
+      },
+      {
+        "topic": "toppling-order",
+        "score": 0.258
+      },
+      {
+        "topic": "beat-frequency",
+        "score": 0.257
+      },
+      {
+        "topic": "constrained-search",
+        "score": 0.257
+      },
+      {
+        "topic": "julia-sets",
+        "score": 0.256
+      },
+      {
+        "topic": "rotational-symmetry",
+        "score": 0.256
+      },
+      {
+        "topic": "flux-normalisation",
+        "score": 0.255
+      },
+      {
+        "topic": "finger-width-selection",
+        "score": 0.252
+      },
+      {
+        "topic": "gothic-rib-vault-thrust",
+        "score": 0.252
+      },
+      {
+        "topic": "discrete-needle-selection",
+        "score": 0.251
+      },
+      {
+        "topic": "counter-thickening",
+        "score": 0.249
+      },
+      {
+        "topic": "maze",
+        "score": 0.249
+      },
+      {
+        "topic": "bead-complement",
+        "score": 0.248
+      },
+      {
+        "topic": "bioluminescent-flash-cascades",
+        "score": 0.248
+      },
+      {
+        "topic": "capillary-spacing",
+        "score": 0.248
+      },
+      {
+        "topic": "action-potential",
+        "score": 0.247
+      },
+      {
+        "topic": "connectedness",
+        "score": 0.246
+      },
+      {
+        "topic": "elastic-fluid",
+        "score": 0.246
+      },
+      {
+        "topic": "wave-front-spread",
+        "score": 0.246
+      },
+      {
+        "topic": "distance-field",
+        "score": 0.245
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "data-sculpture",
+        "score": -0.337
+      },
+      {
+        "topic": "phantasmagoria-lantern",
+        "score": -0.209
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.175
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.131
+      },
+      {
+        "topic": "hele-shaw viscous fingering",
+        "score": -0.114
+      },
+      {
+        "topic": "cicada-chorus-synchrony",
+        "score": -0.113
+      },
+      {
+        "topic": "slime mould tube-network adaptation",
+        "score": -0.108
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.788,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.456,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "assertive",
+        "value": 0.421,
+        "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+      },
+      "technical_risk_budget": {
+        "level": "experimental",
+        "value": 0.775,
+        "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.072,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "JULIA, Turned on Its Axis: Six Cuts at w",
+    "concept": "The words QUATERNION and JULIA, printed into a flat complex Julia cut by its own orbit, swing around an axis into a solid quaternion slice that changes as the cutting plane moves along w.",
+    "mechanism_embodied": {
+      "mechanism_name": "axis-spun complex slice",
+      "how_visualised": "A flat lettered Julia cut (z*z - 1) sweeps 0 to 270 degrees around a horizontal axis line, leaving a lit solid behind it. The open wedge keeps the flat generating cut visible, and its outline matches the solid's silhouette. Every pixel uses z0 = x + i*sqrt(y*y+z*z+w*w), so the body is that one 2D curve turned. Raising w in steps of 0.1 thins and reshapes both together."
+    },
+    "discarded_obvious_idea": "Obvious: a slowly rotating raymarched quaternion Julia blob with a title over it. Rejected: it looks like a known shader, hides that the body is a 2D curve spun around an axis, and the words would be a caption instead of the material.",
+    "compo": "kinetic-type",
+    "constraint_honoured": null,
+    "techniques": [
+      "orbit-trap glyph printing from a word atlas texture",
+      "raymarched surface of revolution from a 2D Julia distance estimate",
+      "azimuth wedge sweep that spins a flat lettered cut into a solid",
+      "six-step w contact sheet of cut solids"
+    ],
+    "novel_technique": "orbit-trap glyph printing from a word atlas texture",
+    "technique_family": "raymarching",
+    "palette": [
+      "#E4604E",
+      "#FFE3A1",
+      "#FFB000",
+      "#6E1423"
+    ],
+    "motion_sound_plan": "Mood: high tempo (a 120 BPM visual pulse; letters jump one orbit step per beat, never faster than 0.5 s), warm-consonant palette with mirrored axial symmetry, assertive framing (subject fills frame, push-in at 10 s, pull-back cut at 15 s), experimental risk (glyph orbit trap). Silent. Eased wedge sweep and w steps. Under reduced motion halve camera and angle deltas.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Coral ground. Flat c=-1 Julia cut, 85% of frame width, burgundy fill. Giant butter JULIA across its middle, with bent amber and butter copies in every bulb. By 2 s copies are appearing one orbit depth per beat and the shape scales from 70% to 85%."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "The cut swings around a thin burgundy horizontal axis. A lit butter solid grows behind the sweeping face, about 140 degrees at 8 s, camera tilted 25 degrees. Letters on the surface stretch into amber rings; the flat face stays legible."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "Sweep holds at 270 degrees. Push in until the solid overfills 90% of frame height. w steps 0.1 to 0.5, one per second: bulbs thin and change, letters on the cut face re-bend. QUATERNION runs large along the face. Strong key light, burgundy shadows."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Cut to a centred 3 by 2 sheet filling the frame: six solids, w = 0.0 to 0.5, each with a 90 degree wedge open showing lettered faces. They arrive one per beat, then turn slowly together about their horizontal axes. No labels."
+      }
+    ],
+    "memorable_moment": "A flat word-filled Julia shape swings open like a page and leaves a solid body behind it, its letters drawn out into rings.",
+    "self_declared_risk": "Letters may smear into noise: trap only 5 depths, use a heavy sans, antialias with fwidth. Solids near w=0.5 may get very small: scale each to its bounds. Render at half resolution if SwiftShader is slow.",
+    "liner_note": "Paul Bourke's notes on quaternion Julia sets show six slices, with the cutting plane moved in steps of 0.1. A quaternion has four components, so a slice fixes one, w, and draws the other three. For many constants the result has rotational symmetry: a flat complex Julia curve turned around an axis. Here that flat cut is printed with the words JULIA and QUATERNION, copied and bent by each step of the iteration. The cut then swings around a horizontal line and leaves a solid behind it. As w rises the solid changes shape, and six values of w finish side by side."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates": {
+        "passed": false,
+        "piece_path": "audit/2027-01-01/attempt-1/index.html",
+        "compo": "kinetic-type",
+        "byte_size": 9638,
+        "size_budget_bytes": 12288,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 1142.1301,
+          "t8": 852.9517,
+          "t20": 454.8936,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 4.5131,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 21.4483,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true,
+          "sampling": "live"
+        },
+        "frame_time_ms": {
+          "median": 150,
+          "p90": 183.4,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f0f4d130b4d0f0f",
+            "t8": "0f1bab194f2a170f",
+            "t20": "0f2549131366920f"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.022193,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.03706,
+            0.000004,
+            0,
+            0,
+            0.011378,
+            0.004456,
+            0,
+            0,
+            0,
+            0.000294,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.002018,
+            0.821183,
+            0,
+            0,
+            0.0429,
+            0.006829,
+            0.000503,
+            0,
+            0.000064,
+            0.001928,
+            0.049184,
+            0.000006
+          ],
+          "min_hamming_distance": 14,
+          "min_histogram_distance": 0.873481,
+          "closest_date": "2026-12-29",
+          "cleared": [
+            {
+              "date": "2026-12-30",
+              "hamming_distance": 9,
+              "layout_similarity": 0.093
+            },
+            {
+              "date": "2026-12-03",
+              "hamming_distance": 7,
+              "layout_similarity": 0.293
+            }
+          ],
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": false,
+          "normal_motion": 7.6521,
+          "reduced_motion": 5.3026,
+          "ratio": 0.693
+        },
+        "screenshots": {
+          "t2": "audit/2027-01-01/attempt-1/shot-02s.png",
+          "t8": "audit/2027-01-01/attempt-1/shot-08s.png",
+          "t20": "audit/2027-01-01/attempt-1/shot-20s.png"
+        },
+        "failures": [
+          {
+            "gate": "reduced_motion",
+            "message": "prefers-reduced-motion is not honoured: motion 5.303 vs normal 7.652 (ratio 0.693, max 0.65, or absolute <= 1.5)",
+            "measured": 0.693,
+            "threshold": 0.65
+          }
+        ]
+      },
+      "verdict": null,
+      "outcome": "gates_failed"
+    },
+    {
+      "attempt": 2,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2027-01-01/attempt-2/index.html",
+        "compo": "kinetic-type",
+        "byte_size": 8193,
+        "size_budget_bytes": 12288,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 1370.566,
+          "t8": 896.7959,
+          "t20": 880.1011,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 9.5029,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 22.5384,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 1,
+          "limit": 3,
+          "passed": true,
+          "sampling": "live"
+        },
+        "frame_time_ms": {
+          "median": 133.3,
+          "p90": 150,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": null,
+        "novelty_b": {
+          "phashes": {
+            "t2": "0f0f0f3baa0f0f0f",
+            "t8": "0f132b39574b3f0f",
+            "t20": "4f2b4d4f474d0d4d"
+          },
+          "color_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.062665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.025836,
+            0.000001,
+            0,
+            0,
+            0.057921,
+            0.032074,
+            0,
+            0,
+            0.000003,
+            0.000587,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.003831,
+            0.734854,
+            0,
+            0,
+            0.020914,
+            0.020128,
+            0.001405,
+            0,
+            0.000348,
+            0.001813,
+            0.037619,
+            0.000001
+          ],
+          "min_hamming_distance": 11,
+          "min_histogram_distance": 0.804347,
+          "closest_date": "2026-11-28",
+          "cleared": [
+            {
+              "date": "2026-12-30",
+              "hamming_distance": 8,
+              "layout_similarity": 0.126
+            },
+            {
+              "date": "2026-12-03",
+              "hamming_distance": 8,
+              "layout_similarity": 0.203
+            }
+          ],
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 13.451,
+          "reduced_motion": 0,
+          "ratio": 0
+        },
+        "screenshots": {
+          "t2": "audit/2027-01-01/attempt-2/shot-02s.png",
+          "t8": "audit/2027-01-01/attempt-2/shot-08s.png",
+          "t20": "audit/2027-01-01/attempt-2/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 15,
+          "ambition": 17,
+          "craft": 13,
+          "distinctness": 14,
+          "polish": 6
+        },
+        "total": 65,
+        "evidence": {
+          "mechanism": "shot-08s: arc-shaped shells trail behind the tilted lettered face around a thin axis line, so the turning reads; by shot-20s six solids thin step by step to a crescent, though nothing shows strongly that one curve makes the whole body.",
+          "ambition": "shot-08s: lettered fractal face plus a lit swept solid in a tilted view, following the flat cut of shot-02s and leading to a six-solid sheet at shot-20s. Three acts and real 3D, but one material and simple shading.",
+          "craft": "shot-08s: the lettering inside the bulbs breaks into crosses, bars and rings that spell nothing; edges stair-step and the solid shows terraced stripes. At shot-20s the six small forms turn to grainy mush.",
+          "distinctness": "shot-02s: a giant split JULIA threaded through a gold-rimmed Julia outline is unlike the recent seven nights, but the Julia silhouette is familiar and the burgundy-on-coral palette is a well-worn warm scheme.",
+          "polish": "shot-02s: the opening is centred and composed, but shot-20s ends as a loose 3x2 grid of small objects on bare coral, with the last cell only a half crescent, so the ending thins out instead of resolving."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2026-12-03",
+        "pairwise_justification": "Tonight's frame-wide lettered shape swinging into a solid and then six slices beats the median's small thin-lined orange ring on flat plum, which only closes its circle between 2 s and 20 s.",
+        "calibration_anchors_used": [
+          "anchor-03",
+          "anchor-04",
+          "anchor-07",
+          "anchor-10"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Make the words readable on the cut face at shot-08s and shot-20s: keep one large undistorted-enough QUATERNION/JULIA layer following the curve, limit bent copies to 2 orbit depths, and supersample the glyph edges.",
+            "expected_gain": 7
+          },
+          {
+            "rank": 2,
+            "change": "Give the solid at shot-08s a smooth continuous surface with clear key light, soft shadow and ambient occlusion, removing the terraced shell stripes, so it reads as one curve spun into a body and not stacked discs.",
+            "expected_gain": 6
+          },
+          {
+            "rank": 3,
+            "change": "Replace the small 3x2 sheet at shot-20s with one large solid filling the frame as w steps, or six much larger forms in a tight row, dropping the near-empty crescent, so the piece ends on a strong image.",
+            "expected_gain": 4
+          }
+        ]
+      },
+      "outcome": "passed"
+    }
+  ],
+  "liner_note": "Paul Bourke's notes on quaternion Julia sets show six slices, with the cutting plane moved in steps of 0.1. A quaternion has four components, so a slice fixes one, w, and draws the other three. For many constants the result has rotational symmetry: a flat complex Julia curve turned around an axis. Here that flat cut is printed with the words JULIA and QUATERNION, copied and bent by each step of the iteration. The cut then swings around a horizontal line and leaves a solid behind it. As w rises the solid changes shape, and six values of w finish side by side.",
+  "screenshots": {
+    "t2": "shot-02s.png",
+    "t8": "shot-08s.png",
+    "t20": "shot-20s.png"
+  },
+  "piece_rel_path": "pieces/2027-01-01/index.html"
+}

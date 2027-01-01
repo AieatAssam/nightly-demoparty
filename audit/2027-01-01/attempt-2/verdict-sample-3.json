@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 16,
+    "craft": 12,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 63,
+  "evidence": {
+    "mechanism": "shot-08s: the flat gold-rimmed cut drags a ridged burgundy body behind it around the axis line, so the spin is visible; by shot-20s six solids thin from five lobes to a lone crescent. The link between flat curve and solid is harder to read in the small grid.",
+    "ambition": "shot-08s: a swept 3D solid with an orbit-patterned flat face and simple shading, on top of the flat lettered cut of shot-02s and a six-solid sheet in shot-20s. Several ideas, but lighting and material stay basic on a plain coral gradient.",
+    "craft": "shot-08s: the letters on the cut face break into blocks and crosses that read as no word, and the swept body is a stack of banded arcs with jagged rims. shot-20s repeats the noise at small size; the warm coral, gold and burgundy palette holds together.",
+    "distinctness": "shot-08s: a lettered fractal disc chain swung into a solid on coral differs from the recent cords, cells, punched sheet and spikes in form and technique; the salmon ground with oxblood accents is a familiar warm scheme.",
+    "polish": "shot-02s: a centred, composed opening with JULIA readable behind the shape. shot-20s ends on a sparse 3 by 2 contact sheet with small subjects, wide coral gaps and a last cell that is only a half crescent, so the end feels like a catalogue more than a climax."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight's large gold-rimmed lettered shape opening into a shaded solid, then six variants, beats the median's small thin orange line ring on a flat plum field, which only closes its circle.",
+  "calibration_anchors_used": [
+    "anchor-03",
+    "anchor-04",
+    "anchor-07",
+    "anchor-10"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Make the type legible in shot-08s and shot-20s: print QUATERNION and JULIA large at shallow orbit depth on the cut face with fewer bent copies, fwidth antialiasing and high contrast, so words read as words instead of blocks and stripes.",
+      "expected_gain": 9
+    },
+    {
+      "rank": 2,
+      "change": "Replace the small 3x2 sheet at shot-20s with one large solid filling 80% of the frame as w steps, wedge open on the lettered face, or a tight overlapping row of six that fills the width and ends on a strong full form, not a thin crescent.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 3,
+      "change": "Give the solid real material: smooth the banded arc ridges and jagged rims with finer marching and supersampling, then add a key light, soft self-shadow and ambient occlusion so the spun body reads as one volume at shot-08s.",
+      "expected_gain": 6
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 14,
+    "ambition": 17,
+    "craft": 13,
+    "distinctness": 13,
+    "polish": 6
+  },
+  "total": 63,
+  "evidence": {
+    "mechanism": "shot-08s: the flat cut tilts on its axis line and trails burgundy ribbed bulbs behind, so the sweep reads, but it looks like stacked copies more than one turned solid; by shot-20s six variants thin to a crescent.",
+    "ambition": "shot-20s: six raymarched slice bodies with lettered cut faces, following a flat lettered Julia cut at 2 s and a swept solid at 8 s; several rendering ideas, though lighting and material stay flat.",
+    "craft": "shot-08s: the faces break into blocky butter bars and arcs that read as no word, the bodies show banded onion-ring ridges and the gold outlines stair-step; the coral, butter and burgundy palette is cohesive.",
+    "distinctness": "shot-02s: a symmetric Julia outline with giant JULIA letters threaded through it on coral differs from the last seven nights in form and technique, but the Julia silhouette is familiar and burgundy on salmon is a repeat palette.",
+    "polish": "shot-20s: the 3x2 sheet leaves wide coral gaps, the solids are small and the sixth is only a thin sliver, a weak end state; shot-02s is composed and centred from the start."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight's frame-wide lettered cut that becomes ribbed 3D bodies and then six variants is far bolder than the median's small thin orange ring on a mostly empty plum ground.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-07", "anchor-10"],
+  "critique": [
+    { "rank": 1, "change": "Make the words readable at 8 s and 20 s: print a few large whole QUATERNION/JULIA words that bend along the cut face, with fewer orbit depths, instead of cropped bars and arcs that turn into noise.", "expected_gain": 8 },
+    { "rank": 2, "change": "Render the swept body as one smooth solid with real key light, soft shadow and normals, removing the onion-ring banding and stair-stepped outlines; antialias so it reads as a turned form, not stacked cutouts.", "expected_gain": 6 },
+    { "rank": 3, "change": "Rebuild the 20 s end state: scale each of the six solids to fill its cell, replace the near-empty sliver with a legible slice, or finish on one large lit solid with its wedge open.", "expected_gain": 4 }
+  ]
+}

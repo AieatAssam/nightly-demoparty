@@ -1,0 +1,345 @@
+[
+  {
+    "attempt": 1,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": false,
+      "piece_path": "audit/2027-01-01/attempt-1/index.html",
+      "compo": "kinetic-type",
+      "byte_size": 9638,
+      "size_budget_bytes": 12288,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 1142.1301,
+        "t8": 852.9517,
+        "t20": 454.8936,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 4.5131,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 21.4483,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 150,
+        "p90": 183.4,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f0f4d130b4d0f0f",
+          "t8": "0f1bab194f2a170f",
+          "t20": "0f2549131366920f"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.022193,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.03706,
+          0.000004,
+          0,
+          0,
+          0.011378,
+          0.004456,
+          0,
+          0,
+          0,
+          0.000294,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.002018,
+          0.821183,
+          0,
+          0,
+          0.0429,
+          0.006829,
+          0.000503,
+          0,
+          0.000064,
+          0.001928,
+          0.049184,
+          0.000006
+        ],
+        "min_hamming_distance": 14,
+        "min_histogram_distance": 0.873481,
+        "closest_date": "2026-12-29",
+        "cleared": [
+          {
+            "date": "2026-12-30",
+            "hamming_distance": 9,
+            "layout_similarity": 0.093
+          },
+          {
+            "date": "2026-12-03",
+            "hamming_distance": 7,
+            "layout_similarity": 0.293
+          }
+        ],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": false,
+        "normal_motion": 7.6521,
+        "reduced_motion": 5.3026,
+        "ratio": 0.693
+      },
+      "screenshots": {
+        "t2": "audit/2027-01-01/attempt-1/shot-02s.png",
+        "t8": "audit/2027-01-01/attempt-1/shot-08s.png",
+        "t20": "audit/2027-01-01/attempt-1/shot-20s.png"
+      },
+      "failures": [
+        {
+          "gate": "reduced_motion",
+          "message": "prefers-reduced-motion is not honoured: motion 5.303 vs normal 7.652 (ratio 0.693, max 0.65, or absolute <= 1.5)",
+          "measured": 0.693,
+          "threshold": 0.65
+        }
+      ]
+    },
+    "verdict": null
+  },
+  {
+    "attempt": 2,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2027-01-01/attempt-2/index.html",
+      "compo": "kinetic-type",
+      "byte_size": 8193,
+      "size_budget_bytes": 12288,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 1370.566,
+        "t8": 896.7959,
+        "t20": 880.1011,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 9.5029,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 22.5384,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 1,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 133.3,
+        "p90": 150,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": null,
+      "novelty_b": {
+        "phashes": {
+          "t2": "0f0f0f3baa0f0f0f",
+          "t8": "0f132b39574b3f0f",
+          "t20": "4f2b4d4f474d0d4d"
+        },
+        "color_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.062665,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.025836,
+          0.000001,
+          0,
+          0,
+          0.057921,
+          0.032074,
+          0,
+          0,
+          0.000003,
+          0.000587,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.003831,
+          0.734854,
+          0,
+          0,
+          0.020914,
+          0.020128,
+          0.001405,
+          0,
+          0.000348,
+          0.001813,
+          0.037619,
+          0.000001
+        ],
+        "min_hamming_distance": 11,
+        "min_histogram_distance": 0.804347,
+        "closest_date": "2026-11-28",
+        "cleared": [
+          {
+            "date": "2026-12-30",
+            "hamming_distance": 8,
+            "layout_similarity": 0.126
+          },
+          {
+            "date": "2026-12-03",
+            "hamming_distance": 8,
+            "layout_similarity": 0.203
+          }
+        ],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 13.451,
+        "reduced_motion": 0,
+        "ratio": 0
+      },
+      "screenshots": {
+        "t2": "audit/2027-01-01/attempt-2/shot-02s.png",
+        "t8": "audit/2027-01-01/attempt-2/shot-08s.png",
+        "t20": "audit/2027-01-01/attempt-2/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 15,
+        "ambition": 17,
+        "craft": 13,
+        "distinctness": 14,
+        "polish": 6
+      },
+      "total": 65,
+      "evidence": {
+        "mechanism": "shot-08s: arc-shaped shells trail behind the tilted lettered face around a thin axis line, so the turning reads; by shot-20s six solids thin step by step to a crescent, though nothing shows strongly that one curve makes the whole body.",
+        "ambition": "shot-08s: lettered fractal face plus a lit swept solid in a tilted view, following the flat cut of shot-02s and leading to a six-solid sheet at shot-20s. Three acts and real 3D, but one material and simple shading.",
+        "craft": "shot-08s: the lettering inside the bulbs breaks into crosses, bars and rings that spell nothing; edges stair-step and the solid shows terraced stripes. At shot-20s the six small forms turn to grainy mush.",
+        "distinctness": "shot-02s: a giant split JULIA threaded through a gold-rimmed Julia outline is unlike the recent seven nights, but the Julia silhouette is familiar and the burgundy-on-coral palette is a well-worn warm scheme.",
+        "polish": "shot-02s: the opening is centred and composed, but shot-20s ends as a loose 3x2 grid of small objects on bare coral, with the last cell only a half crescent, so the ending thins out instead of resolving."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2026-12-03",
+      "pairwise_justification": "Tonight's frame-wide lettered shape swinging into a solid and then six slices beats the median's small thin-lined orange ring on flat plum, which only closes its circle between 2 s and 20 s.",
+      "calibration_anchors_used": [
+        "anchor-03",
+        "anchor-04",
+        "anchor-07",
+        "anchor-10"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Make the words readable on the cut face at shot-08s and shot-20s: keep one large undistorted-enough QUATERNION/JULIA layer following the curve, limit bent copies to 2 orbit depths, and supersample the glyph edges.",
+          "expected_gain": 7
+        },
+        {
+          "rank": 2,
+          "change": "Give the solid at shot-08s a smooth continuous surface with clear key light, soft shadow and ambient occlusion, removing the terraced shell stripes, so it reads as one curve spun into a body and not stacked discs.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 3,
+          "change": "Replace the small 3x2 sheet at shot-20s with one large solid filling the frame as w steps, or six much larger forms in a tight row, dropping the near-empty crescent, so the piece ends on a strong image.",
+          "expected_gain": 4
+        }
+      ]
+    }
+  }
+]

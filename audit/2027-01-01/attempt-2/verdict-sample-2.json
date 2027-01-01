@@ -1,0 +1,38 @@
+{
+  "scores": {
+    "mechanism": 15,
+    "ambition": 17,
+    "craft": 13,
+    "distinctness": 14,
+    "polish": 6
+  },
+  "total": 65,
+  "evidence": {
+    "mechanism": "shot-08s: arc-shaped shells trail behind the tilted lettered face around a thin axis line, so the turning reads; by shot-20s six solids thin step by step to a crescent, though nothing shows strongly that one curve makes the whole body.",
+    "ambition": "shot-08s: lettered fractal face plus a lit swept solid in a tilted view, following the flat cut of shot-02s and leading to a six-solid sheet at shot-20s. Three acts and real 3D, but one material and simple shading.",
+    "craft": "shot-08s: the lettering inside the bulbs breaks into crosses, bars and rings that spell nothing; edges stair-step and the solid shows terraced stripes. At shot-20s the six small forms turn to grainy mush.",
+    "distinctness": "shot-02s: a giant split JULIA threaded through a gold-rimmed Julia outline is unlike the recent seven nights, but the Julia silhouette is familiar and the burgundy-on-coral palette is a well-worn warm scheme.",
+    "polish": "shot-02s: the opening is centred and composed, but shot-20s ends as a loose 3x2 grid of small objects on bare coral, with the last cell only a half crescent, so the ending thins out instead of resolving."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2026-12-03",
+  "pairwise_justification": "Tonight's frame-wide lettered shape swinging into a solid and then six slices beats the median's small thin-lined orange ring on flat plum, which only closes its circle between 2 s and 20 s.",
+  "calibration_anchors_used": ["anchor-03", "anchor-04", "anchor-07", "anchor-10"],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Make the words readable on the cut face at shot-08s and shot-20s: keep one large undistorted-enough QUATERNION/JULIA layer following the curve, limit bent copies to 2 orbit depths, and supersample the glyph edges.",
+      "expected_gain": 7
+    },
+    {
+      "rank": 2,
+      "change": "Give the solid at shot-08s a smooth continuous surface with clear key light, soft shadow and ambient occlusion, removing the terraced shell stripes, so it reads as one curve spun into a body and not stacked discs.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 3,
+      "change": "Replace the small 3x2 sheet at shot-20s with one large solid filling the frame as w steps, or six much larger forms in a tight row, dropping the near-empty crescent, so the piece ends on a strong image.",
+      "expected_gain": 4
+    }
+  ]
+}

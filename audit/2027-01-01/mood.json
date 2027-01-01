@@ -1,0 +1,305 @@
+{
+  "timestamp": "2027-01-01T09:53:33.983Z",
+  "preset_override": null,
+  "dominant_emotions": [
+    {
+      "label": "interest",
+      "intensity": 0.775
+    },
+    {
+      "label": "joy",
+      "intensity": 0.719
+    },
+    {
+      "label": "surprise",
+      "intensity": 0.517
+    },
+    {
+      "label": "boredom",
+      "intensity": 0.038
+    }
+  ],
+  "pad": {
+    "pleasure": 0.456,
+    "arousal": 0.575,
+    "dominance": 0.421
+  },
+  "neurochemistry": {
+    "dopamine": 1,
+    "noradrenaline": 1,
+    "serotonin": 1,
+    "cortisol": 0.288,
+    "oxytocin": 0.425,
+    "opioids": 1
+  },
+  "drives": {
+    "novelty": 0,
+    "social": 1,
+    "fatigue": 0
+  },
+  "derived_signals": {
+    "interest": 0.775,
+    "boredom": 0.038,
+    "frustration": 0.072
+  },
+  "likes": [
+    {
+      "topic": "tiling-geometry",
+      "score": 0.699
+    },
+    {
+      "topic": "grammar",
+      "score": 0.618
+    },
+    {
+      "topic": "particle-system",
+      "score": 0.603
+    },
+    {
+      "topic": "physics",
+      "score": 0.549
+    },
+    {
+      "topic": "iterated-map",
+      "score": 0.503
+    },
+    {
+      "topic": "network-graph",
+      "score": 0.462
+    },
+    {
+      "topic": "simulation",
+      "score": 0.458
+    },
+    {
+      "topic": "data-form",
+      "score": 0.454
+    },
+    {
+      "topic": "cellular-automaton",
+      "score": 0.451
+    },
+    {
+      "topic": "typography-sdf",
+      "score": 0.447
+    },
+    {
+      "topic": "phase-locking",
+      "score": 0.386
+    },
+    {
+      "topic": "audio-synthesis",
+      "score": 0.365
+    },
+    {
+      "topic": "thrust-line",
+      "score": 0.365
+    },
+    {
+      "topic": "tip-splitting",
+      "score": 0.362
+    },
+    {
+      "topic": "fractal-pattern",
+      "score": 0.358
+    },
+    {
+      "topic": "topological-neighbours",
+      "score": 0.355
+    },
+    {
+      "topic": "change-ringing-permutations",
+      "score": 0.306
+    },
+    {
+      "topic": "permutation-lattice",
+      "score": 0.303
+    },
+    {
+      "topic": "kiss-threshold",
+      "score": 0.295
+    },
+    {
+      "topic": "hexagon-to-square",
+      "score": 0.28
+    },
+    {
+      "topic": "adjacent-swap",
+      "score": 0.277
+    },
+    {
+      "topic": "hexagon-lattice",
+      "score": 0.273
+    },
+    {
+      "topic": "shared-pitch-overlap",
+      "score": 0.272
+    },
+    {
+      "topic": "capillary-coalescence",
+      "score": 0.271
+    },
+    {
+      "topic": "dead-face-friction",
+      "score": 0.271
+    },
+    {
+      "topic": "pin-slot-coupling",
+      "score": 0.271
+    },
+    {
+      "topic": "saffman-taylor",
+      "score": 0.268
+    },
+    {
+      "topic": "threshold-gate",
+      "score": 0.268
+    },
+    {
+      "topic": "rib-vault",
+      "score": 0.265
+    },
+    {
+      "topic": "bell-movement",
+      "score": 0.259
+    },
+    {
+      "topic": "debossed-well",
+      "score": 0.258
+    },
+    {
+      "topic": "toppling-order",
+      "score": 0.258
+    },
+    {
+      "topic": "beat-frequency",
+      "score": 0.257
+    },
+    {
+      "topic": "constrained-search",
+      "score": 0.257
+    },
+    {
+      "topic": "julia-sets",
+      "score": 0.256
+    },
+    {
+      "topic": "rotational-symmetry",
+      "score": 0.256
+    },
+    {
+      "topic": "flux-normalisation",
+      "score": 0.255
+    },
+    {
+      "topic": "finger-width-selection",
+      "score": 0.252
+    },
+    {
+      "topic": "gothic-rib-vault-thrust",
+      "score": 0.252
+    },
+    {
+      "topic": "discrete-needle-selection",
+      "score": 0.251
+    },
+    {
+      "topic": "counter-thickening",
+      "score": 0.249
+    },
+    {
+      "topic": "maze",
+      "score": 0.249
+    },
+    {
+      "topic": "bead-complement",
+      "score": 0.248
+    },
+    {
+      "topic": "bioluminescent-flash-cascades",
+      "score": 0.248
+    },
+    {
+      "topic": "capillary-spacing",
+      "score": 0.248
+    },
+    {
+      "topic": "action-potential",
+      "score": 0.247
+    },
+    {
+      "topic": "connectedness",
+      "score": 0.246
+    },
+    {
+      "topic": "elastic-fluid",
+      "score": 0.246
+    },
+    {
+      "topic": "wave-front-spread",
+      "score": 0.246
+    },
+    {
+      "topic": "distance-field",
+      "score": 0.245
+    }
+  ],
+  "dislikes": [
+    {
+      "topic": "data-sculpture",
+      "score": -0.337
+    },
+    {
+      "topic": "phantasmagoria-lantern",
+      "score": -0.209
+    },
+    {
+      "topic": "muqarnas-stalactite-cells",
+      "score": -0.175
+    },
+    {
+      "topic": "constraint-night",
+      "score": -0.131
+    },
+    {
+      "topic": "hele-shaw viscous fingering",
+      "score": -0.114
+    },
+    {
+      "topic": "cicada-chorus-synchrony",
+      "score": -0.113
+    },
+    {
+      "topic": "slime mould tube-network adaptation",
+      "score": -0.108
+    }
+  ],
+  "creative_parameters": {
+    "tempo_density_cut_rate": {
+      "level": "high",
+      "value": 0.788,
+      "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+    },
+    "palette_warmth_consonance_symmetry": {
+      "level": "warm-consonant",
+      "value": 0.456,
+      "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+    },
+    "scale_contrast_camera": {
+      "level": "assertive",
+      "value": 0.421,
+      "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+    },
+    "technical_risk_budget": {
+      "level": "experimental",
+      "value": 0.775,
+      "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+    },
+    "boredom_force_unused_30d": false,
+    "frustration_scope_polish_weight": {
+      "shrink_scope": false,
+      "polish_weight_boost": 0.072,
+      "guidance": "Normal scope: polish weight follows the usual rubric."
+    }
+  }
+}
