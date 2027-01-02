@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "mechanism": 17,
+    "ambition": 17,
+    "craft": 17,
+    "distinctness": 14,
+    "polish": 7
+  },
+  "total": 72,
+  "evidence": {
+    "mechanism": "shot-08s: crowded centre cells hold tiny ember holes while wide outer cells keep larger ones, and pale rings break red where they cross walls, so the cap reads without text. At shot-02s large inner cells also hold tiny holes, which muddies the cause.",
+    "ambition": "shot-20s: a live mirrored Voronoi grown from a few dozen to hundreds of cells, with bevelled walls, a slab with thickness, a tilt-back and a floor with one light patch per hole. Lighting stays shallow 2.5D, with flat floor dots and no real 3D depth.",
+    "craft": "shot-02s: crisp pale bevels, warm grey stone and yellow-to-orange holes with lit rims look clean. shot-08s is crowded by thick red wall strokes and overlapping rings; by shot-20s the holes shrink to specks and the floor light is small dim red dots.",
+    "distinctness": "shot-08s: a mirrored grey stone Voronoi panel with yellow and ember holes differs in idea, palette and layout from the Julia, braid, cell, letterpress, arch, sandpile and gear nights. Voronoi cell networks are still a familiar demoscene form.",
+    "polish": "shot-02s: already composed, with a centred slab and readable holes; shot-20s resolves into a tilted facade over cast light. The payoff is thin, as the yellow has vanished, the floor is mostly empty grey and it runs down to the bottom edge."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2027-01-01",
+  "pairwise_justification": "Tonight's cells visibly split, pinch and end as a tilted facade casting dots on a floor, a clearer build than the median's Julia shape that breaks into six small repeated copies on flat salmon.",
+  "calibration_anchors_used": ["anchor-02", "anchor-08", "anchor-09", "anchor-12"],
+  "critique": [
+    { "rank": 1, "change": "Keep the shot-20s holes large enough to read: stop splitting near 250 cells or thin the web, so several distinct radius steps and the yellow sizes survive into the final facade instead of uniform red specks.", "expected_gain": 6 },
+    { "rank": 2, "change": "Make the floor the payoff: project each hole as a large, soft yellow-to-ember ellipse matching its size, overlapping into pools of light that fill the floor, with the floor edge kept clear of the bottom of the frame.", "expected_gain": 5 },
+    { "rank": 3, "change": "Declutter shot-08s: show red only on the short wall segment where a ring is actually clipped, thinner and fading after the pop, not whole cell outlines, so the pinched pairs and size bands stand out.", "expected_gain": 3 }
+  ]
+}

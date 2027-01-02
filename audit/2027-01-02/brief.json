@@ -1,0 +1,32 @@
+{
+  "title": "Half the Gap: a Voronoi sunscreen whose holes stop at the bisector",
+  "concept": "A mirrored Voronoi facade panel splits its seeds from 48 to about 600, and every sunlit hole snaps to one of seven radii but can never pass the bisector halfway to its nearest seed.",
+  "mechanism_embodied": {
+    "mechanism_name": "bisector-capped hole radius",
+    "how_visualised": "Every cell shows its bevelled bisector walls and a round hole cut through the slab. A pale ring shows the radius the moving attractor asks for. Where it crosses a wall, the ring breaks red there and the hole stops short at half the nearest-seed distance minus the web. When a seed splits into two, the gap shrinks and both holes visibly pinch smaller, while wide cells stay wide open."
+  },
+  "discarded_obvious_idea": "Obvious: a flat full-screen Voronoi diagram with random dots whose size follows the mouse. Rejected: the panel is finished at 2 s, holes ignore the walls, and the bisector cap that makes the subject interesting never shows.",
+  "compo": "interactive-toy",
+  "constraint_honoured": null,
+  "techniques": [
+    "jump-flood Voronoi with per-seed nearest-neighbour gap readback",
+    "hole radius clamped to half the nearest-seed gap minus web",
+    "seven-step radius ladder with spring pop between steps",
+    "overshooting requested-radius ring clipped red at bisectors",
+    "mirrored seed mitosis that halves local spacing",
+    "bevelled slab cut-outs with sun-cast hole projection onto a floor"
+  ],
+  "novel_technique": "jump-flood Voronoi with per-seed nearest-neighbour gap readback",
+  "technique_family": "distance-field",
+  "palette": ["#7d7a6a", "#d8d3bd", "#34332c", "#f5cf1f", "#e0461b"],
+  "motion_sound_plan": "High tempo, 120 BPM: seed splits, ladder pops and attractor passes on the beat. Warm-consonant: sun yellow and ember light in warm stone, left-right mirrored seeds, major-pentatonic ticks after a click. Assertive: panel fills 85% of the frame, hard contrast, strong pull-back and tilt. Experimental: ping-pong jump flood. Attract mode moves the attractor; pointer drags it, click splits the nearest seed and its mirror.",
+  "storyboard": [
+    {"beat": 1, "t_start_s": 0, "t_end_s": 5, "description": "Centred stone slab, 1100x600, dark ground #34332c, 48 large mirrored cells with thick bevelled walls. By 2 s holes glow yellow-to-ember at mixed sizes, pale requested rings swelling past walls and breaking red. An ember attractor line sweeps in from the left."},
+    {"beat": 2, "t_start_s": 5, "t_end_s": 10, "description": "Seeds split in mirrored bursts every 0.5 s, 48 to about 220. At 8 s the middle is a dense knot of pinched small holes while the outer cells stay huge and bright; red clipped arcs mark every capped wall. Whole slab stays inside the frame."},
+    {"beat": 3, "t_start_s": 10, "t_end_s": 15, "description": "About 600 cells. Two mirrored attractor curves cross the slab; radii pop up and down seven visible size classes in bands, the capped dense zone refusing to open. Yellow light blooms only inside holes, bevel shadows deepen, camera starts pulling back and tilting."},
+    {"beat": 4, "t_start_s": 15, "t_end_s": 20, "description": "Slab shrinks to the upper 58% of frame, upright with visible thickness. Below it a skewed floor receives yellow and ember light patches, one per hole, copying the seven sizes. Rings fade; the settled banded facade and its cast light fill a mirrored composition."}
+  ],
+  "memorable_moment": "One seed splits in two and both new holes snap down to half size, then the finished screen throws hundreds of coins of yellow light across the floor, small where the seeds crowd and large where they spread.",
+  "self_declared_risk": "Jump-flood gap readback may stall or glitch; fall back to CPU nearest-neighbour over 600 seeds, which is cheap. Thin walls at 600 cells could alias, so keep the web at least 3 px. Floor projection must stay inside the frame.",
+  "liner_note": "In a Voronoi diagram each cell holds the points nearer its own seed than any other, so every wall is the perpendicular bisector between two neighbours. A round hole centred on a seed can grow only to half the gap to the nearest one, less the material left as a web. One author on the McNeel forum mapped attractor distance onto hole sizes in 7 steps. Here pale rings show the size each cell asks for and turn red where a wall refuses it. Seeds split, holes pinch, and the light on the floor shrinks with them. Drag to move the attractor."
+}

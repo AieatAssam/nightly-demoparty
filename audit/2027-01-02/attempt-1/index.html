@@ -1,0 +1,264 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Half the Gap</title>
+<style>
+*{margin:0}body{background:#34332c;overflow:hidden}
+canvas{width:100vw;height:100vh;display:block;touch-action:none;cursor:crosshair}
+h1{position:fixed;left:1.6vw;top:1.4vh;font:italic 20px Georgia,serif;color:#d8d3bd;letter-spacing:.06em;pointer-events:none}
+</style>
+<canvas id="c"></canvas><h1>Half the Gap</h1>
+<script type="module">
+const W=1100,H=600,MAX=900,NW=16,WEB=4,LAD=[4,7,11,16,23,32,44];
+const rnd=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296})(20270102);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+
+/* left-half seeds; each one is mirrored, so full index 2k / 2k+1 */
+let S=[];
+const nnOf=(x,y,skip)=>{let m=2*(W/2-x);for(let j=0;j<S.length;j++)if(j!==skip){const d=Math.hypot(S[j].x-x,S[j].y-y);if(d<m)m=d}return m};
+while(S.length<24){let b,bs=-1;for(let i=0;i<40;i++){const x=20+rnd()*510,y=20+rnd()*560,s=Math.min(nnOf(x,y,-1),2.1*x,2.1*y,2.1*(H-y));if(s>bs){bs=s;b={x,y,r:0,v:0,born:-9}}}S.push(b)}
+
+function splitSeed(k,t){
+ const p=S[k],n=nnOf(p.x,p.y,k),d=n*.29;let best,bs=-1,a0=rnd()*3.14;
+ for(let i=0;i<8;i++){const a=a0+i*.3927,ux=Math.cos(a)*d,uy=Math.sin(a)*d;
+  const A={x:p.x+ux,y:p.y+uy},B={x:p.x-ux,y:p.y-uy};
+  if([A,B].some(q=>q.x<9||q.x>W/2-9||q.y<9||q.y>H-9))continue;
+  const s=Math.min(nnOf(A.x,A.y,k),nnOf(B.x,B.y,k),2*d);if(s>bs){bs=s;best=[A,B]}}
+ if(!best||bs<14||S.length*2>=MAX-1)return false;
+ const mk=q=>({x:q.x,y:q.y,r:p.r,v:0,born:t});
+ S[k]=mk(best[0]);S.push(mk(best[1]));return true}
+
+/* crowding rule: the middle splits first, the rim stays wide */
+function autoSplit(t){
+ const c=S.map((p,k)=>{const ex=(p.x-550)/550,ey=(p.y-300)/300;return[nnOf(p.x,p.y,k)/Math.pow(.07+ex*ex*.8+ey*ey*.6,.7),k]}).sort((a,b)=>b[0]-a[0]);
+ for(const[,k]of c)if(splitSeed(k,t))return}
+const plan=[];
+for(let i=0;i<11;i++)plan.push([5+i*.5,24+Math.round(86*(i+1)/11)]);
+for(let i=0;i<8;i++)plan.push([10.5+i*.5,110+Math.round(190*(i+1)/8)]);
+let planAt=0;
+
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:false});
+const head='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;out vec4 o;';
+function prog(fs){const p=gl.createProgram();for(const[t,s]of[[35633,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[35632,head+fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p}
+
+/* jump flood: each texel keeps the id of the nearest seed seen so far */
+const JFA=prog(`uniform sampler2D D,J;uniform int K;
+int dec(vec4 c){return int(c.r*255.+.5)+256*int(c.g*255.+.5);}
+void main(){ivec2 q=ivec2(gl_FragCoord.xy);vec2 p=gl_FragCoord.xy*2.;int best=0;float bd=1e9;
+for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 s=q+ivec2(x,y)*K;if(s.x<0||s.y<0||s.x>549||s.y>299)continue;
+int id=dec(texelFetch(J,s,0));if(id==0)continue;float d=distance(p,texelFetch(D,ivec2(0,id-1),0).xy);if(d<bd){bd=d;best=id;}}
+o=vec4(float(best%256)/255.,float(best/256)/255.,0,1);}`);
+
+const DRAW=prog(`uniform sampler2D D,J;uniform vec2 R;uniform vec4 C;uniform vec4 A;uniform float T,Q;
+const vec3 OL=vec3(.490,.478,.416),PALE=vec3(.847,.827,.741),DK=vec3(.204,.200,.173),SUN=vec3(.961,.812,.122),EMB=vec3(.878,.275,.106);
+struct Cell{vec4 s;vec2 info;float edge;float d;vec2 n;};
+Cell cell(vec2 p){
+ vec4 c=texelFetch(J,ivec2(clamp(p*.5,vec2(0),vec2(549,299))),0);
+ int id=max(int(c.r*255.+.5)+256*int(c.g*255.+.5)-1,0);
+ Cell h;
+ for(int pass=0;pass<3;pass++){
+  h.s=texelFetch(D,ivec2(0,id),0);vec4 m=texelFetch(D,ivec2(1,id),0);h.info=m.yz;
+  h.d=distance(p,h.s.xy);h.edge=1e4;h.n=vec2(0,1);int nx=-1;float bd=h.d;
+  int cnt=int(m.x);
+  for(int i=0;i<14;i++){if(i>=cnt)break;
+   vec4 q=texelFetch(D,ivec2(2+i,id),0);vec2 v=p-q.xy;float dq=length(v);
+   if(dq<bd){bd=dq;nx=int(q.z);}
+   vec2 u=q.xy-h.s.xy;float L=max(length(u),.001);u/=L;float e=L*.5-dot(p-h.s.xy,u);
+   if(e<h.edge){h.edge=e;h.n=u;}}
+  if(nx<0)break;id=nx;}
+ h.edge=min(h.edge,min(min(p.x,W-p.x),min(p.y,600.-p.y))-2.);
+ return h;}
+vec3 lightCol(float r){float k=smoothstep(4.,36.,r);return mix(EMB,SUN,k);}
+float curve(float y){return A.x+55.*sin(y*.0095+A.y);}
+void main(){
+ float u=min(R.x/1280.,R.y/720.);
+ vec2 s=(vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)-R*.5)/u+vec2(640,360);
+ float sc=C.x,top=C.y,tl=C.z,ht=600.*sc*(1.-tl*.5);
+ float v=(s.y-top)/ht;
+ float wk=sc*(1.-tl*(1.-clamp(v,0.,1.)));
+ vec2 p=vec2(550.+(s.x-640.)/wk,v*600.);
+ vec3 col=DK*(1.15-.45*length((s-vec2(640,330))/vec2(900,600)));
+ float aa=1.1/(sc*u);
+ bool inSlab=p.x>0.&&p.x<W&&p.y>0.&&p.y<600.;
+ /* cast light on the floor: the same holes, seen by the sun */
+ float base=top+ht+24.*sc+8.;
+ float f=(s.y-base)/max(712.-base,1.);
+ if(C.w>.01&&f>0.&&f<1.){
+  float hw=mix(550.*sc,610.,f);float fx=(s.x-640.)/hw;
+  if(abs(fx)<1.){
+   float fv=f*1.35/(1.+.35*f);
+   vec2 q=vec2(550.+fx*550.,600.*(1.-fv));
+   Cell h=cell(q);
+   vec3 fl=mix(DK*1.25,OL*.62,f*.6);
+   float w=1.6+f*2.2;
+   float lit=smoothstep(w,-w,h.d-h.s.z)*smoothstep(0.,2.,h.edge);
+   float halo=exp(-max(h.d-h.s.z,0.)*.16);
+   fl+=lightCol(h.s.z)*halo*.16;
+   fl=mix(fl,lightCol(h.s.z)*1.02,lit);
+   col=mix(col,fl,C.w*smoothstep(0.,.03,f)*smoothstep(1.,.985,abs(fx)));
+  }
+ }
+ /* slab thickness */
+ vec2 p2=vec2(550.+(s.x-640.-14.*sc)/wk,(s.y-24.*sc*(.4+C.w*.6)-top)/ht*600.);
+ if(!inSlab&&p2.x>0.&&p2.x<W&&p2.y>0.&&p2.y<600.) col=mix(OL*.75,DK*.7,smoothstep(590.,600.,p2.y));
+ else if(!inSlab){vec2 p3=p2-vec2(26,30);float sd=max(max(-p3.x,p3.x-W),max(-p3.y,p3.y-600.));col*=1.-.35*smoothstep(40.,-10.,sd)*(1.-C.w);}
+ if(inSlab){
+  Cell h=cell(p);
+  float r=h.s.z,rq=h.s.w,e=h.edge,d=h.d;
+  vec2 L=normalize(vec2(-.55,-.83));
+  vec3 face=OL*(1.04-.22*p.y/600.)+.035*dot((p-h.s.xy)/max(rq,30.),-L);
+  face*=.74+.26*smoothstep(3.,16.,e);
+  col=face;
+  /* requested ring */
+  float ring=smoothstep(1.6+aa,1.6-aa,abs(d-rq))*step(WEB,e);
+  col=mix(col,PALE,ring*.9*Q*step(r+2.5,rq));
+  /* bevelled bisector wall */
+  float wall=smoothstep(3.6+aa,3.6-aa,e);
+  float lam=dot(h.n,L);
+  vec3 wc=PALE*(.88+.26*lam*smoothstep(0.,3.6,e));
+  wc=mix(wc,DK*1.3,smoothstep(1.1+aa*.5,0.,e)*.75);
+  col=mix(col,wc,wall);
+  /* refused: the wall arc that the asking circle would cross */
+  float over=smoothstep(0.,6.,rq-d)*smoothstep(5.4+aa,4.2-aa,e)*smoothstep(.2,1.4,e);
+  col=mix(col,EMB,over*Q);
+  /* hole through the slab */
+  vec2 rel=p-h.s.xy;
+  float lip=smoothstep(2.6+aa,2.6-aa,abs(d-r-1.8));
+  col=mix(col,PALE*(.8+.45*dot(rel/max(d,.001),-L)),lip*step(3.,r));
+  float hole=smoothstep(aa,-aa,d-r);
+  if(hole>0.){
+   float depth=min(r*.42,9.);
+   float thr=smoothstep(aa,-aa,length(rel-L*-depth)-r);
+   vec3 reveal=mix(DK*.8,OL*.8,clamp(dot(rel/max(d,.001),L)*.8+.5,0.,1.));
+   vec3 sky=lightCol(r)*(1.08-.18*d/max(r,1.))+vec3(.08,.07,.02)*(1.-d/max(r,1.));
+   col=mix(col,mix(reveal,sky,thr),hole);
+  }
+  col+=lightCol(r)*exp(-max(d-r,0.)*.2)*(1.-hole)*(1.-wall)*.16;
+  /* fresh twins */
+  float age=h.info.y;
+  col=mix(col,PALE,smoothstep(1.8+aa,0.,abs(d-r-5.-age*6.))*max(1.-age*1.4,0.)*step(WEB,e));
+  /* attractor curve and its mirror */
+  float d1=abs(p.x-curve(p.y)),d2=abs(W-p.x-curve(p.y));
+  float line=smoothstep(3.2+aa,3.2-aa,d1)+smoothstep(3.2+aa,3.2-aa,d2)*A.z;
+  col=mix(col,EMB,min(line,1.)*(1.-hole*.65)*A.w);
+  col+=EMB*.1*(exp(-d1*.06)+exp(-d2*.06)*A.z)*(1.-hole)*A.w;
+ }
+ float g=fract(sin(dot(floor(s*.7),vec2(12.99,78.23)))*43758.5);
+ col+=(g-.5)*.035;
+ o=vec4(col,1);}`.replace(/\bW\b/g,'1100.').replace(/\bWEB\b/g,'4.'));
+
+function tex(w,h,internal,type){const t=gl.createTexture();gl.bindTexture(3553,t);gl.texImage2D(3553,0,internal,w,h,0,6408,type,null);gl.texParameteri(3553,10241,9728);gl.texParameteri(3553,10240,9728);return t}
+const dataT=tex(NW,MAX,gl.RGBA32F,gl.FLOAT),data=new Float32Array(NW*MAX*4);
+const jt=[0,1].map(()=>{const t=tex(550,300,gl.RGBA8,gl.UNSIGNED_BYTE),f=gl.createFramebuffer();gl.bindFramebuffer(36160,f);gl.framebufferTexture2D(36160,36064,3553,t,0);return{t,f}});
+const U=(p,n)=>gl.getUniformLocation(p,n);
+const uK=U(JFA,'K'),uni={};for(const n of['R','C','A','T','Q','D','J'])uni[n]=U(DRAW,n);
+gl.useProgram(JFA);gl.uniform1i(U(JFA,'D'),0);gl.uniform1i(U(JFA,'J'),1);
+gl.useProgram(DRAW);gl.uniform1i(uni.D,0);gl.uniform1i(uni.J,1);
+
+let full=[],front=0,dirty=true;
+/* exact cell by half-plane clipping: gives the neighbour list and nearest-seed gap */
+function topology(){
+ full=[];for(const p of S){full.push({x:p.x,y:p.y,p},{x:W-p.x,y:p.y,p})}
+ const n=full.length;data.fill(0);
+ for(let i=0;i<n;i++){
+  const a=full[i],near=[];
+  for(let j=0;j<n;j++)if(j!==i){const b=full[j];near.push([(b.x-a.x)**2+(b.y-a.y)**2,j])}
+  near.sort((p,q)=>p[0]-q[0]);
+  let poly=[[0,0,-1],[W,0,-1],[W,H,-1],[0,H,-1]];
+  for(const[d2,j]of near){
+   let far=0;for(const v of poly)far=Math.max(far,(v[0]-a.x)**2+(v[1]-a.y)**2);
+   if(d2>4*far)break;
+   const b=full[j],ux=b.x-a.x,uy=b.y-a.y,h=d2/2,out=[];
+   for(let m=0;m<poly.length;m++){const P=poly[m],Q=poly[(m+1)%poly.length];
+    const s=(P[0]-a.x)*ux+(P[1]-a.y)*uy-h,t=(Q[0]-a.x)*ux+(Q[1]-a.y)*uy-h;
+    if(s<=0)out.push(P);
+    if((s<=0)!==(t<=0)){const k=s/(s-t);out.push([P[0]+(Q[0]-P[0])*k,P[1]+(Q[1]-P[1])*k,s<=0?j:P[2]])}}
+   poly=out}
+  const ids=[...new Set(poly.map(v=>v[2]).filter(j=>j>=0))].slice(0,14);
+  a.gap=near.length?Math.sqrt(near[0][0]):99;
+  const o=i*NW*4;data[o]=a.x;data[o+1]=a.y;data[o+4]=ids.length;data[o+5]=a.gap;
+  ids.forEach((j,m)=>{const q=o+8+m*4;data[q]=full[j].x;data[q+1]=full[j].y;data[q+2]=j})}
+}
+function flood(){
+ gl.activeTexture(33984);gl.bindTexture(3553,dataT);gl.texSubImage2D(3553,0,0,0,NW,MAX,6408,5126,data);
+ const init=new Uint8Array(550*300*4);
+ full.forEach((s,i)=>{const o=(Math.min(299,s.y/2|0)*550+Math.min(549,s.x/2|0))*4;init[o]=(i+1)%256;init[o+1]=(i+1)>>8});
+ gl.activeTexture(33985);front=0;gl.bindTexture(3553,jt[0].t);gl.texSubImage2D(3553,0,0,0,550,300,6408,5121,init);
+ gl.useProgram(JFA);gl.viewport(0,0,550,300);
+ for(const k of[128,64,32,16,8,4,2,1,1]){gl.bindTexture(3553,jt[front].t);gl.bindFramebuffer(36160,jt[1-front].f);gl.uniform1i(uK,k);gl.drawArrays(4,0,3);front=1-front}
+}
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let T=0,last=-1,user=false,ux=250,drag=null,ac=null,note=0,cam={sc:1,top:60,tl:0,fl:0};
+function attractor(t){
+ if(user)return ux;
+ const a=t<10?30+ 190*(1-Math.cos(t*.5)):t<15?320-130*Math.sin((t-10)*.9):385-110*ease((t-15)/3)+30*Math.sin((t-15)*.5);
+ return a}
+function camera(t){
+ const pull=ease((t-11.2)/4.6),mid=ease((t-4)/6)*(1-ease((t-11)/2));
+ const sc=1+.035*mid-.32*pull;
+ return{sc,top:60-10*mid-32*pull+(1-ease(t/4))*6,tl:.07*ease((t-10)/2)*(1-.75*ease((t-14)/3)),fl:ease((t-12.6)/3)}}
+
+function radii(t,dt,ax){
+ const phase=user?0:t*.22,mir=user?1:ease((t-9.5)/2);
+ for(let i=0;i<full.length;i+=2){
+  const a=full[i],p=a.p,c=ax+55*Math.sin(p.y*.0095+phase);
+  const d1=Math.abs(p.x-c),d2=mir>0?Math.abs(W-p.x-c):1e4;
+  const g=Math.max(Math.exp(-((d1/135)**2)),mir*Math.exp(-((d2/135)**2)));
+  const base=.5+.5*Math.cos(p.x*.017+p.y*.004)*Math.cos(p.y*.019);
+  const req=11+19*base+46*g;
+  const lim=Math.max(0,Math.min(a.gap,full[i+1].gap)/2-WEB);
+  let want=Math.min(req,lim),step=0;
+  for(const l of LAD)if(l<=want)step=l;
+  if(!step)step=want;
+  for(let h=0;h<4;h++){const q=dt/4;p.v+=((step-p.r)*260-p.v*19)*q;p.r+=p.v*q}
+  const r=clamp(p.r,0,lim+2.5);
+  for(const j of[i,i+1]){const o=j*NW*4;data[o+2]=r;data[o+3]=req;data[o+6]=clamp(t-p.born,0,9)}
+ }
+}
+
+function frame(ms){
+ requestAnimationFrame(frame);
+ const dt=last<0?0:Math.min((ms-last)/1000,.5)*(RM.matches?.12:1);last=ms;T+=dt;
+ const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ if(!user)while(planAt<plan.length&&T>=plan[planAt][0]){const[t,goal]=plan[planAt++];let g=0;while(S.length<goal&&g++<120)autoSplit(T);dirty=true}
+ const remade=dirty;if(dirty){topology();dirty=false}
+ const ax=attractor(T);
+ /* first frame starts settled */
+ if(T===0){for(let n=0;n<8;n++)radii(0,.15,ax)}
+ radii(T,Math.min(dt,.12),ax);
+ if(remade)flood();
+ else{gl.activeTexture(33984);gl.bindTexture(3553,dataT);gl.texSubImage2D(3553,0,0,0,NW,Math.max(1,full.length),6408,5126,data)}
+ if(!user)cam=camera(T);
+ gl.bindFramebuffer(36160,null);gl.viewport(0,0,w,h);gl.useProgram(DRAW);
+ gl.activeTexture(33984);gl.bindTexture(3553,dataT);gl.activeTexture(33985);gl.bindTexture(3553,jt[front].t);
+ gl.uniform2f(uni.R,w,h);gl.uniform4f(uni.C,cam.sc,cam.top,cam.tl,cam.fl);
+ gl.uniform4f(uni.A,ax,user?0:T*.22,user?1:ease((T-9.5)/2),1-.55*(user?0:ease((T-15)/3)));
+ gl.uniform1f(uni.Q,user?1:1-.9*ease((T-14.5)/2.5));
+ gl.drawArrays(4,0,3);
+}
+
+function toSlab(e){
+ const b=cv.getBoundingClientRect(),u=Math.min(b.width/1280,b.height/720);
+ const sx=(e.clientX-b.left-b.width/2)/u+640,sy=(e.clientY-b.top-b.height/2)/u+360;
+ const v=(sy-cam.top)/(600*cam.sc*(1-cam.tl*.5));
+ return[550+(sx-640)/(cam.sc*(1-cam.tl*(1-clamp(v,0,1)))),clamp(v,0,1)*600]}
+function tick(){
+ if(!ac)return;
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.frequency.value=440*Math.pow(2,[0,2,4,7,9,12][note++%6]/12);
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)}
+function take(){if(!user){user=true;ux=clamp(attractor(T),0,550)}if(!ac&&window.AudioContext)ac=new AudioContext()}
+function splitNear(x,y){
+ x=Math.min(x,W-x);let k=0,m=1e9;S.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<m){m=d;k=i}});
+ if(splitSeed(k,T)){dirty=true;tick()}}
+cv.addEventListener('pointerdown',e=>{take();drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;if(drag.moved){const[x]=toSlab(e),n=clamp(Math.min(x,W-x),0,550);if(Math.abs(n-ux)>60)tick();ux=n}});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)splitNear(...toSlab(e));drag=null});
+cv.addEventListener('pointercancel',()=>drag=null);
+addEventListener('keydown',e=>{take();
+ if(e.key==='ArrowLeft'){ux=Math.max(0,ux-30);tick()}
+ else if(e.key==='ArrowRight'){ux=Math.min(550,ux+30);tick()}
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();let k=0,m=0;S.forEach((p,i)=>{const n=nnOf(p.x,p.y,i);if(n>m){m=n;k=i}});if(splitSeed(k,T)){dirty=true;tick()}}});
+requestAnimationFrame(frame);
+</script>

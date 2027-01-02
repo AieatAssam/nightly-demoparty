@@ -1,0 +1,796 @@
+{
+  "date": "2027-01-02",
+  "status": "published",
+  "reason": null,
+  "publish_threshold": 64,
+  "best_attempt": 1,
+  "plan": {
+    "date": "2027-01-02",
+    "compo": "interactive-toy",
+    "size_budget_bytes": 24576,
+    "constraint": null,
+    "domain": "voronoi-facade-perforation",
+    "wildcard": false,
+    "banned": {
+      "techniques": [
+        "orbit-trap glyph printing from a word atlas texture",
+        "raymarched surface of revolution from a 2D Julia distance estimate",
+        "azimuth wedge sweep that spins a flat lettered cut into a solid",
+        "six-step w contact sheet of cut solids",
+        "closed-form inverse plain-hunt permutation evaluated per pixel",
+        "over-under braided cord relief at every adjacent swap",
+        "twisted rope-strand shading with contact shadows",
+        "double-strike studs at first and last places",
+        "bell-count doubling acts with camera pull-back",
+        "FitzHugh-Nagumo excitable spike front on a vacuole membrane grid",
+        "per-sac proton fill level with a shared pH 7 threshold flip",
+        "paired binding-protein clasp and luciferase jaw state morph",
+        "thickness-shaded SDF sacs with flash light spill onto cytoplasm",
+        "proton droplet streams fed by local spike current",
+        "pointer shear strain that bends the cell wall and seeds the spike",
+        "threshold-gated deboss depth from a per-column CSS calc clamp",
+        "side-lit wells and bumps from paired inset and drop box-shadows",
+        "segmented fibre-layer cross-section that dents under each column",
+        "sheet turn-over that swaps wells for mirrored raised bumps",
+        "glyph voussoirs set along structural curves",
+        "block-weight resultant thrust polyline",
+        "text-on-path load stream of flowing letters",
+        "bevel-lit letter stones with mortar grain",
+        "eccentricity-driven course cracking and slip",
+        "integer grain-count relaxation on a square grid, run to stability",
+        "central-pile nested band contours",
+        "marching-squares contours of integer height bands",
+        "soft wavefront tint for topple cascades",
+        "single-grain drop cascade with fading wave",
+        "Offset-axis pin-slot radial kinematic solve",
+        "Lever-arm angular-speed phase map",
+        "Ghost uniform-reference ring against true pointer",
+        "Radial tooth-count tick train on a 223-tooth wheel",
+        "Raymarched heightfield of a hexagonal spike grid",
+        "Hexagon island grown on a flat pool surface",
+        "Capillary-spacing spikes that grow in height only",
+        "Ordered Bayer dither and halftone dots as the final pass",
+        "Polos and sangsih lanes alternating on an eight-slot beat grid",
+        "Critically damped springs for secondary motion of mechanism parts",
+        "Oblique extrusion stack for depth on flat 2D shapes",
+        "metaball smooth-union of two condensed drops",
+        "plane-locked ballistic arc with decaying speed",
+        "mirrored gill-blade lattice at half-diameter drop spacing",
+        "Poincare disk tiling",
+        "thirty-tooth beat ladder step",
+        "pallet-face friction contact streak",
+        "heavy glyph strokes as pallet arms",
+        "Hand-detuned beat lane with two sliding rails",
+        "Sum-and-difference mixer split into grey sum and coral beat",
+        "Two-operator FM voice with decaying modulation index",
+        "Level-set finger front from a pressure field",
+        "Tip fork after a fixed elastic frame count",
+        "Half-width convergence toward a shared band",
+        "Child-tip spawn with per-child width state",
+        "ten-complement carry cascade",
+        "five-bead complement swap on each rod",
+        "two-pass bead shading with under-shadow",
+        "flux-normalised tube conductance update on a random mesh",
+        "two-marker corridor competition with side-tube starvation",
+        "flow-proportional tube width along each edge",
+        "Semi-Lagrangian dye advection on a velocity grid",
+        "chronological loop cut-out on a square-grid walk record",
+        "radius-clipped expanding ring over a growing path",
+        "Anti-aliased SDF line segments with glow falloff",
+        "Timed act schedule that guarantees motion and development",
+        "Ivantsov paraboloid tip profile",
+        "discrete needle ladder selected by anisotropy term",
+        "fade-out selection of slow fat tips",
+        "anisotropy toggle that breaks the tip into a rounded front",
+        "age-faded needle shading",
+        "Lorenz ribbon trajectory with z-peak dots",
+        "z-peak return-map curve with dashed cut-off line",
+        "loop-count columns stacked per wing run",
+        "Chladni plate eigenmodes"
+      ],
+      "domains": [
+        "quaternion-julia-slices",
+        "change-ringing-permutations",
+        "bioluminescent-flash-cascades",
+        "letterpress-impression-depth",
+        "cicada-chorus-synchrony",
+        "gothic-rib-vault-thrust",
+        "phantasmagoria-lantern",
+        "dendritic-solidification",
+        "sandpile self-organised criticality",
+        "antikythera-gear-trains"
+      ],
+      "palette_hexes": [
+        "#e4604e",
+        "#ffe3a1",
+        "#ffb000",
+        "#6e1423",
+        "#9dbb34",
+        "#123d24",
+        "#4f8a2e",
+        "#ffffff",
+        "#7a1fb0",
+        "#43203a",
+        "#7e2f4b",
+        "#f08a32",
+        "#f6d3b4",
+        "#bdeeff",
+        "#e3c23c",
+        "#1f2f7a",
+        "#fff3a6",
+        "#a8861c",
+        "#a8d5bf",
+        "#f8f6e8",
+        "#5b6b1f",
+        "#17110d",
+        "#b3150c"
+      ],
+      "slop_patterns": [
+        "Unseeded Math.random() drives the render. Use the seeded PRNG from lib/noise.js.",
+        "Shadertoy boilerplate or link found. Write the piece from the brief, not from a copied template.",
+        "Matrix rain is on the permanent slop list.",
+        "Four-sine plasma boilerplate. Build a field with development instead.",
+        "Plain plasma: sine sums as the whole picture.",
+        "Plain starfield: points drifting toward the camera with no structure behind them.",
+        "Plain tunnel: concentric rings flying past with nothing else happening.",
+        "Matrix rain: falling glyph columns.",
+        "Mouse-following particles with no system behind them.",
+        "A single raymarched sphere or torus on a gradient.",
+        "Untouched Mandelbrot or Julia zoom.",
+        "Purple-to-blue or teal-to-orange gradient as the whole palette. Neon on black by default.",
+        "Bloom or chromatic aberration used to hide an empty scene.",
+        "Math.random() noise as the main visual idea.",
+        "A loop with no development: the 20 s frame looks like the 2 s frame.",
+        "Title cards or captions doing the work the visuals should do.",
+        "A copy of a well-known Shadertoy piece. The builder must not reproduce a known work.",
+        "The subject is rendered as one flat-coloured fill or line layer with no shading, highlight, depth falloff or second rendering pass visible at shot-08s or shot-20s.",
+        "The main structure (patch, wheel, crystal or grid) is cut off by the 1280x720 frame edge or sits off-centre with an empty dead zone at any of shot-02s, shot-08s or shot-20s.",
+        "Count bars, numeric readouts or caption text are drawn on top of the subject instead of in a clear margin band.",
+        "The palette is again built from umber, ochre, apricot and rust browns with a single vermilion or oxblood accent on a cream or brown ground.",
+        "The full diagram (ring, lattice, rails or cells) is already drawn at shot-02s, and by shot-20s only a small marker, counter or highlighted slot has changed.",
+        "The subject is a circle of evenly spaced slots or cells around the frame centre, with dots, chords or a marker placed on that ring.",
+        "The palette is again plum, mulberry, rose or crimson accents on a pale peach, salmon or blush ground.",
+        "The subject at shot-08s sits in the same position, size and colour as at shot-02s, with only small marker dots or thin strokes changed between the two frames.",
+        "A dark bar, strip or caption line along the bottom or a corner holds a formula, rule statement or legend that explains the mechanism, which the picture does not show on its own.",
+        "Thin one-pixel boundary or trajectory strokes with visible stair-stepping, drawn flat on a pale cream, sand or beige ground with no tonal variation.",
+        "The frame restages a subject from the last 30 nights, such as branching dendrite needles, a reaction-diffusion blob or a polygon grain mosaic, in a similar layout and tone.",
+        "The subject is a web, tree or maze of thin one-colour lines or tubes spread across a dark or near-black ground, with no filled masses, shading or depth between the lines at shot-08s or shot-20s.",
+        "The frame is dominated by a dark teal or blue-green ground with the subject drawn in lighter teals of the same hue, so almost the whole image sits in one hue family.",
+        "The piece names a moving mechanism (pallets, rails, beads, drops), but between shot-02s and shot-20s those named parts stay in the same place and only a label, count or side figure changes.",
+        "The frame shows a spore on a stalk with a merging drop, an escape wheel with pallets, or a slime-mould tube web between food markers, all subjects already built in the previous 21 nights."
+      ]
+    },
+    "boredom_override": false,
+    "requires_audio": false,
+    "seed": "2027-01-02",
+    "dry_run": false,
+    "overrides": {
+      "domain": null,
+      "compo": null,
+      "mood_preset": null
+    }
+  },
+  "dossier": {
+    "topic": "Voronoi bisector cap: each facade hole is limited to the half-gap between neighbouring seeds, quantised to a few radius steps",
+    "domain": "voronoi-facade-perforation",
+    "wildcard_chosen": false,
+    "summary": "In a Voronoi facade each cell is the set of points nearer its own seed than any other, and each cell edge is the perpendicular bisector of the segment to a neighbour. A hole placed in a cell can therefore grow only until it meets that bisector, so the largest clean hole is capped by the gap between seeds. Parametric designers often map a distance field (for example to an attractor curve) onto hole radius, then snap radii to a short ladder of steps so that few unique panel types must be fabricated.",
+    "facts": [
+      {
+        "claim": "Each Voronoi cell comprises all points of the plane closer to its seed than to any other seed.",
+        "source_url": "https://en.wikipedia.org/wiki/Voronoi_diagram",
+        "source_title": "Voronoi diagram - Wikipedia"
+      },
+      {
+        "claim": "The boundary of a Voronoi cell is the perpendicular bisector of the line segment joining two neighbouring seed points.",
+        "source_url": "https://en.wikipedia.org/wiki/Voronoi_diagram",
+        "source_title": "Voronoi diagram - Wikipedia"
+      },
+      {
+        "claim": "Voronoi diagrams can be used to find the largest empty circle amid a set of points.",
+        "source_url": "https://en.wikipedia.org/wiki/Voronoi_diagram",
+        "source_title": "Voronoi diagram - Wikipedia"
+      },
+      {
+        "claim": "The Spine in Liverpool used a Voronoi designed specifically to reflect the level of solar protection required over each orientation.",
+        "source_url": "https://www.designingbuildings.co.uk/wiki/Voronoi_diagram",
+        "source_title": "Voronoi diagram - Designing Buildings"
+      },
+      {
+        "claim": "A McNeel forum author defined a range of hole sizes between MinR and MaxR with 7 steps, mapping each panel's attractor distance onto that range.",
+        "source_url": "https://discourse.mcneel.com/t/to-create-perforated-pattern-with-line-attractor-on-parametric-facade/193870/16",
+        "source_title": "To create perforated pattern with line attractor on parametric facade"
+      },
+      {
+        "claim": "The same forum author said a grid of holes projected onto the facade made every panel unique, raising difficulty and cost; a distance-based hole pattern would limit unique panels.",
+        "source_url": "https://discourse.mcneel.com/t/to-create-perforated-pattern-with-line-attractor-on-parametric-facade/193870/16",
+        "source_title": "To create perforated pattern with line attractor on parametric facade"
+      }
+    ],
+    "visualisable_mechanisms": [
+      {
+        "name": "bisector-capped hole radius",
+        "description": "Each cell's hole is centred on its seed and may grow only to a limit set by the bisectors with its neighbours, roughly half the distance to the nearest seed. A web of material is kept between the hole and each cell edge, so the wall thickness sets a second cap. Holes in tightly packed cells stay small while holes in large cells open up.",
+        "render_or_sonify_hint": "Voronoi facade at 1280x720 with a dark ground; each cell holds a round hole touching a thin inner rim, and holes in small cells are visibly pinched against neighbouring edges, while large-cell holes reach their full radius."
+      },
+      {
+        "name": "seven-step radius ladder",
+        "description": "A continuous distance field is snapped to seven discrete hole radii between a minimum and maximum. Cells in the same step share one hole size, so the facade shows bands of equal holes instead of a smooth gradient, and the number of unique panel types stays small.",
+        "render_or_sonify_hint": "Holes fall into seven visible size classes arranged in concentric or banded zones; when the field moves, cells step up or down one class at a time with a short pop rather than a smooth grow."
+      },
+      {
+        "name": "attractor-sweep perforation wave",
+        "description": "A curve or point attractor moves across the facade. As its distance field passes each cell, that cell's radius steps through the ladder, so a band of enlarging holes travels across the panel and leaves a settled, opened facade behind it.",
+        "render_or_sonify_hint": "A bright line sweeps across the grid over about 20 seconds; cells it passes open from closed dots to full holes in sequence, and by the end the whole facade has reached a stable, differently perforated state."
+      }
+    ],
+    "open_questions": [
+      "What web thickness and maximum hole radius are needed for laser-cut or CNC perforation of a given panel material?",
+      "Does snapping radii to seven steps hurt daylight or shading performance compared with a continuous gradient?",
+      "Should the bisector cap use the nearest seed only, or the average of several neighbours, for hole sizing?"
+    ],
+    "surprise": {
+      "score": 55,
+      "justification": "A generalist expects a Voronoi facade to hold random holes, or holes that grow freely with a field. In practice each cell's edges are fixed bisectors, so hole size is capped by seed spacing before any field acts, and fabrication pushes designers toward a few quantised radius classes."
+    },
+    "dataset": null
+  },
+  "mood": {
+    "timestamp": "2027-01-02T09:15:53.652Z",
+    "preset_override": null,
+    "dominant_emotions": [
+      {
+        "label": "interest",
+        "intensity": 0.755
+      },
+      {
+        "label": "joy",
+        "intensity": 0.724
+      },
+      {
+        "label": "surprise",
+        "intensity": 0.336
+      },
+      {
+        "label": "boredom",
+        "intensity": 0.16
+      }
+    ],
+    "pad": {
+      "pleasure": 0.436,
+      "arousal": 0.545,
+      "dominance": 0.439
+    },
+    "neurochemistry": {
+      "dopamine": 1,
+      "noradrenaline": 1,
+      "serotonin": 0.955,
+      "cortisol": 0.287,
+      "oxytocin": 0.425,
+      "opioids": 1
+    },
+    "drives": {
+      "novelty": 0,
+      "social": 1,
+      "fatigue": 0
+    },
+    "derived_signals": {
+      "interest": 0.755,
+      "boredom": 0.16,
+      "frustration": 0.072
+    },
+    "likes": [
+      {
+        "topic": "tiling-geometry",
+        "score": 0.728
+      },
+      {
+        "topic": "grammar",
+        "score": 0.614
+      },
+      {
+        "topic": "particle-system",
+        "score": 0.608
+      },
+      {
+        "topic": "physics",
+        "score": 0.547
+      },
+      {
+        "topic": "data-form",
+        "score": 0.468
+      },
+      {
+        "topic": "iterated-map",
+        "score": 0.467
+      },
+      {
+        "topic": "network-graph",
+        "score": 0.459
+      },
+      {
+        "topic": "simulation",
+        "score": 0.456
+      },
+      {
+        "topic": "cellular-automaton",
+        "score": 0.448
+      },
+      {
+        "topic": "typography-sdf",
+        "score": 0.443
+      },
+      {
+        "topic": "distance-field",
+        "score": 0.387
+      },
+      {
+        "topic": "phase-locking",
+        "score": 0.382
+      },
+      {
+        "topic": "audio-synthesis",
+        "score": 0.362
+      },
+      {
+        "topic": "thrust-line",
+        "score": 0.362
+      },
+      {
+        "topic": "tip-splitting",
+        "score": 0.358
+      },
+      {
+        "topic": "fractal-pattern",
+        "score": 0.354
+      },
+      {
+        "topic": "raymarching",
+        "score": 0.353
+      },
+      {
+        "topic": "topological-neighbours",
+        "score": 0.351
+      },
+      {
+        "topic": "change-ringing-permutations",
+        "score": 0.303
+      },
+      {
+        "topic": "permutation-lattice",
+        "score": 0.3
+      },
+      {
+        "topic": "kiss-threshold",
+        "score": 0.292
+      },
+      {
+        "topic": "julia-sets",
+        "score": 0.287
+      },
+      {
+        "topic": "rotational-symmetry",
+        "score": 0.287
+      },
+      {
+        "topic": "connectedness",
+        "score": 0.277
+      },
+      {
+        "topic": "hexagon-to-square",
+        "score": 0.277
+      },
+      {
+        "topic": "adjacent-swap",
+        "score": 0.274
+      },
+      {
+        "topic": "bisector-capped-radius",
+        "score": 0.272
+      },
+      {
+        "topic": "hexagon-lattice",
+        "score": 0.27
+      },
+      {
+        "topic": "shared-pitch-overlap",
+        "score": 0.27
+      },
+      {
+        "topic": "pin-slot-coupling",
+        "score": 0.269
+      },
+      {
+        "topic": "capillary-coalescence",
+        "score": 0.268
+      },
+      {
+        "topic": "dead-face-friction",
+        "score": 0.268
+      },
+      {
+        "topic": "saffman-taylor",
+        "score": 0.265
+      },
+      {
+        "topic": "threshold-gate",
+        "score": 0.265
+      },
+      {
+        "topic": "voronoi-facade-perforation",
+        "score": 0.263
+      },
+      {
+        "topic": "rib-vault",
+        "score": 0.262
+      },
+      {
+        "topic": "quaternion-julia-slices",
+        "score": 0.261
+      },
+      {
+        "topic": "bell-movement",
+        "score": 0.256
+      },
+      {
+        "topic": "toppling-order",
+        "score": 0.256
+      },
+      {
+        "topic": "constrained-search",
+        "score": 0.255
+      },
+      {
+        "topic": "debossed-well",
+        "score": 0.255
+      },
+      {
+        "topic": "beat-frequency",
+        "score": 0.254
+      },
+      {
+        "topic": "escape-time",
+        "score": 0.254
+      },
+      {
+        "topic": "flux-normalisation",
+        "score": 0.252
+      },
+      {
+        "topic": "gothic-rib-vault-thrust",
+        "score": 0.25
+      },
+      {
+        "topic": "orbit-sampling",
+        "score": 0.25
+      },
+      {
+        "topic": "finger-width-selection",
+        "score": 0.249
+      },
+      {
+        "topic": "discrete-needle-selection",
+        "score": 0.248
+      },
+      {
+        "topic": "maze",
+        "score": 0.247
+      },
+      {
+        "topic": "capillary-spacing",
+        "score": 0.246
+      }
+    ],
+    "dislikes": [
+      {
+        "topic": "data-sculpture",
+        "score": -0.336
+      },
+      {
+        "topic": "phantasmagoria-lantern",
+        "score": -0.208
+      },
+      {
+        "topic": "muqarnas-stalactite-cells",
+        "score": -0.174
+      },
+      {
+        "topic": "constraint-night",
+        "score": -0.13
+      },
+      {
+        "topic": "hele-shaw viscous fingering",
+        "score": -0.113
+      },
+      {
+        "topic": "cicada-chorus-synchrony",
+        "score": -0.112
+      },
+      {
+        "topic": "slime mould tube-network adaptation",
+        "score": -0.108
+      }
+    ],
+    "creative_parameters": {
+      "tempo_density_cut_rate": {
+        "level": "high",
+        "value": 0.773,
+        "guidance": "Fast tempo: dense fields or many elements, frequent cuts and an urgent rhythm."
+      },
+      "palette_warmth_consonance_symmetry": {
+        "level": "warm-consonant",
+        "value": 0.436,
+        "guidance": "Warm palette, mirrored or radial symmetry and consonant, major harmony."
+      },
+      "scale_contrast_camera": {
+        "level": "assertive",
+        "value": 0.439,
+        "guidance": "Assertive, bold framing: subject fills the frame, high contrast, strong camera moves."
+      },
+      "technical_risk_budget": {
+        "level": "experimental",
+        "value": 0.755,
+        "guidance": "Experimental risk: the main technique itself may be unfamiliar to the crew."
+      },
+      "boredom_force_unused_30d": false,
+      "frustration_scope_polish_weight": {
+        "shrink_scope": false,
+        "polish_weight_boost": 0.072,
+        "guidance": "Normal scope: polish weight follows the usual rubric."
+      }
+    }
+  },
+  "brief": {
+    "title": "Half the Gap: a Voronoi sunscreen whose holes stop at the bisector",
+    "concept": "A mirrored Voronoi facade panel splits its seeds from 48 to about 600, and every sunlit hole snaps to one of seven radii but can never pass the bisector halfway to its nearest seed.",
+    "mechanism_embodied": {
+      "mechanism_name": "bisector-capped hole radius",
+      "how_visualised": "Every cell shows its bevelled bisector walls and a round hole cut through the slab. A pale ring shows the radius the moving attractor asks for. Where it crosses a wall, the ring breaks red there and the hole stops short at half the nearest-seed distance minus the web. When a seed splits into two, the gap shrinks and both holes visibly pinch smaller, while wide cells stay wide open."
+    },
+    "discarded_obvious_idea": "Obvious: a flat full-screen Voronoi diagram with random dots whose size follows the mouse. Rejected: the panel is finished at 2 s, holes ignore the walls, and the bisector cap that makes the subject interesting never shows.",
+    "compo": "interactive-toy",
+    "constraint_honoured": null,
+    "techniques": [
+      "jump-flood Voronoi with per-seed nearest-neighbour gap readback",
+      "hole radius clamped to half the nearest-seed gap minus web",
+      "seven-step radius ladder with spring pop between steps",
+      "overshooting requested-radius ring clipped red at bisectors",
+      "mirrored seed mitosis that halves local spacing",
+      "bevelled slab cut-outs with sun-cast hole projection onto a floor"
+    ],
+    "novel_technique": "jump-flood Voronoi with per-seed nearest-neighbour gap readback",
+    "technique_family": "distance-field",
+    "palette": [
+      "#7d7a6a",
+      "#d8d3bd",
+      "#34332c",
+      "#f5cf1f",
+      "#e0461b"
+    ],
+    "motion_sound_plan": "High tempo, 120 BPM: seed splits, ladder pops and attractor passes on the beat. Warm-consonant: sun yellow and ember light in warm stone, left-right mirrored seeds, major-pentatonic ticks after a click. Assertive: panel fills 85% of the frame, hard contrast, strong pull-back and tilt. Experimental: ping-pong jump flood. Attract mode moves the attractor; pointer drags it, click splits the nearest seed and its mirror.",
+    "storyboard": [
+      {
+        "beat": 1,
+        "t_start_s": 0,
+        "t_end_s": 5,
+        "description": "Centred stone slab, 1100x600, dark ground #34332c, 48 large mirrored cells with thick bevelled walls. By 2 s holes glow yellow-to-ember at mixed sizes, pale requested rings swelling past walls and breaking red. An ember attractor line sweeps in from the left."
+      },
+      {
+        "beat": 2,
+        "t_start_s": 5,
+        "t_end_s": 10,
+        "description": "Seeds split in mirrored bursts every 0.5 s, 48 to about 220. At 8 s the middle is a dense knot of pinched small holes while the outer cells stay huge and bright; red clipped arcs mark every capped wall. Whole slab stays inside the frame."
+      },
+      {
+        "beat": 3,
+        "t_start_s": 10,
+        "t_end_s": 15,
+        "description": "About 600 cells. Two mirrored attractor curves cross the slab; radii pop up and down seven visible size classes in bands, the capped dense zone refusing to open. Yellow light blooms only inside holes, bevel shadows deepen, camera starts pulling back and tilting."
+      },
+      {
+        "beat": 4,
+        "t_start_s": 15,
+        "t_end_s": 20,
+        "description": "Slab shrinks to the upper 58% of frame, upright with visible thickness. Below it a skewed floor receives yellow and ember light patches, one per hole, copying the seven sizes. Rings fade; the settled banded facade and its cast light fill a mirrored composition."
+      }
+    ],
+    "memorable_moment": "One seed splits in two and both new holes snap down to half size, then the finished screen throws hundreds of coins of yellow light across the floor, small where the seeds crowd and large where they spread.",
+    "self_declared_risk": "Jump-flood gap readback may stall or glitch; fall back to CPU nearest-neighbour over 600 seeds, which is cheap. Thin walls at 600 cells could alias, so keep the web at least 3 px. Floor projection must stay inside the frame.",
+    "liner_note": "In a Voronoi diagram each cell holds the points nearer its own seed than any other, so every wall is the perpendicular bisector between two neighbours. A round hole centred on a seed can grow only to half the gap to the nearest one, less the material left as a web. One author on the McNeel forum mapped attractor distance onto hole sizes in 7 steps. Here pale rings show the size each cell asks for and turn red where a wall refuses it. Seeds split, holes pinch, and the light on the floor shrinks with them. Drag to move the attractor."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates": {
+        "passed": true,
+        "piece_path": "audit/2027-01-02/attempt-1/index.html",
+        "compo": "interactive-toy",
+        "byte_size": 14590,
+        "size_budget_bytes": 24576,
+        "console_errors": [],
+        "network_requests": [],
+        "luminance_variance": {
+          "t2": 3174.6375,
+          "t8": 2171.7187,
+          "t20": 1505.9114,
+          "floor": 12,
+          "passed": true
+        },
+        "motion": {
+          "frame_diff_mean": 12.9582,
+          "frame_diff_floor": 0.8,
+          "development_diff_t2_t20": 49.143,
+          "development_floor": 2.5,
+          "passed": true
+        },
+        "strobe": {
+          "max_flashes_per_sec": 0,
+          "limit": 3,
+          "passed": true,
+          "sampling": "live"
+        },
+        "frame_time_ms": {
+          "median": 66.6,
+          "p90": 176.66,
+          "budget_ms": 250,
+          "passed": true
+        },
+        "audio_probe": {
+          "required": false,
+          "autoplayed": false,
+          "rms": 0,
+          "peak": 0,
+          "clipped_ratio": 0,
+          "passed": true
+        },
+        "novelty_b": {
+          "phashes": {
+            "t2": "337171735169554f",
+            "t8": "1769695d4d694d69",
+            "t20": "3317171733171733"
+          },
+          "color_histogram": [
+            0.299582,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.004768,
+            0,
+            0,
+            0,
+            0.077339,
+            0.360515,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.000001,
+            0,
+            0,
+            0,
+            0.010462,
+            0.031727,
+            0,
+            0,
+            0.000535,
+            0.036912,
+            0.040714,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.041472,
+            0.001625,
+            0,
+            0,
+            0.015931,
+            0.001468,
+            0.008556,
+            0,
+            0.029785,
+            0.000526,
+            0.022932,
+            0.01515
+          ],
+          "min_hamming_distance": 12,
+          "min_histogram_distance": 0.593748,
+          "closest_date": "2026-11-26",
+          "cleared": [],
+          "passed": true
+        },
+        "slop_lint": {
+          "passed": true,
+          "violations": []
+        },
+        "reduced_motion": {
+          "passed": true,
+          "normal_motion": 20.965,
+          "reduced_motion": 1.9831,
+          "ratio": 0.0946
+        },
+        "screenshots": {
+          "t2": "audit/2027-01-02/attempt-1/shot-02s.png",
+          "t8": "audit/2027-01-02/attempt-1/shot-08s.png",
+          "t20": "audit/2027-01-02/attempt-1/shot-20s.png"
+        },
+        "failures": []
+      },
+      "verdict": {
+        "scores": {
+          "mechanism": 16,
+          "ambition": 17,
+          "craft": 17,
+          "distinctness": 14,
+          "polish": 7
+        },
+        "total": 71,
+        "evidence": {
+          "mechanism": "shot-08s: where cells have split into tight pairs, holes pinch to tiny dots, walls turn red and pale rings overshoot them, while wide outer cells keep larger orange holes. The cap reads without text, though many roomy cells at shot-02s hold holes far smaller than their walls allow.",
+          "ambition": "shot-20s: a bevelled, mirrored Voronoi slab with hundreds of cells tilts above a perspective floor carrying one light spot per hole. There are several layers and a live subdivision, but the floor light is only flat red specks.",
+          "craft": "shot-08s: bevelled stone walls, shaded hole rims and a restrained grey, yellow and orange palette look clean, but thick red double lines swamp the middle and tangle with the pale rings, and a single red attractor stroke cuts across only the left half.",
+          "distinctness": "shot-02s: a grey perforated facade with yellow and orange round apertures on charcoal matches none of the last seven tiles in subject or palette, though a polygon cell mosaic is a familiar demoscene layout.",
+          "polish": "shot-20s: the arc resolves from 48 large cells into a dense facade with floor light, and shot-02s is already composed. The end state is weaker than the opening: holes are pinpricks, the yellow is gone and the floor runs to the bottom edge."
+        },
+        "pairwise_beats_median": true,
+        "pairwise_median_ref": "2027-01-01",
+        "pairwise_justification": "Tonight's facade visibly changes from wide yellow apertures to a dense pinched lattice and then casts light on a floor, a clearer build than the median's coral Julia slices, which end as six small repeated copies.",
+        "calibration_anchors_used": [
+          "anchor-02",
+          "anchor-08",
+          "anchor-09",
+          "anchor-12"
+        ],
+        "critique": [
+          {
+            "rank": 1,
+            "change": "Rescue the shot-20s end state: stop splitting near 250 cells or let holes fill much more of their half-gap cap, so the seven size classes read as bands and keep yellow in the wide cells instead of uniform red pinpricks.",
+            "expected_gain": 6
+          },
+          {
+            "rank": 2,
+            "change": "Turn the floor into real cast light: soft yellow and ember patches shaped and sized like each hole, brighter against a darker floor, with a clear margin above the bottom frame edge.",
+            "expected_gain": 4
+          },
+          {
+            "rank": 3,
+            "change": "Declutter shot-08s: redden only the short ring arc or wall segment that actually caps a hole, not whole double walls, and mirror or soften the lone attractor stroke so the shrinking holes stand out.",
+            "expected_gain": 3
+          }
+        ]
+      },
+      "outcome": "passed"
+    }
+  ],
+  "liner_note": "In a Voronoi diagram each cell holds the points nearer its own seed than any other, so every wall is the perpendicular bisector between two neighbours. A round hole centred on a seed can grow only to half the gap to the nearest one, less the material left as a web. One author on the McNeel forum mapped attractor distance onto hole sizes in 7 steps. Here pale rings show the size each cell asks for and turn red where a wall refuses it. Seeds split, holes pinch, and the light on the floor shrinks with them. Drag to move the attractor.",
+  "screenshots": {
+    "t2": "shot-02s.png",
+    "t8": "shot-08s.png",
+    "t20": "shot-20s.png"
+  },
+  "piece_rel_path": "pieces/2027-01-02/index.html"
+}

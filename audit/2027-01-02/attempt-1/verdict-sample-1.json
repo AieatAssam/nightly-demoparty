@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 17,
+    "craft": 17,
+    "distinctness": 13,
+    "polish": 7
+  },
+  "total": 70,
+  "evidence": {
+    "mechanism": "shot-08s: split seed pairs carry tiny holes inside red-marked walls while wide outer cells keep bigger orange ones, and pale rings overshoot the walls. At shot-02s, though, small holes sit in large central cells, which muddies the cap rule.",
+    "ambition": "shot-20s: a mirrored Voronoi slab of several hundred bevelled cells tilts back above a floor carrying a matching dot projection. The rendering is still mostly one flat panel with edge bevels, and the floor is a plain trapezoid of soft specks.",
+    "craft": "shot-02s: crisp pale bevelled walls, recessed yellow-to-ember holes and a soft slab shadow on dark grain look clean. At shot-08s thick red wall strokes clot the middle, and by shot-20s the holes shrink to tiny dots that read as beads, not cut-outs.",
+    "distinctness": "shot-08s: a grey stone Voronoi screen with ember holes and a red bisector net differs in palette and layout from the last seven nights, though Voronoi cells are a familiar form and a tilted punched panel recalls the recent yellow stamping sheet.",
+    "polish": "shot-02s: the panel is already composed and centred with a margin title. shot-20s resolves into a tilt with a floor, but the yellow has vanished, the light specks are faint and small, and the floor runs to the bottom edge, so the ending feels thinner than the opening."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2027-01-01",
+  "pairwise_justification": "Tonight's mirrored facade visibly subdivides from about 50 large yellow holes into a dense pinched lattice and then throws a floor pattern, a clearer arc than the median's Julia lobes that mostly rotate and slice on a flat coral ground.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Rebuild the shot-20s end state: stop splitting near 200-250 cells or raise the minimum radius, so all seven size steps stay readable and large yellow holes survive beside the small ember ones.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 2,
+      "change": "Make the floor light the payoff: bright additive patches shaped and coloured like each hole, several times larger, with shafts or soft falloff from slab to floor, ending inside the frame with a margin.",
+      "expected_gain": 5
+    },
+    {
+      "rank": 3,
+      "change": "Make the cap readable: at shot-08s replace the solid red wall network with short red arcs only where a ring hits a bisector, and mirror the attractor curve from the start so small holes in wide cells are visibly explained.",
+      "expected_gain": 3
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "attempt": 1,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "gates": {
+      "passed": true,
+      "piece_path": "audit/2027-01-02/attempt-1/index.html",
+      "compo": "interactive-toy",
+      "byte_size": 14590,
+      "size_budget_bytes": 24576,
+      "console_errors": [],
+      "network_requests": [],
+      "luminance_variance": {
+        "t2": 3174.6375,
+        "t8": 2171.7187,
+        "t20": 1505.9114,
+        "floor": 12,
+        "passed": true
+      },
+      "motion": {
+        "frame_diff_mean": 12.9582,
+        "frame_diff_floor": 0.8,
+        "development_diff_t2_t20": 49.143,
+        "development_floor": 2.5,
+        "passed": true
+      },
+      "strobe": {
+        "max_flashes_per_sec": 0,
+        "limit": 3,
+        "passed": true,
+        "sampling": "live"
+      },
+      "frame_time_ms": {
+        "median": 66.6,
+        "p90": 176.66,
+        "budget_ms": 250,
+        "passed": true
+      },
+      "audio_probe": {
+        "required": false,
+        "autoplayed": false,
+        "rms": 0,
+        "peak": 0,
+        "clipped_ratio": 0,
+        "passed": true
+      },
+      "novelty_b": {
+        "phashes": {
+          "t2": "337171735169554f",
+          "t8": "1769695d4d694d69",
+          "t20": "3317171733171733"
+        },
+        "color_histogram": [
+          0.299582,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.004768,
+          0,
+          0,
+          0,
+          0.077339,
+          0.360515,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.000001,
+          0,
+          0,
+          0,
+          0.010462,
+          0.031727,
+          0,
+          0,
+          0.000535,
+          0.036912,
+          0.040714,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.041472,
+          0.001625,
+          0,
+          0,
+          0.015931,
+          0.001468,
+          0.008556,
+          0,
+          0.029785,
+          0.000526,
+          0.022932,
+          0.01515
+        ],
+        "min_hamming_distance": 12,
+        "min_histogram_distance": 0.593748,
+        "closest_date": "2026-11-26",
+        "cleared": [],
+        "passed": true
+      },
+      "slop_lint": {
+        "passed": true,
+        "violations": []
+      },
+      "reduced_motion": {
+        "passed": true,
+        "normal_motion": 20.965,
+        "reduced_motion": 1.9831,
+        "ratio": 0.0946
+      },
+      "screenshots": {
+        "t2": "audit/2027-01-02/attempt-1/shot-02s.png",
+        "t8": "audit/2027-01-02/attempt-1/shot-08s.png",
+        "t20": "audit/2027-01-02/attempt-1/shot-20s.png"
+      },
+      "failures": []
+    },
+    "verdict": {
+      "scores": {
+        "mechanism": 16,
+        "ambition": 17,
+        "craft": 17,
+        "distinctness": 14,
+        "polish": 7
+      },
+      "total": 71,
+      "evidence": {
+        "mechanism": "shot-08s: where cells have split into tight pairs, holes pinch to tiny dots, walls turn red and pale rings overshoot them, while wide outer cells keep larger orange holes. The cap reads without text, though many roomy cells at shot-02s hold holes far smaller than their walls allow.",
+        "ambition": "shot-20s: a bevelled, mirrored Voronoi slab with hundreds of cells tilts above a perspective floor carrying one light spot per hole. There are several layers and a live subdivision, but the floor light is only flat red specks.",
+        "craft": "shot-08s: bevelled stone walls, shaded hole rims and a restrained grey, yellow and orange palette look clean, but thick red double lines swamp the middle and tangle with the pale rings, and a single red attractor stroke cuts across only the left half.",
+        "distinctness": "shot-02s: a grey perforated facade with yellow and orange round apertures on charcoal matches none of the last seven tiles in subject or palette, though a polygon cell mosaic is a familiar demoscene layout.",
+        "polish": "shot-20s: the arc resolves from 48 large cells into a dense facade with floor light, and shot-02s is already composed. The end state is weaker than the opening: holes are pinpricks, the yellow is gone and the floor runs to the bottom edge."
+      },
+      "pairwise_beats_median": true,
+      "pairwise_median_ref": "2027-01-01",
+      "pairwise_justification": "Tonight's facade visibly changes from wide yellow apertures to a dense pinched lattice and then casts light on a floor, a clearer build than the median's coral Julia slices, which end as six small repeated copies.",
+      "calibration_anchors_used": [
+        "anchor-02",
+        "anchor-08",
+        "anchor-09",
+        "anchor-12"
+      ],
+      "critique": [
+        {
+          "rank": 1,
+          "change": "Rescue the shot-20s end state: stop splitting near 250 cells or let holes fill much more of their half-gap cap, so the seven size classes read as bands and keep yellow in the wide cells instead of uniform red pinpricks.",
+          "expected_gain": 6
+        },
+        {
+          "rank": 2,
+          "change": "Turn the floor into real cast light: soft yellow and ember patches shaped and sized like each hole, brighter against a darker floor, with a clear margin above the bottom frame edge.",
+          "expected_gain": 4
+        },
+        {
+          "rank": 3,
+          "change": "Declutter shot-08s: redden only the short ring arc or wall segment that actually caps a hole, not whole double walls, and mirror or soften the lone attractor stroke so the shrinking holes stand out.",
+          "expected_gain": 3
+        }
+      ]
+    }
+  }
+]

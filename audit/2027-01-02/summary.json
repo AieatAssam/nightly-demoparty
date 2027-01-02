@@ -1,0 +1,23 @@
+{
+  "date": "2027-01-02",
+  "dry_run": false,
+  "compo": "interactive-toy",
+  "domain": "voronoi-facade-perforation",
+  "status": "published",
+  "reason": null,
+  "best_attempt": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "gates_passed": true,
+      "gate_failures": [],
+      "total": 71
+    }
+  ],
+  "llm_calls": 7,
+  "cost_usd": 1.1418,
+  "tokens": 580619,
+  "duration_s": 345
+}

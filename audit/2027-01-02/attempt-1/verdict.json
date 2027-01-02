@@ -1,0 +1,43 @@
+{
+  "scores": {
+    "mechanism": 16,
+    "ambition": 17,
+    "craft": 17,
+    "distinctness": 14,
+    "polish": 7
+  },
+  "total": 71,
+  "evidence": {
+    "mechanism": "shot-08s: where cells have split into tight pairs, holes pinch to tiny dots, walls turn red and pale rings overshoot them, while wide outer cells keep larger orange holes. The cap reads without text, though many roomy cells at shot-02s hold holes far smaller than their walls allow.",
+    "ambition": "shot-20s: a bevelled, mirrored Voronoi slab with hundreds of cells tilts above a perspective floor carrying one light spot per hole. There are several layers and a live subdivision, but the floor light is only flat red specks.",
+    "craft": "shot-08s: bevelled stone walls, shaded hole rims and a restrained grey, yellow and orange palette look clean, but thick red double lines swamp the middle and tangle with the pale rings, and a single red attractor stroke cuts across only the left half.",
+    "distinctness": "shot-02s: a grey perforated facade with yellow and orange round apertures on charcoal matches none of the last seven tiles in subject or palette, though a polygon cell mosaic is a familiar demoscene layout.",
+    "polish": "shot-20s: the arc resolves from 48 large cells into a dense facade with floor light, and shot-02s is already composed. The end state is weaker than the opening: holes are pinpricks, the yellow is gone and the floor runs to the bottom edge."
+  },
+  "pairwise_beats_median": true,
+  "pairwise_median_ref": "2027-01-01",
+  "pairwise_justification": "Tonight's facade visibly changes from wide yellow apertures to a dense pinched lattice and then casts light on a floor, a clearer build than the median's coral Julia slices, which end as six small repeated copies.",
+  "calibration_anchors_used": [
+    "anchor-02",
+    "anchor-08",
+    "anchor-09",
+    "anchor-12"
+  ],
+  "critique": [
+    {
+      "rank": 1,
+      "change": "Rescue the shot-20s end state: stop splitting near 250 cells or let holes fill much more of their half-gap cap, so the seven size classes read as bands and keep yellow in the wide cells instead of uniform red pinpricks.",
+      "expected_gain": 6
+    },
+    {
+      "rank": 2,
+      "change": "Turn the floor into real cast light: soft yellow and ember patches shaped and sized like each hole, brighter against a darker floor, with a clear margin above the bottom frame edge.",
+      "expected_gain": 4
+    },
+    {
+      "rank": 3,
+      "change": "Declutter shot-08s: redden only the short ring arc or wall segment that actually caps a hole, not whole double walls, and mirror or soften the lone attractor stroke so the shrinking holes stand out.",
+      "expected_gain": 3
+    }
+  ]
+}

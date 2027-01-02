@@ -1,0 +1,14 @@
+{
+  "publish_threshold": 64,
+  "outcomes": [
+    {
+      "attempt": 1,
+      "outcome": "passed"
+    }
+  ],
+  "action": "publish",
+  "best_attempt": 1,
+  "best_total": 71,
+  "reason": "Attempt 1 scored 71 >= 64 and passed the pairwise check.",
+  "feedback": null
+}
